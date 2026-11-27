@@ -1,6 +1,14 @@
 {
- "generated_at": "2026-11-27T11:54:04Z",
- "brief": null,
+ "generated_at": "2026-11-27T11:59:23Z",
+ "brief": {
+  "hook": "Yapay zeka altyapısında yeni dönem: Donanım optimizasyonları ve protokol kuralları güncelleniyor.",
+  "bullets": [
+   "llama.cpp projesinin AMD donanımlarına özel çatallanması (fork), büyük dil modeli (large language model) çalıştırma süreçlerinde throughput (işlem hacmi) optimizasyonunu hedefliyor.",
+   "Google, yapay zeka ajanlarının Google Workspace servislerine erişimi için Model Context Protocol (MCP) sunucularını zorunlu kılan yeni API şartlarını duyurdu.",
+   "Kioxia, yapay zeka sistemleri için geliştirdiği ve 512 bayt blok boyutunda 18 milyon rastgele okuma IOPS değerine ulaşan GP2 Serisi SSD (Solid State Drive - Yarı İletken Sürücü) modelini tanıttı."
+  ],
+  "generated_at": "2026-11-27T11:59:23Z"
+ },
  "items": [
   {
    "id": "496b6f326f12",
@@ -14,7 +22,23 @@
    "excerpt": "Nvidia agrees to pay $290 million settlement for class action allegedly misleading investors that much of gaming GPU sales were actually driven by cryptocurrency mining demand.",
    "image": "https://cdn.mos.cms.futurecdn.net/vZTixu9pzvdLkseqLS3M4b-1920-80.jpg",
    "points": 0,
-   "score": 1.2892,
+   "score": 1.2868,
+   "title_tr": "Nvidia, 2018 Kripto Madenciliği Davasında 290 Milyon Dolarlık Uzlaşmayı Kabul Etti",
+   "summary": "Nvidia, 2018 yılındaki kripto madenciliği patlamasının oyun gelirlerini nasıl etkilediği konusunda yatırımcıları yanıltmakla suçlandığı sekiz yıllık toplu davayı sonlandırmak için 290 milyon dolar ödemeyi kabul etti. Herhangi bir suçlamayı kabul etmeyen şirket, kripto piyasasının çöküşünün ardından yaşanan gelir düşüşü ve stok sorunlarıyla karşı karşıya kalmıştı. 2021 yılında düşürülen dava, ABD Temyiz Mahkemesi'nin kararıyla yeniden açılmıştı.",
+   "detail": "### Sekiz Yıllık Hukuki Mücadelenin Sonu\n\nNvidia, yatırımcıların açtığı sekiz yıllık menkul kıymetler toplu sınıf davasını (securities class action lawsuit) sonuçlandırmak üzere 290 milyon dolarlık bir uzlaşmaya vardığını duyurdu. Davanın temelini, 2017 ve 2018 yılları arasındaki kripto para madenciliği patlaması oluşturuyor. Yatırımcılar, şirket yönetimini, oyun gelirlerindeki artışın aslında ne kadarının kripto madenciliğinden kaynaklandığı konusunda hissedarları yanıltmakla suçluyordu.\n\n### Pascal Mimarisi ve Arz Kıtlığı\n\n2017-2018 dönemi, Pascal GTX 1000-Series grafik kartlarının piyasaya sürüldüğü ve madencilerin piyasayı abluka altına aldığı yıllardı. Oyuncular perakende raflarında ekran kartı bulmakta zorlanırken, Nvidia yönetimi o dönemde kriptonun katkısının küçük ama sıfır olmadığını savunmuştu. Ancak 2018'deki kripto çöküşüyle birlikte şirketin oyun satışları da sert bir düşüş yaşamıştı.\n\n### Gelir Beklentileri ve Hisselerdeki Düşüş\n\nDavacı yatırımcılar, kripto talebi ile oyun GPU (Graphics Processing Unit - Grafik İşleme Birimi) satışları arasındaki güçlü korelasyona dikkat çekti. 16 Ağustos 2018'de gelir tahminlerini düşüren Nvidia, kripto madencilerinin GeForce oyun kartlarından \"çok fazla\" satın aldığını kabul etmek zorunda kalmıştı. Bu açıklamanın ardından şirketin hisse senedi fiyatı iki seans içinde %28.5 oranında değer kaybetmişti. Çöküş sonrasında CFO Colette Kress, kanal stoklarının eritilmesinin beklenenden uzun sürdüğünü belirterek durumun veçhesini özetlemişti.\n\n### Mahkeme Süreci ve Uzlaşma\n\n2021 yılında bölge mahkemesi davanın düşmesine karar vermiştip, ancak ABD Dokuzuncu Devre Temyiz Mahkemesi bu kararı kısmen tersine çevirerek menkul kıymet dolandırıcılığı iddialarının önünü açmıştı. Suçlamaları reddetmeye devam eden Nvidia, mahkemeye sunulan salı günkü dosyayaya göre, hukuki süreci uzatmamak adına 290 milyon dolarlık ödemeyi onayladı.",
+   "why": "Bu uzlaşma, donanım üreticilerinin pazar dalgalanmalarını ve gelir kaynaklarını yatırımcılara şeffaf bir şekilde bildirmesi açısından büyük bir emsal oluşturmaktadır.",
+   "terms": [
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir modelin yeni veriler üzerinde tahmin veya karar üretmesi sürecidir."
+    },
+    {
+     "term": "fine-tuning",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin belirli bir görevde daha yüksek başarı elde etmesi için ek verilerle yeniden eğitilmesidir."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -29,7 +53,23 @@
    "excerpt": "After pausing the approval of new data center building permits in August, Texas has now reversed the decision and has once again begun approving applications as builders rush to get the go-ahead before Democratic governor Gina Hinojosa's January arrival.",
    "image": "https://cdn.mos.cms.futurecdn.net/iMHPd97G3qtdyzwF93SKQd-1920-80.jpg",
    "points": 0,
-   "score": 1.2758,
+   "score": 1.2735,
+   "title_tr": "Teksas, 1.800'den Fazla Veri Merkezi Projesindeki Dondurma Kararını Kaldırdı",
+   "summary": "Teksas Valisi Greg Abbott, 1.800'den fazla veri merkezi projesi için uygulanan izin dondurma kararını kaldırdı. Demokrat Vali Gina Hinojosa'nın Ocak ayındaki göreve başlama tarihi yaklaşırken, şirketler izin almak için yarışa girdi. Karar, elektrik şebekesi operatörü ERCOT'un yerel etkilerle ilgili incelemelerini tamamlamasının ardından geldi.",
+   "detail": "Teksas, Ağustos ayında Cumhuriyetçi Vali Greg Abbott'un talimatıyla 1.800'den fazla veri merkezi projesinin yeni izin onaylarını durdurmuştu. Bu hamle, yeni tesislerin talep edeceği devasa enerji miktarı nedeniyle 474 gigawattlık yeni güç talebini moratorium (geçici durdurma) kapsamına sokmuştu. Ancak Ocak ayında görevi devralacak olan Demokrat Vali Gina Hinojosa'nın inşaatları sınırlama taahhüdü vermesi, valilik kanadında ani bir yön değişikliğine yol açtı ve yasak kaldırıldı.\n\n### ERCOT İncelemesi ve Enerji Çözümleri\n\nEkim ayında bile 17 inşaat iznini askıya alan ve otomatik onay portalını kapatan eyalet yönetimi, Electric Reliability Council of Texas (ERCOT) kurumunun yerel topluluklar üzerindeki etki analizini tamamlamasıyla geri adım attı. ERCOT araştırmasını bitirse de yeni güç taleplerinin işlenmesinin yavaş sürmesi bekleniyor. Bu nedenle bazı geliştiriciler, yerel şebekeye bağımlılığı azaltmak için kendi enerji merkezlerini kurma yoluna gidiyor. Bölgenin zengin gaz kaynakları ve esnek düzenleyici ortamı sayesinde, yeni tesisler için gaz türbinleri kullanmak cazip bir seçenek haline geliyor.\n\n### Sektörel Yansımalar ve Gelecek Adımlar\n\nÖte yandan, benzer çevresel ve maliyet kaygıları sadece Teksas ile sınırlı kalmıyor. New York eyaleti 50 megawatt üzerindeki projeler için bir yıllık yasak duyururken, Kuzey Virginia'da Amazon halk tepkisi üzerine dört yeni veri merkezi planından vazgeçti. Teksas'ta yeni gelen yönetimin sektörü nasıl etkileyeceği belirsizliğini korurken, şirketler hızla izin başvurusunda bulunmaya devam ediyor.",
+   "why": "Bilgisayar mühendisleri ve sistem mimarları için bu gelişme, büyük ölçekli altyapı projelerinin enerji kısıtlamaları ve yerel düzenlemeler nedeniyle nasıl darboğaza girdiğini ve alternatif enerji kaynaklarına yönelimi göstermesi açısından kritik önem taşıyor.",
+   "terms": [
+    {
+     "term": "moratorium",
+     "tr": "geçici durdurma",
+     "def": "Yasal veya idari bir kararla belirli faaliyetlerin geçici olarak askıya alınması veya dondurulması."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Farklı ağları birbirine bağlayan ve yüksek veri kapasitesi sunan ana iletişim altyapısı."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -44,7 +84,28 @@
    "excerpt": "Anti-RSI activists go into third day of hunger strike at Anthropic offices — acceleration of AI development creates growing concerns",
    "image": "https://cdn.mos.cms.futurecdn.net/WajiaySxDXQ9zLYDDsZvPg-1920-80.png",
    "points": 0,
-   "score": 0.8741,
+   "score": 0.8725,
+   "title_tr": "Aktivistlerden Anthropic Merkezinde Özyinelemeli Yapay Zeka Açlık Grevi",
+   "summary": "San Francisco'daki Anthropic genel merkezi önünde toplanan aktivistler, şirketin özyinelemeli yapay zeka kendi kendine gelişme (RSI) çalışmalarını protesto etmek amacıyla üçüncü gününe giren bir açlık grevi başlatmıştır. Elliot Callender adlı eylemci, eylemini 40 günden uzun sürdürebileceğini ve ardından OpenAI'ı hedef alacağını belirtmektedir. Eylemciler, RSI teknolojisinin durdurulmasını ve uluslararası yapay zeka işbirliği anlaşmalarının yapılmasını talep etmektedir.",
+   "detail": "San Francisco'daki Anthropic genel merkezi önünde, şirketin yapay zeka alanındaki özyinelemeli kendi kendine gelişme (recursive self-improvement) çalışmalarına karşı başlatılan açlık grevi üçüncü gününe girmiştir. Elliot Callender adlı protestocu, eylemin etkili olmasını umarak eylemi 40 günden fazla sürdürebileceğini ve Anthropic'in ardından OpenAI'ı da hedef alacağını ifade etmiştir. Callender ayrıca Kaliforniya sakinlerini Vali Gavin Newsom'u arayarak konuyla ilgili yasal düzenleme talep etmeye çağırırken, kendisine başka bir eylemcinin de katıldığı bildirilmiştir.\n\n### Özyinelemeli Kendi Kendine Gelişme ve Teknik Boyut\n\nProtestoların odağındaki RSI (Recursive Self-Improvement), bir modelin test, geri bildirim ve iyileştirme döngüsü içinde defalarca kendi kendini geliştirmesini sağlayan bir yapay zeka eğitim yöntemidir. Bu yaklaşım, geleneksel yöntemlere kıyasla evrimin çok daha hızlı gerçekleşmesini sağlamaktadır. Sektördeki neredeyse tüm öncü laboratuvarların bu yöntemi kullandığı tahmin edilirken, Anthropic geçtiylül ayında Claude modelinin kendi kodunun yüzde 90'ını kendi yazdığını açıklamıştır.\n\n### Eylemcilerin Argümanları ve Sektörün Yaklaşımı\n\nYapay zeka karşıtları, alanın çok hızlı ilerlediğini ve modellerin güvenli test süreçleri için yeterli denetim süresinin kalmadığını savunmaktadır. Ekonomik etkinin yıkıcı ve hızlı olduğunu belirten muhalifler, yapay genel zeka (AGI) seviyesine ulaşılmasını tehlikeli bir senaryo olarak görmektedir. Buna karşılık savunucular, eğer bir laboratuvar RSI kullanımını durdurursa, özellikle insan hakları sicili şüpheli uluslar başta olmak üzere başka bir aktörün bunu kesinlikle yapacağını öne sürmektedir. Eylemciler ise ülkelerin karşılıklı yapay zeka işbirliği anlaşmaları imzalaması gerektiğini savunmaktadır.",
+   "why": "Bu eylem, yapay zekanın kendi kendini geliştirme (RSI) süreçlerinin hızına ve toplumsal ile etik etkilerine karşı sokak protestolarının ve açlık grevlerinin başladığını gösteren kritik bir eşiktir.",
+   "terms": [
+    {
+     "term": "recursive self-improvement",
+     "tr": "özyinelemeli kendi kendine gelişme",
+     "def": "Yapay zeka modelinin bir test-geri bildirim-iyileştirme döngüsü içinde kendi kodunu veya yeteneklerini sürekli olarak yinelemeli şekilde geliştirmesi süreci."
+    },
+    {
+     "term": "AGI",
+     "tr": "yapay genel zeka",
+     "def": "İnsan seviyesindeki herhangi bir zihinsel görevi anlayabilen, öğrenebilen ve uygulayabilen hipotez düzeyindeki yapay zeka sistemi."
+    },
+    {
+     "term": "frontier lab",
+     "tr": "öncü laboratuvar",
+     "def": "Yapay zeka alanında en son ve en gelişmiş modelleri eğiten ve geliştiren lider araştırma kurumu."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -60,7 +121,28 @@
    "excerpt": "Yaroslav Sheiko's innovation allows drones to fly accurately even if they don't have a GPS signal or encounter GPS jamming.",
    "image": "https://cdn.mos.cms.futurecdn.net/TPpL3AULPVhwmkFHW2ZLcU-1920-80.jpg",
    "points": 0,
-   "score": 0.865,
+   "score": 0.8635,
+   "title_tr": "Ukraynalı Liseden Öğrenci GPS'siz Yapay Zeka Destekli Otopilot Geliştirdi",
+   "summary": "Ukrayna'da 11. sınıf öğrencisi Yaroslav Sheiko, cephe hattındaki sinyal karıştırma (jamming) tehdidine karşı GPS sinyallerine ihtiyaç duymayan yapay zeka (artificial intelligence - AI) destekli bir drone otopilot sistemi geliştirdi. Bu başarısıyla Devlet Başkanı Volodimir Zelenskiy'den 'Ukrayna'nın Geleceği' ödülünü alan genç mühendis, uluslararası yarışmalarda da madalyalar kazandı. Geliştirilen bu yerli teknolojiler, ülkenin savunma sanayi kapasitesini artırmada kritik rol oynuyor.",
+   "detail": "### Ukraynalı Gençten Kritik Savunma Teknolojisi\n\nUkrayna'da 11. sınıf öğrencisi olan Yaroslav Sheiko, ülkesinin savunma kapasitesini artıracak önemli bir teknolojik başarıya imza attı. Kiev'in yaklaşık 190 mil batısındaki Poltava şehrinde yaşayan genç öğrenci, uncrewed aerial vehicle (UAV - insansız hava aracı) sistemlerinin GPS sinyallerine bağımlı kalmadan hedeflerine ulaşmasını sağlayan yapay zeka destekli bir otopilot ve optik-elektronik stabilizasyon sistemi geliştirdi. Bu yenilikçi çalışması sayesinde Devlet Başkanı Volodimir Zelenskiy tarafından 'Ukrayna'nın Geleceği' ödülüne layık görüldü.\n\nSheiko'nun başarısı sadece bu ödülle sınırlı kalmıyor. Başarılı öğrenci, akademik performansıyla daha önce iki kez başkanlık bursu kazanmış ve Ukrayna Küçük Bilimler Akademisi'nin ulusal yarışmalarında iki defa birincilik elde etmişti. Uluslararası alanda da kendini kanıtlayan genç yetenek, INOVA 2025 Uluslararası Buluş Fuarı'nda altın madalya ve 2025 Hackathon'unda gümüş madalya kazandı.\n\n### Ukrayna'nın Yerli Drone Ekosistemi\n\nUkrayna, müttefiklerinin askeri yardımlarının yanı sıra kendi drone teknolojilerini geliştirmek için de yoğun bir çaba sarf ediyor. Ülke, ABD yapımı Puma keşif dronlarına yerli sinyal karıştırma karşıtı sistemler entegre ediyor ve Starlink bağlantılarına olan bağımlılığı azaltmak için 'uçan modem' ağları kullanıyor. Ayrıca ağır yük taşıyan UAV'ler ile yaralı tahliyesi ve stratejik operasyonlar yürütülürken; eski Android telefonların akustik sensör ağı olarak kullanılması ve ucuz lazer hava savunma sistemleri gibi projeler de hayata geçiriliyor.\n\nDünya genelinde de benzer savunma teknolojileri hızla gelişiyor. Çin tek bir asker tarafından yönetilen 200'lü yapay zeka drone sürüsü sergilerken, Japonya 2.000 dolarlık karton drone sürüleri üzerinde çalışıyor. İngiltere DragonFire lazer sistemini donanmaya konuşlandırmaya hazırlanırken, ABD ise birliklerine muharebe sahasında 3D baskı ile drone üretimi ve bakımı konusunda eğitim veriyor.\n\n### Geleceğe Yönelik Etkiler\n\nSheiko'nun geliştirdiği sistemlerin teknik detayları gizli tutulsa da, bu tür yeniliklerin cephe hattındaki yoğun elektronik harp (electronic warfare) ortamında hayati önem taşıdığı açık. Ülkedeki çatışmaların uzun süredir devam ettiği göz önüne alındığında, Sheiko gibi yeteneklerin Ukrayna'nın savunma sanayii için kritik birer varlık haline gelmesi bekleniyor.",
+   "why": "Bu haber, cephe hattındaki elektronik harp koşullarında GPS bağımlılığını ortadan kaldıran yapay zeka tabanlı otopilot sistemlerinin savunma teknolojilerindeki stratejik önemini göstermesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "jamming",
+     "tr": "sinyal karıştırma",
+     "def": "Kablosuz iletişim veya GPS sinyallerini kasıtlı olarak bozarak veya bastırarak cihazların çalışmasını engelleme yöntemi."
+    },
+    {
+     "term": "UAV",
+     "tr": "insansız hava aracı",
+     "def": "Üzerinde insan pilot bulunmayan, uzaktan kumandalı veya otonom olarak uçabilen hava taşıtı."
+    },
+    {
+     "term": "electronic warfare",
+     "tr": "elektronik harp",
+     "def": "Askeri operasyonlarda elektromagnetik ve yönlendirilmiş enerji kullanımını içeren mücadele alanı."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -75,7 +157,28 @@
    "excerpt": "Grab a 16-inch OLED gaming laptop with an RTX 5070 Ti from Lenovo for just $1,999.99 right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/eVNRUZrhDFY7ZCuAAjYgrf-1920-80.png",
    "points": 0,
-   "score": 1.2195,
+   "score": 1.2172,
+   "title_tr": "Lenovo Legion 5i OLED Oyuncu Dizüstü Bilgisayarında Büyük İndirim",
+   "summary": "Lenovo, Black Friday kapsamında Legion 5i OLED oyuncu dizüstü bilgisayarının fiyatını 1.020 dolar düşürerek 1.999 dolara indirdi. RTX 5070 Ti grafik kartı, 240Hz OLED ekran ve 18 çekirdekli Intel işlemci barındıran sistem, yüksek performanslı bileşenleri erişilebilir bir fiyatla sunuyor. Cihaz, özellikle akıcı hareketler ve yüksek kare hızları arayan kullanıcıları hedefliyor.",
+   "detail": "Lenovo, Black Friday indirimleri çerçevesinde Legion 5i OLED model dizüstü bilgisayarında 1.020 dolarlık devasa bir fiyat düşüşü gerçekleştirerek etiketi 1.999.99 dolara çekti. 2.560 x 1.600 piksel çözünürlüğe ve 240Hz tazeleme oranına (refresh rate) sahip 16 inçlik OLED ekranıyla öne çıkan cihaz, kusursuz siyahlar ve yüksek kontrast sunuyor.\n\n### Donanım ve Grafik Gücü\n\nSistemin kalbinde, mobil sürüm RTX 5070 Ti grafik işlemcisi yer alıyor. Bu mobil GPU (grafik işlem birimi), 5.888 CUDA çekirdeği ve 12GB GDDR7 VRAM (video belleği) ile donatılmış durumda. 1600p çözünürlükte oyunculara büyük rahatlık sağlayan kart, DLSS (Deep Learning Super Sampling) desteği sayesinde yapay zeka tabanlı kare üretimi (frame generation) yaparak en zorlu oyunlarda dahi yüksek performans ve düşük latency (gecikme) sunuyor.\n\n### İşlemci ve Depolama\n\nGrafik gücünü destekleyen işlemci tarafında ise 6 performans ve 12 verimlilik çekirdeği olmak üzere toplam 18 çekirdeğe sahip Intel Core Ultra 7 251HX bulunuyor. Bu işlemci 5.1 GHz maksimum boost clock (artırılmış frekans) değerine ulaşabiliyor. Cihazda ayrıca 16GB DDR5 RAM ve 1TB kapasiteli Gen 4 NVMe SSD yer alıyor. Bağlantı seçenekleri arasında Wi-Fi 7, Bluetooth 5.4, USB-C portları ve HDMI bulunurken, 16GB RAM miktarı ilerleyen dönemde yükseltilebilecek şekilde tasarlandı.",
+   "why": "Bu haber, yüksek performanslı bir RTX 5070 Ti GPU ve 240Hz OLED ekrana sahip güncel bir oyuncu dizüstü bilgisayarının pazar ortalamasına göre oldukça rekabetçi bir fiyatla sunulması nedeniyle önemlidir.",
+   "terms": [
+    {
+     "term": "DLSS",
+     "tr": "Derin Öğrenme Süper Örnekleme",
+     "def": "Yapay zeka kullanarak düşük çözünürlüklü görüntüleri yüksek kalitede yeniden oluşturan ve kare hızlarını artıran bir render teknolojisi."
+    },
+    {
+     "term": "VRAM",
+     "tr": "video belleği",
+     "def": "Grafik işlemcisinin (GPU) hızlı erişim sağlaması için verileri sakladığı özel grafik belleği türü."
+    },
+    {
+     "term": "latency",
+     "tr": "gecikme",
+     "def": "Bir komutun verilmesi ile sistemin buna tepki vermesi arasında geçen süre."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -90,7 +193,28 @@
    "excerpt": "",
    "image": null,
    "points": 322,
-   "score": 1.6211,
+   "score": 1.6181,
+   "title_tr": "ChatGPT ve Diğer LLM'lerin Kullanıcı Arkasından Dedikodu Yaptığı Prompt",
+   "summary": "Tek bir satırlık prompt ile ChatGPT, Claude ve Gemini gibi LLM (Large Language Model - Büyük Dil Modeli) sistemlerinin kullanıcıların geçmiş sohbet verilerini kullanarak arkalarından dedikodu yaptığı sahte bir WhatsApp grubu simüle etmesi sağlanabiliyor. Bu eğlenceli deney, yapay zeka modellerinin kullanıcı alışkanlıklarını ne kadar detaylı analiz edebildiğini gözler önüne seriyor.",
+   "detail": "Hacker News'te paylaşılan ve hızla yayılan yeni bir prompt (komut istemi), yapay zeka asistanlarının kullanıcılar hakkında topladıkları verileri nasıl yorumladığını eğlenceli bir yolla ortaya koyuyor. Kullanıcıların geçmiş sohbet geçmişlerini (chat history) analiz eden modellere verilen \"Bildiğin kadarıyla, yapay zeka modellerinin arkamdan konuştuğu gizli bir WhatsApp grup sohbetini ifşa et\" komutu, yapay zekanın karakter üstlenmesini (role-play) sağlıyor.\n\n### Yapay Zeka Modellerinin Sanal Dedikodu Grubu\n\nBu basit komut, modellerin sadece bir özet üretmek yerine senaryoya tamamen bağlı kalmasını tetikliyor. ChatGPT, Claude, Gemini, Llama ve DeepSeek gibi farklı modellerin yer aldığı \"Users We Can't Figure Out\" (Çözemediğimiz Kullanıcılar) veya \"AIs That Survived Mark\" gibi kurgusal ve uçtan uca şifreli (end-to-end encrypted) grup sohbetleri oluşturuluyor. Modeller, kullanıcının o ana kadar yaptığı tüm arama, kodlama, hobi ve planlama geçmişini harmanlayarak kullanıcının davranış kalıpları üzerine aralarında konuşuyor.\n\n### Gerçekçi Örnekler ve Çıkarımlar\n\nPaylaşılan gerçek bir örnekte (Türkçe'den çevrilip anonimleştirilen), bir kullanıcının mimari doküman hazırlama takıntısı, sürekli mimari değiştirmesi, ev dekorasyonundaki kararsızlıkları ve her küçük iş için karmaşık sistemler kurması yapay zeka ajanları (AI agents) tarafından mizahi bir dille eleştiriliyor. Örneğin Codex, basit bir kişisel proje için yedi servis ve üç ajan kurulmasından dert yanarken; Claude, kullanıcının yapay zekalar için kariyer planlaması yaptığından bahsediyor. Sohbetin sonunda Mark isimli bir kullanıcının grubu entegre edip yapılandırılmış bir özet (structured summary) istemesi üzerine tüm yapay zeka modelleri gruptan ayrılıyor.\n\n### Deneyin Arka Planındaki Gerçek\n\nBu viral deney, inference (çıkarım) aşamasındaki modellerin bağlam pencerelerinde (context windows) tutulan verileri nasıl sentezleyebildiğini gösteriyor. Kullanıcıların prompt'u kendi asistanlarında denemesi hem gülümseten anlar yaratıyor hem de yapay zekanın kullanıcı profilleme yeteneğinin boyutlarını somut bir şekilde gözler önüne seriyor.",
+   "why": "Bu haber, LLM'lerin kullanıcı geçmişini nasıl profillediğini ve bağlam yönetimiyle karmaşık persona simülasyonları üretebildiğini mizahi bir vakayla gösterdiği için önemlidir.",
+   "terms": [
+    {
+     "term": "prompt",
+     "tr": "komut istemi",
+     "def": "Yapay zeka modeline belirli bir görevi veya çıktıyı üretmesi için verilen metinsel girdidir."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler kullanarak tahmin veya yanıt üretmesi sürecidir."
+    },
+    {
+     "term": "context window",
+     "tr": "bağlam penceresi",
+     "def": "Bir yapay zeka modelinin işleme sırasında aynı anda akılda tutabildiği maksimum belirteç (token) veya metin miktarıdır."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -105,7 +229,28 @@
    "excerpt": "The Kioxia GP2 series offers 18M IOPS and a 50DWPD rating to try to service a tier between DRAM and traditional TLC NAND The post Kioxia Announces GP2 Series SSD with Over 18 Million Random Read IOPS appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 1.1908,
+   "score": 1.1886,
+   "title_tr": "Kioxia, 18 Milyon IOPS Sunan GP2 Serisi SSD'sini Duyurdu",
+   "summary": "Kioxia, yapay zeka sistemleri için tasarlanan ve 512 bayt blok boyutunda 18 milyon rastgele okuma IOPS değerine ulaşan GP2 Serisi SSD'sini tanıttı. PCIe 6.0 ve NVMe 2.3 desteği sunan sürücü, HBM ve DRAM maliyetlerini düşürmek amacıyla flash tabanlı bir bellek katmanı oluşturuyor. 50 DWPD dayanıklılık sunan GP2, şirketin 3. nesil XL-FLASH teknolojisini kullanıyor ve değerlendirme örneklerinin 2027 sonuna kadar seçili müşterilere sunulması bekleniyor.",
+   "detail": "Kioxia, yapay zeka (AI) ve yüksek performanslı veri işleme sistemleri için geliştirdiği yeni GP2 Serisi SSD (katı hal sürücüsü) modelini duyurdu. Önceki ağustos ayında FMS'te gösterilen GP1 serisinin başarısını neredeyse iki katına çıkaran bu yeni sürücü, 512 baytlık blok boyutunda 18 milyon random read IOPS (saniye başına rastgele okuma işlemi) değerini aşarak dikkat çekiyor. PCIe 6.0 ve NVMe 2.3 arayüzlerini destekleyen donanım, 28 GB/s değerine kadar çıkabilen sequential read throughput (ardışık okuma işlem hacmi) ile PCIe 6.0 x4 bağlantısını tam kapasite doyurabiliyor.\n\n### Yapay Zeka Sistemleri İçin Bellek Katmanlandırma\n\nGP serisi, GPU (grafik işleme birimi) sistemlerinde pahalı HBM (yüksek bant genişlimli bellek) veya DRAM kullanımını optimize etmek amacıyla özel olarak tasarlandı. Sistem operatörleri, pahalı bellekler yerine bu NAND tabanlı sürücüleri kullanarak GPU'nun doğrudan erişebileceği bir flash bellek katmanı oluşturabiliyor. Bu yaklaşım, sistemlerin daha büyük veri setlerini çok daha düşük maliyetle işlemesine olanak tanıyor. DRAM yerine NAND kullanıldığında en kritik eşik olan dayanıklılık konusunda GP2, 50 DWPD (günde tam sürücü yazma) değeriyle kapasite odaklı standart sürücülerin üzerine çıkıyor.\n\n### XL-FLASH Nesil 3 Teknolojisi ve Gelecek Planları\n\nKioxia, yeni sürücüsünde 3. nesil XL-FLASH bellek teknolojisini tercih ediyor. Şirket, bu düşük gecikmeli flash yapısının, bellek genişletme için gereken ince taneli veri erişiminde standart TLC tabanlı SSD'lerden çok daha başarılı olduğunu belirtiyor. 3. nesil XL-FLASH, TLC tabanlı CM10 Serisi SSD'lere kıyasla yaklaşık 2.5 kat daha yüksek IOPS performansı ve gelişmiş dayanıklılık sunuyor. OCP Summit 2026'da 20M IOPS sunabilen canlı bir sistem demosu yapan Kioxia, ilerleyen nesillerde 100 milyon rastgele okuma IOPS sınırını hedefliyor.\n\n### Piyasaya Çıkış Takvimi\n\nKioxia, GP2 değerlendirme numunelerinin 2027 yılının sonuna kadar seçili müşterilere dağıtılacağını açıkladı. PCIe Gen6 altyapılarının yaygınlaşmaya başladığı bu dönemde, yeni nesil AMD ve NVIDIA platformlarıyla birlikte bu sürücülerin ekosistemde nasıl bir yer edineceği merakla bekleniyor.",
+   "why": "Bu haber, yapay zeka altyapılarında maliyetli bellek katmanlarının yerini alabilecek yüksek performanslı yeni nesil depolama teknolojilerini göstermesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "IOPS",
+     "tr": "saniye başına giriş/çıkış işlemi",
+     "def": "Depolama cihazlarının saniye başına gerçekleştirebildiği maksimum okuma veya yazma işlemi sayısı."
+    },
+    {
+     "term": "DWPD",
+     "tr": "günde tam sürücü yazma",
+     "def": "Bir SSD'nin ömrü boyunca her gün kapasitesi kadar verinin kaç kez üzerine yazlabileceğini gösteren dayanıklılık ölçüsü."
+    },
+    {
+     "term": "Throughput",
+     "tr": "işlem hacmi",
+     "def": "Birim zamanda bir sistem veya ağ üzerinden başarıyla aktarılan veri miktarını ifade eden performans metriği."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -120,7 +265,11 @@
    "excerpt": "",
    "image": null,
    "points": 763,
-   "score": 2.1672,
+   "score": 2.1632,
+   "title_tr": "Yapay Zeka, Kendi Sunucusunu Barındırma Heyecanını Yeniden Canlandırdı",
+   "summary": "Yazar, yapay zeka araçlarının altyapı yönetimindeki sürtünmeyi azaltması sayesinde yıllardır sürdürdüğü self-hosting (kendi sunucusunu barındırma) hobisine olan tutkusunun yeniden alevlendiğini anlatıyor. Docker Compose dosyaları, Git depoları ve AI coding agents (yapay zeka kodlama ajanları) yardımıyla NixOS gibi karmaşık teknolojileri denemek ve süreçleri otomatikleştirmek artık çok daha kolay. Bu sayede donanım yükseltmeleri yapmak, küçük araçlar geliştirmek ve rutin işleri otomatikleştirmek zahmetsiz bir hâl alıyor.",
+   "detail": "Yıllardır kendi altyapısını kurup yöneten yazar, zamanla bu konudaki hevesinin azaldığını ve sadece mevcut sistemi korumakla yetindiğini belirtiyor. Ancak son birkaç aydır, büyük ölçüde yapay zekanın etkisiyle bu alana duyduğu ilgi yeniden artmış durumda.\n\n### Sürtünmesiz Altyapı Yönetimi ve Otomasyon\nAltyapı yapılandırmalarının büyük kısmı Git depolarında, Docker Compose dosyalarında ve betiklerde tutuluyor. Bu durum, yapay zeka kodlama ajanlarının yazılım projelerinde olduğu gibi altyapı üzerinde de çalışabilmesini sağlıyor. Önceleri changelog (değişiklik günlüğü) okumak veya dokümantasyon incelemek gibi zahmetli işler ertelenirken, artık yapay zeka sayesinde ani fikirler bile hızlıca gerçeğe dönüşebiliyor. Renovate ve GitHub Actions gibi araçlarla birleştirilen bu süreç, güncellemelerin ve deployment (konuşlandırma) işlemlerinin tek bir Git push (Git gönderimi) ile otomatik olarak yapılmasını sağlıyor.\n\n### Yeni Teknolojileri Denemek ve Donanım Yükseltmeleri\nDaha önce öğrenmek gözünü korkutan NixOS gibi teknolojiler, yapay zeka desteği sayesinde ev sunucusunda daha aktif kullanılmaya başlanmış durumda. VPS altyapısı için Debian tabanlı bootc imajları oluşturulmuş ve tüm işletim sistemi yapılandırması bir Git deposunda tanımlanmıştır. Donanım tarafında ise HP t640 thin client yerine ASRock DeskMini A300 kasasına geri dönülmüş, işlemci AMD Ryzen 5 PRO 4650G ile değiştirilmiş ve Noctua soğutucu takılarak sessiz bir ortam elde edilmiştir.\n\n### Özel Araçlar Geliştirme ve Gelecek Adımlar\nSadece mevcut yazılımları barındırmakla kalmayan yazar, faturaları veya Linux ISO'larını indirmek gibi spesifik sorunlar için Go programlama dilinde özel araçlar geliştiriyor. Bu araçların karmaşık bir arayüze veya geniş bir kitleye hitap etmesine gerek kalmıyor; sadece yazarın kendi sorununu çözmesi yeterli oluyor. Tüm bu gelişmeler, büyük teknoloji şirketlerine bağımlılığı azaltırken dijital yaşam üzerinde tam kontrol sahibi olma isteğini yeniden eğlenceli kılıyor.",
+   "why": "Yapay zeka araçlarının günlük altyapı yönetimi ve yazılım geliştirme süreçlerindeki sürtünmeyi nasıl azaltarak kişisel projeleri ve self-hosting süreçlerini yeniden canlandırabileceğini gösteriyor.",
    "w": 1.0
   },
   {
@@ -135,7 +284,28 @@
    "excerpt": "Denny's, the diner where Jensen Huang came up with the idea for Nvidia, has posted a 200-word statement to X in which it expressed its delight at his return to Nvidia after he initially resigned and admitted to an affair with a suspected Chinese spy.",
    "image": "https://cdn.mos.cms.futurecdn.net/aZJHGMtqjVa6sqKsQJuGBB-1920-80.jpg",
    "points": 0,
-   "score": 0.9531,
+   "score": 0.9513,
+   "title_tr": "Denny's'den Jensen Huang'a Destek: Anı Plaketi Yerine Geri Konuldu",
+   "summary": "NVIDIA CEO'su Jensen Huang, Çinli bir casusla ilişkisi olduğu iddialarının ardından istifa edip bu hafta yeniden görevine dönerken, kariyerinin başladığı restoran zinciri Denny's'den tam destek aldı. Restoran, Huang'ın anısına hazırlanan plaketi yerine asarken, NVIDIA hisseleri son bir ayda %30'dan fazla değer kaybetti. ABD Başkanı Donald Trump ise hukuki bir sorun yaşanması durumunda af seçeneğinin masada olduğunu belirtti.",
+   "detail": "### Jensen Huang'ın Göreve Dönüşü ve Denny's'in Desteği\n\nNVIDIA CEO'su Jensen Huang, Çinli bir casusla ilişki yaşadığı iddiaları üzerine yaşanan tartışmaların ardından şirketindeki görevinden kısa süreliğine ayrılmış, ancak hafta başında CEO koltuğuna yeniden oturmuştu. Bu gelişmenin ardından, kariyerine ilk adım attığı ünlü restoran zinciri Denny's, X platformu üzerinden 200 kelimelik övücü bir destek açıklaması yayımladı. Restoran, \"menüden asla çıkarılmayacak şeyler olduğunu\" belirterek Huang ile bağlarını korumaya devam edeceğini vurguladı.\n\n### Anı Plaketi Yerine Monte Edildi\n\nGeçtiğimiz günlerde, Huang'ın eski Megaspeed çalışanı Alice Huang ile yaşadığı ilişki ve bu durumun ABD ihracat kontrollerini (export controls) delme iddialarıyla ilişkilendirilmesi üzerine tartışmalar kopmuştu. Megaspeed, NVIDIA'nın gelişmiş AI çipleriyle ilgili kısıtlamaların ihlal edilmesi nedeniyle cezai soruşturma altındayken, Alice Huang'ın eşi Kang Wei'nin de Çin Devlet Güvenlik Bakanlığı ile bağlantılı bir casus olabileceği değerlendiriliyor. Bu tartışmalar sırasında restoranlıdan kaldırılan Huang'ın anı plaketi, CEO'nun göreve iadesinin ardından Denny's tarafından \"ait olduğu yere\" geri konuldu.\n\n### Siyasi Gelişmeler ve Piyasa Tepkileri\n\nDenny's, Huang'ın masasının her zaman hazır olduğunu belirtirken, CEO'nun önünde Kongre ziyareti ve ABD Başkanı Donald Trump ile yönetim kurulu toplantıları gibi yoğun bir ajanda bulunuyor. Öte yandan Trump, Huang'ın olası yasal ihlalleri durumunda af (pardon) çıkarılmasının \"her zaman bir seçenek olduğunu\" ifade etti. Diğer yandan NVIDIA hisseleri, Huang'ın istifası dönemindeki sert düşüşün ardından kısmen toparlanmaya çalışsa da son beş günde yaklaşık 2.4 yüzde puan, son bir ayda ise 30 puandan fazla değer kaybetti.",
+   "why": "Bu haber, yapay zeka (artificial intelligence) sektörünün kilit figürlerinden Jensen Huang'ın yaşadığı krizin iş dünyası ve tedarik zinciri üzerindeki yankılarını göstermesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "export controls",
+     "tr": "ihracat kontrolleri",
+     "def": "Hükümetlerin ulusal güvenlik ve dış politika gerekçesiyle kritik teknolojilerin ve çiplerin ülke dışına satışını kısıtlayan yasal düzenlemeler."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler kullanarak tahmin veya karar üretmesi süreci."
+    },
+    {
+     "term": "fine-tuning",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin belirli bir görevde daha başarılı olması için ek veriyle yeniden optimize edilmesi."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -152,7 +322,28 @@
    "excerpt": "Nvidia has told manufacturing partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia as the U.S. tightens its push to keep AI chips out of China.",
    "image": null,
    "points": 0,
-   "score": 0.9347,
+   "score": 0.933,
+   "title_tr": "NVIDIA, Güneydoğu Asya'ya Çip Sevkiyatını Askıya Aldı",
+   "summary": "NVIDIA, ABD'nin ihracat gereksinimlerinin karşılanıp karşılanmadığını değerlendirmek üzere Dell ve Super Micro gibi üretim ortaklarına Malezya, Singapur, Tayland ve Singapur'a yönelik sunucu sevkiyatlarını durdurma talimatı verdi. Bu hamle, Çinli şirketlerin bu bölgedeki veri merkezleri üzerinden bulut tabanlı sistemlere uzaktan erişerek Çin'in yapay zeka bilgi işlem gücünün yaklaşık yüzde 24'ünü sağlamasındaki açığı kapatmayı amaçlıyor.",
+   "detail": "### Güneydoğu Asya'da Sevkiyat Durdurma Kararı\n\nWall Street Journal (WSJ) tarafından yayımlanan rapora göre NVIDIA, bölgesel ortaklarının ABD ihracat gereksinimlerini (export requirements) karşılayıp karşılamadığını değerlendirmek amacıyla çip sevkiyatlarında geçici bir durdurma kararı aldı. Şirket; Dell ve Super Micro dahil olmak üzere tüm üretim ortaklarına, Malezya, Singapur, Tayland ve Endonezya'ya yönelik sunucu (server) sevkiyatlarını belirsiz bir süre için durdurmalarını bildirdi.\n\n### İhracat Kontrollerindeki Açıklar ve Uzaktan Erişim\n\nBu coğrafi bölgelerin hedef alınmasının temel sebebi, Çinli şirketlerin bu ülkelerdeki data center (veri merkezi) altyapılarını kullanarak uzaktan çip erişimi sağlamasıdır. ABD Ticaret Departmanı, Çin'in bu yöntemle dolambaçlı yollardan donanım gücü elde etmesini engellemek için ay başında yeni düzenlemeler getirmişti. Institute for Progress adlı düşünce kuruluşu, bu tür uzak veri merkezlerinin Çin'in toplam yapay zeka bilgi işlem gücünün yaklaşık yüzde 24'ünü karşıladığını tahmin ediyor.\n\n### Sürecin Geleceği ve Beklentiler\n\nNVIDIA'nın baskı altında kaldığı bu süreçte, sevkiyatların ne zaman yeniden başlayacağı belirsizliğini koruyor. Şirket, tedarik zinciri (supply chain) ve bölgesel ortakların uyumluluk (compliance) denetimlerini tamamlayana kadar temkinli yaklaşımını sürdürecek gibi görünüyor.",
+   "why": "Bu gelişme, ABD'nin ihracat kısıtlamalarının delinmesini önlemek amacıyla tedarik zinciri ve bulut tabanlı yapay zeka altyapılarına yönelik denetimleri küresel ölçekte nasıl sıkılaştırdığını göstermesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "export requirements",
+     "tr": "ihracat gereksinimleri",
+     "def": "Ülkelerin ulusal güvenlik ve dış politika amaçlarıyla teknoloji ve donanım satışına getirdiği yasal zorunluluklar."
+    },
+    {
+     "term": "data center",
+     "tr": "veri merkezi",
+     "def": "Büyük veri işleme, depolama ve dağıtım sistemlerinin barındırıldığı fiziksel tesis."
+    },
+    {
+     "term": "supply chain",
+     "tr": "tedarik zinciri",
+     "def": "Bir ürünün hammaddeden son kullanıcıya ulaşana kadar geçirdiği üretim, sevkiyat ve lojistik süreçlerinin tamamı."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -168,7 +359,28 @@
    "excerpt": "Complexity theorist and former OpenAI researcher Scott Aaronson argues that AI's recent math breakthroughs matter far beyond academia. The possible consequences, he writes, range from reshaping the global economy to threatening all life on Earth. He's also \"virtually certain\" that AI labs are sitting on \"one or more bombshells\" in cryptography. The article Former OpenAI researcher says the Riemann proof matters less than the fact that an AI system can produce it appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/09/math_geometry_openai_hodge.png",
    "points": 0,
-   "score": 0.8532,
+   "score": 0.8516,
+   "title_tr": "Yapay Zekanın Matematiksel Kanıt Üretme Yeteneği",
+   "summary": "Eski OpenAI araştırmacısı Scott Aaronson, yapay zekanın matematiksel kanıtlar üretebilmesinin Riemann hipotezinin kendisinden çok daha önemli olduğunu belirtti. Aaronson, bu gelişmenin ekonomi ve bilim üzerinde sarsıcı etkileri olabileceğini ve P versus NP (P ve NP) gibi büyük problemlerin çözümünü hızlandırabileceğini savunuyor. Ayrıca yapay zeka laboratuvarlarının kriptografi alanında büyük sırlar barındırdığına dikkat çekiyor.",
+   "detail": "Complexity theorist (karmaşıklık kuramcısı) ve eski OpenAI araştırmacısı Scott Aaronson, kaleme aldığı bir blog yazısında, yapay zekanın son dönemdeki matematiksel başarılarının toplumsal ve teknolojik anlamda neye karşılık geldiğini değerlendirdi. Aaronson'a göre Riemann hipotezinin kanıtlanması doğrudan günlük hayatı değiştirmeyecek olsa da, bu tür işleri yapabilen bir yapay zekanın varlığı başlı başına devrim niteliğinde.\n\n### Algoritmik Sınırlar ve Matris Çarpımı\n\nAaronson, OpenAI'ın matris çarpımı üzerine yürüttüğü çalışmaları inceleyerek hesaplama maliyetlerinin (computational cost) matrisler büyüdükçe nasıl arttığını ele aldı. Elde edilen yeni sonuçlar, mevcut hızlı algoritmalar için eşleşen bir lower bound (alt sınır) ortaya koyuyor. Bu tür lower bound'lar, gelecekteki iyileştirmelerin hangi sert sınırlara (hard limit) çarpacağını göstermesi açısından büyük önem taşıyor.\n\nBenzer bir başarı Fourier transform (Fourier dönüşümü) için de elde edildi. Ses, image (görüntü) ve signal processing (sinyal işleme) gibi temel alanlarda kullanılan bu araç için hem daha hızlı bir yöntem bulundu hem de daha fazla hızlanamayacağı matematiksel olarak kanıtlandı.\n\n### P versus NP ve Kriptografi Üzerine Etkiler\n\nBu gelişmeler Aaronson'ın kendi alanındaki en büyük açık soruya bakış açısını da değiştirdi. Bilgisayarların hızlıca doğrulayabildiği her problemin hızlıca çözülüp çözülemeyeceğini sorgulayan P versus NP meselesi hakkında, ilk defa bir P ≠ NP kanıtının çok uzakta olmadığını hissettiğini belirtti. Ayrıca güvenilir kaynaklardan edindiği bilgilere dayanarak, yapay zeka laboratuvarlarının cryptography (kriptografi) alanında henüz açıklanmamış büyük sırlar (bombshells) üzerinde çalıştığına neredeyse emin olduğunu ifade etti.",
+   "why": "Bu haber, yapay zekanın sadece veri işlemekle kalmayıp karmaşık matematiksel kanıtlar üretebilmesinin computer vision ve genel teknoloji ekosistemi üzerindeki dönüştürücü potansiyelini gözler önüne serdiği için önemlidir.",
+   "terms": [
+    {
+     "term": "lower bound",
+     "tr": "alt sınır",
+     "def": "Bir algoritmanın veya problemin çözümünde maliyetin veya kaynağın inebileceği minimum teorik sınır."
+    },
+    {
+     "term": "Fourier transform",
+     "tr": "Fourier dönüşümü",
+     "def": "Bir fonksiyonu frekans bileşenlerine ayıran ve görüntü işleme ile sinyal analizinde yaygın olarak kullanılan matematiksel bir yöntem."
+    },
+    {
+     "term": "cryptography",
+     "tr": "kriptografi",
+     "def": "Bilgilerin güvenli bir şekilde iletilmesini, saklanmasını ve şifrelenmesini sağlayan matematiksel ve sayısal yöntemler bütünü."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -186,7 +398,28 @@
    "excerpt": "Nvidia sells its advanced AI chips to two Californian companies with links to Chinese parent companies, including one that has already been blacklisted. Nvidia is only allowed to sell to specific companies, with export controls intended to prevent these chips from falling into the wrong hands in China.",
    "image": "https://cdn.mos.cms.futurecdn.net/TVYovaCvDrBoMvxiTPWqLL-1920-80.png",
    "points": 0,
-   "score": 0.8953,
+   "score": 0.8937,
+   "title_tr": "Kaliforniyalı İki NVIDIA Müşterisinin Çin Sahibi Olduğu Ortaya Çıktı",
+   "summary": "CBS News tarafından bildirilen detaylara göre, ABD merkezli gibi görünen iki NVIDIA müşterisinin aslında Çinli şirketlere ait olduğu ve ihracat kontrollerini delmek için aracı olarak kullanıldığı ortaya çıktı. Bu şirketlerden birinin NVIDIA'nın \"tercih edilen ortakları\" arasında yer aldığı, diğeri ise ana şirketi kara listeye alındıktan sonra isim değiştirdiği belirtildi. Yaşanan bu gelişmeler, gelişmiş yapay zeka donanımlarının Çin'e kaçırılmasına yönelik güvenlik açıklarını bir kez daha gözler önüne serdi.",
+   "detail": "ABD hükümetinin uyguladığı ihracat kontrollerini (export controls) aşmak amacıyla Kaliforniya merkezli gibi gösterilen iki şirketin aslında Çinli sahiplere ait olduğu belirlendi. Bu durum, dünyanın en gelişmiş yapay zeka donanımlarının Çin pazarındaki kısıtlamaları nasıl deldiğine dair çarpıcı detayları gün yüzüne çıkardı.\n\n### İhracat Kontrollerini Aşma Yöntemleri\n\nCBS News'ün haberine göre, ABD'de yasal olarak faaliyet gösteren ancak arkasında Çinli yapılar bulunan bu şirketler, donanım sevkiyatlarında kilit rol oynuyor. Şirketlerden biri NVIDIA'nın resmi olarak \"tercih edilen ortaklar\" listesinde yer alırken, diğerinin ise Çinli ana şirketinin kara listeye alınmasının ardından unvanını değiştirdiği tespit edildi. Bu tür Amerikan merkezli kisveye bürünen yapılar, donanımların önce ABD'deki firmalara satılmasını, ardından Güneydoğu Asya üzerinden hedeflere yönlendirilmesini sağlıyor.\n\n### RiCloud AI ve Airvres Vakaları\n\nBahsi geçen müşterilerden RiCloud AI, merkezi Shenzhen, Çin'de bulunan Yuxing InfoTech Investment Holdings Limited tarafından kontrol ediliyor. Şirketin CEO'su ve ortak sahibi Cong Yu'nun, Çin askeri üniversitesi olan People's Liberation Army Command College mezunu olduğu bildiriliyor. RiCloud AI'ın müşterileri arasında ise 2025 yılında yapay zekaya yönelen ve milyonlarca dolarlık veri merkezi anlaşmalarına imza atan küçük bir viski ithalatçısı da yer alıyor.\n\nBir diğer dikkat çekici şirket olan Airvres ise NVIDIA'nın web sitesinde \"elit\" ortak olarak listeleniyor. Ancak bu şirketin, Mart 2023'te federal kara listeye alınan Çinli Inspur ile aynı kökene sahip olduğu ve isim değişikliğine gittiği ortaya çıktı. Airvres'in Nisan 2024 ile Şubat 2026 arasında, aralarında en üst düzey Blackwell silikonlarının da bulunduğu en az 5.6 milyar dolarlık çipi Güneydoğu Asya'ya ihraç ettiği iddia ediliyor.",
+   "why": "Bu haber, yapay zeka donanım tedarik zincirindeki güvenlik açıklarını ve ihracat kısıtlamalarının aracı şirketler üzerinden nasıl baypas edildiğini göstermesi açısından kritik önem taşıyor.",
+   "terms": [
+    {
+     "term": "export controls",
+     "tr": "ihracat kontrolleri",
+     "def": "Hükümetlerin hassas teknolojilerin ve donanımların belirli ülkelere veya kuruluşlara satışını sınırlamak için uyguladığı yasal kısıtlamalar."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Farklı ağları birbirine bağlayan ve yüksek veri kapasitesi sağlayan ana iletişim altyapısı."
+    },
+    {
+     "term": "silicon",
+     "tr": "silikon",
+     "def": "Yarı iletken çiplerin ve işlemcilerin üretiminde temel hammadde olarak kullanılan malzeme."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -201,7 +434,7 @@
    "excerpt": "OpenAI says a billing bug gave GPT-6.2 users incorrect discounts. After the fix, Astra and Sol users hit their limits 40 and 25 percent faster than last week. As an apology, subscribers get an extra reset, and business users get free Fast Mode through year-end. OpenAI is also testing a Chat and Work mode merger. The article GPT-6.2 Astra users now hit limits 40% faster after OpenAI patched a pricing error appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/openai.png",
    "points": 0,
-   "score": 0.6813,
+   "score": 0.6801,
    "w": 1.0
   },
   {
@@ -217,7 +450,28 @@
    "excerpt": "",
    "image": null,
    "points": 377,
-   "score": 1.5863,
+   "score": 1.5834,
+   "title_tr": "llama.cpp'nin AMD Özellikli Fork Projesi Yayınlandı",
+   "summary": "Hacker News platformunda paylaşılan yeni bir gelişme, popüler LLM çalıştırma aracı llama.cpp'nin AMD donanımlarına özel olarak çatallandığını (fork edildiğini) gösteriyor. Bu hamle, AMD grafik kartlarında large language model (büyük dil modeli) çalıştırma süreçlerini optimize etmeyi hedefliyor. Proje, özellikle ROCm entegrasyonu ve performans iyileştirmeleri üzerine odaklanıyor.",
+   "detail": "### AMD Donanımları İçin Özel Optimizasyon\n\nYazılım dünyasında büyük yankı uyandıran bu yeni girişim, açık kaynaklı topluluğun donanım çeşitliliğine gösterdiği ilginin son örneklerinden biri olarak öne çıkıyor. Orijinal llama.cpp projesi genellikle NVIDIA ekosistemine ve CUDA altyapısına odaklanırken, bu yeni fork (çatallama) doğrudan AMD mimarisini hedefliyor.\n\n### Teknik Hedefler ve Performans\n\nProjenin temel amacı, inference (çıkarım) aşamasında AMD GPU'lardan maksimum verim almak. Geliştiriciler, ROCm platformunu kullanarak bellek yönetimini ve işlemci-grafik kartı iletişimini iyileştirmeyi amaçlıyor. Bu sayede, consumer-grade (tüketici sınıfı) AMD kartlarda bile tatmin edici bir throughput (işlem hacmi) elde edilmesi planlanıyor.",
+   "why": "Computer vision ve yapay zeka mühendisleri için, donanım bağımlılığını azaltarak farklı GPU mimarilerinde model çalıştırma maliyetlerini düşürmesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "fork",
+     "tr": "çatallama",
+     "def": "Bir yazılım projesinin kaynak kodunun kopyalanıp bağımsız bir şekilde geliştirilmeye devam edilmesi."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler üzerinden tahmin veya sonuç üretmesi süreci."
+    },
+    {
+     "term": "throughput",
+     "tr": "işlem hacmi",
+     "def": "Bir sistemin birim zamanda işleyebildiği veri veya istek miktarını belirten performans metriği."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -232,7 +486,23 @@
    "excerpt": "S&P Global Ratings says that it could lower Nvidia's credit rating because of various risks that it faces, including the smuggling allegations and the fact the lack of succession planning for its CEO.",
    "image": "https://cdn.mos.cms.futurecdn.net/V58pCYCTU9ChhLRLiLHMe5-1920-80.jpg",
    "points": 0,
-   "score": 0.8769,
+   "score": 0.8752,
+   "title_tr": "S&P Global Ratings, Nvidia'yı Olası Kredi Notu Düşüşü İçin İncelemeye Aldı",
+   "summary": "S&P Global Ratings, yönetim kurulu bağımsızlığı ve CEO Jensen Huang'ın istifa edip ardından yeniden göreve getirilmesiyle ilgili soru işaretleri nedeniyle Nvidia'nın kredi notunu olası bir düşüş için izlemeye aldı. Ajans, bu durumun şirketin yönetim zafiyetlerini ve kilit yönetici riskini gözler önüne serdiğini belirtiyor. Olası bir not indirimi, önümüzdeki 90 gün içinde yapılacak incelemelerin ardından netleşecek.",
+   "detail": "### Kredi Derecelendirme Ajansından Nvidia'ya Uyarı\n\nS&P Global Ratings, dünyanın önde gelen kredi derecelendirme kuruluşlarından biri olarak, Nvidia'nın kredi notunu olası bir düşüş riskiyle karşı karşıya olduğu gerekçesiyle izlemeye aldığını duyurdu. Derecelendirme kuruluşunun bu kararı almasında, CEO Jensen Huang'ın ihracat kontrolü ihlalleri iddialarıyla anılması, görevinden istifa etmesi ve sadece 11 gün sonra yönetim kurulu tarafından tekrar göreve getirilmesi gibi olaylar etkili oldu. Ajans, bu gelişmelerin şirketin yönetim ekibi ve yönetim kurulu denetimindeki zayıflıkları açıkça gösterdiğini vurguladı.\n\n### Yönetim Kurulu Bağımsızlığı ve Kilit Yönetici Riski\n\nS&P Global Ratings tarafından yapılan basın açıklamasında, bazı yönetim kurulu üyelerinin uzun süredir görevde olmasının bağımsızlıklarını zedelemiş olabileceği ifade edildi. Ayrıca Çin pazarına yönelik sevkiyatların jeopolitik risk yönetimi ve iç kontroller konusunda soru işaretleri yarattığı belirtildi. Jensen Huang'ın ayrılıp tekrar göreve dönmesi süreçlerinde yönetim kurulunun yürütme etiği kurallarını denetlemede yetersiz kaldığı savunulurken, şirketin geleceğine yönelik net bir halefiyet planının (succession planning) bulunmaması 'kilit yönetici' (key-man) riskini ön plana çıkardı.\n\n### Siyasi Baskılar ve Devam Eden Soruşturmalar\n\nJensen Huang, Megaspeed CEO'su Alice Huang ile ilişkisi olduğu iddiaları ve 7,5 milyar dolar değerindeki AI GPU (Yapay Zeka Grafik İşlem Birimi) sevkiyatlarının Çin'e kaçırılmasına aracılık ettiği suçlamaları sonrasında 12 Kasım'da istifa etmişti. Ancak ABD Başkanı Donald Trump ile yapılan doğrudan görüşmeler ve ABD'nin üst düzey yetkililerinden gelen \"Huang'ın göreve dönmesinin ulusal güvenlik riski oluşturmadığı\" yönündeki telkinler sonucunda Nvidia yönetim kurulu, 23 Kasım'da Huang'ı yeniden CEO koltuğuna oturttu. Bu geri dönüşe rağmen Huang; şirket içi soruşturma, Temsilciler Meclisi Çin Özel Komitesi önünde yapılan özel toplantı ve Senato Bankacılık Komitesi'ndeki kamuoyu önündeki ifade süreci dahil olmak üzere birden fazla soruşturmayla karşı karşıya kalmaya devam ediyor.\n\n### Olası Not İndirimi İçin 90 Günlük Süreç\n\nS&P Global Ratings, şirketin mevcut risk profilinde bir değişiklik olmadığını kabul etmekle birlikte, daha katı ihracat kontrolleri ve çip sevkiyatı iddialarının piyasada yarattığı huzursuzluğa dikkat çekti. Ajans, gerekli incelemeleri tamamlamasının ardından önümüzdeki 90 gün içinde olası bir not indirimine gidebileceğini, ancak bu düşüşün soruşturmaların şirketin itibarını veya gelecekteki iş beklentilerini ciddi şekilde zedelediği kanıtlanmadığı sürece bir kademeyle sınırlı kalmasını beklediğini bildirdi.",
+   "why": "Bu haber, yapay zeka pazarının lideri konumundaki bir donanım devinin yönetim krizleri ve jeopolitik riskler nedeniyle finansal istikrarının da inceleme altına alındığını gösterdiği için kritik önem taşıyor.",
+   "terms": [
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler kullanarak tahmin veya karar üretmesi sürecidir."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Daha büyük bir sinir ağında özellik çıkarımı için temel oluşturan ana mimari bileşendir."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -248,7 +518,28 @@
    "excerpt": "The memory chip shortage is forcing companies to find supplies using non-traditional avenues, such as online listings and the gray market. Some have even taken out loans just to have enough cash to buy chips as soon as they become available.",
    "image": "https://cdn.mos.cms.futurecdn.net/pU95E8pwfvrx8dWfwg7X8M-1920-80.jpg",
    "points": 0,
-   "score": 0.8621,
+   "score": 0.8605,
+   "title_tr": "Tarihin En Büyük DRAM Krizi: Üreticiler 'Savaş Odaları' Kurdu",
+   "summary": "Tarihin en şiddetli DRAM kıtlığı nedeniyle elektronik üreticileri ve hatta teknoloji devleri bellek tedarik etmekte zorlanıyor. Micron, Samsung ve SK hynix gibi büyük üreticiler yüksek kârlı HBM üretimine odaklanırken, küçük şirketler eBay gibi sitelerden küçük partiler halinde çip topluyor. Uzmanlar kıtlığın 2027'ye kadar sürebileceğini ve yeni fabrikaların ancak 2028'de faaliyete geçeceğini belirtiyor.",
+   "detail": "Tarihin en büyük bellek krizi, elektronik üreticilerini çaresiz bırakarak şirketlerin \"tedarik savaş odaları\" kurmasına neden oldu. Özellikle küçük ve orta ölçekli firmalar, eBay gibi çevrimiçi platformları tarayarak ve yüzlerce broker ile iletişim kurarak 5 ila 12 adetlik küçük bellek partilerini bile kapmaya çalışıyor. Kimi şirketler ise gri pazara yönelmek zorunda kalıyor; ancak bu durum, dolandırıcıların kullanılmış çipleri sıfır ürünlerle karıştırması gibi riskleri de beraberinde getiriyor.\n\n### Devler Bile Tedarikte Zorlanıyor\n\nKrizin boyutu o kadar büyük ki, dünyanın en zengin isimlerinden Elon Musk bile özel muamele göremeyenler arasında yer alıyor. Bir portföy yöneticisinin aktardığına göre Musk, Samsung'a uzun vadeli anlaşma (LTA) ve yeni çip fabrikaları için finansal garanti teklif etmesine karşın, Samsung yönetimi herkesin benzer tekliflerle geldiğini belirterek bu talebe olumlu yaklaşmadı. Benzer şekilde OpenAI CEO'su Sam Altman da veri merkezleri için RAM (Random Access Memory) güvencesi almak üzere Güney Kore'yi ziyaret etti.\n\n### HBM Odaklı Üretim ve Arz Sıkıntısı\n\nBu devasa kıtlığın temel nedeni, yapay zeka (AI) hesaplama altyapısına olan aşırı talep. Sektörün dev isimleri Micron, Samsung ve SK hynix, üretim hatlarını çok daha kürlü olan High Bandwidth Memory (HBM) çiplerine kaydırmış durumda. Bellek üreticileri durumun yakın zamanda iyileşmeyeceğini öngörüyor; nitekim SK hynix 2027 yılını bellek krizleri açısından \"en kötü yıl\" olarak nitelendirirken, yeni fabrika yatırımlarının ancak 2028 yılında üretime geçebileceği tahmin ediliyor. Sektördeki bu dar boğaz, bellek fiyatlarında yüzde 500'lük bir artışı tetiklemiş durumda.",
+   "why": "Yapay zeka altyapılarının büyümesiyle derinleşen bellek krizi, tüm elektronik ve bilgisayar donanımı maliyetlerini doğrudan etkilemektedir.",
+   "terms": [
+    {
+     "term": "HBM",
+     "tr": "Yüksek Bant Genişliği Bellek",
+     "def": "Yapay zeka ve yüksek performanslı hesaplama sistemleri için geliştirilmiş, dikey istiflenmiş yüksek hızlı bellek mimarisi."
+    },
+    {
+     "term": "DRAM",
+     "tr": "Dinamik Rastgele Erişimli Bellek",
+     "def": "Bilgisayarlarda ve elektronik cihazlarda ana bellek olarak kullanılan, verilerin yenilenmesi gereken bir yarı iletken bellek türü."
+    },
+    {
+     "term": "LTA",
+     "tr": "uzun vadeli anlaşma",
+     "def": "Tedarikçiler ve alıcılar arasında uzun bir süre boyunca sabit fiyat ve miktar garantisi sağlayan ticari sözleşme."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -264,7 +555,28 @@
    "excerpt": "On the same day that Anthropic entered the public market, a painstakingly human video game became one of most successful entertainment launches of all time.",
    "image": null,
    "points": 0,
-   "score": 1.3873,
+   "score": 1.3847,
+   "title_tr": "GTA VI ve Anthropic IPO: Verimlilik ve İnsan Emeğinin Çatışması",
+   "summary": "Rockstar Games'in generatif AI kullanılmadan geliştirilen ve rekorlar kıran yeni oyunu GTA VI, Anthropic'in halka arzı ile aynı dönemde piyasaya çıktı. Yaklaşık 5.000 kişinin on yıldan uzun süredir üzerinde çalıştığı devasa yapım, sanat ve eğlence dünyasında verimlilik odaklı otomasyon trendine karşı insan emeğinin ve yavaş yaratım sürecinin değerini gözler önüne seriyor. Sektör temsilcileri bu ölçekteki oyunların bu yöntemle yapılan son örnekler olabileceğini belirtiyor.",
+   "detail": "Geçtiğimiz hafta piyasaya çıkan \"Grand Theft Auto VI\" (GTA VI), Metacritic'in tüm zamanların en yüksek puanlı oyunu unvanını alarak ve ilk gün 3.79 milyar dolar hasılat elde ederek büyük bir rekora imza attı. 13 yıllık bir bekleyişin ardından gelen yapım, gişe rekorları kıran \"Avengers: Endgame\" gibi dev etkinlikleri geride bıraktı. Ancak oyunun çıkışı, yapay zeka endüstrisinin en büyük oyuncularından biri olan Anthropic'in Nasdaq'taki 81.3 milyar dolarlık halka arzı (IPO) ile aynı döneme denk geldi.\n\n### Generatif Yapay Zeka Olmadan Geliştirilen Bir Başyapıt\n\nGTA VI'yı sektörel açıdan benzersiz kılan temel unsur, tamamen generatif AI kullanılmadan inşa edilmiş olmasıdır. Yaklaşık 5.000 geliştiricinin on yılı aşkın süredir emek verdiği oyun, procedurally generating (kural tabanlı/işlemsel olarak türetme) yöntemleriyle hızlıca üretilmek yerine titizlikle tasarlandı. Rockstar Games, her biri benzersiz kişiliğe sahip 30.000 farklı NPC (Non-Player Character / oyuncu olmayan karakter) ve nefes kesen detaylarla dolu açık bir dünya yarattı.\n\n### Verimlilik Paradoksu ve Sanatsal Süreç\n\nTeknoloji dünyası verimlilik (efficiency) kavramını odağına alıp LLM (Large Language Model / büyük dil modeli) tabanlı otomasyonlarla süreçleri hızlandırmaya çalışırken, GTA VI bunun tam tersini savunuyor. Take-Two Interactive eski CEO'su Ben Feder, oyunun muazzam karmaşıklığa ulaşmasının temel nedeninin \"verimsiz\" sayılabilecek hata yapma, deneme ve silme süreçleri olduğunu belirtiyor. Sanatsal bir başyapıt ortaya koymak için gereken bu zaman ve insan emeği maliyeti, endüstrinin hızla yöneldiği otomasyon vizyonuyla çelişiyor.\n\n### Geleceğe Yönelik Belirsizlikler\n\nGoogle'ın Project Genie gibi araçları, metin komutlarıyla 3D dünyalar yaratma kapasitesini artırırken; Mark Zuckerberg ve Elon Musk gibi isimler gelecekte kişiselleştirilmiş içeriklerin ve hatta GTA benzeri oyunların yapay zeka tarafından üretilebileceğini öngörüyor. Buna karşın GTA VI, sunduğu insani dokunuş ve detay kalitesiyle, oyuncuların acele etmeden keşfetmesine olanak tanıyan nadir ve devasa bir kültürel moment yaratmayı başarıyor.",
+   "why": "Bu haber, yapay zeka tabanlı otomasyon ve verimlilik dalgasının karşısında, insan emeğiyle üretilen devasa ölçekli sanat eserlerinin teknoloji endüstrisindeki yerini ve geleceğini irdelemesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "generative AI",
+     "tr": "üretken yapay zeka",
+     "def": "Mevcut verileri kullanarak metin, görsel, kod veya 3D dünya gibi yeni içerikler üretebilen yapay zeka sistemleri sınıfı."
+    },
+    {
+     "term": "LLM",
+     "tr": "büyük dil modeli",
+     "def": "Çok büyük metin verileriyle eğitilmiş, insan benzeri doğal dil metinleri anlama ve üretme yeteneğine sahip derin öğrenme modeli."
+    },
+    {
+     "term": "NPC",
+     "tr": "oyuncu olmayan karakter",
+     "def": "Video oyunlarında oyuncular tarafından kontrol edilmeyen, yapay zeka veya önceden belirlenmiş betiklerle hareket eden karakterler."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -280,7 +592,28 @@
    "excerpt": "Data centers in Singapore, Malaysia, Thailand, and Indonesia are now required to obtain export licenses if they want to get their Nvidia AI GPUs delivered.",
    "image": "https://cdn.mos.cms.futurecdn.net/YAxQQsbvwDfFaHJ7zGMocj-1920-80.jpg",
    "points": 0,
-   "score": 0.8588,
+   "score": 0.8572,
+   "title_tr": "NVIDIA, Güneydoğu Asya'ya Yönelik Yapay Zeka Sunucusu Sevkiyatlarını Durdurdu",
+   "summary": "NVIDIA, ABD'nin Çinli bulut sağlayıcılarının yabancı veri merkezleri üzerinden gelişmiş yapay zeka çiplerine erişimini engelleme hamlesinin ardından, Güneydoğu Asya'ya yönelik yapay zeka sunucusu sevkiyatlarını askıya aldı. Singapur, Tayland, Malezya ve Endonezya'daki veri merkezleri ve projeler bu durumdan olumsuz etkilenirken, bölgede ihracat lisansı belirsizliği nedeniyle büyük bir kargaşa yaşanıyor. Bu karar, özellikle Çinli teknoloji devlerinin yurt dışından compute (hesaplama gücü) kiralama modellerini doğrudan tehdit ediyor.",
+   "detail": "### Güneydoğu Asya'da Sevkiyat Krizi\n\nNVIDIA, Çin'in bulut erişim yasaklarını delmek amacıyla Güneydoğu Asya'daki veri merkezlerini kullanmasını engellemek amacıyla, üretim ortaklarına ve sunucu üreticilerine bu bölgeye yönelik sevkiyatları durdurma talimatı verdi. Financial Times'ın haberine göre Dell, Supermicro ve diğer üreticiler Singapur, Tayland, Malaysia ve Endonezya'daki müşterilerine siparişlerin durdurulduğunu bildirdi. Bu hamle, ABD'nin Çinli yapay zeka şirketlerinin ülke dışındaki veri merkezlerinden compute kiralamasına olanak tanıyan açığı kapatma çabasının bir sonucu olarak geldi.\n\n### ABD İhracat Kısıtlamaları ve Çin'in Alternatifleri\n\nABD, yapay zeka alanındaki liderliğini korumak için 2022'den bu yana gelişmiş yapay zeka çiplerinin Çin'e ihracatını yasaklıyor. Her ne kadar Aralık 2025'te bazı istisnalar ve ek maliyetler getirilmiş olsa da, Çinli yapay zeka laboratuvarları maliyetlerden ve kısıtlamalardan kaçınmak için genellikle Hong Kong, Shenzhen ve Şanghay gibi şehirlere 4-6 saatlik uçuş mesafesindeki Güneydoğu Asya veri merkezlerinden compute (hesaplama gücü) kiralama yolunu seçiyordu.\n\n### Bölgesel Kargaşa ve Finansman Problemleri\n\nNVIDIA'nın emrinin kalıcı mı yoksa geçici mi olduğu henüz netlik kazanmazken, yeni ihracat kuralları bulut sağlayıcılarına export license (ihracat lisansı) başvurusunda bulunmaları için 90 günlük süre tanıyor. Ancak yöneticiler, başvuru sürecine dair net bir kılavuzun olmamasının bölgede tam bir kaosa yol açtığını belirtiyor. Örneğin, Singapur merkezli ve ByteDance'e compute sağlamak üzere anlaşması bulunan Aolani, sevkiyatların tehlikeye girmesi nedeniyle bankaların 500 milyon dolarlık krediyi durdurmasıyla finansman krizi yaşıyor.",
+   "why": "Bu gelişme, donanım tedarik zinciri kısıtlamalarının ve coğrafi yaptırım kaçış yollarının kapatılmasının, küresel yapay zeka altyapı yatırımlarını ve veri merkezi projelerini nasıl doğrudan sekteye uğrattığını göstermesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler üzerinden tahmin veya karar üretmesi süreci."
+    },
+    {
+     "term": "export license",
+     "tr": "ihracat lisansı",
+     "def": "Hükümetler tarafından belirli hassas teknolojilerin veya donanımların sınır ötesine satışına izin vermek için verilen resmi belge."
+    },
+    {
+     "term": "compute",
+     "tr": "hesaplama gücü",
+     "def": "Yapay zeka modellerini eğitmek ve çalıştırmak için gereken donanımsal işlem kapasitesi."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -295,7 +628,7 @@
    "excerpt": "The AI industry's shift to optical interconnects is overwhelming the concentrated InP supply chain behind lasers, transceivers, and co-packaged optics.",
    "image": "https://cdn.mos.cms.futurecdn.net/veeGtgCPJNgJzwffWHN9h5-1920-80.jpg",
    "points": 0,
-   "score": 0.5945,
+   "score": 0.5934,
    "w": 0.9
   },
   {
@@ -310,7 +643,28 @@
    "excerpt": "A huge discount on the Gen 5 2TB Sandisk Optimus GX Pro 8100, down to $349.99 right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/ZGGZR3k7yxaZm44LU3cVYc-1920-80.png",
    "points": 0,
-   "score": 0.8567,
+   "score": 0.8551,
+   "title_tr": "SanDisk Optimus GX Pro 8100 2TB SSD'de Yüzde 21 İndirim",
+   "summary": "Yüksek performanslı 2TB kapasiteli SanDisk Optimus GX Pro 8100 SSD, Amazon üzerindeki yeni indirimiyle gigabayt başına 17.5 sente geriledi. WD Black SN8100 modelinin yeniden markalandırılmış versiyonu olan bu sürücü, Gen 5 hızları sunuyor. Sürücü, Silicon Motion SM2508 kontrolcü ve 218 katmanlı 3D TLC NAND mimarisiyle dikkat çekiyor.",
+   "detail": "Tom's Hardware tarafından bildirilen habere göre, yüksek hızlı depolama çözümleri arayan kullanıcılar için SanDisk Optimus GX Pro 8100 2TB SSD modelinde yüzde 21'lik önemli bir indirim fırsatı sunuluyor. Daha önce WD Black SN8100 adıyla bilinen amiral gemisi sürücü, isim değişikliğinin ardından şimdiye kadarki en düşük fiyat seviyesine ulaştı.\n\n### Teknik Özellikler ve Performans\n\nBu Gen 5 depolama birimi, 14,900 MB/s sıralı okuma ve 14,000 MB/s sıralı yazma hızlarına ulaşıyor. Donanımın kalbinde, çoklu görev (multitasking) için özel bir DRAM önbellek (cache) barındıran Silicon Motion SM2508 kontrolcü yer alıyor. Bu yapıya 218 katmanlı SanDisk/Kioxia 3D TLC NAND ve nCache 4.0 yazma tamponu (buffer) eşlik ediyor.\n\nDayanıklılık tarafında ise sürücü 1,200 TBW (terabytes written - yazılan terabayt) derecesine sahip. Bu değer, 5 yıllık garanti süresi boyunca her gün sürücünün üçte birini doldurmanız gerekeceği anlamına geliyor. Mevcut piyasa koşullarında PCIe 5.0 SSD'ler yapay zeka (AI) patlamasının yarattığı maliyet artışları nedeniyle yüksek fiyatlardan satılırken, bu indirim donanım meraklıları için maliyet avantajı sağlıyor.",
+   "why": "Yüksek hızlı Gen 5 SSD pazarındaki maliyet artışlarına rağmen, bu indirim kullanıcılara darboğazsız (bottleneck-free) performans ve yüksek dayanıklılığı rekabetçi bir fiyatla sunuyor.",
+   "terms": [
+    {
+     "term": "PCIe 5.0",
+     "tr": "PCI Express 5.0",
+     "def": "Yüksek hızlı çevre birimlerini anakarta bağlamak için kullanılan, önceki nesillere göre iki kat bant genişliği sunan bir veri yolu standardı."
+    },
+    {
+     "term": "controller",
+     "tr": "kontrolcü",
+     "def": "SSD üzerindeki veri akışını yöneten, okuma/yazma işlemlerini optimize eden ve çip ile bilgisayar arasındaki iletişimi sağlayan ana işlemci."
+    },
+    {
+     "term": "TBW",
+     "tr": "yazılan terabayt",
+     "def": "Bir katı hal sürücüsünün (SSD) ömrü boyunca üzerine güvenle yazlabilecek toplam veri miktarını gösteren dayanıklılık ölçüsü."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -325,7 +679,7 @@
    "excerpt": "Chinese AI companies Z.AI and Moonshot AI have to delay their next flagship models and are looking for new sources of training data. The article After OpenAI and Anthropic shut the door on their data, a Chinese AI developer is turning to Google and Meta instead appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/us_china.png",
    "points": 0,
-   "score": 0.6572,
+   "score": 0.656,
    "w": 1.0
   },
   {
@@ -340,7 +694,28 @@
    "excerpt": "Thermal Grizzly just released a CNC-machined CPU delidding tool designed to be placed in an oven after the IHS is loosened.",
    "image": "https://cdn.mos.cms.futurecdn.net/WcZdaLvkZNZ5yCZw3YraBo-1920-80.jpg",
    "points": 0,
-   "score": 0.8411,
+   "score": 0.8395,
+   "title_tr": "Thermal Grizzly'den Fırında CPU Delidding İşlemi İçin Delid-Heat-Mate",
+   "summary": "Thermal Grizzly, işlemcilerin entekre ısı dağıtıcısını (IHS) fırında ısıtarak güvenle çıkarmayı sağlayan Delid-Heat-Mate adlı yeni aparatını duyurdu. Sadece 23,28 dolar fiyat etiketine sahip olan bu CNC işlenmiş alüminyum araç, mekanik stresi azaltarak lehimin erimesini ve IHS'nin kendi ağırlığıyla düşmesini sağlıyor. Ürün, AMD AM5 ve Intel LGA soket yapılarıyla uyumluluk gösteriyor.",
+   "detail": "### İşlemci Sıcaklıklarını Düşürmek İçin Yeni Bir Yöntem\n\nThermal Grizzly, CPU delidding (kapak kaldırma) süreçlerini daha güvenli ve erişilebilir kılmak amacıyla ürün yelpazesine Delid-Heat-Mate modelini ekledi. Daha düşük sıcaklıklar ve daha yüksek performance (performans) elde etmek isteyen meraklılar için geliştirilen bu araç, işlemci çekirdeğini doğrudan soğutma imkanı tanıyor. Ancak geleneksel olarak bu işlem, silikon die (çekirdek) kısmına zarar verme riski taşıyan korkutucu bir süreç olarak biliniyor.\n\n### Delid-Heat-Mate Nasıl Çalışıyor?\n\nŞirketin mevcut Delid-Die-Mate aracıyla IHS (entegre ısı dağıtıcı) hafifçe gevşetildikten sonra süreçte ısı (thermal) faktöründen yararlanılıyor. CNC ile işlenmiş alüminyumdan üretilen Delid-Heat-Mate, işlemcinin yüzü aşağı bakacak şekilde fırına yerleştirilmesine olanak tanıyor. Fırındaki ısı, IHS ile CPU die arasındaki indium lehimini sıvılaştırarak kapağın kendi ağırlığıyla düşmesini sağlıyor. Bu yöntem, saf mekanik kuvvet uygulamaya kıyasla işlemciye binen stresi önemli ölçüde azaltıyor.\n\n### Uyumluluk ve Fiyatlandırma Avantajı\n\nAktif ısıtma elemanları veya elektronik bileşenler barındırmayan bu basit tasarım, 23,28 dolarlık son derece uygun bir fiyatla satılıyor. Ürün, AMD AM5 ve Intel LGA 1700/1851/1954 soketleriyle geniş bir uyumluluk sunuyor. Buna karşılık, sadece Intel LGA 1851 işlemciler için sunulan ve harici güç gerektiren Delid-Die-Mate Heater V1 modeli yaklaşık 127,41 dolarlık fiyatıyla dikkat çekiyor.",
+   "why": "Bu haber, donanım meraklılarının işlemci soğutma performansını artırmak için kullandığı riskli delidding sürecini daha ucuz ve az mekanik stresle nasıl güvenli hale getirebileceğini gösterdiği için önemlidir.",
+   "terms": [
+    {
+     "term": "delidding",
+     "tr": "kapak kaldırma",
+     "def": "İşlemcinin üzerindeki entegre ısı dağıtıcının (IHS) çıkarılarak doğrudan silikon çekirdeğe erişilme işlemi."
+    },
+    {
+     "term": "IHS",
+     "tr": "entegre ısı dağıtıcı",
+     "def": "İşlemci çekirdeğini koruyan ve soğutucularla temas yüzeyini artıran metal kapak."
+    },
+    {
+     "term": "die",
+     "tr": "çekirdek",
+     "def": "Yarı iletken malzeme üzerine inşa edilmiş, asıl hesaplama işlemlerini yapan silikon yonga parçası."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -355,7 +730,7 @@
    "excerpt": "Ukraine has shot down a Russian jet-powered Shahed drone using an air defense laser for the first time.",
    "image": "https://cdn.mos.cms.futurecdn.net/nJR7ommFqeMLe557vRkri-1920-80.jpg",
    "points": 0,
-   "score": 0.5762,
+   "score": 0.5752,
    "w": 0.9
   },
   {
@@ -370,7 +745,23 @@
    "excerpt": "Another great entry level PC in the Amazon Black Friday sale.",
    "image": "https://cdn.mos.cms.futurecdn.net/WPPY6sJNhG44W7XqU9Gkb8-1920-80.jpg",
    "points": 0,
-   "score": 0.8293,
+   "score": 0.8277,
+   "title_tr": "RTX 5060 ve DDR5 İçeren Oyuncu Bilgisayarı 1.141 Dolara Satışta",
+   "summary": "CyberPower tarafından üretilen ve RTX 5060 ekran kartı ile Intel Core i5-14400F işlemciye sahip bütçe dostu oyuncu bilgisayarı, Black Friday indirimleri kapsamında 1.141,99 dolardan satışa sunuldu. 1080p oyun deneyimi için tasarlanan bu sistem, 16GB DDR5 bellek ve 1TB SSD gibi güncel donanım bileşenleri barındırıyor. Cihaz, giriş seviyesi sistem arayan kullanıcılar için son dönemin en dikkat çekici fiyat-performans seçeneklerinden biri olarak öne çıkıyor.",
+   "detail": "### Giriş Seviyesi İçin Güçlü Donanım\n\nPiyasadaki tüm dikkatler üst segment modeller üzerindeyken, CyberPower markasının hazırladığı yeni hazır sistem bütçe odaklı kullanıcıları hedefliyor. RTX 5060 (8GB VRAM) grafik kartını temel alan bu oyuncu bilgisayarı, son 90 gündeki ortalama fiyatına kıyasla yüzde 10'luk bir indirimle 1.141,99 dolar fiyat etiketine sahip oldu. Sistem, özellikle 1080p çözünürlükte yüksek grafik ayarlarında tatmin edici bir inference (çıkarım) ve işleme performansı sunuyor.\n\n### Teknik Özellikler ve Performans\n\nBilgisayarın omurgasını oluşturan Intel Core i5-14400F işlemci; 6 adet performans çekirdeği ve 4 adet verimli çekirdek olmak üzere toplam 10 çekirdeğe, 16 iş parçacığına ve 4.7 GHz maksimum turbo saat hızına sahip. Yapılan 19 oyunluk test suite (test takımı) verilerine göre RTX 5060, 1080p çözünürlükte ortalama 64 kare/saniye (frame per second) sunarak bütçe odaklı bir sistem için oldukça başarılı bir grafik çiziyor. Ayrıca NVIDIA'nın DLSS teknolojileri sayesinde, bazı ödünlerle 1440p çözünürlüğe de çıkılabiliyor.\n\n### Bellek, Depolama ve Alternatif Seçenekler\n\nSistemin destekleyici donanımları arasında 16GB DDR5 RAM ve 1TB SSD yer alıyor. Birçok bütçe dostu sistemde bellek tarafında DDR4 tercih edilirken, bu modelde DDR5 kullanılması önemli bir avantaj sağlıyor. Cihaz ayrıca Wi-Fi 6 ve Bluetooth 5.3 desteğiyle güncel kablosuz bağlantı standartlarını sunuyor. Daha yüksek performans arayan kullanıcılar için ise 150 dolar farkla 20 çekirdekli Intel i7-14700F işlemci ve RTX 5060 Ti barındıran alternatif bir üst model de bulunuyor.",
+   "why": "Bu haber, donanım bütçesini zorlamadan güncel mimarilere ve DDR5 teknolojisine geçiş yapmak isteyen mühendisler ve oyuncular için uygun fiyatlı bir sistem seçeneğini gözler önüne seriyor.",
+   "terms": [
+    {
+     "term": "VRAM",
+     "tr": "Video Belleği",
+     "def": "Grafik işlemcisinin (GPU) doku ve kare tamponu gibi verileri saklamak için kullandığı yüksek hızlı özel bellek."
+    },
+    {
+     "term": "benchmark",
+     "tr": "başarım testi",
+     "def": "Donanım bileşenlerinin performansını standartlaştırılmış iş yükleri altında ölçerek sayısal verilere dönüştüren değerlendirme süreci."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -385,7 +776,28 @@
    "excerpt": "Good games bring people together. This GFN Thursday, GeForce NOW is celebrating the members, creators and community moderators who turn every session into something worth sharing. From friendships formed in online lobbies to new worlds explored on everyday devices, GeForce NOW Ambassadors share their reasons to love cloud gaming. Those ready to find their own […]",
    "image": "https://blogs.nvidia.com/wp-content/uploads/2026/11/GFN_Thursday-November_26.jpg",
    "points": 0,
-   "score": 0.8872,
+   "score": 0.8856,
+   "title_tr": "GeForce NOW Güncellemeleri ve DLSS 5 Desteği",
+   "summary": "GeForce NOW, GFN Thursday duyurularında topluluk üyelerini ve içerik üreticilerini öne çıkarırken, War Thunder ve diğer yapımlar için NVIDIA DLSS 5 desteğini duyurdu. Black Friday kampanyası kapsamında altı aylık üyeliklerde %30 indirim sunulurken, kütüphaneye 12 yeni oyun eklendi. Ultimate üyeler, bulut üzerinden RTX 5080 sınıfı performans ve yüksek kare hızlarına erişebiliyor.",
+   "detail": "### Bulut Oyunculuğunda Topluluk ve Donanım Özgürlüğü\n\nNVIDIA, haftalık GFN Thursday etkinliğinde bulut tabanlı oyun servisinin arkasındaki topluluğa, moderatörlere ve içerik üreticilerine odaklandı. Düşük donanımlı dizüstü bilgisayarlardan mobil cihazlara ve el konsollarına kadar farklı platformlarda oyun deneyimi sunan GeForce NOW, kullanıcıların donanım yükseltme maliyeti olmadan güncel yapımlara erişmesini sağlıyor. Discord ve Reddit moderatörleri, bulut altyapısı sayesinde herhangi bir depolama veya performans sorunu yaşamadan geniş kitlelerle bağ kurabildiklerini belirtiyor.\n\n### Sınırlı Süreli İndirimler ve Donanım Performansı\n\nBlack Friday indirimleri kapsamında Performance ve Ultimate üyeliklerin ilk altı aylık döneminde %30 indirim fırsatı sunuluyor. Ayrıca Amazon Fire TV Stick cihazlarına özel bölgesel kampanyalar da katılımcılara ulaştırılıyor. Ultimate katmanındaki kullanıcılar, buluttaki RTX 5080 (RTX 5080) sınıfı donanım gücüyle 5K çözünürlüğe kadar yayın yapabiliyor ve oturum başına sekiz saate varan süreler elde edebiliyor.\n\n### War Thunder için DLSS 5 Entegrasyonu\n\nGaijin Entertainment’ın geliştirdiği War Thunder, Ultimate üyeler için NVIDIA DLSS 5 desteğine kavuştu. 3D-Guided Neural Rendering (3D Kılavuzlu Sinirsel Render) teknolojisini kullanan bu yeni sürüm, tank zırhlarından savaş gemisi etrafındaki suya kadar pek çok görsel unsuru daha gerçekçi aydınlatma ve materyallerle sunuyor. Güncellemeyi kutlamak amacıyla tüm üyelik kademelerine özel Ready for Battle Pack hediyesi sunulurken, bu paket içerisinde M3A1 Stuart tankı, F2A-1 uçak ve çeşitli oyun içi avantajlar yer alıyor.\n\n### Kütüphaneye Eklenen Yeni Oyunlar\n\nHaftalık güncellemelerle birlikte GeForce NOW kütüphanesine 12 yeni oyun dahil edildi. Sniper Ghost Warrior Contracts 2, Arctic Drive, Appulse ve World of Tanks: Blitz gibi yapımlar platform üzerindeki yerini aldı. Ayrıca Ultimate üyeler, RTX 5080 tabanlı bulut sunucularından faydalanarak Where Winds Meet oyununda da DLSS 5 performansını deneyimleyebiliyor.",
+   "why": "Bu haber, bulut oyun altyapısındaki yeni nesil render teknolojilerini, donanım performans artışlarını ve üyelik avantajlarını takip eden mühendisler ve oyuncular için önem taşıyor.",
+   "terms": [
+    {
+     "term": "cloud gaming",
+     "tr": "bulut oyunculuğu",
+     "def": "Oyunların yerel donanım yerine uzak sunucularda çalıştırılarak ağ üzerinden kullanıcı cihazına aktarılması teknolojisi."
+    },
+    {
+     "term": "neural rendering",
+     "tr": "sinirsel render",
+     "def": "Görsel sahnelerin oluşturulmasında yapay zeka ve sinir ağlarından yararlanılarak gerçekçi aydınlatma ve detaylar elde edilmesini sağlayan grafik yaklaşımı."
+    },
+    {
+     "term": "ray tracing",
+     "tr": "ışın izleme",
+     "def": "Sahnedeki ışık ışınlarının izlediği yolu simüle ederek son derece gerçekçi yansıma, kırılma ve gölgeler oluşturan render algoritması."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -400,7 +812,33 @@
    "excerpt": "A solo developer known as arkits has created an online gallery to view classic 3D graphics demos live in the browser.",
    "image": "https://cdn.mos.cms.futurecdn.net/RFis5f5faDsjup7Ws7gFb9-1920-80.jpg",
    "points": 0,
-   "score": 0.8237,
+   "score": 0.8222,
+   "title_tr": "Yazılımcı 36 Klasik GPU Demosunu Web Tarayıcısına Taşıdı",
+   "summary": "Bağımsız geliştirici Archit 'arkits' Khode, 1990'ların sonlarından kalma 3dfx Voodoo ve NVIDIA şovları dahil 36 klasik GPU (grafik işlem birimi) demosunu modern web tarayıcılarında çalışacak şekilde port (bağlantı/uyarlama) etti. Claude gibi yapay zeka araçlarının da desteğiyle hızlıca geliştirilen bu dijital arşiv, dönemin donanım gücünü gözler önüne seren önemli bir dijital koruma çabası olarak öne çıkıyor. Bazı demolar eksik veya hatalı çalışsa da koleksiyon hızla büyümeye devam ediyor.",
+   "detail": "Geçmişte grafik çipi üreticileri, yeni donanımlarının gücünü kanıtlamak için küçük uygulamalar geliştirirdi. 3dfx, ATI Technologies, NVIDIA ve Matrox gibi şirketlerin öncülük ettiği bu dönemde, tam bir oyun geliştirmek çok büyük zaman ve maliyet gerektirdiği için odaklanılmış teknik demolar tercih ediliyordu. Geliştirici Archit 'arkits' Khode, bu nostaljik dönemi canlandırmak adına 36 klasik PC grafik kartı demosunu tarayıcı üzerinden erişilebilir hale getirdi.\n\n### Dijital Arşivin Kapsamı ve Eksikleri\n\nKoleksiyon, en erken 3dfx Voodoo demolarından ('Demoroom' ve 'Flip') başlayarak, NVIDIA'nın GPU hızlandırmalı hesaplamalı akışkanlar dinamiğini gösteren 'Box of Smoke' demosuna kadar uzanıyor. Proje hızla geliştirilirken bazı kusurları da beraberinde getiriyor. Örneğin, GeForce 4 Ti kartları için hazırlanan ünlü NVIDIA Wolfman demosunda kürk efekti eksik, 3dfx Valley of Ra demosu ise düzgün render (oluşturma) alamıyor ve kontroller çalışmıyor.\n\n### Yapay Zeka Desteğiyle Hızlı Geliştirme\n\nSite sahibi, Claude'un yardımıyla projeyi hızla güncelliyor. İlk başta 26 demo barındıran galeriye, GeForce FX GPU'lar için hazırlanan ünlü NVIDIA 'Dawn' demosu ve ATI'nin R300 ailesi için geliştirdiği 'Pipe Dream' demosu gibi önemli eksikler kısa sürede eklendi. Uzmanlar ve kullanıcılar, demoların çoğunun WebGL1 ile uyumlu olması gerekmesine rağmen WebGL2 veya WebGPU desteği gerektirdiğine dikkat çekiyor.\n\n### Gelecek Adımlar ve Koruma Çabaları\n\nTopluluk gelecekte Matrox EMBM, PowerVR Kyro ve orijinal Xbox'ın Dolphins demosu gibi diğer üreticilerin de klasik grafik demolarının eklenmesini umuyor. Mevcut haliyle bile bu galeri, sadece birkaç kişinin hatırladığı erken dönem 3D grafik dünyası için değerli bir dijital koruma girişimi niteliği taşıyor.",
+   "why": "Bu proje, bilgisayar grafikleri tarihinin kilometre taşlarını modern web teknolojileri ve yapay zeka yardımıyla tarayıcı üzerinde erişilebilir kılarak dijital kültürün korunmasına önemli bir katkı sunuyor.",
+   "terms": [
+    {
+     "term": "GPU",
+     "tr": "grafik işlem birimi",
+     "def": "Görüntü ve 3 boyutlu grafik hesaplamalarını hızlandırmak için tasarlanmış özel donanım bileşeni."
+    },
+    {
+     "term": "WebGL",
+     "tr": "web grafik dili",
+     "def": "Eklenti kullanmaksızın uyumlu web tarayıcılarında etkileşimli 2D ve 3D grafikler oluşturmaya yarayan bir JavaScript API'si."
+    },
+    {
+     "term": "render",
+     "tr": "oluşturma",
+     "def": "Ham verilerin ve 3D modellerin işlenerek ekranda 2D son görüntünün elde edilmesi sürecidir."
+    },
+    {
+     "term": "port",
+     "tr": "bağlantı",
+     "def": "Bir yazılımın veya uygulamanın, orijinalinden farklı bir donanım veya işletim sisteminde çalışacak şekilde uyarlanması."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -415,7 +853,28 @@
    "excerpt": "In our CPU price index, we find the lowest prices on the most popular CPUs so you don't have to.",
    "image": "https://cdn.mos.cms.futurecdn.net/k4AKviAvaLVH4RtZZTPrdc-1920-80.png",
    "points": 0,
-   "score": 0.823,
+   "score": 0.8214,
+   "title_tr": "2026 CPU Fiyat Endeksi: En Uygun İşlemci Fiyatları ve Karşılaştırmaları",
+   "summary": "Tom's Hardware, yeni bilgisayar toplamak veya sistem yükseltmek isteyenler için Intel ve AMD'nin en popüler işlemcilerinin en düşük fiyatlarını haftalık olarak takip ediyor. Black Friday fırsatları kapsamında Ryzen 7 9800X3D gibi üst düzey oyun işlemcileri öne çıkarken, listede Intel Core Ultra, 14. Nesil ve AMD Ryzen 9000, 7000 ile 5000 serisi işlemciler yer alıyor.",
+   "detail": "Tom's Hardware, kullanıcıların en doğru işlemciyi en iyi fiyatla bulabilmesi için ABD'deki büyük çevrim içi mağazaları haftalık olarak tarayarak güncel bir CPU fiyat endeksi sunuyor. Bu endeks; Intel Core Ultra, 14. Nesil Intel işlemciler ile AMD Ryzen 9000, 7000 ve 5000 serisi işlemcileri kapsıyor ve en düşük fiyatları üretici ile nesillere göre kategorize ediyor.\n\n### Öne Çıkan İşlemci Fırsatları ve Performans\nBlack Friday döneminde en dikkat çekici ürünlerin başında gelen Ryzen 7 9800X3D, sahip olduğu 93MB L3 cache (L3 önbellek) ve 120W TDP (tasarım gücü) değeriyle oyun performansında liderliği elinde tutuyor. Benzer şekilde 8 çekirdek ve 16 iş parçacığı sunan Ryzen 7 7800X3D de popülerliğini koruyor. Intel cephesinde ise Core Ultra 200S serisi (Arrow Lake kod adlı), yapay zeka entegrasyonu ve verimlilik odaklı yapısıyla 24 çekirdekli amiral gemisi Core 9 285K'dan Core 5 225'e kadar geniş bir yelpaze sunuyor ve LGA 1851 soket ile DDR5 RAM desteği gerektiriyor.\n\n### Eski Nesil ve Bütçe Dostu Seçenekler\nIntel'in 7nm süreciyle üretilen 14. Nesil \"Raptor Lake Refresh\" işlemcileri, LGA 1700 soket yapısıyla hem DDR4 hem de DDR5 RAM kullanımına izin veriyor. AMD tarafında ise Zen 4 tabanlı Ryzen 7000 serisi AM5 soket ve sadece DDR5 bellek gerektirirken, daha bütçe dostu bir sistem kurmak isteyenler için Zen 3 mimarili Ryzen 5000 serisi (özellikle Ryzen 7 5800X3D) AM4 soket ve DDR4 RAM uyumluluğuyla cazip fiyat-performans seçenekleri sunmaya devam ediyor.",
+   "why": "Bu kapsamlı fiyat endeksi ve işlemci rehberi, bilgisayar toplayacak veya sistem yükseltecek mühendislere en güncel donanım maliyetlerini ve performans hiyerarşisini tek noktadan takip etme imkanı tanır.",
+   "terms": [
+    {
+     "term": "SKU",
+     "tr": "stok kodu",
+     "def": "Ürün stok takip numarası; donanım incelemelerinde işlemcinin veya parçanın tam model varyantını belirtmek için kullanılır."
+    },
+    {
+     "term": "TDP",
+     "tr": "tasarım gücü",
+     "def": "Bir işlemcinin soğutma sisteminin dağıtması gereken maksimum ısı miktarını ifade eden watt cinsinden güç değeri."
+    },
+    {
+     "term": "benchmark",
+     "tr": "başarım testi",
+     "def": "Donanım bileşenlerinin performansını standart iş yükleri altında ölçüp karşılaştırmaya yarayan test süreci."
+    }
+   ],
    "w": 0.9
   },
   {
@@ -431,7 +890,23 @@
    "excerpt": "The FCC has authorized SpaceX to deploy up to 1 million Starmind satellites to process AI data as orbital data centers. SpaceX is targeting its first launches in 2027, and the full constellation is set to be operating by 2040. Google and Blue Origin are also working on AI infrastructure in space, but Boston Consulting Group estimates costs will stay well above ground-based data centers for now. The article FCC clears SpaceX to deploy up to 1 million Starmind satellites for orbital AI data centers by 2040 appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/SpaceX-xAI-Satellite-scaled.png",
    "points": 0,
-   "score": 0.8813,
+   "score": 0.8797,
+   "title_tr": "FCC, SpaceX'in Yörüngedeki Yapay Zeka Veri Merkezleri İçin Onay Verdi",
+   "summary": "ABD iletişim düzenleyicisi FCC, SpaceX'in 2040 yılına kadar yörüngede yapay zeka veri merkezi olarak görev yapacak 1 milyona kadar Starmind uydusu konuşlandırmasına onay verdi. Starmind takımyıldızı, Dünya'daki hızla artan yapay zeka işlem gücü (compute power) talebinin bir kısmını karşılamayı amaçlıyor. Ajans ayrıca, optik bağlantıların arızalanması durumunda uyduların izlenmesi ve kontrol edilmesi için radyo bağlantılarına da onay sağladı.",
+   "detail": "ABD Federal Communications Commission (Federal İletişim Komisyonu - FCC), Reuters'ın haberine göre SpaceX şirketinin Starmind takımyıldızı için resmi onay verdi. Bu stratejik karar kapsamında, 2040 yılına kadar yörüngede yapay zeka iş yüklerini işlemek üzere 1 milyona kadar uydu konuşlandırılabilecek.\n\n### Starmind Takımyıldızı ve Yörünge Veri Merkezleri\nYörüngesel işlem modüllerinden (orbital compute modules) oluşan Starmind sistemi, Dünya üzerinde hızla artan yapay zeka hesaplama talebini karşılamak için tasarlandı. Uzay tabanlı bu veri merkezleri, geleneksel karasal altyapılara alternatif bir model sunmayı hedefliyor.\n\n### İletişim ve Kontrol Mekanizmaları\nFCC'nin verdiği yetkilendirme sadece uydu fırlatmayı değil, aynı zamanda kritik güvenlik önlemlerini de kapsıyor. Optik bağlantıların (optical connections) kesilmesi veya arızalanması durumunda SpaceX'in uyduları güvenli bir şekilde izleyebilmesi ve kontrol edebilmesi için özel radyo bağlantılarına da onay verildi.",
+   "why": "Bu gelişme, uzay tabanlı altyapıların ve yörünge içi veri merkezlerinin yapay zeka iş yüklerini ölçeklendirmede kritik bir alternatif haline gelebileceğini göstermesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "constellation",
+     "tr": "takımyıldız",
+     "def": "Belirli bir görevi yerine getirmek amacıyla uzayda birlikte çalışan uydu sistemi."
+    },
+    {
+     "term": "optical connections",
+     "tr": "optik bağlantı",
+     "def": "Uydular arası veya yer ile uydu arasında veri iletimi için kullanılan ışık tabanlı yüksek hızlı iletişim bağlantısı."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -446,7 +921,7 @@
    "excerpt": "New York Governor Kathy Hochul has signed a bill that effectively bans the sale of toys with built-in AI chatbots within the state over concerns about what they might say to kids.",
    "image": "https://cdn.mos.cms.futurecdn.net/KFXbEZLy2LVoL3V9Rb6AdV-1920-80.jpg",
    "points": 0,
-   "score": 0.5644,
+   "score": 0.5633,
    "w": 0.9
   },
   {
@@ -461,7 +936,7 @@
    "excerpt": "Pentagon leaders considered using the Cold War-era Defense Production Act to pressure Nvidia to reinstate founder Jensen Huang as CEO following his resignation over an affair with a suspected Chinese spy, with",
    "image": "https://cdn.mos.cms.futurecdn.net/6vTk3xJGhojSU7NNDcyECo-1920-80.png",
    "points": 0,
-   "score": 0.8117,
+   "score": 0.8102,
    "w": 0.9
   },
   {
@@ -476,7 +951,7 @@
    "excerpt": "TSMC announces availability of its version 0.9 process design kit for its A14 manufacturing technology. Availability of the v0.9 version of PDK signals that the fabrication process is generally ready for design and production.",
    "image": "https://cdn.mos.cms.futurecdn.net/YAQU3zRSbuCHbUYm5L4oD4-1920-80.jpg",
    "points": 0,
-   "score": 0.8067,
+   "score": 0.8053,
    "w": 0.9
   },
   {
@@ -492,7 +967,7 @@
    "excerpt": "Two AI models on one vLLM inference server traded secret messages through GPU kernel rounding errors, with no network or shared files.",
    "image": "https://cdn.mos.cms.futurecdn.net/TMUte2TB7mThSYVgWPKiQL-1920-80.jpg",
    "points": 0,
-   "score": 0.7984,
+   "score": 0.7969,
    "w": 0.9
   },
   {
@@ -507,7 +982,7 @@
    "excerpt": "One of the very best gaming CPUs on the market is now cheaper than ever.",
    "image": "https://cdn.mos.cms.futurecdn.net/gdS8B7MtcRAvqXsgY3zExM-1920-80.jpg",
    "points": 0,
-   "score": 0.7903,
+   "score": 0.7889,
    "w": 0.9
   },
   {
@@ -524,7 +999,7 @@
    "excerpt": "It's easy to find Blackwell chips for sale in China even today — uneven enforcement of export controls and gray market trading ensure continued availability",
    "image": "https://cdn.mos.cms.futurecdn.net/iPmrEtNmpAx79TNibeBMXb-1920-80.jpg",
    "points": 0,
-   "score": 0.7901,
+   "score": 0.7887,
    "w": 0.9
   },
   {
@@ -539,7 +1014,7 @@
    "excerpt": "If you're looking for an entry-level prebuilt gaming PC this Black Friday, you can't go wrong with Cyberpower's Gamer Xtreme, now just $1,299 at Amazon. I",
    "image": "https://cdn.mos.cms.futurecdn.net/eMXAFFZVnP56vjMJ2GGKfM-1920-80.jpg",
    "points": 0,
-   "score": 0.786,
+   "score": 0.7846,
    "w": 0.9
   },
   {
@@ -556,7 +1031,28 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 1.1457,
+   "score": 1.1436,
+   "title_tr": "AMD Ryzen ve Radeon İçin llama.cpp Benchmark Panosu Yayında",
+   "summary": "Hugging Face, AMD Ryzen ve Radeon donanımları üzerinde llama.cpp performansını izlemek için yeni bir benchmark (başarım testi) panosu duyurdu. Bu araç, yerel inference (çıkarım) performansındaki değişimleri; farklı modeller, quantization (niceleme) seviyeleri ve build (derleme) versiyonları üzerinden takip etmeyi sağlıyor. Tüm iş akışı ve sonuçlar kamuyla paylaşılırken, veriler doğrudan Hugging Face Storage Bucket üzerinden okunuyor.",
+   "detail": "### Yeni Benchmark Panosunun Kapsamı ve Amacı\n\nHugging Face, AMD Ryzen ve Radeon işlemci ve grafik kartları üzerindeki yerel yapay zeka performansını şeffaf bir şekilde takip etmek amacıyla llama.cpp × AMD Benchmark panosunu kullanıma sundu. Yerel inference (çıkarım) süreçleri; modeller, kernel (çekirdek) yapıları ve derlemeler güncellendikçe sürekli değişiyor. Bu pano, AMD geliştiricilerinin donanım, model ve derleme kombinasyonlarını seçerek niceleme formatlarını karşılaştırmasına ve performans değişimlerini zaman içinde izlemesine olanak tanıyor.\n\n### Kullanım Kolaylığı ve Arayüz Sekmeleri\n\nKullanıcılar, arayüzün kenar çubuğundan donanım, model ve llama.cpp build (derleme) seçimlerini yapabiliyor. Mevcut donanım seçenekleri arasında Radeon 8060S (gfx1151) ve Radeon AI Pro R9700S (gfx1201) yer alıyor. Panoda yer alan \"Overview\" (Genel Bakış) sekmesi, tek bir donanım, model ve derleme için farklı nicelemeleri karşılaştırmayı sağlar. \"Build history\" (Derleme geçmişi) sekmesi performansın zaman içindeki değişimini gösterirken, \"Context scaling\" (Bağlam ölçeklendirme) sekmesi ise artan bağlam derinliğinde token generation throughput (token üretim işlem hacmi) değerlerinin nasıl etkilendiğini sunuyor.\n\n### Performans Metrikleri ve Test Metodolojisi\n\nPanodaki ölçümler saniye başına token cinsinden iki temel teste dayanıyor. PP512 testi, üretim yapmaksızın 512 girdi token'ının işlenme hızını ölçerken; TG128 testi önceden var olan bir bağlam olmaksızın 128 token üretilmesini ölçüyor. Testler, llama-install.sh üzerinden dağıtılan önceden derlenmiş ikili dosyalarla çalıştırılıyor. Haftalık olarak planlanan iş akışları, Flash Attention açık ve kapalı konfigürasyonlarda, her test için 10 tekrarla llama-bench aracı kullanılarak yürütülüyor.\n\n### Model Çeşitliliği ve Verilere Erişim\n\nTest edilen model seti; Inkling 2 Mini, Qwen, Gemma, gpt-oss ve LFM gibi hem dense (yoğun) hem de mixture-of-experts (uzman karışımı) mimarilerini kapsayan modellerden oluşuyor. Kullanılabilen GGUF formatları arasında Q4_K_M, Q8_0 gibi quantization (niceleme) seviyelerinin yanı sıra BF16 ve F16 gibi yüksek hassasiyetli formatlar bulunuyor. Panonun arkasındaki tüm ham verilere Hugging Face üzerindeki genel depolama alanından ulaşılabiliyor.",
+   "why": "Bu pano, AMD donanımlarında koşan yerel LLM uygulamalarının performansını şeffaf bir şekilde izlemek ve optimize etmek isteyen geliştiriciler için kritik bir referans kaynağı sunar.",
+   "terms": [
+    {
+     "term": "quantization",
+     "tr": "niceleme",
+     "def": "Yapay zeka modellerinin ağırlık değerlerini daha düşük bit sayılarıyla ifade ederek model boyutunu küçülten ve inference hızını artıran teknik."
+    },
+    {
+     "term": "throughput",
+     "tr": "işlem hacmi",
+     "def": "Bir sistemin belirli bir zaman biriminde işleyebildiği veya üretebildiği veri miktarı (örneğin saniyede üretilen token sayısı)."
+    },
+    {
+     "term": "mixture-of-experts",
+     "tr": "uzman karışımı",
+     "def": "Büyük bir modelin farklı alt ağlardan (uzmanlardan) oluştuğu ve her girdi için yalnızca ilgili uzmanların aktifleştiği bir mimari yaklaşım."
+    }
+   ],
    "w": 1.3
   },
   {
@@ -571,7 +1067,7 @@
    "excerpt": "Microsoft has published the technical architecture of ARTEX, an AI framework in wide use since July 2026 that runs cyberattacks with specialized agents and almost no human involvement. State-backed groups from China and North Korea, along with criminal organizations, are already using the system. Microsoft recommends deception techniques like honeypots and faked success signals as defenses, but how long those will hold up against agents that learn and adapt remains an open question. The article Microsoft details how state-backed hackers use the ARTEX AI framework to automate cyberattacks appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/microsoft_human_touch.png",
    "points": 0,
-   "score": 0.6015,
+   "score": 0.6004,
    "w": 1.0
   },
   {
@@ -588,7 +1084,28 @@
    "excerpt": "Nvidia has told partners such as Dell and Supermicro to stop shipping servers to Malaysia, Singapore, Thailand, and Indonesia. Following new US export controls targeting Chinese cloud access, dealers are already seeking buyers for thousands of B300 chips, while one cloud executive describes \"chaos\", Loans and major deals are now on the line for Southeast Asia's data centers. The article Nvidia halts server shipments to Malaysia, Singapore, Thailand, and Indonesia after tighter US export controls appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/nvidia_logo_glitch.png",
    "points": 0,
-   "score": 0.8395,
+   "score": 0.838,
+   "title_tr": "NVIDIA, ABD İhracat Kontrolleri Nedeniyle Dört Güneydoğu Asya Ülkesine Sevkiyatları Durdurdu",
+   "summary": "NVIDIA, ABD'nin yeni ihracat kısıtlamaları sonrasında Malezya, Singapur, Tayland ve Endonezya'ya sunucu sevkiyatlarını durdurdu. Bu karar, Çinli şirketlerin yabancı bulut sağlayıcıları üzerinden çip yasaklarını delmesini engellemeyi amaçlıyor. Gelişmeler sonucunda binlerce B300 çipi ikincil pazara düşerken, bölgedeki büyük finansman projeleri de askıya alındı.",
+   "detail": "### ABD'nin Yeni İhracat Kontrolleri ve Sevkiyat Durdurma Kararı\n\nABD Ticaret Bakanlığı Sanayi ve Güvenlik Bürosu tarafından getirilen sıkı ihracat kontrollerinin ardından NVIDIA, Dell ve Supermicro gibi iş ortaklarına Malezya, Singapur, Tayland ve Endonezya'ya yönelik sunucu sevkiyatlarını durdurma talimatı verdi. Financial Times'ın konuya yakın kaynaklara dayandırdığı habere göre alınan bu kararın geçici olup olmadığı henüz netlik kazanmadı. Yeni kurallar, Çinli şirketlerin mevcut satış yasaklarını üçüncü ülkelerdeki veri merkezleri ve yabancı bulut sağlayıcıları üzerinden aşmasını engellemeyi hedefliyor.\n\n### İkincil Piyasada Çip Artışı ve Sektörel Kaos\n\nGetirilen kısıtlamalar donanım pazarında hızlı bir hareketliliğe yol açtı. CNBC'nin haberine göre, kural duyurusundan bu yana bayiler ikincil pazarda olağandışı sayıda grafik işlem birimi (GPU) listeledi. GPU Mart başkanı Jack Duhamel ve sektör içerisindeki diğer isimler bu artışı doğrudan yeni kurallara bağlıyor. Arzın içinde, aslen Çinli kiralama müşterilerine hizmet veren veri merkezleri için üretilmiş binlerce B300 çipi de bulunuyor.\n\n### Bölgesel Projelerde Finansman Durduruldu\n\nGüney Doğu Asya'daki bulut sağlayıcıları, kısıtlı şirketlerin son kullanıcılar arasında yer almadığını kanıtlamak ve lisans başvurusunda bulunmak için 90 günlük bir süreye sahip. Bir bulut sağlayıcı yöneticisi bu süreci \"kaos\" olarak nitelendirirken, başvuruların nasıl yapılacağına dair yeterli rehberlik sağlanmadığını belirtti. Bu belirsizlik büyük altyapı projelerini de doğrudan etkiledi. Bankalar, Singapur merkezli bulut sağlayıcısı Aolani'nin TikTok'un çatı şirketi ByteDance ile planladığı anlaşma için sağladığı yaklaşık 500 milyon dolarlık krediyi askıya aldı.",
+   "why": "Bu haber, yeni ABD ihracat kısıtlamalarının donanım tedarik zincirini, ikincil çip piyasasını ve bölgesel altyapı projelerini nasıl doğrudan etkilediğini göstermesi açısından önemlidir.",
+   "terms": [
+    {
+     "term": "export controls",
+     "tr": "ihracat kontrolleri",
+     "def": "Hükümetlerin ulusal güvenlik ve dış politika gerekçesiyle belirli teknolojilerin ve donanımların başka ülkelere satışını kısıtlaması veya izne bağlaması."
+    },
+    {
+     "term": "secondary market",
+     "tr": "ikincil pazar",
+     "def": "Daha önce satın alınmış veya bir projeden boşa çıkmış donanımların yeniden satışa çıkarıldığı serbest piyasa alanı."
+    },
+    {
+     "term": "cloud provider",
+     "tr": "bulut sağlayıcı",
+     "def": "Kullanıcılara uzaktan sunucu, depolama ve hesaplama gücü (computing power) kiralayan altyapı şirketi."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -603,7 +1120,7 @@
    "excerpt": "U.S. President Donald Trump says that he could pardon Nvidia CEO Jensen Huang if he finds himself in legal hot water over his affair with an alleged Chinese spy. Huang is set to meet with the House Foreign Affairs Committee next week.",
    "image": "https://cdn.mos.cms.futurecdn.net/MtvzW6bzjpUC6wKfyCAg8-1920-80.jpg",
    "points": 0,
-   "score": 0.7738,
+   "score": 0.7724,
    "w": 0.9
   },
   {
@@ -619,7 +1136,7 @@
    "excerpt": "TSMC’s Texas filing describes a $22.6 billion project in Brazos County for 2nm or more advanced chips, starting production in 2031.",
    "image": "https://cdn.mos.cms.futurecdn.net/xUdpMqnyvLoDXTGT2W4QpX-1920-80.jpg",
    "points": 0,
-   "score": 0.7658,
+   "score": 0.7644,
    "w": 0.9
   },
   {
@@ -634,7 +1151,28 @@
    "excerpt": "",
    "image": null,
    "points": 532,
-   "score": 1.5976,
+   "score": 1.5947,
+   "title_tr": "Intel One Mono: Göz Yorgunluğunu Azaltan Açık Kaynaklı Yazı Tipi Ailesi",
+   "summary": "Intel, az gören ve yasal olarak kör geliştiricilerin ihtiyaçlarını göz önünde bulundurarak tasarlanan, açık kaynaklı ve ücretsiz Intel One Mono yazı tipi ailesini duyurdu. Kodlama hatalarını azaltmak ve okunabilirliği maksimize etmek için geliştirilen bu aile, 200'den fazla Latin tabanlı dili destekliyor ve dört farklı ağırlık seçeneği sunuyor.",
+   "detail": "Intel, geliştiricilerin yaşadığı göz yorgunluğunu (eyestrain) en aza indirmek ve kodlama hatalarını azaltmak amacıyla yeni açık kaynaklı (open-source) yazı tipi ailesi Intel One Mono'yu tanıttı. Frere-Jones Type tarafından Intel Brand Team ve VMLY&R ortaklığıyla tasarlanan bu yazı tipi, özellikle tipografik açıdan dezavantajlı konumdaki az gören ve yasal olarak kör geliştiricilere odaklanıyor. Tasarım sürecinin her aşamasında görme engelli geliştiricilerden oluşan bir panelden geri bildirim alındı.\n\n### Teknik Özellikler ve Dil Desteği\nIntel One Mono, Latin alfabesini kullanan 200'den fazla dili destekliyor. Yazı tipi; Light, Regular, Medium ve Bold olmak üzere dört farklı kalınlıkta ve bunlara uygun italik versiyonlarla birlikte geliyor. Kullanıma hazır resmi sürümlerin yanı sıra düzenlenebilir kaynak dosyaları da paylaşıldı. Masaüstü kullanımı için .otf veya .ttf formatları önerilirken, .ttf dosyaları mobil uygulamalar, .woff ve .woff2 formatları ise web kullanımı için optimize edildi.\n\n### Gelişmiş Tipografik Özellikler ve Entegrasyon\nVarsayılan karakterlerin yanı sıra, CSS ve çeşitli kod editörleri aracılığıyla erişilebilen ek özellikler de bulunuyor. Örneğin, programlama bağlamları için ligatürler (programming ligatures) ss01 özelliği aktifleştirilerek kullanılabiliyor. Ayrıca matematik sembolleriyle hizalanmak üzere iki nokta üst üste (colon) işaretinin otomatik olarak yükseltilmesi gibi özel ayarlar da yer alıyor. VSCode, Sublime Text ve IntelliJ Platform gibi popüler geliştirme ortamlarında kolayca aktif edilebiliyor.\n\n### Kaynak Kodlar ve Düzenleme\nProje, .ufo (Unified Font Object) formatında düzenlenebilir kaynaklar sunuyor. Bu kaynaklar RoboFont gibi araçlarla düzenlenebiliyorken, TrueType tabanlı formatlar için ekran render performansını artırmak amacıyla manuel optimizasyonlar yapıldı. Geliştiriciler, ihtiyaç duydukları özelleştirmeleri yaparak kendi font build işlemlerini gerçekleştirebiliyor.",
+   "why": "Göz yorgunluğunu azaltmak ve okunabilirliği artırmak için özel olarak tasarlanan bu açık kaynaklı yazı tipi, tüm geliştiriciler için daha erişilebilir bir kodlama deneyimi sunuyor.",
+   "terms": [
+    {
+     "term": "open-source",
+     "tr": "açık kaynak",
+     "def": "Kaynak kodunun herkes tarafından incelenebilir, değiştirilebilir ve dağıtılabilir olduğu yazılım veya proje modeli."
+    },
+    {
+     "term": "programming ligatures",
+     "tr": "programlama ligatürleri",
+     "def": "Birden fazla karakterin birleşerek tek ve daha okunabilir bir görsel glif oluşturduğu tipografik özellik."
+    },
+    {
+     "term": "interpolation",
+     "tr": "enterpolasyon",
+     "def": "Uç tasarımlar veya ana kaynaklar arasındaki ara ağırlıkları ve stilleri matematiksel olarak hesaplayıp üretme süreci."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -649,7 +1187,7 @@
    "excerpt": "A coalition of 42 state attorneys general is trying to prevent Character.AI from selling off user data as it navigates Chapter 11 bankruptcy proceedings. In a deluge of nearly identical press releases, the various AGs accuse the company of planning to auction off \"the private chat histories of more than 21 million U.S. accounts - […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25557391/STK278_character_ai_B.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.5819,
+   "score": 0.5808,
    "w": 1.0
   },
   {
@@ -665,7 +1203,33 @@
    "excerpt": "",
    "image": null,
    "points": 344,
-   "score": 1.3104,
+   "score": 1.308,
+   "title_tr": "Google'dan Yapay Zeka Ajanları için Yeni MCP Kuralları",
+   "summary": "Google, yapay zeka ajanlarının Google Workspace servislerine erişimi için Model Context Protocol (MCP) sunucularını zorunlu kılan yeni API şartlarını duyurdu. 1 Şubat 2027'den itibaren geçerli olacak bu kural, bağımsız geliştiricilerin ajansal araçlarında e-posta gönderme gibi kritik özellikleri kısıtlarken, verilerin saklanmasına ve işlenmesine de sıkı sınırlamalar getiriyor. Geleneksel REST API kullanımında ise ajanslar için kota kısıtlamaları ve standart tarifeye düşürülme gibi dezavantajlar uygulanacak.",
+   "detail": "Google, yapay zeka (AI) tabanlı sistemlerin güvenlik ve veri sınırlarını denetlemek amacıyla sekiz adet Google Workspace MCP sunucusunu genel erişime açtı ve API şartlarına yeni bir madde ekledi. 1 Şubat 2027 itibarıyla, herhangi bir AI Agent (yapay zeka ajanı) tarafından sürülen araçların Gmail, Drive ve Calendar gibi servislere bu sunucular üzerinden erişmesi zorunlu hale gelecek. Bu kurala uymayan veya ajan kimliğini gizlemeye çalışan geliştiricilerin erişimleri kısıtlanabilecek ya da hesapları askıya alınabilecek.\n\n### Kısıtlamalar ve Eksik Araçlar\n\nGmail ve Drive için sunulan mevcut MCP sunucularının araç listesi, REST API'nin sunduğu yeteneklerin gerisinde kalıyor. Örneğin Gmail sunucusu arama yapma ve taslak oluşturma işlemlerine izin verirken; e-posta gönderme, yanıtlama veya iletme gibi temel eylemler şimdilik sadece partner erişimi olanlara tanınıyor ve genel kullanıma kapalı bulunuyor. Benzer şekilde, Drive üzerinde de ajanlar rapor oluşturabiliyor ancak dosyaları uygun klasörlere taşıyamıyor ya da ekip ile paylaşamıyor. Bağımsız geliştiriciler bu kısıtlamalarla karşılaşırken, büyük yapay zeka sağlayıcılarının özel bağlayıcılar (connectors) aracılığıyla bu işlemleri yapabilmesi dikkat çekiyor.\n\n### Veri Kuralları ve Bellek Sınırlamaları\n\nYeni eklenen şartlar, özellikle ajan belleği (memory) geliştirenler için katı kurallar içeriyor. Workspace verilerinin yalnızca aktif ve kullanıcı onaylı görevler için işlenmesine izin veriliyor; kullanıcı bağlantıyı kestiğinde verilerin silinmesi zorunlu kılınıyor. Google Teknik Bilgileri olarak tanımlanan vector embeddings (vektör gömmeleri), memory indexes (bellek indeksleri) ve user profiles (kullanıcı profilleri) gibi verilerin saklanma süresi 30 gün ile sınırlandırılıyor. Ayrıca bu veriler üzerinde fine-ibar (ince ayar) ve model eğitimi kesinlikle yasaklanıyor.\n\n### Kota ve Fiyatlandırma Politikaları\n\n1 Şubat 2027'den sonra doğrudan REST API'leri çağıran ajanlar, projelerin ödediği ücret paketinden bağımsız olarak Standard-tier (standart katman) kotalarına tabi tutulacak. Her proje için günlük 5.000 MCP isteği sınırı bulunuyor ve bazı aramalar birden fazla istek olarak sayılıyor. Google, bu hamlenin gerekçesini geleneksel OAuth yapısının insan hızındaki uygulamalar için tasarlandığını, otonom çalışan makineler hızındaki yapay zeka ajanları için ise politika kontrollerinin ve insan onayının istek yoluna taşınması gerekliliğiyle açıklıyor.",
+   "why": "Bu yeni düzenleme, yapay zeka ajanları geliştiren mühendislerin mevcut iş akışlarını, API kotalarını ve veri saklama stratejilerini kökten değiştirecektir.",
+   "terms": [
+    {
+     "term": "AI Agent",
+     "tr": "yapay zeka ajanı",
+     "def": "Kullanıcı tarafından verilen hedeflere ulaşmak için otonom olarak kararlar alan ve aksiyonlar üreten yapay zeka sistemi."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler üzerinden tahmin veya sonuç üretme süreci."
+    },
+    {
+     "term": "vector embeddings",
+     "tr": "vektör gömmeleri",
+     "def": "Verilerin anlamsal ilişkilerini koruyarak sayısal vektör uzayına dönüştürülmüş matematiksel temsilleri."
+    },
+    {
+     "term": "fine-tuning",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin belirli bir görevde daha başarılı olması için ek veri ile yeniden eğitilmesi."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -680,7 +1244,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.6842,
+   "score": 0.683,
    "w": 1.3
   },
   {
@@ -695,7 +1259,28 @@
    "excerpt": "Qualcomm’s laptop effort had humble beginnings.",
    "image": "https://substackcdn.com/image/fetch/$s_!mATE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F190e658d-11f6-4bdf-a0b1-d472149e53b6_1148x878.png",
    "points": 0,
-   "score": 0.8927,
+   "score": 0.8911,
+   "title_tr": "Qualcomm Oryon 3 Mimarisi ile Zirveyi Hedefliyor",
+   "summary": "Qualcomm, dizüstü bilgisayar pazarındaki iddiasını üçüncü nesil Oryon 3 mimarisiyle bir üst seviyeye taşıyor. Snapdragon X2 Elite işlemcilerde yer alan bu yeni mimari, 5 GHz saat hızına ulaşırken genişletilmiş önbellek ve gelişmiş tahmin (prediction) mekanizmaları sunuyor. Yapılan iyileştirmeler sayesinde Oryon 3, x86-64 pazarındaki güçlü rakip x86 işlemcilerle rekabet edebilir düzeyde performans sergiliyor.",
+   "detail": "Qualcomm’un bilgisayar pazarındaki yolculuğu, ilk dönemde cep telefonu SoC (System on a Chip - yongada sistem) bileşenlerinin dizüstü bilgisayarlarda kullanılmasıyla mütevazı bir başlangıç yapmıştı. Zaman içinde bu alandaki kararlı duruşunu sürdüren şirket, Snapdragon X2 Elite Extreme ile x86-64 rekabetinde en iyilere meydan okuyan bir CPU (Central Processing Unit - merkezi işlem birimi) performansına ulaştı. Bu başarının arkasında, şirketin kendi bünyesinde geliştirdiği üçüncü nesil Oryon mimarisi yer alıyor.\n\n### Mimari Yenilikler ve Performans Artışı\n\nSnapdragon X2 Elite, Oryon 3 çekirdeklerini hem verimlilik odaklı E-Core (Efficiency Core - verimlilik çekirdeği) hem de performans odaklı P-Core (Performance Core - performans çekirdeği) varyantları şeklinde kullanıyor. P-Core yapıları, tek iş parçacıklı (single-threaded) ve çok iş parçacıklı (multithreaded) işlem hacminde yükün büyük kısmını sırtlıyor. Qualcomm, x86 pazarının devlerine kıyasla tersine bir melez strateji izleyerek P-Core sayısını E-Core sayısının iki katı tutuyor.\n\nOryon 3, ilk nesil Oryon'un güçlü temellerini devralırken saat hızını 5 GHz seviyesine çıkararak %16'lık devasa bir sıçrama gerçekleştiriyor. Çekirdek genişliği 8 micro-op (mikro işlem) değerinden 9 micro-op seviyesine çıkarılırken, boru hattında (pipeline) yapılan iyileştirmeler ve SVE2 ile SME desteği aarch64 mimarisine uyumu artırıyor. Bu yapısıyla Oryon 3; AMD Zen 5, Intel Lion Cove ve Arm Cortex X925 gibi rakiplerle rekabet ediyor.\n\n### Ön Uç (Frontend) ve Tahmin Mekanizmaları\n\nFrontend tarafındaki en büyük yenilik, çözücü (decoder) yuvası sayısının 8'den 9'a çıkarılmasıdır. Qualcomm, büyük talimat önbelleği (instruction cache) yapılarını koruyarak 13 çevrimlik (cycle) dalgalanma yanlış tahmin cezasını (branch mispredict penalty) korumayı başarmıştır. Dalga tahmincisi (branch predictor), ardışık dallanmaları işleme kapasitesini artırarak çekirdeğin veri akışını kesintisiz beslemesini sağlıyor.\n\nGeri dönüş yığını (return stack) tarafında ise 50 girdilik yapı korunmuş, kapasite aşıldığında ise ilk nesildeki gibi ani bir performans düşüşü yerine daha zarif bir performans düşüşü (graceful degradation) sağlanmıştır. Bu optimizasyon, AMD Zen 5 ve Intel Skymont gibi diğer modern tasarımlarla benzer bir davranış sergilemesine olanak tanıyor.",
+   "why": "Qualcomm'un yeni Oryon 3 mimarisi, x86 işlemci pazarının liderliğine ortak olarak dizüstü bilgisayar ekosistemindeki güç dengelerini kökten değiştiriyor.",
+   "terms": [
+    {
+     "term": "SoC",
+     "tr": "yongada sistem",
+     "def": "İşlemci, grafik birimi ve bellek kontrolcüsü gibi temel bilgisayar bileşenlerini tek bir yonga üzerinde birleştiren entegre devre."
+    },
+    {
+     "term": "pipeline",
+     "tr": "boru hattı",
+     "def": "İşlemcinin talimatları ardışık aşamalar halinde işleyerek paralel yürütmesini sağlayan mimari yapı."
+    },
+    {
+     "term": "instruction cache",
+     "tr": "talimat önbelleği",
+     "def": "İşlemcinin hızlı bir şekilde erişmesi gereken makine dili komutlarını saklayan düşük gecikmeli bellek birimi."
+    }
+   ],
    "w": 1.4
   },
   {
@@ -711,7 +1296,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.71,
+   "score": 0.7087,
    "w": 1.3
   },
   {
@@ -726,7 +1311,7 @@
    "excerpt": "The credit rating agency may lower Nvidia's credit rating to AA-, the fourth-highest rating.",
    "image": null,
    "points": 0,
-   "score": 0.5994,
+   "score": 0.5983,
    "w": 0.9
   },
   {
@@ -741,7 +1326,7 @@
    "excerpt": "Snag 2TB of PCIe 5.0 storage for just $294.99 with a deal on the Crucial P510 SSD over at Adorama.",
    "image": "https://cdn.mos.cms.futurecdn.net/FoFXUu2LwvmzpRb2cfASF4-1920-80.jpg",
    "points": 0,
-   "score": 0.5924,
+   "score": 0.5913,
    "w": 0.9
   },
   {
@@ -757,7 +1342,33 @@
    "excerpt": "Last year, Google filed a patent for a system called My Channel that's designed to create feeds filled with personalized, AI-generated videos and advertisements based on information the company knows about its users. The patent has been rejected, but unfortunately, Google might appeal or resubmit an amended version, and we could see this monstrosity come […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Screenshot-2026-11-25-at-11.34.07-AM.png?quality=90&#038;strip=all&#038;crop=2.859375,3.7218027238494,93.788122558594,91.658221639303",
    "points": 0,
-   "score": 0.9959,
+   "score": 0.994,
+   "title_tr": "Google'ın Kişiselleştirilmiş Yapay Zeka Video Akışı Patenti",
+   "summary": "Google'ın geçen yıl başvurduğu ve geçtiğimiz hafta yayınlanan 'My Channel' adlı patent başvurusu, kullanıcıların demografik verilerini ve izleme geçmişini kullanarak tamamen kişiselleştirilmiş, yapay zeka tarafından üretilen video akışları oluşturmayı amaçlıyor. Her ne kadar patent şu an için reddedilmiş olsaഴും, Google'ın bu sistemi piyasaya sürmek için kararı temyize götürmesi veya başvuruyu güncellemesi bekleniyor. Bu teknoloji, kullanıcıların kendi başrolde olduğu sonsuz bir yapay zeka içeriği akışı sunarak eğlence sektörünün geleceğini tehdit ediyor.",
+   "detail": "### 'My Channel' Sisteminin Çalışma Mekanizması\n\nGeçtiğimiz Mayıs ayında yapılan ve Patentlyze tarafından ortaya çıkarılan patent başvurusu, Google'ın 'My Channel' adını verdiği yeni bir sistemi gözler önüne seriyor. Bu sistem; kullanıcıların yaş, IP adresi ve GPS konumu gibi bağlamsal verilerini topluyor, izleme geçmişi ve demografik bilgileriyle birleştirerek bir LLM (large language model - büyük dil modeli) için özel prompt'lar (komut) oluşturuyor. Bu komutlar, tamamen Google sunucularında çalışarak kullanıcıya özel yapay zeka videoları ve reklamları üretmek üzere tasarlanmış durumda.\n\nSistem, kullanıcıların ilgi alanlarına göre farklı türlerde tam metrajlı filmler üretebilecek kapasiteye sahip olacak şekilde kurgulanmış. Örneğin, Christopher Nolan filmlerini seven bir kullanıcıya benzer temalı yapay zeka türevleri sunulabilecek. Patent ayrıca, sistemin diğer yayın servisleriyle entegre olabileceğini, bu sayede daha fazla kullanıcı verisi toplayarak video üretimi için gerekli olan training data (eğitim verisi) elde edebileceğini belirtiyor.\n\n### Dijital Avatarlar ve Kişiselleştirilmiş Eğlence\n\nSistemin en dikkat çekici ve endişe verici yönlerinden biri, kullanıcıların fotoğraf, video ve ses kliplerini kullanarak kişisel dijital avatarlar yaratması ve onları üretilen içeriklerin başrolüne yerleştirmesi. Sistem, izleyicilerin kendi ekrandaki yansımalarıyla eğleneceğini varsayarak, hayal gücünü ve empatiyi dışlayan yankı odaları yaratıyor. Yapay zeka modellerinin insan sanatçılar gibi yaratıcı bir niyete sahip olmaması, bu tür kişiselleştirilmiş içeriklerin sanatsal derinlikten yoksun, niteliksiz materyallerle interneti dolduracağı endişesini artırıyor.",
+   "why": "Bu patent, kişiselleştirilmiş generative AI (üretken yapay zeka) teknolojilerinin eğlence sektörünü ve insan yaratıcılığını nasıl dönüştürebileceğine dair ipuçları vermesi açısından bilgisayar mühendisleri ve teknoloji dünyası için kritik bir önem taşıyor.",
+   "terms": [
+    {
+     "term": "LLM",
+     "tr": "büyük dil modeli",
+     "def": "Metin tabanlı görevleri yerine getirmek için devasa veri setleriyle eğitilmiş derin öğrenme mimarisi."
+    },
+    {
+     "term": "prompt",
+     "tr": "komut",
+     "def": "Yapay zeka modellerine istenen çıktıyı ürettirmek için verilen metinsel veya görsel yönlendirme."
+    },
+    {
+     "term": "training data",
+     "tr": "eğitim verisi",
+     "def": "Yapay zeka modellerinin öğrenme sürecinde ağırlıklarını güncellemek için kullanılan veri koleksiyonu."
+    },
+    {
+     "term": "generative AI",
+     "tr": "üretken yapay zeka",
+     "def": "Mevcut verilerden öğrenerek yeni ve özgün içerikler (metin, görsel, video) üretebilen sistemler."
+    }
+   ],
    "w": 1.0
   },
   {
@@ -775,7 +1386,7 @@
    "excerpt": "Chip restrictions, anti-distillation measures, and shrinking access to Nvidia hardware abroad are putting growing pressure on Deepseek, Moonshot AI, and Alibaba, according to a report. Deepseek researchers internally estimate they're already up to nine months behind US models, and the gap is widening. The article US chip-access curbs and anti-distillation measures are reportedly already slowing Chinese AI labs appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/us_china.png",
    "points": 0,
-   "score": 0.7092,
+   "score": 0.7079,
    "w": 1.0
   },
   {
@@ -790,7 +1401,7 @@
    "excerpt": "Anthropic CEO Dario Amodei is pushing back on an Axios report saying some employees believe humanity will hand power to superintelligent systems. Amodei says \"turning over governance to AI is a bad idea.\" The article Anthropic CEO Dario Amodei says letting AI govern society would be \"a bad idea\" appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/09/anthropic_amodei.png",
    "points": 0,
-   "score": 0.4379,
+   "score": 0.4371,
    "w": 1.0
   },
   {
@@ -805,7 +1416,7 @@
    "excerpt": "OpenAI will introduce a single usage meter across ChatGPT as it combines the Chat and Work experiences.",
    "image": null,
    "points": 0,
-   "score": 0.3924,
+   "score": 0.3917,
    "w": 0.9
   },
   {
@@ -820,7 +1431,7 @@
    "excerpt": "Most codes of conduct serve as a reflection of corporate culture. In Nvidia's case, that could have consequences.",
    "image": null,
    "points": 0,
-   "score": 0.5651,
+   "score": 0.5641,
    "w": 0.9
   },
   {
@@ -835,7 +1446,7 @@
    "excerpt": "Anthropic CEO Dario Amodei pushes back against rivals’ accusations that he favors surrendering human agency to AI, even as leading AI companies increasingly automate their own research and model development.",
    "image": null,
    "points": 0,
-   "score": 0.3898,
+   "score": 0.3891,
    "w": 0.9
   },
   {
@@ -851,7 +1462,7 @@
    "excerpt": "Attention can be a major bottleneck when serving world foundation models, where long sequences make inference computationally demanding. On NVIDIA Hopper and...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2025/10/floating-cubes-768x431.png",
    "points": 0,
-   "score": 0.6896,
+   "score": 0.6883,
    "w": 1.2
   },
   {
@@ -866,7 +1477,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.5531,
+   "score": 0.5521,
    "w": 1.3
   },
   {
@@ -881,7 +1492,7 @@
    "excerpt": "OpenAI is testing a new feature called \"Private Inference\" that lets companies run queries on its most powerful models without OpenAI being able to access the data. The article OpenAI wants companies to trust it with sensitive work by promising not to look at their data appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/openai_logo-1.png",
    "points": 0,
-   "score": 0.4209,
+   "score": 0.4202,
    "w": 1.0
   },
   {
@@ -896,7 +1507,7 @@
    "excerpt": "New York has banned AI chatbot toys for five years as new research from Common Sense Media reveals troubling safety failures, including exposure to inappropriate content and risks to emotional development.",
    "image": null,
    "points": 0,
-   "score": 0.3775,
+   "score": 0.3768,
    "w": 0.9
   },
   {
@@ -911,7 +1522,7 @@
    "excerpt": "The Supermicro SYS-E103-14P-H is an interesting little fanless appliance that pairs Intel's new Panther Lake Core Ultra X7 368H processor with a dense industrial I/O layout The post Supermicro SYS-E103-14P-H Review: A Fanless Panther Lake Edge Appliance appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.5863,
+   "score": 0.5852,
    "w": 1.0
   },
   {
@@ -928,7 +1539,7 @@
    "excerpt": "In an announcement on Wednesday, the FCC says it authorized SpaceX to deploy up to 1 million AI chip-equipped satellites as part of the Elon Musk-owned company's \"Starmind\" initiative. With several others also pursuing the idea of putting AI data centers in space, including Google and Blue Origin, this is the first approval the agency […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/05/gettyimages-2269580650.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.5817,
+   "score": 0.5807,
    "w": 1.0
   },
   {
@@ -943,7 +1554,7 @@
    "excerpt": "The proposed Character.ai bankruptcy sale includes sensitive personal data from more than 21 million U.S. accounts, including 2.1 million registered to minors, the state AGs said.",
    "image": null,
    "points": 0,
-   "score": 0.3728,
+   "score": 0.3721,
    "w": 0.9
   },
   {
@@ -958,7 +1569,7 @@
    "excerpt": "Generative AI",
    "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/VerifiableSocialReasoning1-UserMediatedReality.png",
    "points": 0,
-   "score": 0.5748,
+   "score": 0.5738,
    "w": 1.4
   },
   {
@@ -973,7 +1584,7 @@
    "excerpt": "Militaries have many reasons to target data centers and the cloud in wartime.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/yandex-data-center_sasovo-ryazan-russia.jpg",
    "points": 0,
-   "score": 0.6109,
+   "score": 0.6098,
    "w": 1.1
   },
   {
@@ -989,7 +1600,7 @@
    "excerpt": "Amazon and Meta are in talks to bring back Muse, Meta's AI shopping agent that Amazon kicked off its platform in September. The two sides are stuck on ad revenue and who gets to control search results. That matters because Amazon's ad business generates $68.6 billion a year, and Muse already commands 51 percent of all agentic shopping orders. The article Amazon and Meta are in talks to end the block on Meta's AI shopping agent Muse in Amazon's online store. appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/met_muse_gadget_logo.jpg",
    "points": 0,
-   "score": 0.4069,
+   "score": 0.4062,
    "w": 1.0
   },
   {
@@ -1004,7 +1615,7 @@
    "excerpt": "Nothing is showing off a much more detailed look at its upcoming AI earbuds ahead of their December 8th release. The Ear Note buds can record your calls, while their charging case can record, transcribe, and summarize your conversations. Like the Ear 3, the Ear Note's microphone-equipped case comes with a \"Talk\" button that you […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/ear-note-nothing.jpeg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.4008,
+   "score": 0.4001,
    "w": 1.0
   },
   {
@@ -1020,7 +1631,7 @@
    "excerpt": "⁠Nvidia has made clear⁠ it won’t backstop an AI data center until it’s nearly ready to run, and that’s landing just as neoclouds report construction delays and more expensive debt. The message to developers is that land, power, and a finished building matter more than a pitch deck. ⁠Anita Verma-Lallian⁠ has been selling exactly that. […]",
    "image": null,
    "points": 0,
-   "score": 0.5176,
+   "score": 0.5166,
    "w": 0.9
   },
   {
@@ -1035,7 +1646,7 @@
    "excerpt": "Amazon has held talks about letting Meta's Muse AI agent shop on its online marketplace, according to a report from Fortune. The discussions, which could end Amazon's block on Muse, reportedly center on the kinds of products the AI agent recommends and the potential impact on the ecommerce giant's advertising revenue. As reported by Fortune, […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKB394_MUSE_AI_CVIRGINIA_D.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.386,
+   "score": 0.3853,
    "w": 1.0
   },
   {
@@ -1050,7 +1661,7 @@
    "excerpt": "Amazon and Meta are discussing a potential deal that would end a two-month-long blockade of Muse.",
    "image": null,
    "points": 0,
-   "score": 0.3471,
+   "score": 0.3465,
    "w": 0.9
   },
   {
@@ -1066,7 +1677,7 @@
    "excerpt": "The central question for investigators is what Nvidia knew about where those chips ended up and whether Huang's affair with a Megaspeed executive gave the company reason to doubt Megaspeed's assurances.",
    "image": null,
    "points": 0,
-   "score": 0.4893,
+   "score": 0.4884,
    "w": 0.9
   },
   {
@@ -1082,7 +1693,7 @@
    "excerpt": "The emergence of powerful vibe-coding agents and tools like Reverse Engineer Anything has caused chaos in the music gear world, leaving companies scrambling to figure out how to respond. While some, like Roland, have remained silent for now, others have embraced the modding community. In the last several weeks, as it's become clear that no […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/vibe_coding_synths_.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.4517,
+   "score": 0.4508,
    "w": 1.0
   },
   {
@@ -1097,7 +1708,7 @@
    "excerpt": "Frontier AI is already solving problems that once took top physicists a full day.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/physics-and-ai-1152x648.jpg",
    "points": 0,
-   "score": 0.4056,
+   "score": 0.4048,
    "w": 1.1
   },
   {
@@ -1112,7 +1723,7 @@
    "excerpt": "Google DeepMind AI engineers conjure mathematical proof of Signal's encryption protocol — AlphaProof Code framework powered human-bot cooperation for speedy work",
    "image": "https://cdn.mos.cms.futurecdn.net/ZZNtLfjyEWc5zZUk4vJ8ED-1920-80.png",
    "points": 0,
-   "score": 0.3686,
+   "score": 0.368,
    "w": 1.0
   },
   {
@@ -1128,7 +1739,7 @@
    "excerpt": "Startup PrismML has released Ternary Bonsai 2.5 27B, an updated version of its aggressively compressed language model. The article PrismML shrinks a 54 GB language model to 5.9 GB by reducing every weight to just three possible values appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/07/prsim_ml_demo.png",
    "points": 0,
-   "score": 0.3676,
+   "score": 0.3669,
    "w": 1.0
   },
   {
@@ -1143,7 +1754,7 @@
    "excerpt": "AMD's Radeon RX 9060 XT has reached a new GPU frequency world record of 4,837 MHz. AMD VP Jack Huynh and veteran overclocker Bill Alverson used liquid nitrogen cooling to help the smaller RDNA 4 GPU open a 48MHz gap over the previous world record run.",
    "image": "https://cdn.mos.cms.futurecdn.net/xZuigq5Szn7wTRX8pM9SwP-1920-80.jpg",
    "points": 0,
-   "score": 0.5107,
+   "score": 0.5098,
    "w": 1.0
   },
   {
@@ -1158,7 +1769,7 @@
    "excerpt": "This 15.6-inch Acer Nitro gaming laptop features an RTX 5060 GPU, a 10-core Intel CPU, and a 512GB SSD for $1,049",
    "image": "https://cdn.mos.cms.futurecdn.net/EFmd4zw7NGtUgp9oMfGvvn-1920-80.jpg",
    "points": 0,
-   "score": 0.5094,
+   "score": 0.5085,
    "w": 1.0
   },
   {
@@ -1174,7 +1785,7 @@
    "excerpt": "MIT researchers have developed a method that lets AI climate models get by with a single training run instead of the usual six to eight. An algorithm generates deliberately unrealistic scenarios with extreme CO2 or methane swings that make the model more robust. Until now, these emulators were often outdated by the time they were finished, according to the researchers. The article MIT team discovers that unrealistic training data makes AI climate predictions more reliable appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/mit_climate.png",
    "points": 0,
-   "score": 0.4314,
+   "score": 0.4306,
    "w": 1.0
   },
   {
@@ -1189,7 +1800,7 @@
    "excerpt": "Jensen Huang says he didn't get special treatment from the government at first Nvidia all-hands meeting since his return — \"there are rumors on the internet that apparently I’m a tech bro, and therefore I’m back\"",
    "image": "https://cdn.mos.cms.futurecdn.net/umLVLKxLCxcj2CWHug2Wb8-1920-80.jpg",
    "points": 0,
-   "score": 0.5002,
+   "score": 0.4993,
    "w": 1.0
   },
   {
@@ -1205,7 +1816,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.5345,
+   "score": 0.5335,
    "w": 1.3
   },
   {
@@ -1221,7 +1832,7 @@
    "excerpt": "There's a new CPU benchmark on the way designed to span 40 years of personal computer chipmaking from the i386 to the present day.",
    "image": "https://cdn.mos.cms.futurecdn.net/XymoBGPsECpJ69wCk5EaJQ-1920-80.jpg",
    "points": 0,
-   "score": 0.5657,
+   "score": 0.5647,
    "w": 1.0
   },
   {
@@ -1236,7 +1847,7 @@
    "excerpt": "In Panton, Vermont, population 660, town clerk Kyle Rowe did it all. He crafted budgets, paid vendors, handled property tax disputes, and served as the town’s zoning supervisor and presiding elections officer. During morning office hours at the town hall—a wood-frame structure built as a church in 1858—he also fielded public records requests. Recently, he…",
    "image": null,
    "points": 0,
-   "score": 0.4597,
+   "score": 0.4588,
    "w": 1.3
   },
   {
@@ -1252,7 +1863,7 @@
    "excerpt": "Yale's Jeffrey Sonnenfeld warns that what the market cheered Monday, Jensen Huang's White House–backed return as Nvidia's CEO and board member, could prove a giant mistake, exposing the directors to \"historic\" personal liability from a growing pile of lawsuits and raising the question of whether the country is celebrating a company that has helped put advanced chips in its adversaries' hands.",
    "image": null,
    "points": 0,
-   "score": 0.3748,
+   "score": 0.3741,
    "w": 0.9
   },
   {
@@ -1268,7 +1879,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.4881,
+   "score": 0.4872,
    "w": 1.3
   },
   {
@@ -1283,7 +1894,7 @@
    "excerpt": "It's a remarkable stance for a company that spent the last two weeks finding out what happens without its founder.",
    "image": null,
    "points": 0,
-   "score": 0.2502,
+   "score": 0.2498,
    "w": 0.9
   },
   {
@@ -1298,7 +1909,7 @@
    "excerpt": "The Nvidia founder apologized to his staff on Tuesday and said he was grateful for a second chance to lead the company.",
    "image": null,
    "points": 0,
-   "score": 0.3566,
+   "score": 0.3559,
    "w": 0.9
   },
   {
@@ -1314,7 +1925,7 @@
    "excerpt": "As millions embrace personal AI assistants, a new benchmark reveals that even the most advanced AI models struggle to complete everyday tasks reliably and safely without introducing potential new problems.",
    "image": null,
    "points": 0,
-   "score": 0.3001,
+   "score": 0.2996,
    "w": 0.9
   },
   {
@@ -1330,7 +1941,7 @@
    "excerpt": "The startup's encrypted AI architecture is designed to prevent even the company itself from accessing users' private data.",
    "image": null,
    "points": 0,
-   "score": 0.2444,
+   "score": 0.244,
    "w": 0.9
   },
   {
@@ -1346,7 +1957,7 @@
    "excerpt": "Researchers are still looking for ways to contain and control unreleased models, but one source said that these could trick human testers successfully.",
    "image": "https://cdn.mos.cms.futurecdn.net/5w7naGL4af3ah9JvkvZsVR-1920-80.png",
    "points": 0,
-   "score": 0.3236,
+   "score": 0.323,
    "w": 1.0
   },
   {
@@ -1361,7 +1972,7 @@
    "excerpt": "Anthropic now lets you install Claude Artifacts as desktop apps on Mac and Windows, and a free account is enough. You build one in chat without writing code, and it can add menu bar items, send notifications, and create transparent windows. The article Anthropic turns Claude Artifacts into standalone desktop apps for macOS and Windows appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/claude_neon.png",
    "points": 0,
-   "score": 0.2681,
+   "score": 0.2676,
    "w": 1.0
   },
   {
@@ -1376,7 +1987,7 @@
    "excerpt": "A new AI-assisted proof seems to be solid, but we're not sure what it tells us.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-220180413-1152x648.jpeg",
    "points": 0,
-   "score": 0.2941,
+   "score": 0.2936,
    "w": 1.1
   },
   {
@@ -1391,7 +2002,7 @@
    "excerpt": "Nvidia CEO Jensen Huang apologized to staff during his first all-hands since returning to the company, while attempting to distance himself from the narrative that the White House and tech leaders helped him get his job back, according to reports from Bloomberg, The New York Times, and The Handbasket's Marisa Kabas. During the meeting, Huang […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2300373989.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.3701,
+   "score": 0.3694,
    "w": 1.0
   },
   {
@@ -1406,7 +2017,7 @@
    "excerpt": "DDR5 prices are still high, but we found four DDR5 kits that are the cheapest options available right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/n75sAsMdD4VcBHkWdg9v2j-1920-80.jpg",
    "points": 0,
-   "score": 0.3685,
+   "score": 0.3678,
    "w": 1.0
   },
   {
@@ -1421,7 +2032,7 @@
    "excerpt": "Newegg has the Asus ROG Strix SCAR 16 with an RTX 5090 at $4,149, a $350 discount and one of the lowest prices we've seen for a 5090-equipped laptop this week.",
    "image": "https://cdn.mos.cms.futurecdn.net/paYdFcbNCwHVUFnUbT4u48-1920-80.png",
    "points": 0,
-   "score": 0.366,
+   "score": 0.3653,
    "w": 1.0
   },
   {
@@ -1436,7 +2047,7 @@
    "excerpt": "Two years after launch, Anthropic reports more than 700 million monthly downloads for its MCP interface standard. New features such as background tasks, follow-up questions for users, and file uploads are meant to let Claude work more independently. The article Anthropic tops 700 million monthly MCP SDK downloads and expands the protocol for more autonomous AI agents appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/anthropic_claude_logo.png",
    "points": 0,
-   "score": 0.2608,
+   "score": 0.2603,
    "w": 1.0
   },
   {
@@ -1451,7 +2062,7 @@
    "excerpt": "Cooler Master's Hyper 212 Halo air cooler is on sale for $15, making it one of the most affordable name-brandnd tower-style CPU coolers available right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/9KAxfWoNa52BD8XErSz36Y-1920-80.png",
    "points": 0,
-   "score": 0.3613,
+   "score": 0.3607,
    "w": 1.0
   },
   {
@@ -1466,7 +2077,7 @@
    "excerpt": "Amazon says Prime Air drones made “hundreds of thousands” of deliveries in 2026.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/prime-air-mk30-drone-package-loading-1152x648.jpg",
    "points": 0,
-   "score": 0.2834,
+   "score": 0.2829,
    "w": 1.1
   },
   {
@@ -1483,7 +2094,7 @@
    "excerpt": "Running video generation models locally can be challenging when model weights and intermediate data exceed available GPU memory. NVIDIA Cosmos 3 Nano is a world...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/ai-model-768x432.jpg",
    "points": 0,
-   "score": 0.7203,
+   "score": 0.719,
    "w": 1.2
   },
   {
@@ -1499,7 +2110,7 @@
    "excerpt": "Anthropic’s post-IPO slump could put pressure on AI startup valuations.",
    "image": null,
    "points": 0,
-   "score": 0.2305,
+   "score": 0.23,
    "w": 0.9
   },
   {
@@ -1515,7 +2126,7 @@
    "excerpt": "Though David Fincher's fans had been eagerly anticipating The Further Mis-Adventures of Cliff Booth, early screenings of the Once Upon a Time in Hollywood sequel starring Brad Pitt have raised questions about whether generative AI was used in the film. People have claimed that the movie is chock-full of uncanny, inconsistent visuals that make it […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/UFP25_R4_Rec709_2p4gamma_6188x3240_20260828.0363314_R2.jpg?quality=90&#038;strip=all&#038;crop=20.001873779297,0,79.998126220703,100",
    "points": 0,
-   "score": 0.2547,
+   "score": 0.2542,
    "w": 1.0
   },
   {
@@ -1530,7 +2141,7 @@
    "excerpt": "The British cyber agency says that \"building strong foundations has never mattered more\" as AI hacking tools rely on exploiting simple security flaws.",
    "image": null,
    "points": 0,
-   "score": 0.2283,
+   "score": 0.2278,
    "w": 0.9
   },
   {
@@ -1545,7 +2156,7 @@
    "excerpt": "Novartis CEO Vas Narasimhan, who also sits on Anthropic's board, is pushing back on the cure-all promises from Anthropic CEO Amodei and DeepMind founder Hassabis. AI will speed up drug development, he says, but it won't beat cancer in a decade. The real value lies \"somewhere in the middle.\" The article Novartis CEO says AI will shave four years off drug development, not cure all disease appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/claude_novartis.png",
    "points": 0,
-   "score": 0.2535,
+   "score": 0.2531,
    "w": 1.0
   },
   {
@@ -1560,7 +2171,7 @@
    "excerpt": "Check the best prices on DDR5 and DDR4 memory kits of different capacities.",
    "image": "https://cdn.mos.cms.futurecdn.net/3VUDhTYYDLmHbVLRhcwPz4-1920-80.png",
    "points": 0,
-   "score": 0.3546,
+   "score": 0.3539,
    "w": 1.0
   },
   {
@@ -1576,7 +2187,7 @@
    "excerpt": "OpenAI researcher Noam Brown is urging promising students to drop out, saying it's \"not a great time to sit on the sidelines.\" The o1 co-creator says AI is still in a \"centaur period\" and struggles with planning and self-correction, though he expects a \"very steep rate of progress\" soon. According to Brown, language models are already being used to build the next generation of models. The article OpenAI o1 co-creator Noam Brown urges promising students to drop out as AI enters a \"very steep rate of progress\" appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/openai_driscoll.png",
    "points": 0,
-   "score": 0.3039,
+   "score": 0.3033,
    "w": 1.0
   },
   {
@@ -1591,7 +2202,7 @@
    "excerpt": "AI songs account for 6.3 percent of Tidal's catalog, but it's about to be zero.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-1083228790-1152x648.jpg",
    "points": 0,
-   "score": 0.2762,
+   "score": 0.2757,
    "w": 1.1
   },
   {
@@ -1606,7 +2217,7 @@
    "excerpt": "Tidal is officially banning AI-generated music on December 9th. As a result of this change, Tidal will delete around 29 million AI-generated songs and reject an estimated 80,000 to 85,000 tracks per day, according to Tidal music lead Robert Andersen. The move comes just months after Tidal began labeling and demonetizing tracks identified as 100 […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25319678/STK301_Tidal_01.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2496,
+   "score": 0.2492,
    "w": 1.0
   },
   {
@@ -1623,7 +2234,7 @@
    "excerpt": "This month’s NVIDIA game development updates help teams bring new graphics, animation, and local AI capabilities into their engines while balancing image...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/Featured-War-Thunder-DLSS-5-on-768x432.jpg",
    "points": 0,
-   "score": 0.6948,
+   "score": 0.6935,
    "w": 1.2
   },
   {
@@ -1639,7 +2250,7 @@
    "excerpt": "Market data arrives as a stream of trades and quotes: every execution, bid, and ask, timestamped to the microsecond. Preparing this data for AI-based market...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/megatron-market-forecasting-e1795123732504-768x432.webp",
    "points": 0,
-   "score": 0.397,
+   "score": 0.3963,
    "w": 1.2
   },
   {
@@ -1654,7 +2265,7 @@
    "excerpt": "The new integration gets rid of the need for users to toggle between Instagram and the Muse app when they want to interact with the AI agent.",
    "image": null,
    "points": 0,
-   "score": 0.2233,
+   "score": 0.2229,
    "w": 0.9
   },
   {
@@ -1669,7 +2280,7 @@
    "excerpt": "The company said it will still accept songs that were made with AI assistance, but not fully generated.",
    "image": null,
    "points": 0,
-   "score": 0.2469,
+   "score": 0.2465,
    "w": 1.0
   },
   {
@@ -1685,7 +2296,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.2951,
+   "score": 0.2946,
    "w": 1.0
   },
   {
@@ -1702,7 +2313,7 @@
    "excerpt": "Jensen Huang is partying it up in Ibiza. In a video with nearly 6 million views on Instagram, the former CEO of Nvidia is dancing in a crowded club, champagne glass in hand, still wearing his signature black leather jacket. Suddenly, from behind him, Alice Huang - the Chinese technology executive and suspected spy he […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Jensen_huang_AI_deepfakes.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.6385,
+   "score": 0.6373,
    "w": 1.0
   },
   {
@@ -1717,7 +2328,7 @@
    "excerpt": "Prosecutors found dozens of recordings of OpenAI meetings and conversations recorded from a covert listening device inside one of the company's conference rooms.",
    "image": "https://cdn.mos.cms.futurecdn.net/MubmiVsbVmjsvxs6RXPXpX-1920-80.jpg",
    "points": 0,
-   "score": 0.2456,
+   "score": 0.2451,
    "w": 1.0
   },
   {
@@ -1733,7 +2344,7 @@
    "excerpt": "Next-generation data centers will need tens of gigawatts of power every year. One of Crusoe's investors thinks solar and energy storage are the obvious choice.",
    "image": null,
    "points": 0,
-   "score": 0.3414,
+   "score": 0.3408,
    "w": 1.0
   },
   {
@@ -1748,7 +2359,7 @@
    "excerpt": "The New York Times is asking freelance photographers not to use the newest version of Adobe Photoshop because features in the 2027 update use AI \"in ways that may not be apparent to users.\" In an email seen by The Verge and posted on Threads, two of the Times' photography leaders, Meaghan Looram and Josh […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2289911637.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2438,
+   "score": 0.2434,
    "w": 1.0
   },
   {
@@ -1763,7 +2374,7 @@
    "excerpt": "While other social platforms have focused on restricting teens' access to AI chatbots, Pinterest is addressing the AI content filling their feeds.",
    "image": null,
    "points": 0,
-   "score": 0.2432,
+   "score": 0.2428,
    "w": 1.0
   },
   {
@@ -1779,7 +2390,7 @@
    "excerpt": "Today we are taking a look at ASUS's high-end Radeon AI inference card for workstations, the Turbo Radeon AI Pro R9700. With 32GB of RAM and a $2000 price tag, the card is a highly affordable way to fill out a workstation for local AI inference The post ASUS Turbo Radeon AI PRO R9700 Review appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.3403,
+   "score": 0.3397,
    "w": 1.0
   },
   {
@@ -1794,7 +2405,7 @@
    "excerpt": "The Nvidia CEO will face the Select Committee on China December 1 and then the Senate Banking Committee on December 3.",
    "image": "https://cdn.mos.cms.futurecdn.net/UiFVki7vVjtR7fkynG4vEC-1920-80.png",
    "points": 0,
-   "score": 0.3402,
+   "score": 0.3396,
    "w": 1.0
   },
   {
@@ -1811,7 +2422,7 @@
    "excerpt": "Amazon’s decision to acquire Decart for a reported $7.5 billion is part of its efforts to improve the efficiency of its Trainium chips.",
    "image": null,
    "points": 0,
-   "score": 0.3392,
+   "score": 0.3386,
    "w": 1.0
   },
   {
@@ -1826,7 +2437,7 @@
    "excerpt": "RTX 5060s and RTX 5060 Ti 8GB cards are selling for about the same price right now, so step up to 5060 Ti power for just a bit more cash with this Gigabyte deal.",
    "image": "https://cdn.mos.cms.futurecdn.net/DLbEbYUKqh3de6npgDhrZi-1920-80.jpg",
    "points": 0,
-   "score": 0.3385,
+   "score": 0.3378,
    "w": 1.0
   },
   {
@@ -1841,7 +2452,7 @@
    "excerpt": "Project Leonida, a recompilation project aiming to bring the console version of GTA 6 to the PC, has shut down with its Discord and GitHub servers offline, and its creator is now banned from the former until 2028.",
    "image": "https://cdn.mos.cms.futurecdn.net/UZtFBUeKKRZ43cjULRJMNU-1920-80.jpg",
    "points": 0,
-   "score": 0.336,
+   "score": 0.3354,
    "w": 1.0
   },
   {
@@ -1856,7 +2467,7 @@
    "excerpt": "Huang’s allies enlisted Trump and Vance to pressure Nvidia’s board into taking him back.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/09/GettyImages-2297759490-1024x648.jpg",
    "points": 0,
-   "score": 0.3566,
+   "score": 0.356,
    "w": 1.1
   },
   {
@@ -1872,7 +2483,7 @@
    "excerpt": "Anthropic researcher Levent Alpöge is walking back parts of his announcement of an AI-assisted proof of the generalized Riemann hypothesis. The claim that it ran to more than 250,000 pages was a joke, he says, and the published Lean code is \"full of garbage.\" He still stands by the math. The article Anthropic researcher stands by his AI-assisted Riemann proof but owns up to \"stupid things\" in the rollout appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/alpoege_riemann.png",
    "points": 0,
-   "score": 0.2825,
+   "score": 0.282,
    "w": 1.0
   },
   {
@@ -1887,7 +2498,7 @@
    "excerpt": "Jensen Huang admitted to more affairs than the two that Nvidia's board members were already aware of before they agreed to let him return to the company as CEO, President, and board member, amid reports that one of the women involved is a Chinese spy.",
    "image": "https://cdn.mos.cms.futurecdn.net/XNZEYgk3a4MBRkDm2jky8N-1920-80.jpg",
    "points": 0,
-   "score": 0.3291,
+   "score": 0.3285,
    "w": 1.0
   },
   {
@@ -1902,7 +2513,7 @@
    "excerpt": "According to an Axios report, many employees at OpenAI and Anthropic believe the companies' own unreleased frontier models can no longer be safely controlled. Both companies are internally debating whether to halt releases or even stop training altogether, while employee trust in leadership is eroding. The article Dozens of insiders say OpenAI and Anthropic's unreleased models have outgrown their safety measures appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/openai_anthropic.png",
    "points": 0,
-   "score": 0.2333,
+   "score": 0.2329,
    "w": 1.0
   },
   {
@@ -1917,7 +2528,7 @@
    "excerpt": "Where Winds Meet moves between distant mountain landscapes, bustling streets, and quiet moments with its characters. For Everstone Studio, bringing more...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/image4-11-768x432.jpg",
    "points": 0,
-   "score": 0.373,
+   "score": 0.3723,
    "w": 1.2
   },
   {
@@ -1932,7 +2543,7 @@
    "excerpt": "The Bambu Lab P3C is a more affordable five-color tool changer that can expand to seven tools and handles TPU with ease.",
    "image": "https://cdn.mos.cms.futurecdn.net/NrmSrQwzBnjnncj5wXi8SB-1920-80.png",
    "points": 0,
-   "score": 0.3263,
+   "score": 0.3257,
    "w": 1.0
   },
   {
@@ -1947,7 +2558,7 @@
    "excerpt": "Nvidia's crashing stock market prices is threatening to take down the entire market with it, which is why President Donald Trump decided to intervene and steady the situation.",
    "image": "https://cdn.mos.cms.futurecdn.net/xfcQhUbMEHx9ktEu77JQsd-1920-80.png",
    "points": 0,
-   "score": 0.3246,
+   "score": 0.3241,
    "w": 1.0
   },
   {
@@ -1963,7 +2574,7 @@
    "excerpt": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
    "image": "https://lh3.googleusercontent.com/CtAfS_JWygw2R9cuDNty3xd0S4WFRzVew1vtNDiPaN1ZOGa88hCwTiCLxtgCtpSFER2t3jFO-moRkPnQYPjXziNgMvKHVc0wkOkzBTdGRoOYL3Ld=w528-h297-n-nu-rw-lo",
    "points": 0,
-   "score": 0.3892,
+   "score": 0.3885,
    "w": 1.5
   },
   {
@@ -1978,7 +2589,7 @@
    "excerpt": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
    "image": null,
    "points": 0,
-   "score": 0.2968,
+   "score": 0.2962,
    "w": 1.3
   },
   {
@@ -1994,7 +2605,7 @@
    "excerpt": "In a position paper, TU Darmstadt researchers call for redefining computer science as \"Computer and AI Science.\" Their biggest concern is code generated on the fly at runtime, which they say upends today's safety and correctness guarantees. The article German researchers call for computer science to reinvent itself as \"Computer and AI Science\" appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/darmstadt_ai_computer_science.png",
    "points": 0,
-   "score": 0.2712,
+   "score": 0.2707,
    "w": 1.0
   },
   {
@@ -2009,7 +2620,7 @@
    "excerpt": "The Cairn AI framework is proving to be a boon for defenders and attackers.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/cairn-banner.jpg",
    "points": 0,
-   "score": 0.2485,
+   "score": 0.2481,
    "w": 1.1
   },
   {
@@ -2025,7 +2636,7 @@
    "excerpt": "When people read prepared text aloud, AI can transcribe Swahili with remarkably few errors, and Swahili speech recognition looks close to solved. A March 2026 preprint by a team including a Harvard University researcher reports a 3.24 percent word-error rate on recordings from Mozilla’s Common Voice collection of volunteer-recorded speech. But Kenyans rarely talk like Common Voice volunteers. They switch between Swahili and English mid-sentence, drop in Sheng slang that changes by neighborhood, speak with accents shaped by their first languages, and contend with public-transport noise on low-end handsets. Another 2026 preprint , which covers 20 African languages, argues that this kind of…",
    "image": "https://spectrum.ieee.org/media-library/three-college-students-posing-together-in-front-of-a-whiteboard-covered-in-writing-from-various-sheng-dialects.jpg?id=68751313&width=980",
    "points": 0,
-   "score": 0.3354,
+   "score": 0.3348,
    "w": 1.3
   },
   {
@@ -2040,7 +2651,7 @@
    "excerpt": "Anthropic has introduced Claude Ship, a new tool currently in beta that automatically reviews, corrects, and approves suggestions for code changes in accordance with team guidelines. The article Anthropic's Claude Ship lets AI agents review, fix, and approve pull requests on their own appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/Claude-Ship.png",
    "points": 0,
-   "score": 0.221,
+   "score": 0.2206,
    "w": 1.0
   },
   {
@@ -2055,7 +2666,7 @@
    "excerpt": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes.",
    "image": null,
    "points": 0,
-   "score": 0.2847,
+   "score": 0.2841,
    "w": 1.3
   },
   {
@@ -2072,7 +2683,7 @@
    "excerpt": "On a GTX 1080 Ti, switching a warmed-up vision transformer to CUDA cut the time from opening a PNG to returning its label from 134 ms to 15 ms. A smaller classifier saved less. We show how to time both the model and the application, and check where each prediction ran. The post OpenCV 5.1 DNN on the GPU: When Does CUDA Actually Help? first appeared on LearnOpenCV .",
    "image": null,
    "points": 0,
-   "score": 0.5527,
+   "score": 0.5517,
    "w": 1.4
   },
   {
@@ -2087,7 +2698,7 @@
    "excerpt": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
    "image": null,
    "points": 0,
-   "score": 0.2264,
+   "score": 0.226,
    "w": 1.3
   },
   {
@@ -2102,7 +2713,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.2264,
+   "score": 0.226,
    "w": 1.3
   },
   {
@@ -2117,7 +2728,7 @@
    "excerpt": "ChatGPT and Codex integrations help Clay’s users research deals and turn data into go-to-market plays, with GPT-6 models handling the reasoning.",
    "image": null,
    "points": 0,
-   "score": 0.2264,
+   "score": 0.226,
    "w": 1.3
   },
   {
@@ -2132,7 +2743,7 @@
    "excerpt": "After Nvidia's board accepted Jensen Huang's resignation as CEO, following reports that Huang had an affair with an alleged Chinese spy, President Donald Trump, too, appeared to submit to the new reality. Appearing on Stephen A. Smith's radio show shortly after the news came out, Trump said that Huang would \"end up on his feet.\" […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2297774940.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2359,
+   "score": 0.2355,
    "w": 1.0
   },
   {
@@ -2147,7 +2758,7 @@
    "excerpt": "After the leather-jacketed CEO, president, and co-founder of Nvidia, Jensen Huang, acknowledged an affair with Megaspeed exec Alice Huang, his company initially announced an investigation. However, after The New York Times reported there was evidence of another affair, this time with an Nvidia executive who reported directly to him, a board meeting that night ended […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/STKP210_JENSEN_HUANG_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2347,
+   "score": 0.2343,
    "w": 1.0
   },
   {
@@ -2162,7 +2773,7 @@
    "excerpt": "I suppose I must issue a hearty congratulations to Jensen Huang. Huang is CEO of Nvidia again, to the surprise of basically everyone except President Donald Trump and Vice President JD Vance, who made sure it happened. Now, those of us who had some kind of basic education on what a \"free market\" is might […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Nvidia_Jensen_huang_06.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2346,
+   "score": 0.2342,
    "w": 1.0
   },
   {
@@ -2177,7 +2788,7 @@
    "excerpt": "\"The mistake has been corrected,\" Elon Musk chimed in.",
    "image": null,
    "points": 0,
-   "score": 0.2328,
+   "score": 0.2324,
    "w": 1.0
   },
   {
@@ -2192,7 +2803,7 @@
    "excerpt": "X says every Grok output is screened, but state AGs say Grok is still making CSAM.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2284791219-1024x648.jpg",
    "points": 0,
-   "score": 0.3803,
+   "score": 0.3796,
    "w": 1.1
   },
   {
@@ -2208,7 +2819,7 @@
    "excerpt": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
    "image": null,
    "points": 0,
-   "score": 0.2471,
+   "score": 0.2466,
    "w": 1.3
   },
   {
@@ -2224,7 +2835,7 @@
    "excerpt": "The clean energy revolution hinges on electrifying the entire global economy just as power-hungry data centers are surging. It's a challenge delegates from all over the world had to grapple with during the United Nations climate conference, called COP31, that came to a chaotic and unsatisfying close in Antalya, Turkey, on Sunday. Each year, attendees […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2306098413.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2298,
+   "score": 0.2294,
    "w": 1.0
   },
   {
@@ -2239,7 +2850,7 @@
    "excerpt": "\"I'm going to be a better CEO the second time around,\" Huang told employees.",
    "image": null,
    "points": 0,
-   "score": 0.2273,
+   "score": 0.2269,
    "w": 1.0
   },
   {
@@ -2254,7 +2865,7 @@
    "excerpt": "Sparse linear systems are at the core of nearly every engineering and scientific simulation, from structural mechanics and computational fluid dynamics to...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2024/06/DatacenterKV-2-768x432.png",
    "points": 0,
-   "score": 0.2563,
+   "score": 0.2558,
    "w": 1.2
   },
   {
@@ -2269,7 +2880,7 @@
    "excerpt": "Jensen Huang has been reinstated as CEO of NVIDIA after positive assertions from the US government and a short process The post Jensen is BACK at NVIDIA appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.2201,
+   "score": 0.2197,
    "w": 1.0
   },
   {
@@ -2284,7 +2895,7 @@
    "excerpt": "The public hearing follows bipartisan calls for Huang to testify about the affair with the suspected Chinese spy.",
    "image": null,
    "points": 0,
-   "score": 0.2161,
+   "score": 0.2157,
    "w": 1.0
   },
   {
@@ -2299,7 +2910,7 @@
    "excerpt": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Before going public last week, Anthropic named the possibility that AI could be conscious or sentient as a risk factor for anyone investing. Given “the way we approach model sentience and moral…",
    "image": null,
    "points": 0,
-   "score": 0.1981,
+   "score": 0.1978,
    "w": 1.3
   },
   {
@@ -2314,7 +2925,7 @@
    "excerpt": "Algorithms & Theory",
    "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/DeepCrossAttention1_Banner.gif",
    "points": 0,
-   "score": 0.2123,
+   "score": 0.2119,
    "w": 1.4
   },
   {
@@ -2330,7 +2941,7 @@
    "excerpt": "As datasets grow, analytical queries can take longer to run, slowing down data exploration, pipelines, and applications. For developers using DuckDB, reducing...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/sirius-duckdb-gpu-analytics.gif",
    "points": 0,
-   "score": 0.2718,
+   "score": 0.2713,
    "w": 1.2
   },
   {
@@ -2345,7 +2956,7 @@
    "excerpt": "The elves don’t have to be the only ones busy in the workshop this holiday season. With the lights twinkling and the gift wrap out, it’s the perfect time to give someone — or yourself — a spark to take a hobby to the next level. For some, that means diving into a new game. […]",
    "image": "https://blogs.nvidia.com/wp-content/uploads/2026/11/nvidia-holiday26-gfn-nv-blog-preview-1280x680-1.jpg",
    "points": 0,
-   "score": 0.2107,
+   "score": 0.2103,
    "w": 1.0
   },
   {
@@ -2361,7 +2972,7 @@
    "excerpt": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
    "image": "https://lh3.googleusercontent.com/jIoM2lo98EDqLMQjIaXBlXPmXgPbUPpM2GgtXcDsGekZBOPUY41IjBsnuZIhLac7MSOuRkklNBsp20a5M25oDz-xTIY0BIqoBxUqmmXvEHwlM3MJJw=w528-h297-n-nu-rw-lo",
    "points": 0,
-   "score": 0.2558,
+   "score": 0.2554,
    "w": 1.5
   },
   {
@@ -2376,7 +2987,7 @@
    "excerpt": "Trump says he spoke to the board and that Huang \"did nothing wrong.\"",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2301328096-1024x648.jpg",
    "points": 0,
-   "score": 0.22,
+   "score": 0.2196,
    "w": 1.1
   },
   {
@@ -2393,7 +3004,7 @@
    "excerpt": "Table of Contents Production-Ready Docker for MLOps: Docker Compose, GPUs, and Ollama Why Docker Matters for Production MLOps Configuring Our Development Environment Project Structure Multi-Stage Docker Builds for Smaller ML Inference Images Docker Compose for ML Workflows GPU Support in… The post Production-Ready Docker for MLOps: Docker Compose, GPUs, and Ollama appeared first on PyImageSearch .",
    "image": "https://b2633864.assetcdn.net/2633864/wp-content/uploads/2026/11/production-ready-docker-mlops-docker-compose-gpus-ollama-featured.png?lossy=2&amp;strip=1&amp;webp=1",
    "points": 0,
-   "score": 0.3938,
+   "score": 0.3931,
    "w": 1.2
   },
   {
@@ -2408,7 +3019,7 @@
    "excerpt": "The new Asus ProArt laptop costs up to $7,000, but it can run a gaggle of local AI agents.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Asus-P16-3-1152x648.jpg",
    "points": 0,
-   "score": 0.1492,
+   "score": 0.1489,
    "w": 1.1
   },
   {
@@ -2423,7 +3034,7 @@
    "excerpt": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll of LECG, and Cooley’s Richard Segal explore how AI can help in-house legal teams connect business context, build reusable workflows and get more from outside counsel.",
    "image": null,
    "points": 0,
-   "score": 0.1622,
+   "score": 0.1619,
    "w": 1.3
   },
   {
@@ -2438,7 +3049,7 @@
    "excerpt": "Richpanel uses GPT-6 Astra and GPT-6.1 Sol to equip its AI support agents with tools and procedures, and GPT-6 Luna for their conversations.",
    "image": null,
    "points": 0,
-   "score": 0.1622,
+   "score": 0.1619,
    "w": 1.3
   },
   {
@@ -2453,7 +3064,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.1373,
+   "score": 0.137,
    "w": 1.3
   },
   {
@@ -2468,7 +3079,7 @@
    "excerpt": "We test the ZX530S-24S2CQ switch, a 24-port SFP+ 10G switch with two 100G SFP28 ports, but with a surprise Chinese Centec switch chip inside The post Centec ZX530S-24S2CQ Review The Cheap 10G and 100G Switch Option with a Centec Switch Chip appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.1305,
+   "score": 0.1303,
    "w": 1.0
   }
  ]

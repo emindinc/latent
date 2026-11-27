@@ -1,16 +1,21 @@
 {
- "generated_at": "2026-11-27T11:54:04Z",
- "llm_used": [],
- "llm_calls": 0,
+ "generated_at": "2026-11-27T11:59:23Z",
+ "llm_used": [
+  "gemini"
+ ],
+ "llm_calls": 43,
  "llm_failures": 0,
  "news": 160,
  "papers": 120,
- "news_detailed": 0,
- "papers_detailed": 0,
+ "news_detailed": 30,
+ "papers_detailed": 12,
  "fulltext_lib": true,
  "llm_log": [
-  "11:54:04 zincir: github",
-  "11:54:16 openai/gpt-4.1-mini: JSON olmayan yanıt 'OK\\r\\n'",
-  "11:54:16 github devre dışı: geçersiz yanıt (servis kapalı olabilir)"
+  "11:59:23 zincir: gemini, github",
+  "12:00:11 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "12:00:27 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "12:00:41 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "12:00:46 gemini-2.5-flash: 404 [{   \"error\": {     \"code\": 404,     \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We",
+  "12:02:13 gemini-flash-lite-latest: JSON çözülemedi (finish=stop)"
  ]
 }

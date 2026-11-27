@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T11:54:04Z",
+ "generated_at": "2026-11-27T11:59:23Z",
  "items": [
   {
    "id": "2611.34849",
@@ -30,7 +30,33 @@
    "url": "https://arxiv.org/abs/2611.34849",
    "pdf": "https://arxiv.org/pdf/2611.34849",
    "hf": "https://huggingface.co/papers/2611.34849",
-   "score": 3.3215
+   "score": 3.3184,
+   "tldr": "Real-to-simulation (gerçekten simülasyona aktarım) alanındaki farklı girdilere, çıktı puanlama mekanizmalarına sahip dağınık benchmark'ları (kıyaslama testleri) tek bir çatı altında birleştiren Real2SimLab platformu önerilmektedir. Önerilen sistem, üretilen simülasyon programlarını ortak bir arayüz olarak kullanarak \\(N\\times M\\) entegrasyon maliyetini \\(N+M\\)'ye düşürür ve veri sızıntısını önleyen bir eğitim verisi üretim boru hattı (pipeline) sunar. Çalışma sonucunda, 47 coding agent (kodlama ajanı) ve 5 ajansal olmayan yöntem, 6 farklı benchmark üzerinde başarılı bir şekilde entegre edilmiştir.",
+   "detail": "### Problem\nReal-to-simulation transfer, gerçek dünya gözlemlerinden (görüntüler, videolar, 3D taramalar) simülasyonlar oluşturmayı hedefler; ancak bu alan bilgisayarı görme (computer vision), grafik ve robotik gibi farklı disiplinlere dağılmıştır. Mevcut durumda birçok farklı benchmark (Physics-IQ, Video2World, 4DCodeBench, PhysCodeGym vb.) kendi girdilerini, çıktı teslim edilebilirlerini ve puanlama boru hatlarını tanımlar. Bu durum, \\(N\\) yöntemin \\(M\\) benchmark üzerinde değerlendirilmesini \\(N \\times M\\) karmaşıklığında özel entegrasyonlar gerektiren bir probleme dönüştürür. Bu yüksek maliyet, araştırmacıların yöntemlerini birden fazla benchmark'ta test etmesini engeller ve sonuçların karşılaştırılmasını zorlaştırır.\n\n### Yöntem\nBu zorlukların üstesinden gelmek için yazar, kodlama ajanlarının ürettiği programları ortak bir arayüz olarak kullanan birleşik bir platform olan Real2SimLab'i sunar. Platform, yöntem tarafında her yöntemi bir kez bağlayan bir adapter (uyarlayıcı) ve benchmark tarafında resmi puanlayıcıyı korurken girdileri ortak bir formata dönüştüren bir benchmark uyarlayıcısı kullanır. Bu sayede \\(N\\) yöntem ve \\(M\\) benchmark için gereken entegrasyon sayısı \\(N+M\\)'ye düşer. Ayrıca platform, değerlendirme görevlerinde yer alan video kayıtlarını filtreleyerek veri kontaminasyonunu (data contamination) önleyen ve çevrimdışı fine-tuning (ince ayar) ile çevrimiçi reinforcement learning (pekiştirmeli öğrenme) için ödül (reward) anotasyonları üreten özel bir boru hattı sağlar.\n\n### Sonuçlar\nGerçekleştirilen entegrasyonlar sonucunda Real2SimLab; OpenHands ve Aider gibi Harbor çatısı üzerinden bağlanan 47 coding agent ile Codex, Claude Code ve Gemini CLI gibi doğrudan sandbox (izole çalışma alanı) ortamında çalışan 5 non-agent (ajan olmayan) yöntemi desteklemektedir. Sistem; Physics-IQ, Video2World, 4DCodeBench, PhysCodeGym, PhySimCode ve IRIS olmak üzere 6 mevcut benchmark'ı ve tam yer simülasyonuna sahip sentetik bir paketi uyarlamıştır. Ek olarak, alandaki yaklaşık 300 makaleyi organize eden Awesome-Real2Sim adında açık kaynaklı bir araştırma haritası yayınlanmıştır.\n\n### Sınırlamalar ve Notlar\nBu makale temel olarak platformun tasarımına odaklanmakta olup, bağlı yöntemlerin sistematik bir karşılaştırmasını gelecekteki çalışmalara bırakmaktadır. Platformun ölçeklenebilirliği, yeni eklenecek benchmark ve ajanların entegrasyon kolaylığına bağlıdır.",
+   "abstract_tr": "Gerçek dünya gözlemlerinden simülasyonlar inşa eden real-to-simulation transfer, araştırma ve endüstride uzun süredir çalışılmaktadır. Son zamanlarda, kodlama ajanları video kayıtlarından simülasyon programları üretebilecek kapasiteye ulaşmış ve bunları değerlendirmek için çeşitli benchmark'lar önerilmiştir. Ancak her bir benchmark kendi girdilerini, çıktılarını ve puanlama boru hattını tanımlamaktadır. Bu durum, \\(N\\) yöntemin \\(M\\) benchmark üzerinde değerlendirilmesinde \\(N\\times M\\) entegrasyona yol açmaktadır. Bu amaçla, real-to-simulation transfer için birleşik bir platform olan Real2SimLab'i sunuyoruz. Sistem, yazılan programı çalıştırarak ve çıktı simülasyonunu her benchmark'ın orijinal puanlayıcısıyla puanlayarak bir yöntemi değerlendirir. Dahası, Real2SimLab, real-to-simulation yöntemleri için eğitim verisi ve ödül anotasyonları oluşturacak bir boru hattı sağlar. Boru hattımız, benchmark'larda var olan video kayıtlarını filtreleyerek data contamination (veri sızıntısı) durumunu dikkatle önler. Şu ana kadar 6 benchmark üzerinde 47 coding agent ve 5 non-agent yöntemi desteklemektedir. Hem platform hem de yaklaşık 300 real-to-simulation makalesini içeren araştırma haritamız Awesome-Real2Sim açık kaynaklıdır.",
+   "why": "Farklı computer vision ve robotik simülasyon benchmark'larını tek bir çatı altında birleştiren, \\(N+M\\) entegrasyon mimarisi sunan ve kodlama ajanlarının değerlendirilmesi için ortak bir program arayüzü sağlayan ilk birleşik platform olması nedeniyle ilginçtir.",
+   "terms": [
+    {
+     "term": "real-to-simulation transfer",
+     "tr": "gerçekten simülasyona aktarım",
+     "def": "Gerçek dünya gözlemlerinden (video, görüntü vb.) hareketle fiziksel ve görsel simülasyonlar oluşturma süreci."
+    },
+    {
+     "term": "coding agent",
+     "tr": "kodlama ajanı",
+     "def": "Verilen görsel veya metinsel girdilerden program kodu yazabilen ve hata ayıklayabilen yapay zeka ajanı."
+    },
+    {
+     "term": "data contamination",
+     "tr": "veri sızıntısı",
+     "def": "Eğitim veri setlerinin test veya değerlendirme verileriyle örtüşmesi ve modelin genelleme yeteneğini yanıltması durumu."
+    },
+    {
+     "term": "reinforcement learning",
+     "tr": "pekiştirmeli öğrenme",
+     "def": "Bir ajanın ortamda eylemler gerçekleştirerek ve ödüller/cezalar alarak en iyi stratejiyi öğrendiği makine öğrenmesi paradigması."
+    }
+   ]
   },
   {
    "id": "2611.34575",
@@ -63,7 +89,38 @@
    "url": "https://arxiv.org/abs/2611.34575",
    "pdf": "https://arxiv.org/pdf/2611.34575",
    "hf": "https://huggingface.co/papers/2611.34575",
-   "score": 3.2296
+   "score": 3.2267,
+   "tldr": "Tıbbi çok modüllü büyük dil modellerinde (medical MLLMs) ölçekleme kanunlarını inceleyen bu çalışma, mevcut modellerin görsel algı boşluğunu kapatamadığını gösteriyor. 3B aktif parametreye sahip 35B ölçekli Sage-Med-Preview modeli, aşamalı veri kürasyonu ve takviyeli öğrenme (reinforcement learning) içeren aşamalı bir eğitim müfredatıyla geliştirilmiştir. Sonuç olarak model, halka açık ve özel klinik kıyaslamalarda açık kaynaklı ve bazı tescilli (proprietary) modelleri geride bırakarak üstün çok modüllü anlama performansı sunmaktadır.",
+   "detail": "### Problem\nTıbbi görüntü yorumlama, teşhis sürecinde darboğaz olmaya devam ederken; uzman radyolog ve patolog eksikliği özellikle gelişmekte olan bölgelerde giderek derinleşmektedir. Tıbbi çok modüllü büyük dil modelleri (medical MLLMs) bu boşluğu kapatmayı amaçlasa da, mevcut modeller öncü genel amaçlı MLLM'lerin gerisinde kalmaktadır. Model boyutunu artırmak görsel algıdan ziyade metin yeteneklerini geliştirirken, akıl yürütme modlarını etkinleştirmek de bu görsel açığı kapatamamaktadır. Ayrıca, yüksek kaliteli tıbbi görsel-metin denetimi (image-text supervision) kıttır, veriler düzensiz dağılmıştır ve mevcut kıyaslamalar genellikle klinik iş akışlarını eksik temsil etmektedir.\n\n### Yöntem\nBu zorlukların üstesinden gelmek için yazarlar, 3B aktif parametreye sahip, 35B parametreli tıbbi çok modüllü bir model olan Sage-Med-Preview'u tanıtmıştır. Model; 200'den fazla halka açık veri seti, 120 milyon biyomedikal literatür kaydı ve 100'den fazla özel kaynaktan elde edilen 322.7 milyon aşama indeksli aday kaydın birleştirilmesiyle oluşturulmuştur. Önerilen eğitim müfredatı; tıbbi ön eğitim (medical pretraining), aşamalı denetimli ince ayar (supervised fine-tuning) ve uyarlamalı takviyeli öğrenme (adaptive reinforcement learning) aşamalarını kapsamaktadır. Ön eğitim aşaması 83.8 milyon kayıt üzerinde gerçekleştirilirken, görev odaklı ara eğitim 28.1 milyon kayıtla yapılmıştır. Takviyeli öğrenme aşamasında ise politika koşullu zorluk örnekleme (policy-conditioned difficulty sampling) ve bağımsız referans yeniden oynatma (independent reference replay) stratejileri uygulanmıştır.\n\n### Sonuçlar\nSage-Med-Preview, 40'tan fazla modaliteyi kapsayan 61 halka açık ve 13 özel çok merkezli kıyaslamadaki 238 klinik görevde 77 rakip modelle kıyaslanmıştır. Model, 31 halka açık çok modüllü kıyaslamada ortalama %58.26 puan elde etmiştir. Bu sonuçla, en son teknoloji (state-of-the-art) açık kaynaklı tıbbi model olan Hulu-Med-235B-A22B'nin (%50.99) ve genel bilimsel model Intern-S2-Preview'un (%52.24) önünde yer almıştır. Ayrıca, kapsamlı çok modüllü anlama ve rapor üretimi gibi birçok görevde gelişmiş tescilli model GPT-6.2-Sol'e yaklaşmış, görsel konumlandırmada (visual grounding) ise benzer performans göstermiştir. Özel çok merkezli kıyaslamalarda ise GPT-6.2-Sol'ün %51.24'lük ortalamasına karşılık %57.72 ortalama yakalamıştır.\n\n### Sınırlamalar ve Notlar\nKarmaşık tıbbi akıl yürütme (complex medical reasoning) ve çok adımlı klinik iş akışlarında hâlâ önemli zorluklar bulunmaktadır. Bununla birlikte çalışma, klinik açıdan ölçeklenebilir yapay zeka için ampirik kanıtlar, eyleme dönüştürülebilir veri ve eğitim reçeteleri sunmaktadır.",
+   "abstract_tr": "Tıbbi çok modüllü büyük dil modelleri için etkili ölçekleme kanunları (scaling laws) oluşturmak kalıcı ve temel bir zorluk olmaya devam etmektedir. Sistematik değerlendirmemiz, mevcut tıbbi MLLM'lerin bir dizi tıbbi görevde öncü genel amaçlı MLLM'lerin performansının altında kalma eğiliminde olduğunu; model boyutunu ölçeklemenin çok modüllü algıdan ziyade öncelikle metin yeteneklerini geliştirdiğini ve akıl yürütme modlarını etkinleştirmenin bu görsel açığı kapatamadığını göstermektedir. Tıbbi çok modüllü zekanın pratikte nasıl ölçeklendiğini incelemek için, aşamaya özel veri kürasyonunu tıbbi ön eğitim, aşamalı denetimli ince ayar ve uyarlamalı takviyeli öğrenmeyi kapsayan ilerici bir eğitim müfredatıyla birleştirerek oluşturduğumuz, 3B aktif parametreye sahip 35B parametrelik tıbbi çok modüllü model Sage-Med-Preview'u tanıtıyoruz. Bu müfredat boyunca ilerici denetimli iyileştirme ve uyarlamalı takviyeli öğrenme, hem özelleştirilmiş görsel anlama hem de tıbbi dil yeteneklerini önemli ölçüde ilerleterek tutarlı aşamalı kazanımlar sağlamaktadır. 40'tan fazla modalitede 61 halka açık ve 13 özel çok merkezli kıyaslamayı kapsayan 238 klinik görevde 77 rakip modele karşı değerlendirilen Sage-Med-Preview, 31 halka açık çok modüllü kıyaslamada ortalama %58.26 skor elde etmektedir. Model, en son teknoloji açık kaynaklı tıbbi model Hulu-Med-235B-A22B'yi (%50.99) ve genel bilimsel model Intern-S2-Preview'u (%52.24) geride bırakmakta; kapsamlı çok modüllü anlama, rapor üretimi ve görsel konumlandırma gibi birçok görevde gelişmiş tescilli model GPT-6.2-Sol'e yaklaşmaktadır. Karmaşık tıbbi akıl yürütme ve çok adımlı klinik iş akışlarında önemli zorluklar devam etmesine rağmen bu rapor, ölçeklenebilir klinik çok modüllü zekaya doğru ampirik kanıtlar, eyleme dönüştürülebilir veri ve eğitim reçeteleri ile titiz bir kıyaslama sunmaktadır.",
+   "why": "Bu çalışma, 322 milyonun üzerinde küre edilmiş kayıtla eğitilen 35B parametrelik bir tıbbi MLLM'in çok modüllü ölçekleme limitlerini ve klinik benchmark'lardaki üstün performansını ortaya koyması açısından bilgisayarlı görü mühendisleri için ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "multimodal large language models (MLLMs)",
+     "tr": "çok modüllü büyük dil modelleri",
+     "def": "Metin ve görsel gibi birden fazla veri modalitesini aynı anda işleyebilen ve üretebilen büyük yapay zeka modelleridir."
+    },
+    {
+     "term": "fine-tuning (ince ayar)",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin, belirli bir alt görevde performansını artırmak amacıyla verilerle yeniden eğitilmesi sürecidir."
+    },
+    {
+     "term": "reinforcement learning (takviyeli öğrenme)",
+     "tr": "takviyeli öğrenme",
+     "def": "Bir ajanın çevresiyle etkileşime girerek aldığı ödül veya cezalara dayanarak en iyi politikayı öğrendiği makine öğrenmesi yöntemidir."
+    },
+    {
+     "term": "visual grounding",
+     "tr": "görsel konumlandırma",
+     "def": "Metinsel ifadeler veya sorular ile bir görsel içerisindeki spesifik nesne veya bölgelerin ilişkilendirilip localization (konumlandırma) yapılmasıdır."
+    },
+    {
+     "term": "pretraining (ön eğitim)",
+     "tr": "ön eğitim",
+     "def": "Bir modelin ham veriler üzerinde genel özellikler öğrenmesi amacıyla başlatıldığı ilk büyük ölçekli eğitim aşamasıdır."
+    }
+   ]
   },
   {
    "id": "2611.34237",
@@ -91,7 +148,38 @@
    "url": "https://arxiv.org/abs/2611.34237",
    "pdf": "https://arxiv.org/pdf/2611.34237",
    "hf": "https://huggingface.co/papers/2611.34237",
-   "score": 3.0285
+   "score": 3.0257,
+   "tldr": "Kod tabanlı video üretiminde ajanların iş akışı sırasında görsel ve işitsel hataları tespit edememesi ve ham medyanın bağlamı şişirmesi sorunu, eğitim gerektirmeyen (training-free) bir çerçeve olan VibeVideoAgent ile çözülmüştür. Önerilen çoklu saat (multi-clock) gösterimi ve yedi temel işlev (primitive) sayesinde, kodlayıcı model ham medyayı doğrudan görmeden kompakt bulgularla (Findings) denetlenir. 239 VibeVideoBench görevinde yapılan testlerde, VibeVideoAgent tüm kodlama modellerinde (Claude Opus 5.5, GPT-6 Astra, Claude Sonnet 5.5) bütünsel görsel-işitsel kalitesini (L3) belirgin şekilde artırmıştır.",
+   "detail": "### Problem\nKod tabanlı video üretimi (Vibe Video), bir kodlama ajanının HTML/Canvas, React/Remotion veya Manim gibi araçlarla video oluşturma programları yazmasını sağlar; bu da tipografi, veri görselleştirme ve çoklu çekim sahnelerinde tam kontrol sunar. Ancak program hatasız çalışıp sıfır koduyla çıkış yapsa bile ekranda üst üste binen etiketler, yanlış açılı kameralar veya senkronize olmayan sesler gibi hatalar üretebilir ve bunların hiçbiri çalışma zamanı hatası (runtime error) tetiklemez. Ham karelerin ve seslerin doğrudan kodlama seansına beslenmesi uzun vadeli bağlamı (long-horizon context) şişirir. Öte yandan, yalnızca bitmiş tam çözünürlüklü render üzerinde eleştiri yapmak, erken tasarım hatalarını maliyetli yeniden yazımlara dönüştürür.\n\n### Yöntem\nVibeVideoAgent, kodlama ajanlarının üretim boyunca taslaklarını incelemesine olanak tanıyan, model ağırlıklarını değiştirmeyen (training-free) bir mimari sunar. Kodlayıcı asla ham medyayı almaz; yoğun görsel-işitsel gözlem, kodlayıcıdan ayrı tutulan kısa ömürlü bağlamlarda çalışan çok modlu algılama birimine devredilir ve kompakt, temellendirilmiş Bulgular (Findings) döndürülür. Varlıklar ve taslaklar üzerinde birleştirilmiş çok saatli bir temsil üzerinde yedi temel işlev (primitives) çalışır: medyayı kabadan inceye keşfetmek, alıntılanan gereksinimleri her modülden kanıtlarla doğrulamak, bir taslağı ayrı saatlerde bir referans veya önceki bir revizyonla karşılaştırmak ve akış sinyallerini yerel olarak ölçmek. Hafif aşamalı bir protokol (staged protocol), ajanın en riskli kararını önce minimum bir ön izlemede (preview) test etmesini sağlar.\n\n### Sonuçlar\n239 VibeVideoBench görevinin tamamında, eşleşen ajan çalışma süreleri ve sabit bir algılama modeliyle VibeVideoAgent; Claude Opus 5.5 için bütünsel görsel-işitsel kaliteyi (L3) 4.03'ten 4.43'e çıkarırken (L2 rubric uyumu %98.87'den %99.35'e yükseldi), GPT-6 Astra'da 4.03'ten 4.27'ye ve Claude Sonnet 5.5'te 3.97'den 4.10'a yükseltmiştir. En büyük kazançlar ses-video senkronizasyonunda (+0.56'ya kadar) görülmüştür. Kontrollü ablasyonlar her bileşenin katkıda bulunduğunu, yörünge denetimleri ise kod düzenlemelerinin ayrıntı düzeyinin rubric bağlılığı ile algısal kalite arasındaki dengeyi yönettiğini göstermektedir.\n\n### Sınırlamalar ve Notlar\nSistem, kod tabanlı video üretiminde ekran uzayı boşluğunu (screen-space gap) zaman içinde kapatmak için çoklu saat adresleme ve deterministik sinyal probları kullanmaktadır. Bununla birlikte, performans kod düzenlemelerinin ayrıntı düzeyine doğrudan bağlıdır; bu da rubric uyumu ile algısal kalite arasında bir ödünleşme (trade-off) yaratır.",
+   "abstract_tr": "Kod tabanlı video üretimi, bir kodlama ajanından işleme (rendering) programları yazmasını ve çalıştırmasını ister. Bu yaklaşım tipografi, veri görselleştirme, senkronize ses ve çoklu çekim sahneleri üzerinde tam kontrol sağlarken düzenlenebilir bir proje bırakır. Temiz bir şekilde sonlanan bir program bile çakışan etiketler, öznesinden uzağa bakan bir kamera, bozuk nesne etkileşimleri veya senkronizasyonu bozulmuş anlatımlar üretebilir ve bunların hiçbiri çalışma zamanı hatası (runtime error) üretmez. Render edilen karelerin ve seslerin kodlama seansına geri beslenmesi uzun vadeli bağlamını şişirirken, yalnızca bitmiş tam çözünürlüklü render'ı eleştirmek erken tasarım hatalarını maliyetli yeniden yazımlara dönüştürür. Üretime devam ederken kodlama ajanlarının taslaklarını incelemesine olanak tanıyan, eğitim gerektirmeyen bir çerçeve olan VibeVideoAgent'ı tanıtıyoruz. Çok modlu algılama (multimodal perception), kodlayıcıdan ayrı tutulan kısa ömürlü bağlamlarda çalışır ve kompakt, temellendirilmiş Bulgular (Findings) döndürür. Yedi temel işlev, varlıkların ve taslakların birleştirilmiş çok saatli bir temsili üzerinde çalışır: medyayı kabadan inceye keşfeder, alıntılanan gereksinimleri her gerekli modülden gelen kanıtlarla doğrular, bir taslak ile referansı veya önceki revizyonu ayrı saatlerde karşılaştırır ve akış sinyallerini yerel olarak ölçer. Hafif aşamalı bir protokol, ajanın en riskli kararını önce minimum bir ön izlemede test etmesini sağlar. 239 VibeVideoBench görevinin tümünde VibeVideoAgent, eşleşen ajan çalışma süreleri ve sabit bir algılama modeliyle bütünsel görsel-işitsel kalitesini (L3) Claude Opus 5.5 için iyileştirirken (4.03 -> 4.43, L2 rubric uyumu %98.87'den %99.35'e yükselir), GPT-6 Astra (4.03 -> 4.27) ve Claude Sonnet 5.5 (3.97 -> 4.10) için de artırır ve en büyük kazançlar ses-video senkronizasyonunda görülür (+0.56'ya kadar).",
+   "why": "Bilgisayarlı görü mühendisleri için bu çalışma, kod tabanlı video üretim süreçlerinde ham görsel/işitsel verileri doğrudan model bağlamına sokmadan, kısa ömürlü çok modlu algılama ajanlarıyla kapalı çevrim (closed-loop) doğrulama yapabilen yenilikçi ve eğitim gerektirmeyen bir mimari sunması açısından ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni ve görülmemiş veriler üzerinde tahmin veya karar üretme aşaması."
+    },
+    {
+     "term": "fine-tuning",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin, belirli bir alt göreve uyum sağlaması için ek veriyle yeniden eğitilmesi."
+    },
+    {
+     "term": "latency",
+     "tr": "gecikme",
+     "def": "Bir sistemin bir isteği almasından yanıt üretmesine kadar geçen süre."
+    },
+    {
+     "term": "throughput",
+     "tr": "işlem hacmi",
+     "def": "Bir sistemin belirli bir zaman biriminde işleyebildiği veri veya görev miktarı."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Bir derin öğrenme modelinde temel özellik çıkarımını gerçekleştiren ana sinir ağı katmanı."
+    }
+   ]
   },
   {
    "id": "2611.34941",
@@ -120,7 +208,33 @@
    "url": "https://arxiv.org/abs/2611.34941",
    "pdf": "https://arxiv.org/pdf/2611.34941",
    "hf": "https://huggingface.co/papers/2611.34941",
-   "score": 2.9224
+   "score": 2.9197,
+   "tldr": "Video düzenleme modelleri, çift video verisi toplamanın zorluğu nedeniyle görüntü düzenleme modellerinin gerisinde kalmaktadır. Bu çalışmada önerilen Image-to-Video Transfer (I2VT) yöntemi, yeni eşleştirilmiş video verilerine veya mimari değişikliklere ihtiyaç duymadan, önceden eğitilmiş görüntü düzenleyicilerini rehber olarak kullanarak video düzenleme modellerini tekli görüntüler üzerinden eğitir ve yeni görevlere genişletir. Sonuç olarak modeller, OpenVE-Bench ve yeni tanıtılan OpenVE++ benchmark'larında (ölçüt) state-of-the-art (SOTA - en son teknoloji) performans elde eder.",
+   "detail": "### Problem\nGörüntü düzenleme modelleri zengin talimatları takip edebiliyorken, video düzenleme modelleri (video editors) kaynak ve düzenlenmiş video çiftleri toplamanın zorluğu sebebiyle geride kalmaktadır. Mevcut video düzenleyiciler nesne kaldırma gibi temel görevlerde orta düzeyde performans gösterirken; aksiyon, yüz ifadesi, vücut hareketi veya sahne aydınlatmasını değiştirmek gibi video prodüksiyonu için kritik olan karmaşık düzenlemelerde başarısız olmaktadır. Bu durumun temel nedeni yüksek kaliteli ve çeşitli eğitim verilerinin eksikliğidir.\n\n### Yöntem\nYazarlar, yeni eşleştirilmiş videolara ihtiyaç duymadan önceden eğitilmiş bir video düzenleyiciyi geliştirmek için Image-to-Video Transfer (I2VT) yaklaşımını önerir. Temel sezgi, bir görüntünün aslında tek karelik (one-frame-video) bir video olduğu fikrine dayanır. Video düzenleyici, donmuş (frozen) bir görüntü düzenleyicinin rehberliğinde tek bir görüntüyü tek karelik video olarak düzenleyerek rol yapma (role-play) yöntemiyle eğitilir. Çalışmada, akış eşleştirme (flow-matching) hedefleri ve VAE (variational autoencoder - varyasyonel otokodlayıcı) latent space (gizli uzay) paylaşılarak, öğrencinin (student) gürültülü yörüngesi boyunca öğretmen (teacher) modelin hız tahminleriyle eşleşmesi sağlanır. Eğitim, Low-Rank Adaptation (LoRA - düşük dereceli uyarlama) kullanılarak 200 adımda gerçekleştirilir; Bernini-R-1.3B için 20 A100 GPU saati, daha büyük modeller için ise 20-25 B300 GPU saati sürer.\n\n### Sonuçlar\nÇalışma kapsamında video düzenlemenin sınırlarını zorlamak için OpenVE-Bench'in dört yeni düzenleme görevi (aksiyon değişimi, ifade değişimi, vücut hareketi ve sahne aydınlatması) eklenmiş bir uzantısı olan OpenVE++ tanıtılmıştır. Üç farklı video düzenleyici üzerinde yapılan deneyler, I2VT'nin mevcut düzenleme yeteneklerini geliştirdiğini ve yeni görevlere genişlettiğini göstermiştir. Modeller, hem OpenVE-Bench hem de OpenVE++ üzerinde SOTA performansına ulaşmıştır.\n\n### Sınırlamalar ve Notlar\nModel, eğitim aşamasında yalnızca tekli kareler (single images) görmesine rağmen, test aşamasında temporal consistency (zamansal tutarlılık) korunarak tüm video kliplerine başarılı bir şekilde genelleme yapabilmektedir. Ancak eğitim verisindeki talimatların ve VLM (Vision-Language Model - görme-dil modeli) açıklamalarının kalitesi doğrudan performans etkileyicidir.",
+   "abstract_tr": "Görüntü düzenleme modelleri geniş bir talimat yelpazesini takip edebilmektedir, ancak video düzenleme modelleri, eşleştirilmiş kaynak ve düzenlenmiş videoları toplamanın zorluğundan ötürü kısmen geride kalmaktadır. Yeni eşleştirilmiş videolar olmaksızın gelişmiş görüntü düzenleme yeteneklerini video düzenleyicilere aktarmak mümkün müdür? Bu çalışmada, önceden eğitilmiş video düzenleyicilerini geliştiren ve bir görüntü düzenleyici kullanarak bunları yeni düzenleme görevlerine genişleten Image-to-Video Transfer (I2VT) yöntemini tanıtıyoruz. Bu yöntem, mimari değişiklik yapmadan ve yeni video kullanmadan, yalnızca bireysel görüntüleri kullanarak verimli bir post-training (sonradan eğitim) sağlar. Temel fikrimiz, video düzenleyicinin bir görüntü düzenleyici rolü oynamasına izin vermektir: video düzenleyici, her denoising (gürültü giderme) adımında görüntü düzenleyicinin tahminlerine rehberlik etmesiyle, bir görüntüyü tek karelik bir video olarak düzenler. Video düzenleyici eğitim sırasında yalnızca tekli görüntüleri görmesine rağmen, test zamanında gelişmiş ve genişletilmiş yetenekleri temporal consistency'yi (zamansal tutarlılığı) koruyarak tüm video kliplerine uygular. Video düzenlemenin sınırlarını zorlamak için, aksiyon değişiklikleri, ifade değişiklikleri, vücut hareketleri ve sahne aydınlatması dahil olmak üzere video prodüksiyonu için yararlı dört yeni düzenleme görevi ekleyen OpenVE-Bench'in bir uzantısı olan OpenVE++'ı tanıtıyoruz. Üç farklı video düzenleyici üzerindeki deneylerimiz, I2VT'nin mevcut düzenleme yeteneklerini geliştirdiğini ve bunları yeni görevlere genişlettiğini göstermekte olup modellerimiz hem OpenVE-Bench hem de OpenVE++ üzerinde state-of-the-art (SOTA - en son teknoloji) performans elde etmektedir.",
+   "why": "Görüntü düzenleme modellerindeki gelişmiş yeteneklerin, eşleştirilmiş video verisine ihtiyaç duyulmadan tek karelik eğitim ve akış eşleştirme (flow-matching) rehberliğiyle video düzenleyicilere nasıl aktarılabileceğini göstermesi açısından dikkat çekicidir.",
+   "terms": [
+    {
+     "term": "flow-matching",
+     "tr": "akış eşleştirme",
+     "def": "Üretken modellerde gürültü ile hedef veri dağılımı arasındaki continuous (sürekli) vektör alanını öğrenmek için kullanılan bir generative modeling (üretken modelleme) yaklaşımıdır."
+    },
+    {
+     "term": "denoising",
+     "tr": "gürültü giderme",
+     "def": "Difüzyon modellerinde rastgele gürültünün iteratif olarak temizlenerek anlamlı bir görsel veriye dönüştürülmesi sürecidir."
+    },
+    {
+     "term": "temporal consistency",
+     "tr": "zamansal tutarlılık",
+     "def": "Video işleme ve üretiminde, ardışık kareler arasındaki görsel kararlılığın ve akıcılığın korunması durumudur."
+    },
+    {
+     "term": "LoRA",
+     "tr": "düşük dereceli uyarlama",
+     "def": "Büyük dil ve görme modellerini eğitirken güncellenen parametre sayısını büyük ölçüde azaltarak verimli fine-tuning (ince ayar) yapmayı sağlayan bir teknik."
+    }
+   ]
   },
   {
    "id": "2611.34457",
@@ -148,7 +262,28 @@
    "url": "https://arxiv.org/abs/2611.34457",
    "pdf": "https://arxiv.org/pdf/2611.34457",
    "hf": "https://huggingface.co/papers/2611.34457",
-   "score": 2.8227
+   "score": 2.8201,
+   "tldr": "Bu makale, video üretim modellerinde yapısal vekillerin (structural proxies) kullanımını değerlendirmek üzere ProxyGenBench adında yeni bir benchmark (kıyaslama) sunmaktadır. Çalışma; modelin niyet edilen yapıyı koruması, eksik içerikleri tamamlaması ve koşulları doğru bağlaması gereken üç temel boyutu inceleyerek, vekil detay seviyesinin tamamlama başarısını olumsuz etkileyebildiğini göstermektedir. 312 değerlendirme vakası üzerinde yapılan deneyler, spatiotemporal (uzaysal-zamansal) kontrolün arttığını ancak koruma ile tamamlama arasında bir gerilim bulunduğunu ortaya koymaktadır.",
+   "detail": "### Problem\nModern video üreticileri gerçekçi videolar üretebilse de sahnelerin gelişimini hassas bir şekilde kontrol etmek hâlâ zorludur. Metin komutları ve referans görseller semantik rehberlik sağlasa da nesne yörüngelerini, kamera davranışlarını ve olay zamanlamasını sıklıkla belirsiz bırakır. Animasyonlu 3D blok çıkışları (3D blockouts) gibi yapısal vekiller, sahne düzenini ve hareketini yönlendirmek için kullanılır; ancak bu kaba girdiler detayları eksik bırakır ve modelin çoğaltmaması gereken yapaylıklar (artifacts) içerebilir. Başarılı bir vekil rehberliğinde üretim, niyet edilen yapıyı korumalı (Preserve), eksik içeriği tamamlamalı ve vekil yapaylıklarını düzeltmeli (Complete), ayrıca metin, görsel ve ses koşullarını doğru varlıklar ile olaylara bağlamalıdır (Bind). Mevcut benchmark'lar, bu gereksinimlerin vekil rehberli nesnede nasıl etkileşime girdiğine dair sınırlı içgörü sunmaktadır.\n\n### Yöntem\nBu boşluğu doldurmak için yazarlar, dinamik aksiyon, çoklu çekim hikaye anlatımı ve çoklu görünüm tutarlılığı zorluklarını kapsayan 60 sahneden elde edilen 312 değerlendirme vakasını içeren ProxyGenBench'i tanıtmaktadır. Çalışma dört uygulama alanını (referans-video iş akışları, kod tabanlı vekil yazarlığı, oyun benzeri dünya modelleme ve 3D animasyon tamamlama) kapsamaktadır. Araştırmacılar, girdilerdeki varyasyonları incelemek üzere Pr0 (Blockout), Pr1 (Figure) ve Pr2 (Detail) olmak üzere üç vekil sadakat seviyesi ile T0-T2 arası metin detay seviyeleri tanımlamıştır. Değerlendirme için, doğrulanmış vaka bazlı kontrol listeleri (checklists) geliştirilmiş; yapısal uyum, tamamlama ve bağlama (binding) değerlendirmeleri Vision Language Model (VLM) yargıları ile desteklenmiştir. Temel Preserve, Complete ve Bind boyut skorlarının yanı sıra kritik kısıtlara ek vurgu yapan yapıya duyarlı Strict skor rapor edilmiştir.\n\n### Sonuçlar\nBeş video üretim modeli üzerinde gerçekleştirilen deneyler, vekil rehberliğinin spatiotemporal kontrolü, özellikle aksiyon geçişlerini ve çekimler arası uzaysal tutarlılığı iyileştirdiğini göstermektedir. Bununla birlikte, yüksek bir ortalama Preserve skoru, tüm kritik yapısal kısıtların aynı anda sağlandığını garanti etmemektedir. Sahne eşleştirmeli karşılaştırmalarda, kaba vekillerden detaylı vekillere geçiş, beş model için de Preserve skorunu artırırken Complete (tamamlama) skorunu düşürmüş ve bu durum koruma ile tamamlama arasında bir gerilim (preservation-completion tension) olduğunu ortaya koymuştur. Studio 3D vekilleri üzerindeki sonuçlar ayrıca güçlü yapısal uyumun yanlış koşul bağlama ile bir arada bulunabileceğini kanıtlamıştır.\n\n### Sınırlamalar ve Notlar\nÇalışmanın bulguları, daha yüksek vekil detayının her zaman daha iyi sonuçlar üretmediğini, aksine modelin eksik içerikleri tamamlama yeteneğini (completion) zayıflatabileceğini göstermektedir. Vekil tabanlı video üretiminde, yapaylıkların filtrelenmesi ve ek koşulların sahneye doğru şekilde entegre edilmesi için modellerin seçici bir şekilde rehberlik alması gerekmektedir. Araştırma, gelecekteki kontrol edilebilir video üretim sistemlerinin tasarımında bu dengeye dikkat edilmesi gerektiğini vurgulamaktadır.",
+   "abstract_tr": "Son teknoloji video üreticileri gerçekçi videolar üretmektedir, ancak sahnelerin nasıl geliştiğini kontrol etmek hâlá zorlulığını korumaktadır. Animasyonlu 3D blok çıkışları gibi yapısal vekiller, sahne yerleşimini, hareketini, kamera davranışını ve olay sırasını belirterek üretimi yönlendirir. Ancak bu kaba girdiler detayları belirsiz bırakır ve çoğaltılmaması gereken yapaylıklar içerebilir. Bu nedenle başarılı vekil rehberli üretim; niyet edilen yapıyı korumalı, eksik içeriği tamamlamalı ve vekil yapaylıklarını düzeltmeli, ayrıca metin, görsel ve ses koşullarını doğru varlıklar ile olaylara bağlamalıdır. Bu etkileşimli gereksinimleri incelemek amacıyla; üç sahne görevi ve vekil sadakati, metin detayı ile multimedya girdilerindeki kontrollü varyasyonlar üzerinden 60 sahnede 312 değerlendirme vakası içeren ProxyGenBench'i tanıtıyoruz. Doğrulanmış, vakaya özel kontrol listeleri kullanarak beş video üreticisini değerlendiriyoruz. Deneyler, vekillerin spatiotemporal kontrolü iyileştirdiğini, ancak daha büyük vekil detayının daha zayıf tamamlama ile aynı anda bulunabildiğini, güçlü yapısal bağlılığın ise doğru bağlamayı garanti etmediğini göstermektedir.",
+   "why": "Computer vision mühendisleri için bu çalışma, video üretiminde spatiotemporal kontrolü artırmak amacıyla yapısal vekillerin kullanımını ve bu süreçteki koruma-tamamlama ödünleşimini (trade-off) sistematik olarak inceleyen ilk kapsamlı benchmark'ı sunması açısından ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir derin öğrenme modelinin, daha önce görmediği girdiler üzerinde tahmin veya karar üretme aşamasıdır."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Bir sinir ağının temel özellik çıkarımını gerçekleştiren ana mimari bileşenidir."
+    },
+    {
+     "term": "spatiotemporal",
+     "tr": "uzaysal-zamansal",
+     "def": "Hem uzaysal (mekansal) konumları hem de zamansal değişimleri aynı anda içeren verileri veya dinamikleri tanımlar."
+    }
+   ]
   },
   {
    "id": "2611.34232",
@@ -165,7 +300,7 @@
    ],
    "abstract": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states. We introduce OS-Omni, a live cross-platform benchmark and execution environment for evaluating computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web environments. OS-Omni is released in versioned waves of 300 tasks each; this paper focuses on the first release, v1, which contains 48 tasks per platform and 12 cross-platform workflows that pair a desktop with an Android phone. OS-Omni provides reproducible initialization, platform-specific adapters, trajectory logging, and executable final-state evaluators, and includes controlled service-backed applications for workflows involving account, cart, budget, calendar, message, and other persistent state. Human studies show that OS-Omni tasks require 67.54 interaction steps, substantially exceeding OSWorld references of 15.0 steps. On v1, the strongest evaluated agent, Claude Opus 5.5, reaches 68.5% average success, trailing the 77.3% human reference by 8.8 points; the gap is uneven across platforms, with frontier models exceeding humans on Linux but trailing them by more than 25 points on iOS and macOS. These results indicate that current agents remain far from platform-robust, long-horizon computer use, especially when success requires sustained state tracking and durable final-state changes.",
    "published": "2026-11-24T19:00:00Z",
-   "upvotes": 95,
+   "upvotes": 96,
    "github": "https://github.com/OS-Copilot/OS-Omni",
    "source": "hf",
    "categories": [],
@@ -174,7 +309,38 @@
    "url": "https://arxiv.org/abs/2611.34232",
    "pdf": "https://arxiv.org/pdf/2611.34232",
    "hf": "https://huggingface.co/papers/2611.34232",
-   "score": 2.7506
+   "score": 2.7528,
+   "tldr": "OS-Omni, Windows, Ubuntu, macOS, iOS, Android ve Web ortamlarında bilgisayar kullanan ajanları (computer-using agents) değerlendirmek için geliştirilmiş canlı, çapraz platformlu (cross-platform) yeni bir benchmark ve yürütme ortamıdır. İlk sürüm olan v1 üzerinde test edilen en güçlü ajan Claude Opus 5.5, %68.5 ortalama başarı elde ederken insan referansının gerisinde kalmış ve özellikle iOS ile macOS platformlarında büyük başarı boşlukları (gap) göstermiştir.",
+   "detail": "### Problem\nBilgisayar kullanan ajanların artık izole GUI (grafiksel kullanıcı arayüzü) eylemleri yerine gerçekçi kullanıcı hedeflerini tamamlaması beklenmektedir. Ancak mevcut benchmark'lar genellikle web, mobil veya masaüstü ortamlarını izole etmekte; tek bir genel amaçlı ajanın birden fazla işletim sistemini ve kalıcı uygulama durumunu kapsayan uzun ufuklu (long-horizon) iş akışlarını yürütüp yürütemeyeceğini belirsiz bırakmaktadır. Çoğu zaman ajanlar, tek bir platformda başarılı olduklarında bu durum genel bir bilgisayar kullanımı yeteneği olarak yanlış yorumlanmaktadır.\n\n### Yöntem\nBu çalışmada, Windows, Ubuntu, macOS, iOS, Android ve Web ortamlarında ajanları değerlendirmek için canlı, çapraz platformlu bir ortam olan OS-Omni tanıtılmaktadır. OS-Omni, her biri 300 görev içeren versiyonlu dalgalar halinde yayınlanmakta olup, ilk sürüm (v1) platform başına 48 görev ve masaüstü ile Android telefonu eşleştiren 12 çapraz platform iş akışı içermektedir. Ortam; tekrarlanabilir başlatma (reproducible initialization), platforma özel adaptörler, yörünge günlüğü (trajectory logging) ve yürütülebilir son durum değerlendiricileri (executable final-state evaluators) sağlamaktadır. Ayrıca hesap, sepet, bütçe, takvim ve mesaj gibi kalıcı durumları (persistent state) içeren iş akışları için kontrollü servis destekli uygulamaları barındırmaktadır.\n\n### Sonuçlar\nv1 sürümünde dokuz model değerlendirilmiştir. En güçlü model olan Claude Opus 5.5, %68.5 ortalama başarıya ulaşarak %77.3 olan insan referansının 8.8 puan gerisinde kalmıştır. Performans platformlar arasında oldukça düzensizdir; öncü modeller (frontier models) Linux üzerinde insanları geçerken, iOS ve macOS'ta insanların 25 puandan fazla gerisinde kalmaktadır. Daha küçük olan Qwen 3.8 27B ve 9B modelleri ise neredeyse hiç görev çözememiştir. İnsan çalışmalarına göre OS-Omni görevleri ortalama 67.54 etkileşim adımı gerektirirken, bu değer OSWorld referanslarındaki 15.0 adımı büyük ölçüde aşmaktadır.\n\n### Sınırlamalar ve Notlar\nMevcut ajanlar, özellikle başarı sürdürülebilir durum takibi (state tracking) ve dayanıklı son durum değişiklikleri gerektirdiğinde, platform açısından sağlam (platform-robust) ve uzun ufuklu bilgisayar kullanımından hâlâ oldukça uzaktır. Görsel olarak açık görevlerin birçoğunu çözebilmekte ancak platforma özel kontrollerde ve çoklu işletim sistemi geçişlerinde başarısız olmaktadırlar.",
+   "abstract_tr": "Bilgisayar kullanan ajanların, izole GUI eylemleri yerine gerçekçi kullanıcı hedeflerini tamamlaması giderek daha fazla beklenmektedir. Ancak mevcut benchmark'lar tipik olarak web, mobil veya masaüstü ortamlarını izole etmekte ve tek bir genel amaçlı ajanın birden fazla işletim sistemini ve kalıcı uygulama durumunu kapsayan uzun ufuklu iş akışlarını yürütüp yürütemeyeceğini belirsiz bırakmaktadır. Windows, Ubuntu, macOS, iOS, Android ve Web ortamlarında bilgisayar kullanan ajanları değerlendirmek için canlı, çapraz platformlu bir benchmark ve yürütme ortamı olan OS-Omni'yi tanıtıyoruz. OS-Omni, her biri 300 görev içeren versiyonlu dalgalar halinde yayınlanmaktadır; bu makale, platform başına 48 görev ve masaüstü ile bir Android telefonu eşleştiren 12 çapraz platform iş akışı içeren ilk sürüm v1'e odaklanmaktadır. OS-Omni; tekrarlanabilir başlatma, platforma özel adaptörler, yörünge günlüğü ve yürütülebilir son durum değerlendiricileri sağlamakta ve hesap, sepet, bütçe, takvim, mesaj ve diğer kalıcı durumları içeren iş akışları için kontrollü servis destekli uygulamalar içermektedir. İnsan çalışmaları, OS-Omni görevlerinin 67.54 etkileşim adımı gerektirdiğini ve OSWorld referanslarının 15.0 adımını önemli ölçüde aştığını göstermektedir. v1 üzerinde, değerlendirilen en güçlü ajan olan Claude Opus 5.5, %68.5 ortalama başarıya ulaşarak %77.3'lük insan referansının 8.8 puan gerisinde kalmıştır; aradaki fark platformlar arasında düzensiz olup, öncü modeller Linux'ta insanları aşarken iOS ve macOS'ta 25 puandan fazla geride kalmaktadır. Bu sonuçlar, mevcut ajanların, özellikle başarı sürdürülebilir durum takibi ve kalıcı son durum değişiklikleri gerektirdiğinde, platform açısından sağlam, uzun ufuklu bilgisayar kullanımından hâlâ çok uzakta olduğunu göstermektedir.",
+   "why": "Bu makale, yapay zeka ajanlarının birden fazla işletim sistemini ve kalıcı uygulama durumunu kapsayan karmaşık, uzun ufuklu görsel arayüz görevlerini ne kadar başarılı yürütebildiğini katı bir son durum doğrulamasıyla test ettiği için bir computer vision mühendisi için ilginçtir.",
+   "terms": [
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin yeni ve görülmemiş veriler üzerinde tahmin veya karar üretmesi sürecidir."
+    },
+    {
+     "term": "fine-tuning",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin belirli bir görev veya veri kümesinde uzmanlaşması için ek eğitimden geçirilmesidir."
+    },
+    {
+     "term": "latency",
+     "tr": "gecikme",
+     "def": "Bir sistemin istek göndermesi ile bu isteğe yanıt alması arasında geçen süredir."
+    },
+    {
+     "term": "throughput",
+     "tr": "işlem hacmi",
+     "def": "Bir sistemin belirli bir zaman biriminde başarıyla işlediği veri veya görev miktarını ifade eder."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Karmaşık bir sinir ağ mimarisinde özellikleri çıkarmakla görevli ana temel model kısmıdır."
+    }
+   ]
   },
   {
    "id": "2611.34420",
@@ -198,7 +364,33 @@
    "url": "https://arxiv.org/abs/2611.34420",
    "pdf": "https://arxiv.org/pdf/2611.34420",
    "hf": "https://huggingface.co/papers/2611.34420",
-   "score": 2.7112
+   "score": 2.7087,
+   "tldr": "Çok sayfalı belge görsel-dil modellerinde (multi-page document VLM) sayfa sınırlarında yaşanan özellik düzeyi süreksizlik sorununu çözmek için, önceden eğitilmiş (pretrained) görsel kodlayıcı (vision encoder) ile dil modeli arasına eklenen DocSEAM (Document Selective Enrichment via Anchored Masking) modülü önerilmektedir. Önerilen yöntem, yerel üçlü sayfa bağlamını merkez odaklı maskeli öz-dikkat (center-anchored masked self-attention) ve yönlü belirginlik kapılarıyla (directional salience gates) birleştirerek beş farklı çok sayfalı belge VQA benchmark'ında state-of-the-art (en son teknik düzey) sonuçlar elde etmektedir.",
+   "detail": "### Problem\nÇok sayfalı belge VQA (Visual Question Answering) modelleri her sayfayı bağımsız olarak kodlar ve görsel belirteçleri (visual tokens) tek bir dizi halinde birleştirir. Bu tasarım, bir sayfanın temsilinin komşuları görülmeden tam olarak belirlenebileceği varsayımına dayanır. Ancak pratikte paragraflar sayfa sonlarında bölünür, tablolar sonraki sayfaya taşar ve bu durum sayfa sınırlarında özellik düzeyinde süreksizlik (feature-level discontinuity) yaratır. Dil modeli bu süreksizliği tek başına onarmaya çalışsa da, bu telafi mekanizması kırılgan olup yeniden sayfalandırma (re-pagination) durumlarında performans düşüşlerine yol açmaktadır.\n\n### Yöntem\nÖnerilen DocSEAM (Document Selective Enrichment via Anchored Masking) modülü, önceden eğitilmiş bir VLM görsel kodlayıcısı ile dil modeli arasına yerleştirilen hafif bir bileşendir (~9B parametrelik bir omurgaya (backbone) kıyasla ~235M parametre, yani %2.6 oranında ek yük getirir). DocSEAM, her sayfa için önceki, mevcut ve sonraki sayfadan oluşan yerel bir üçlü (local triplet) kurar; belge sınırlarında ise öz-düşüş (self-fallback) mekanizması kullanır. Modül, iki ek terim içeren öz-dikkat (self-attention) uygular: Doğrudan prev↔next etkileşimini engelleyen, çapraz sayfa akışının merkez sayfa üzerinden geçmesini zorlayan bir merkez odaklı triplet maskesi (center-anchored triplet mask); ve kenar boşlukları ile başlıkları bastırırken sınırları aşan içeriği seçici olarak modüle eden, belirteç başına dört öğrenilebilir kapı içeren yönlü belirginlik kapıları (directional salience gates). Eğitim stratejisi iki aşamalıdır: Önce denetimli çapraz sayfa ısınma (warm-up) aşaması uygulanır, ardından DocSEAM dondurularak çok sayfalı ince ayar (multi-page fine-tuning) gerçekleştirilir.\n\n### Sonuçlar\n9B parametreli model, DocSEAM entegrasyonu ile 10B parametre altındaki açık ağırlıklı (open-weight) modeller arasında beş farklı çok sayfalı belge VQA benchmark'ında state-of-the-art sonuçlara ulaşmıştır. Kontrollü yeniden sayfalandırma deneyleri, DocSEAM'in sınır yerleşimine karşı duyarlılığı azalttığını ve çapraz sayfa kapsam yerelleştirmesini (cross-page span localization) iyileştirdiğini kanıtlamıştır. Ayrıca DocSEAM katmanları, temel çizgiye (baseline) kıyasla daha erken bir LLM katmanında sınır aşan kanıtlara odaklanmaktadır.\n\n### Sınırlamalar ve Notlar\nDocSEAM mimarisi, görsel belirteç bütçesini değiştirmeden ve görsel kodlayıcıyı modifiye etmeden doğrudan özellikler üzerinde çalıştığı için pratik bir mimari avantaj sunar. Sıfır ilklendirme (zero-initialized) özelliği sayesinde eğitim, önceden eğitilmiş modelin bilinen iyi çalışma noktasından başlar. Sınırlamalar arasında ek bellek ve eğitim karmaşıklığı yer alsa da, iki aşamalı eğitim stratejisi bu maliyeti yönetilebilir kılmaktadır.",
+   "abstract_tr": "Çok sayfalı belge görsel-dil modelleri her sayfayı bağımsız olarak kodlar ve sayfa sınırlarında özellik düzeyinde bir süreksizlik yaratır: görsel belirteçler bitişik sayfalardaki içeriğe erişim olmadan oluşturulur ve dil modeli izole biçimde oluşan bu sayfa temsilleri üzerinde akıl yürütmek zorundadır. Önceden eğitilmiş bir görsel kodlayıcı ile dil modeli arasına yerleştirilen ve yerel çapraz sayfa bağlamının tümevarımsal önyargısını (inductive bias) görsel temsilere enjekte eden hafif bir modül olan DocSEAM'i (Document Selective Enrichment via Anchored Masking) tanıtıyoruz. Her sayfa için DocSEAM, iki komşusuyla yerel bir üçlü oluşturur, komşu sayfalardan bilgi birleştirmek için yönlü belirginlik kapılarıyla merkez odaklı maskeli öz-dikkat uygular ve görsel belirteç sayısını değiştirmeden yalnızca zenginleştirilmiş merkez sayfa belirteçlerini döndürür. Denetimli bir çapraz sayfa ısınma ve DocSEAM dondurulmuş halde çok sayfalı ince ayar sonrasında, 9B parametreli modelimiz 10B parametreye kadar olan değerlendirilen açık ağırlıklı modeller arasında beş çok sayfalı belge VQA benchmark'ında en son teknik düzey sonuçlara ulaşmaktadır. Ayrıca kontrollü yeniden sayfalandırma altında DocSEAM'in sınır yerleşimine duyarlılığı azalttığını ve çapraz sayfa kapsam yerelleştirmesini iyileştirdiğini gösteriyoruz.",
+   "why": "DocSEAM, çok sayfalı belge VLM'lerinde sayfa sınırlarındaki görsel özellik süreksizliğini ön kodlayıcı seviyesinde çözerek, çıkarım (inference) sırasında çapraz sayfa bağlamını koruyan hafif ve etkili bir mimari yaklaşım sunduğu için bilgisayarla görü mühendislerinin ilgisini çekmektedir.",
+   "terms": [
+    {
+     "term": "vision-language models (VLM)",
+     "tr": "görsel-dil modelleri",
+     "def": "Görsel ve metinsel verileri aynı anda işleyerek anlama ve üretme görevlerini yerine getiren çok modlu yapay zeka modelleri."
+    },
+    {
+     "term": "inductive bias",
+     "tr": "tümevarımsal önyargı",
+     "def": "Bir makine öğrenmesi modelinin, görünmeyen veriler hakkında doğru tahminler yapabilmesi için sahip olduğu ön varsayımlar veya yapısal kısıtlamalar."
+    },
+    {
+     "term": "self-attention",
+     "tr": "öz-dikkat",
+     "def": "Bir dizideki farklı öğelerin birbirleriyle olan ilişkilerini ve bağlamını hesaplamak için kullanılan temel dikkat mekanizması."
+    },
+    {
+     "term": "zero-initialized",
+     "tr": "sıfır ilklendirme",
+     "def": "Ağırlık matrislerinin veya parametrelerin eğitime sıfır değeriyle başlatılması, böylece ilk aşamada modülün bir kimlik (identity) fonksiyonu gibi davranması."
+    }
+   ]
   },
   {
    "id": "2611.34051",
@@ -215,7 +407,7 @@
    ],
    "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose , employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an O(T) upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
    "published": "2026-11-24T19:00:00Z",
-   "upvotes": 104,
+   "upvotes": 105,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -226,7 +418,33 @@
    "url": "https://arxiv.org/abs/2611.34051",
    "pdf": "https://arxiv.org/pdf/2611.34051",
    "hf": "https://huggingface.co/papers/2611.34051",
-   "score": 2.639
+   "score": 2.6409,
+   "tldr": "Bu makale, lineer dikkat (linear attention) tabanlı Gated DeltaNet-2 (GDN-2) modellerinde uzun bağlam (long-context) eğitiminde görülen tekrarlayan durum kararsızlığı (recurrent state instability) sorununu inceler. Sorunun temel nedeninin silme (erasure) sırasındaki okuma ve değiştirme yönleri arasındaki asimetri olduğunu gösteren yazarlar, durum yayılımını sınırlamak için simetrik silme ve decay-regulated residual writing (çürüme düzenlemeli artık yazma) içeren Stable GDN-2'yi önerir. Önerilen yöntem, 1.6B parametreli modellerde kararlı eğitimi korurken uzun bağlam erişim performansını önemli ölçüde artırır.",
+   "detail": "### Problem\nUzun dizi modellemesinde (long-sequence modeling) lineer karmaşıklık sunan lineer dikkat mekanizmaları, tarihsel bilgiyi sabit boyutlu tekrarlayan durumlarda (recurrent states) sıkıştırır. GDN-2, kanal bazlı bağımsız silme ve yazma kontrolü ile bu ifade gücünü artırsa da, uzun bağlam eğitiminde çöküşlere (training failures) yol açar. Mevcut yöntemlerdeki bu kararsızlığın kökeni, silme işlemindeki okuma ve değiştirme yönleri arasındaki asimetridir. Bu durum, normal olmayan (non-normal) silme operatörleri üretir ve yeni yazma işlemleri olmasa bile yönsel kazançların birikmesiyle üstel durum büyümesine (exponential state growth) neden olur.\n\n### Yöntem\nBu kararsızlığı çözmek için yazarlar Stable GDN-2 yaklaşımını önerir. Mimari, durum yayılımının genişlemesini önlemek (non-expansive state propagation) için simetrik silme (symmetric erasure) kullanır. Yazma esnekliğini korumak amacıyla ise decay-regulated residual writing (çürüme düzenlemeli artık yazma) mekanizması eklenmiştir. Bu tasarım, chunkwise parallel computation (parça bazlı paralel hesaplama) yeteneğini kaybetmeden girdiye bağlı bir afin yapı sağlar.\n\n### Sonuçlar\n1.6B parametreli modeller üzerinde yapılan 64K bağlam uzunluğundaki ön eğitim (pretraining) deneylerinde Stable GDN-2'nin kararlı eğitim sağladığı görülmüştür. GDN-2 ile kıyaslandığında, tekrarlayan ayarda (recurrent setting) 128K ortalama RULER skorunu 6.80 puan artırmıştır. Hibrit ayarda (hybrid setting) ise dokuz downstream task (alt görev) üzerindeki ortalama doğruluğu 0.62 puan yükseltmiştir.\n\n### Sınırlamalar ve Notlar\nKayıp tabanlı (loss-based) izleme, gizli durum patlamalarını her zaman erken aşamada gösteremez; bazen eğitim kayıpları normal görünürken dahili durum girdileri $10^{36}$ değerini aşabilir. Bu çalışma, durum dinamiklerinin doğrudan izlenmesinin önemini vurgulamaktadır.",
+   "abstract_tr": "Lineer dikkat, lineer karmaşıklık ve sabit boyutlu tekrarlayan durumlar aracılığıyla uzun dizi modellemesi için verimli bir çözüm sunar. Gated DeltaNet-2 (GDN-2), silme ve yazma üzerinde bağımsız kanal bazlı kontrol sunarak durum güncelleme ifade gücünü ve bağlam içi erişimi artırır, ancak uzun bağlam eğitimi sırasında eğitim hatalarından muzdariptir. Bu hataların izini, silme sırasında okuma ve değiştirme yönleri arasındaki, yönsel kazançları token'lar boyunca biriktiren ve yeni yazmalar olmasa bile üstel durum büyümesini tetikleyen asimetriye kadar sürüyoruz. Bunu çözmek için, genişletmeyen durum yayılımını garanti etmek üzere simetrik silmeyi ve yazma esnekliğini korumak için çürüme düzenlemeli artık yazmayı kullanan Stable GDN-2'yi öneriyoruz. Teorik olarak, parça bazlı paralel hesaplamayı korurken tekrarlayan durum büyümesi üzerinde bir $O(\\sqrt{T})$ üst sınırı kuruyoruz. Yaklaşık 1.6B parametreli modeller üzerindeki deneyler, Stable GDN-2'nin geliştirilmiş uzun bağlam erişimi ile birlikte kararlı bir eğitim elde ettiğini gösteriyor. GDN-2 ile karşılaştırıldığında, tekrarlayan ayarda 128K ortalama RULER skorunu 6.80 puan ve hibrit ayarda dokuz downstream task üzerindeki ortalama doğruluğu 0.62 puan artırır.",
+   "why": "Lineer dikkat mekanizmalarında uzun bağlam eğitiminde ortaya çıkan sayısal kararsızlıkları (numerical instability) ve durum patlamalarını (state explosion) teorik olarak inceleyip simetrik silme ile çözen mimari bir yaklaşım sunması bakımından ilginçtir.",
+   "terms": [
+    {
+     "term": "Linear attention",
+     "tr": "lineer dikkat",
+     "def": "Standart softmax dikkatinin hesaplama karmaşıklığını düşürmek için çekirdek (kernel) yaklaşımları kullanarak lineer zaman ve sabit bellek sağlayan dikkat mekanizması."
+    },
+    {
+     "term": "Recurrent state",
+     "tr": "tekrarlayan durum",
+     "def": "Dizi modellemesinde geçmiş token'ların bilgisini sabit boyutlu bir matris veya vektör içinde sıkıştıran bellek bileşeni."
+    },
+    {
+     "term": "Inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir sinir ağının yeni ve görünmeyen veriler üzerinde ileri yönlü geçiş (forward pass) yaparak tahmin üretmesi."
+    },
+    {
+     "term": "Chunkwise parallel computation",
+     "tr": "parça bazlı paralel hesaplama",
+     "def": "Uzun dizilerin küçük parçalara bölünerek hem parça içinde paralel matris işlemleri hem de parçalar arası ardışık aktarım yapılmasını sağlayan hesaplama stratejisi."
+    }
+   ]
   },
   {
    "id": "2611.34290",
@@ -254,7 +472,33 @@
    "url": "https://arxiv.org/abs/2611.34290",
    "pdf": "https://arxiv.org/pdf/2611.34290",
    "hf": "https://huggingface.co/papers/2611.34290",
-   "score": 2.6246
+   "score": 2.6222,
+   "tldr": "StateWeaver, uzun süreli (long-horizon) video üretiminde sahneler arası tutarlılığı korumak ve olay güdümlü durum değişimlerini yönetmek için çok ajanlı (multi-agent) bir çerçeve önerir. Sistem; Active States (Aktif Durumlar) ve Hierarchical Collaboration (Hiyerarşik İş Birliği) yaklaşımlarını birleştirerek görsel referans güncellemelerini durum kalıtımıyla (state inheritance) koordine eder. Dört farklı benchmark (kıyaslama) üzerinde yapılan değerlendirmeler, önerilen yöntemin mevcut yaklaşımlardan daha üstün performans gösterdiğini kanıtlamaktadır.",
+   "detail": "### Problem\nModern video foundation models (video temel modelleri), yüksek kalitede kısa klipler üretebilmekle birlikte, uzun süreli videolarda tutarlılığı korumakta ve olay güdümlü (event-driven) durum değişikliklerini doğru bir şekilde betimlemekte zorlanmaktadır. Mevcut ajan tabanlı (agentic) iş akışları; sürekli planlama ve onarım süreçlerinin bağlam (context) biriktirmesi, referans güncellemelerinin ise sınırlı kalması nedeniyle bu zorluklarla başa çıkamamaktadır. Yerel düzenlemeler sonraki kliplerde durum sürekliliğini koruyamayabilir ve yerel görsel onarım ile tutarlı üretim eş zamanlı olarak çözülmelidir.\n\n### Yöntem\nStateWeaver, inceleme güdümlü görsel referans güncellemelerini sahneler arası durum kalıtımıyla bağlayan çok ajanlı bir çerçevedir. Sistem, temel olarak Active States ve Hierarchical Collaboration olmak üzere iki ana bileşene dayanır. Active States; gözden geçirme (review) sırasında tespit edilen durum tutarsızlıklarını, referans oluşturma, doğrulama ve yeniden üretimi (regeneration) yönlendiren somut görsel varlık gereksinimlerine dönüştürür; böylece kimliği ve doğru içeriği korurken hedef nitelikleri onarır. Hierarchical Collaboration ise yürütme bağlamlarını göreve, klipe ve onarım turuna göre izole eder ve bu süreci setler arasında organize etmek için hiyerarşik bellek (hierarchical memory) kullanır.\n\n### Sonuçlar\nÇoklu video üretim benchmark'ları üzerinde yapılan karşılaştırmalı değerlendirmeler, StateWeaver'ın mevcut çerçevelerden daha iyi performans gösterdiğini ve hem önceden tanımlanmış hem de otonom olarak planlanmış senaryolar (storyboards) altında sahneler arası tutarlılığı koruyan uzun videolar ürettiğini göstermektedir. Bileşen ablasyonları (ablations), durum iyileştirme ve referans takviyesinin durum geçişlerindeki katkılarını doğrulamaktadır.\n\n### Sınırlamalar ve Notlar\nSistem, uzun vadeli hata birikimini ve bağlam yönetimini ele alırken, karmaşık görevler ve çoklu alt hikayeler arasında senkronizasyon gerektirir. Üretilen sonuçların doğrulanması ve varlık durumlarının izlenmesi hesaplama maliyeti getirebilir.",
+   "abstract_tr": "Modern video temel modelleri yüksek kaliteli kısa klipler üretmektedir ancak uzun video tutarlılığını korumak ve olay güdümlü durum değişikliklerini doğru bir şekilde betimlemek zor olmaya devam etmektedir. Mevcut ajan tabanlı iş akışları, sürekli planlama ve onarım bağlam biriktirirken referans güncellemeleri sınırlı kaldığı için bu zorluklarla karşılaşmaktadır. İnceleme güdümlü görsel referans güncellemelerini sahneler arası durum kalıtımıyla birleştirmek için Aktif Durumlar ve Hiyerarşik İş Birliği'ni birleştiren StateWeaver'ı tanıtıyoruz. Aktif Durumlar, inceleme sırasında tespit edilen durum tutarsızlıklarını, kimliği ve halihazırda doğru içeriği korurken hedef nitelikleri onararak referans oluşturma, doğrulama ve yeniden üretimi yönlendiren somut görsel varlık gereksinimlerine dönüştürür. Birden fazla benchmark üzerinde StateWeaver, mevcut yöntemlerden daha iyi performans göstermekte ve önceden tanımlanmış ve otonom olarak planlanmış senaryolar altında sürdürülen sahneler arası tutarlılığa sahip uzun videolar üretmektedir.",
+   "why": "Uzun süreli video üretiminde zamansal tutarlılığın (temporal consistency) korunması ve çok ajanlı iş akışlarındaki hata birikiminin önlenmesi amacıyla geliştirilen hiyerarşik bellek ve durum yönetimi mekanizmaları, video üretimi ve computer vision alanındaki mühendisler için kritik bir referanstır.",
+   "terms": [
+    {
+     "term": "video foundation models",
+     "tr": "video temel modelleri",
+     "def": "Büyük ölçekli veri setleri üzerinde eğitilmiş, yüksek görsel sadakata sahip video klip üretebilen derin öğrenme modelleri."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir modelin yeni veriler üzerinde tahmin veya üretim yapması süreci."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Bir sinir ağının temel özellik çıkarımını gerçekleştiren ana mimari bileşeni."
+    },
+    {
+     "term": "throughput",
+     "tr": "işlem hacmi",
+     "def": "Bir sistemin birim zamanda işleyebildiği veri veya veri kümesi miktarı."
+    }
+   ]
   },
   {
    "id": "2611.34923",
@@ -281,7 +525,38 @@
    "url": "https://arxiv.org/abs/2611.34923",
    "pdf": "https://arxiv.org/pdf/2611.34923",
    "hf": "https://huggingface.co/papers/2611.34923",
-   "score": 2.6189
+   "score": 2.6165,
+   "tldr": "Looped Transformer modellerindeki ifade gücü (expressivity) ve verimlilik (efficiency) arasındaki ödünleşimi çözmek için Mixture-of-Loops Transformer (MoLT) önerilmiştir. Öneri yaklaşım, keys and values (KV) belleğini döngüler arasında seçici olarak yeniden kullanarak, 400B token ön eğitiminde (pretraining) OLMo3'ü geride bırakmış ve 1.7x validasyon cross-entropy token verimliliği sağlamıştır. Bu sayede, çıkarım (inference) aşamasında gecikme (latency) artmadan yüksek performans elde edilmiştir.",
+   "detail": "### Problem\nLooped Transformer'lar, paylaşılan katmanları döngüler boyunca yeniden kullanarak ifade gücünü artırır ancak bu durum verimlilik maliyetine yol açar. Bu modellerin ifade gücü-verimlilik sınırını ilerletmek, bitişik döngüleri birbirine bağlayan temel mekanizmanın yeniden ele alınmasını gerektirir: Transformer döngüleri boyunca ne aktarılmalıdır?\n\n### Yöntem\nBu sorunu çözmek için Mixture-of-Loops Transformer (MoLT) mimarisi tanıtılmıştır. MoLT'nin Mixture-of-Loops Attention (MoLA) bileşeni, derinlikler ve döngüler boyunca seçici yeniden kullanım için keys ve values (KV) verilerini bellek olarak kullanır. Döngü kalıntısı (loop residual) altında MoLT-R, kalıntı akışını (residual stream) korur ve ifade gücü için döngüler boyunca yerel KV okur. Döngü KV altında ise MoLT-KV, gömmelerden (embeddings) yeniden başlar ve verimlilik için önceki döngü bellek KV'si ile mevcut döngü yerel KV'sini okur. MoLT-KV, aynı pozisyondaki çapraz döngü bağımlılığını ortadan kaldırır ve paralel eğitim için döngü zorlaması (loop forcing) ile eşleştirildiğinde, eğitim döngüsü ufkunu aşan tek geçişli Mixture-of-Loops (MoL) kod çözme (decoding) kilidini açar. Verimlilik ve kaliteyi dengelemek için bellek oluşturmayı tahmin okumasından ayıran ve tahminleri değiştirmeden kullanılmayan decoder geçişlerini atlayan U-shaped MoLT (U-MoLT) geliştirilmiştir.\n\n### Sonuçlar\n400B-token ön eğitiminde U-MoLT; 700M/1.5B dense (yoğun) ve 3B MoE (Mixture-of-Experts) modelleri genelinde OLMo3'ü geride bırakarak 700M'de 1.7x validasyon cross-entropy (CE) token verimliliğine ulaşmış, 3B MoE 10-domain perplexity (şaşkınlık) değerini 0.75 ve 10-task accuracy (10 görevli doğruluk) oranını 2.1 yüzde puanı iyileştirmiştir. Qwen3.5-0.8B-Base modelinin 100B-token continued pretraining (devam eden ön eğitim) sürecinde U-MoLT adaptasyonu, eşleşen taban çizgisine (baseline) kıyasla 1.4x ortalama token verimliliği ile tüm 11 etki alanında CE değerini düşürmüştür. Çıkarım aşamasında, MoL-Hybrid-2 içeren U-MoLT, S-boyutlu (~113M) modellerde 996.6 ms ile 1,000.6 ms olan döngüsüz OLMo3 gecikme süresiyle eşleşmektedir.\n\n### Sınırlamalar ve Notlar\nMetin sadece soyut (abstract) bilgilere dayandığından ek donanım kısıtları veya hiperparametre arama maliyetleri gibi ayrıntılar raporda yer almamaktadır. Kodlar açık kaynak olarak paylaşılmıştır.",
+   "abstract_tr": "Looped Transformer'lar, döngüler boyunca paylaşılan katmanları yeniden kullanarak ifade gücünü artırır, ancak bu durum verimlilik maliyeti getirir. Bu modellerin ifade gücü-verimlilik sınırını zorlamak, bitişik döngüleri birbirine bağlayan temel mekanizmanın yeniden düşünülmesini gerektirir: Transformer döngüleri dönerken ne aktarılmalıdır? Bu çalışmada, Mixture-of-Loops Attention (MoLA) bileşeni derinlikler ve döngüler boyunca seçici yeniden kullanım için keys ve values (KV) verilerini bellek olarak kullanan Mixture-of-Loops Transformer (MoLT) mimarisi tanıtılmaktadır. Döngü kalıntısı altında, MoLT-R kalıntı akışını korur ve ifade gücü için döngüler boyunca yerel KV okur. Döngü KV altında ise, MoLT-KV gömmelerden yeniden başlar ve verimlilik için erken pozisyonlarda önceki döngü bellek KV'si ile mevcut döngü yerel KV'sini okur. MoLT-KV, aynı pozisyondaki çapraz döngü bağımlılığını ortadan kaldırır ve paralel eğitim için döngü zorlaması ile eşleştirilerek eğitim döngüsü ufkunu aşan tek geçişli Mixture-of-Loops kod çözme özelliğini açığa çıkarır. Verimlilik ve kaliteyi dengelemek amacıyla, bellek oluşturmayı tahmin okumasından ayıran ve tahminleri değiştirmeden kullanılmayan decoder geçişlerini atlayan U-shaped MoLT (U-MoLT) sunulmuştur. 400B-token ön eğitiminde U-MoLT, 700M/1.5B yoğun ve 3B MoE modelleri genelinde OLMo3'ü geride bırakarak 700M'de 1.7x validasyon cross-entropy token verimliliğine ulaşmış, 3B MoE 10-domain perplexity değerini 0.75 ve 10-task accuracy oranını 2.1 yüzde puanı artırmıştır. Qwen3.5-0.8B-Base modelinin 100B-token devam eden ön eğitiminde, U-MoLT adaptasyonu eşleşen taban çizgisine göre 1.4x ortalama token verimliliği ile tüm 11 etki alanında cross-entropy değerini düşürmüştür. Çıkarım aşamasında, MoL-Hybrid-2 kullanan U-MoLT, ~113M boyutlu modellerde döngüsüz OLMo3 gecikmesiyle (996.6 ms'ye karşılık 1,000.6 ms) eşleşmektedir.",
+   "why": "Bu çalışma, Transformer mimarilerinde döngüsel katman kullanımını ve bellek mekanizmalarını optimize ederek hesaplama verimliliği ile model ifade gücünü aynı anda artıran yeni bir yaklaşım sunduğu için bilgisayarla görü ve dil modelleri alanında çalışan mühendisler açısından ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "Looped Transformer",
+     "tr": "döngüsel Transformer",
+     "def": "Katmanların veya blokların birden fazla döngü boyunca paylaşıldığı ve yeniden kullanıldığı Transformer Mimarisi."
+    },
+    {
+     "term": "Keys and Values (KV)",
+     "tr": "anahtarlar ve değerler",
+     "def": "Attention mekanizmasında bilginin saklandığı ve sorgulandığı tensor matrisleri."
+    },
+    {
+     "term": "Cross-Entropy (CE)",
+     "tr": "çapraz entropi",
+     "def": "Olasılık dağılımları arasındaki farkı ölçmek için kullanılan ve dil modellerinde kayıp fonksiyonu olarak sıkça tercih edilen metrik."
+    },
+    {
+     "term": "Perplexity",
+     "tr": "şaşkınlık",
+     "def": "Bir dil modelinin ne kadar iyi tahmin yapabildiğini ölçen, düşük değerin daha iyi modele işaret ettiği bir değerlendirme metriği."
+    },
+    {
+     "term": "Inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir modelin yeni veriler üzerinde tahmin veya karar üretme aşaması."
+    }
+   ]
   },
   {
    "id": "2611.34811",
@@ -317,7 +592,28 @@
    "url": "https://arxiv.org/abs/2611.34811",
    "pdf": "https://arxiv.org/pdf/2611.34811",
    "hf": "https://huggingface.co/papers/2611.34811",
-   "score": 2.6051
+   "score": 2.6027,
+   "tldr": "Bu çalışmada, world-action modellerinin (WAM) görsel bozulmalara karşı direncini artırmak için HOG-WAM önerilmektedir. Yöntem, gelecekteki demo karelerinden elde edilen HOG (Histogram of Oriented Gradients - Yönelimli Gradyan Histogramı) özelliklerini ek bir yapısısal denetim (structural supervision) sinyali olarak kullanır. Deneyler, bu yaklaşımın hem simülasyonda hem de gerçek robot görevlerinde başarı oranlarını önemli ölçüde artırdığını göstermektedir.",
+   "detail": "### Problem\nRobotik manipülasyon görevlerinde vision-language-action (görsel-dil-eylem) politikaları, gözlemleri eylemlere dönüştürmek için önceden eğitilmiş (pretrained) görsel ve dil temsillerini kullanır. WAM'ler ayrıca gelecekteki gözlemleri tahmin etmeyi öğrenerek politika denetimi sağlar. Ancak standart RGB tahmini; renk, doku ve aydınlatma gibi görünüm ipuçlarına odaklandığı için aydınlatma ve sensör koşullarındaki değişimlerden olumsuz etkilenir. Dağıtım (deployment) sırasında bu görünüm faktörleri değiştiğinde, modelin öğrendiği özellikler performans kaybına yol açar. Mevcut yöntemler, nesne sınırları gibi yerel yapısal bilgileri açık bir şekilde modellemekte yetersiz kalmaktadır.\n\n### Yöntem\nÖnerilen HOG-WAM yaklaşımı, gelecekteki HOG özelliklerini ek bir denetim sinyali olarak modele ent தரir. Her demo karesi için deterministik bir HOG tabanlı raster hesaplanır; gri seviyeli görüntülerden yatay ve dikey sonlu farklar (finite differences) alınarak yönelim histogramları oluşturulur. Bu histogramlar enerji ve ikinci açısal momentler aracılığıyla üç kanallı bir yapıya dönüştürülür ve RGB kodlayıcı ile aynı VAE (variational autoencoder - varyasyonel otokodlayıcı) kullanılarak kodlanır. Eğitim sırasında, RGB, HOG ve action (eylem) modülleri asimetrik dikkat (asymmetric attention) mekanizmalarıyla birbirine bağlanır. Yardımcı HOG DiT (diffusion transformer - difüzyon transformeri) modülü, RGB özelliklerini okuyarak görsel omurga ağı günceller. Çıkarım (inference) aşamasında bu yardımcı HOG modülü tamamen kaldırılır ve böylece FastWAM'in orijinal RGB-to-action mimarisi korunur.\n\n### Sonuçlar\nÇalışma, RoboTwin-Plus, LIBERO Plus ve dört farklı Franka robot görevi üzerinde değerlendirilmiştir. RoboTwin-Plus üzerinde yapılan testlerde, HOG-WAM dört farklı görsel bozulma koşulunda da kıyaslanan politikalar arasında en yüksek başarı oranını elde etmiştir. Karışık gürültü (mixed-noise) başarısı FastWAM'e kıyasla %78.86'dan %82.86'ya yükselmiştir. LIBERO Plus üzerinde genel başarı %74.49'dan %75.26'ya çıkarken, özellikle sensör gürültüsü altında başarı %74.14'ten %78.89'a yükselmiştir. Dört Franka robot görevinde ise temiz gözlemlerde ortalama başarı %40'tan %59'a, gürültülü gözlemlerde ise %17'den %24'e çıkmıştır. Temsil ablasyon çalışmaları, RGB'yi HOG ile değiştirmek yerine RGB gözlemlerini yardımcı HOG tahmini ile birleştirmenin daha üstün olduğunu kanıtlamıştır.\n\n### Sınırlamalar ve Notlar\nÖnerilen yöntem, gelecekteki gradyan tahminini tamamlayıcı bir denetim olarak sunmakta ve fiziksel görevlerde simülasyona kıyasla daha büyük mutlak kazançlar sağlamaktadır. HOG hesaplamaları temiz demolar üzerinden yapıldığı için ek bir etiketleyiciye ihtiyaç duyulmaz. Yardımcı modülün yalnızca eğitim aşamasında kullanılması, çıkarım sürecinde hesaplama yükünü (latency) artırmadan robust (dayanıklı) kontrol sağlamaktadır.",
+   "abstract_tr": "World-action modelleri, gelecekteki gözlemleri ve eylemleri ortaklaşa tahmin eder, ancak görsel bozulmalar ortaya çıkan politikaları sekteye uğratabilir. Bu çalışmada, doğrudan demo görüntülerinden türetilen gelecekteki HOG'ları yapısal bir denetim olarak ekleyen HOG-WAM'i sunuyoruz. Yardımcı bir HOG DiT modülü, asimetrik dikkat aracılığıyla RGB özelliklerini okur ve amacının kontrol için kullanılan görsel temsili şekillendirmesine olanak tanır. Bu modül yalnızca eğitim sırasında kullanılır ve çıkarımda kaldırılır, böylece FastWAM'in RGB-to-action mimarisi korunur. RoboTwin'in görsel bozulma uzantısı olan RoboTwin-Plus üzerinden dört kontrollü gözlem bozulmasını değerlendiriyoruz; HOG-WAM, dördü altında da karşılaştırılan politikalar arasında en yüksek başarıyı elde etmektedir. Karışık gürültü başarısı, temiz sahnelerdeki benzer performansla birlikte FastWAM'e göre %78.86'dan %82.86'ya yükselmektedir.",
+   "why": "Görsel tabanlı robotik kontrol politikalarında, çevresel bozulmalara karşı model dayanıklılığını artırmak için gelecekteki gradyan tahminini eğitim aşamasında yardımcı bir denetim sinyali olarak kullanan ve çıkarım maliyeti yaratmayan yenilikçi bir DiT mimarisi sunması.",
+   "terms": [
+    {
+     "term": "diffusion transformer (diT)",
+     "tr": "difüzyon transformeri",
+     "def": "Görsel ve üretimsel görevlerde yüksek performans gösteren, transformer mimarisini difüzyon modelleriyle birleştiren bir sinir ağı yapısı."
+    },
+    {
+     "term": "variational autoencoder (VAE)",
+     "tr": "varyasyonel otokodlayıcı",
+     "def": "Giriş verilerini düşük boyutlu bir latent uzaya (gizli uzay) sıkıştıran ve bu uzaydan yeniden oluşturma yapabilen üretken bir model."
+    },
+    {
+     "term": "histograms of oriented gradients (HOG)",
+     "tr": "yönelimli gradyan histogramı",
+     "def": "Görüntülerdeki yerel kenar yönelimlerini ve gradyan büyüklüklerini özetleyerek nesne yapısını yakalayan bir özellik çıkarım yöntemi."
+    }
+   ]
   },
   {
    "id": "2611.32884",
@@ -344,7 +640,33 @@
    "url": "https://arxiv.org/abs/2611.32884",
    "pdf": "https://arxiv.org/pdf/2611.32884",
    "hf": "https://huggingface.co/papers/2611.32884",
-   "score": 2.5868
+   "score": 2.5844,
+   "tldr": "Uzun görevlerde erken tahminlerde bulunarak \"tembellik\" (laziness) gösteren AI ajanları için, simülatörün gizli durum bilgisini kullanarak kesin posterior (exact posterior) hesaplayan ve bunu bir süreç ödülüne (process reward) dönüştüren Reinforcement Learning with Verifiable Beliefs (RLVB) yöntemi önerilmiştir. Önerilen yaklaşım, modelin yeterli kanıt topladığında karar vermesini sağlayarak, temel modele (base model) kıyasla dokuz farklı ayarda ortalama %17.1 performans artışı sağlamıştır.",
+   "detail": "### Problem\nUzun vadeli görevlerde çalışan AI (yapay zeka) ajanları, ellerinde yeterli kanıt (evidence) olmadan erken aşamada bir cevaba bağlanma eğilimi gösterirler; bu davranış literartürde tembellik olarak adlandırılır. Episode (bölüm) sonundaki sonuca dayalı outcome reward (sonuç ödülü), yalnızca nihai cevabı puanladığı için ajana ne zaman karar vermesi gerektiğini öğretemez; çünkü şans eseri doğru yapılan bir tahmin, kanıta dayanan bir tahminle aynı ödülü alır. Diğer yandan, PPO (Proximal Policy Optimization) gibi yöntemlerde kullanılan process reward model (süreç ödül modeli) veya LLM judge (LLM hakem) maliyetlidir ve değer tahmini yaparken zorlanır.\n\n### Yöntem\nÇalışma, simulator (simülatör) içindeki ayrıcalıklı bilgileri kullanarak her adımda gizli yanıt üzerindeki kesin posterior olasılığını hesaplayan Reinforcement Learning with Verifiable Beliefs (RLVB) yaklaşımını önerir. Bu posterior, toplanan kanıtın desteklediği inanç (belief state) olarak kabul edilir. RLVB; inanç hala birden fazla yanıta izin verirken ajanı daha fazla adım atmaya teşvik eder, kanıt yeterli olduğunda ise karar vermesi için ödüllendirir. Bu süreçte herhangi bir harici hakem, critic (eleştirmen ağ) veya ödül modeline ihtiyaç duyulmaz. Öğrenme aşamasında, GRPO (Group Relative Policy Optimization) benzeri policy gradient (politika eğimi) veya expectation maximization (beklenti maksimizasyonu - EM) kullanılır.\n\n### Sonuçlar\nÜç farklı vision-language model (görme-dil modeli) ve üç benchmark (kıyaslama testi) üzerinde yapılan değerlendirmelerde, bunlardan ikisi eğitim sırasında hiç görülmemiştir. RLVB, temel modeli tüm dokuz ayarda ortalama %17.1 (EM kullanıldığında %10.4) oranında geliştirmiştir. Outcome reward kullanan GRPO ve PPO ortalama olarak temel modelin gerisinde kalırken, RLVB bir LLM hakeminden süreç ödülü alan PPO'yu ortalama %9.3 oranında geride bırakmış ve 1.6 kat daha az GPU saati harcamıştır. Eğitilen ajan, üç benchmark üzerinde sırasıyla %51, %12 ve %74 oranında yeterli kanıtla yanıt vermişken, temel modelde bu oranlar %8, %0.4 ve %36'dır.\n\n### Sınırlamalar ve Notlar\nYöntem, simülatörün gizli hedefi ve kuralları bildiği sanal veya simüle edilmiş ortamlarda (örneğin görsel bulmacalardan oluşan Pro-Worlds benchmark'ı) kesin posterior hesaplanabilmesine dayanmaktadır. Gerçek dünya senaryolarında tam posterior hesaplaması her zaman mümkün olmayabilir.",
+   "abstract_tr": "Uzun görevler üzerinde çalışan AI ajanları, genellikle yeterli kanıt elde etmeden önce bir cevaba bağlanırlar; bu davranış tembellik olarak adlandırılır. Değerlendirmelerimizde, belirtilen inançları hala birkaç olası yanıtı adlandırırken bile sık sık erken karar verdikleri görülmüştür. Episode sonundaki sonuç ödülü yalnızca nihai cevabı puanlar; bu nedenle şans eseri doğru yapılan bir tahmin, kanıta dayanan bir tahminle aynı ödülü alacağı için ajana ne zaman karar vermesini gerektiğini öğretemez. Ancak eğitim sırasında simülatör, her adımda yanıt üzerindeki kesin posterior'u hesaplayabilir ve kanıtın yeterli olup olmadığını belirleyebilir. Bu doğrultuda, posterior birden fazla yanıta izin verdiği sürece daha fazla adım atmayı ve kanıt yeterli olduğunda karar vermeyi ödüllendiren Reinforcement Learning with Verifiable Beliefs (RLVB) yöntemini öneriyoruz. Ödül; hiçbir hakeme, eleştirmene veya ödül modeline ihtiyaç duymaz. Ayrıca, ajanın geniş bir dünyayı küçük bir pencereden gördüğü görsel bulmacalardan oluşan Pro-Worlds benchmark'ını tanıtıyoruz. Üç vision-language modeli üç benchmark üzerinde değerlendirilmiş olup, RLVB temel modeli tüm ayarda ortalama %17.1 oranında iyileştirmiştir.",
+   "why": "Bu makale, reinforcement learning (takviyeli öğrenme) süreçlerinde erken durma (tembellik) problemini simülatör tabanlı kesin posterior (exact posterior) ile çözerek hem GPU maliyetini düşüren hem de multi-turn (çok turlu) agent mimarilerinde metacognition (üstbiliş) kontrolünü güçlendiren yeniltici bir yaklaşım sunduğu için computer vision mühendislerinin ilgisini çekmektedir.",
+   "terms": [
+    {
+     "term": "reinforcement learning",
+     "tr": "takviyeli öğrenme",
+     "def": "Bir ajanın çevresiyle etkileşime girerek aldığı ödül veya cezalar vasıtasıyla en iyi politikayı (policy) öğrendiği makine öğrenmesi alt dalıdır."
+    },
+    {
+     "term": "vision-language model",
+     "tr": "görme-dil modeli",
+     "def": "Görsel girdileri (resim/video) ve metinleri aynı anda işleyerek anlamlandırabilen ve üretebilen yapay zeka modelidir."
+    },
+    {
+     "term": "posterior",
+     "tr": "sonçul olasılık",
+     "def": "Yeni kanıtlar veya gözlemler hesaba katıldıktan sonra bir hipotezin veya durumun güncellenmiş olasılık dağılımıdır."
+    },
+    {
+     "term": "benchmark",
+     "tr": "kıyaslama testi",
+     "def": "Farklı modellerin veya algoritmaların performansını standartlaştırılmış veri setleri ve metrikler üzerinden ölçmeye yarayan testtir."
+    }
+   ]
   },
   {
    "id": "2611.28732",
@@ -373,7 +695,7 @@
    "url": "https://arxiv.org/abs/2611.28732",
    "pdf": "https://arxiv.org/pdf/2611.28732",
    "hf": "https://huggingface.co/papers/2611.28732",
-   "score": 2.5586
+   "score": 2.5563
   },
   {
    "id": "2611.34693",
@@ -399,7 +721,7 @@
    "url": "https://arxiv.org/abs/2611.34693",
    "pdf": "https://arxiv.org/pdf/2611.34693",
    "hf": "https://huggingface.co/papers/2611.34693",
-   "score": 2.5411
+   "score": 2.5388
   },
   {
    "id": "2611.34929",
@@ -432,7 +754,7 @@
    "url": "https://arxiv.org/abs/2611.34929",
    "pdf": "https://arxiv.org/pdf/2611.34929",
    "hf": "https://huggingface.co/papers/2611.34929",
-   "score": 2.5411
+   "score": 2.5388
   },
   {
    "id": "2611.34907",
@@ -464,7 +786,7 @@
    "url": "https://arxiv.org/abs/2611.34907",
    "pdf": "https://arxiv.org/pdf/2611.34907",
    "hf": "https://huggingface.co/papers/2611.34907",
-   "score": 2.5411
+   "score": 2.5388
   },
   {
    "id": "2611.34347",
@@ -495,7 +817,7 @@
    "url": "https://arxiv.org/abs/2611.34347",
    "pdf": "https://arxiv.org/pdf/2611.34347",
    "hf": "https://huggingface.co/papers/2611.34347",
-   "score": 2.4929
+   "score": 2.4906
   },
   {
    "id": "2611.34128",
@@ -523,7 +845,7 @@
    "url": "https://arxiv.org/abs/2611.34128",
    "pdf": "https://arxiv.org/pdf/2611.34128",
    "hf": "https://huggingface.co/papers/2611.34128",
-   "score": 2.4929
+   "score": 2.4906
   },
   {
    "id": "2611.33636",
@@ -553,7 +875,7 @@
    "url": "https://arxiv.org/abs/2611.33636",
    "pdf": "https://arxiv.org/pdf/2611.33636",
    "hf": "https://huggingface.co/papers/2611.33636",
-   "score": 2.439
+   "score": 2.4368
   },
   {
    "id": "2611.33925",
@@ -582,7 +904,7 @@
    "url": "https://arxiv.org/abs/2611.33925",
    "pdf": "https://arxiv.org/pdf/2611.33925",
    "hf": "https://huggingface.co/papers/2611.33925",
-   "score": 2.3779
+   "score": 2.3757
   },
   {
    "id": "2611.33915",
@@ -611,7 +933,7 @@
    "url": "https://arxiv.org/abs/2611.33915",
    "pdf": "https://arxiv.org/pdf/2611.33915",
    "hf": "https://huggingface.co/papers/2611.33915",
-   "score": 2.3073
+   "score": 2.3052
   },
   {
    "id": "2611.34675",
@@ -646,7 +968,7 @@
    "url": "https://arxiv.org/abs/2611.34675",
    "pdf": "https://arxiv.org/pdf/2611.34675",
    "hf": "https://huggingface.co/papers/2611.34675",
-   "score": 2.2238
+   "score": 2.2218
   },
   {
    "id": "2611.32554",
@@ -673,7 +995,7 @@
    "url": "https://arxiv.org/abs/2611.32554",
    "pdf": "https://arxiv.org/pdf/2611.32554",
    "hf": "https://huggingface.co/papers/2611.32554",
-   "score": 2.1984
+   "score": 2.1963
   },
   {
    "id": "2611.29897",
@@ -707,7 +1029,7 @@
    "url": "https://arxiv.org/abs/2611.29897",
    "pdf": "https://arxiv.org/pdf/2611.29897",
    "hf": "https://huggingface.co/papers/2611.29897",
-   "score": 2.1707
+   "score": 2.1687
   },
   {
    "id": "2611.33010",
@@ -736,7 +1058,7 @@
    "url": "https://arxiv.org/abs/2611.33010",
    "pdf": "https://arxiv.org/pdf/2611.33010",
    "hf": "https://huggingface.co/papers/2611.33010",
-   "score": 2.1682
+   "score": 2.1662
   },
   {
    "id": "2611.33144",
@@ -766,7 +1088,7 @@
    "url": "https://arxiv.org/abs/2611.33144",
    "pdf": "https://arxiv.org/pdf/2611.33144",
    "hf": "https://huggingface.co/papers/2611.33144",
-   "score": 2.1493
+   "score": 2.1473
   },
   {
    "id": "2611.34852",
@@ -792,7 +1114,7 @@
    "url": "https://arxiv.org/abs/2611.34852",
    "pdf": "https://arxiv.org/pdf/2611.34852",
    "hf": "https://huggingface.co/papers/2611.34852",
-   "score": 2.116
+   "score": 2.114
   },
   {
    "id": "2611.34079",
@@ -822,7 +1144,7 @@
    "url": "https://arxiv.org/abs/2611.34079",
    "pdf": "https://arxiv.org/pdf/2611.34079",
    "hf": "https://huggingface.co/papers/2611.34079",
-   "score": 2.1149
+   "score": 2.1129
   },
   {
    "id": "2611.28010",
@@ -849,7 +1171,7 @@
    "url": "https://arxiv.org/abs/2611.28010",
    "pdf": "https://arxiv.org/pdf/2611.28010",
    "hf": "https://huggingface.co/papers/2611.28010",
-   "score": 2.1149
+   "score": 2.1129
   },
   {
    "id": "2611.30989",
@@ -873,7 +1195,7 @@
    "url": "https://arxiv.org/abs/2611.30989",
    "pdf": "https://arxiv.org/pdf/2611.30989",
    "hf": "https://huggingface.co/papers/2611.30989",
-   "score": 2.0855
+   "score": 2.0836
   },
   {
    "id": "2611.34813",
@@ -906,7 +1228,7 @@
    "url": "https://arxiv.org/abs/2611.34813",
    "pdf": "https://arxiv.org/pdf/2611.34813",
    "hf": "https://huggingface.co/papers/2611.34813",
-   "score": 2.0713
+   "score": 2.0694
   },
   {
    "id": "2611.34466",
@@ -929,7 +1251,7 @@
    "url": "https://arxiv.org/abs/2611.34466",
    "pdf": "https://arxiv.org/pdf/2611.34466",
    "hf": "https://huggingface.co/papers/2611.34466",
-   "score": 2.0549
+   "score": 2.053
   },
   {
    "id": "2611.33579",
@@ -957,7 +1279,7 @@
    "url": "https://arxiv.org/abs/2611.33579",
    "pdf": "https://arxiv.org/pdf/2611.33579",
    "hf": "https://huggingface.co/papers/2611.33579",
-   "score": 2.0325
+   "score": 2.0307
   },
   {
    "id": "2611.33457",
@@ -983,7 +1305,7 @@
    "url": "https://arxiv.org/abs/2611.33457",
    "pdf": "https://arxiv.org/pdf/2611.33457",
    "hf": "https://huggingface.co/papers/2611.33457",
-   "score": 2.013
+   "score": 2.0112
   },
   {
    "id": "2611.32649",
@@ -1012,7 +1334,7 @@
    "url": "https://arxiv.org/abs/2611.32649",
    "pdf": "https://arxiv.org/pdf/2611.32649",
    "hf": "https://huggingface.co/papers/2611.32649",
-   "score": 2.013
+   "score": 2.0112
   },
   {
    "id": "2611.32183",
@@ -1040,7 +1362,7 @@
    "url": "https://arxiv.org/abs/2611.32183",
    "pdf": "https://arxiv.org/pdf/2611.32183",
    "hf": "https://huggingface.co/papers/2611.32183",
-   "score": 2.013
+   "score": 2.0112
   },
   {
    "id": "2611.31201",
@@ -1071,7 +1393,7 @@
    "url": "https://arxiv.org/abs/2611.31201",
    "pdf": "https://arxiv.org/pdf/2611.31201",
    "hf": "https://huggingface.co/papers/2611.31201",
-   "score": 1.9909
+   "score": 1.9891
   },
   {
    "id": "2611.32736",
@@ -1102,7 +1424,7 @@
    "url": "https://arxiv.org/abs/2611.32736",
    "pdf": "https://arxiv.org/pdf/2611.32736",
    "hf": "https://huggingface.co/papers/2611.32736",
-   "score": 1.91
+   "score": 1.9083
   },
   {
    "id": "2611.34331",
@@ -1130,7 +1452,7 @@
    "url": "https://arxiv.org/abs/2611.34331",
    "pdf": "https://arxiv.org/pdf/2611.34331",
    "hf": "https://huggingface.co/papers/2611.34331",
-   "score": 1.9066
+   "score": 1.9048
   },
   {
    "id": "2611.33143",
@@ -1159,7 +1481,7 @@
    "url": "https://arxiv.org/abs/2611.33143",
    "pdf": "https://arxiv.org/pdf/2611.33143",
    "hf": "https://huggingface.co/papers/2611.33143",
-   "score": 1.8995
+   "score": 1.8977
   },
   {
    "id": "2611.30986",
@@ -1183,7 +1505,7 @@
    "url": "https://arxiv.org/abs/2611.30986",
    "pdf": "https://arxiv.org/pdf/2611.30986",
    "hf": "https://huggingface.co/papers/2611.30986",
-   "score": 1.8995
+   "score": 1.8977
   },
   {
    "id": "2611.31974",
@@ -1211,7 +1533,7 @@
    "url": "https://arxiv.org/abs/2611.31974",
    "pdf": "https://arxiv.org/pdf/2611.31974",
    "hf": "https://huggingface.co/papers/2611.31974",
-   "score": 1.8995
+   "score": 1.8977
   },
   {
    "id": "2611.30013",
@@ -1239,7 +1561,7 @@
    "url": "https://arxiv.org/abs/2611.30013",
    "pdf": "https://arxiv.org/pdf/2611.30013",
    "hf": "https://huggingface.co/papers/2611.30013",
-   "score": 1.8509
+   "score": 1.8492
   },
   {
    "id": "2611.31358",
@@ -1267,7 +1589,7 @@
    "url": "https://arxiv.org/abs/2611.31358",
    "pdf": "https://arxiv.org/pdf/2611.31358",
    "hf": "https://huggingface.co/papers/2611.31358",
-   "score": 1.8439
+   "score": 1.8422
   },
   {
    "id": "2611.30844",
@@ -1294,7 +1616,7 @@
    "url": "https://arxiv.org/abs/2611.30844",
    "pdf": "https://arxiv.org/pdf/2611.30844",
    "hf": "https://huggingface.co/papers/2611.30844",
-   "score": 1.8369
+   "score": 1.8352
   },
   {
    "id": "2611.30662",
@@ -1326,7 +1648,7 @@
    "url": "https://arxiv.org/abs/2611.30662",
    "pdf": "https://arxiv.org/pdf/2611.30662",
    "hf": "https://huggingface.co/papers/2611.30662",
-   "score": 1.8321
+   "score": 1.8304
   },
   {
    "id": "2611.34912",
@@ -1361,7 +1683,7 @@
    "url": "https://arxiv.org/abs/2611.34912",
    "pdf": "https://arxiv.org/pdf/2611.34912",
    "hf": "https://huggingface.co/papers/2611.34912",
-   "score": 1.8044
+   "score": 1.8027
   },
   {
    "id": "2611.32820",
@@ -1385,7 +1707,7 @@
    "url": "https://arxiv.org/abs/2611.32820",
    "pdf": "https://arxiv.org/pdf/2611.32820",
    "hf": "https://huggingface.co/papers/2611.32820",
-   "score": 1.7659
+   "score": 1.7643
   },
   {
    "id": "2611.32067",
@@ -1413,7 +1735,7 @@
    "url": "https://arxiv.org/abs/2611.32067",
    "pdf": "https://arxiv.org/pdf/2611.32067",
    "hf": "https://huggingface.co/papers/2611.32067",
-   "score": 1.7659
+   "score": 1.7643
   },
   {
    "id": "2611.34147",
@@ -1440,7 +1762,7 @@
    "url": "https://arxiv.org/abs/2611.34147",
    "pdf": "https://arxiv.org/pdf/2611.34147",
    "hf": "https://huggingface.co/papers/2611.34147",
-   "score": 1.7589
+   "score": 1.7572
   },
   {
    "id": "2611.33922",
@@ -1466,7 +1788,7 @@
    "url": "https://arxiv.org/abs/2611.33922",
    "pdf": "https://arxiv.org/pdf/2611.33922",
    "hf": "https://huggingface.co/papers/2611.33922",
-   "score": 1.7589
+   "score": 1.7572
   },
   {
    "id": "2611.30460",
@@ -1490,7 +1812,7 @@
    "url": "https://arxiv.org/abs/2611.30460",
    "pdf": "https://arxiv.org/pdf/2611.30460",
    "hf": "https://huggingface.co/papers/2611.30460",
-   "score": 1.754
+   "score": 1.7524
   },
   {
    "id": "2611.32462",
@@ -1518,7 +1840,7 @@
    "url": "https://arxiv.org/abs/2611.32462",
    "pdf": "https://arxiv.org/pdf/2611.32462",
    "hf": "https://huggingface.co/papers/2611.32462",
-   "score": 1.7331
+   "score": 1.7315
   },
   {
    "id": "2611.32617",
@@ -1545,7 +1867,7 @@
    "url": "https://arxiv.org/abs/2611.32617",
    "pdf": "https://arxiv.org/pdf/2611.32617",
    "hf": "https://huggingface.co/papers/2611.32617",
-   "score": 1.7319
+   "score": 1.7303
   },
   {
    "id": "2611.34719",
@@ -1572,7 +1894,7 @@
    "url": "https://arxiv.org/abs/2611.34719",
    "pdf": "https://arxiv.org/pdf/2611.34719",
    "hf": "https://huggingface.co/papers/2611.34719",
-   "score": 1.6727
+   "score": 1.6712
   },
   {
    "id": "2611.34671",
@@ -1599,7 +1921,7 @@
    "url": "https://arxiv.org/abs/2611.34671",
    "pdf": "https://arxiv.org/pdf/2611.34671",
    "hf": "https://huggingface.co/papers/2611.34671",
-   "score": 1.6727
+   "score": 1.6712
   },
   {
    "id": "2611.34064",
@@ -1631,7 +1953,7 @@
    "url": "https://arxiv.org/abs/2611.34064",
    "pdf": "https://arxiv.org/pdf/2611.34064",
    "hf": "https://huggingface.co/papers/2611.34064",
-   "score": 1.6727
+   "score": 1.6712
   },
   {
    "id": "2611.33894",
@@ -1658,7 +1980,7 @@
    "url": "https://arxiv.org/abs/2611.33894",
    "pdf": "https://arxiv.org/pdf/2611.33894",
    "hf": "https://huggingface.co/papers/2611.33894",
-   "score": 1.6727
+   "score": 1.6712
   },
   {
    "id": "2611.33835",
@@ -1686,7 +2008,7 @@
    "url": "https://arxiv.org/abs/2611.33835",
    "pdf": "https://arxiv.org/pdf/2611.33835",
    "hf": "https://huggingface.co/papers/2611.33835",
-   "score": 1.6727
+   "score": 1.6712
   },
   {
    "id": "2611.30634",
@@ -1710,7 +2032,7 @@
    "url": "https://arxiv.org/abs/2611.30634",
    "pdf": "https://arxiv.org/pdf/2611.30634",
    "hf": "https://huggingface.co/papers/2611.30634",
-   "score": 1.6625
+   "score": 1.6609
   },
   {
    "id": "2611.31237",
@@ -1738,7 +2060,7 @@
    "url": "https://arxiv.org/abs/2611.31237",
    "pdf": "https://arxiv.org/pdf/2611.31237",
    "hf": "https://huggingface.co/papers/2611.31237",
-   "score": 1.6347
+   "score": 1.6332
   },
   {
    "id": "2611.31895",
@@ -1768,7 +2090,7 @@
    "url": "https://arxiv.org/abs/2611.31895",
    "pdf": "https://arxiv.org/pdf/2611.31895",
    "hf": "https://huggingface.co/papers/2611.31895",
-   "score": 1.5755
+   "score": 1.5741
   },
   {
    "id": "2611.30898",
@@ -1800,7 +2122,7 @@
    "url": "https://arxiv.org/abs/2611.30898",
    "pdf": "https://arxiv.org/pdf/2611.30898",
    "hf": "https://huggingface.co/papers/2611.30898",
-   "score": 1.5519
+   "score": 1.5505
   },
   {
    "id": "2611.33020",
@@ -1830,7 +2152,7 @@
    "url": "https://arxiv.org/abs/2611.33020",
    "pdf": "https://arxiv.org/pdf/2611.33020",
    "hf": "https://huggingface.co/papers/2611.33020",
-   "score": 1.5498
+   "score": 1.5484
   },
   {
    "id": "2611.32238",
@@ -1857,7 +2179,7 @@
    "url": "https://arxiv.org/abs/2611.32238",
    "pdf": "https://arxiv.org/pdf/2611.32238",
    "hf": "https://huggingface.co/papers/2611.32238",
-   "score": 1.5336
+   "score": 1.5321
   },
   {
    "id": "2611.32973",
@@ -1883,7 +2205,7 @@
    "url": "https://arxiv.org/abs/2611.32973",
    "pdf": "https://arxiv.org/pdf/2611.32973",
    "hf": "https://huggingface.co/papers/2611.32973",
-   "score": 1.5034
+   "score": 1.502
   },
   {
    "id": "2611.34939",
@@ -1911,7 +2233,7 @@
    "url": "https://arxiv.org/abs/2611.34939",
    "pdf": "https://arxiv.org/pdf/2611.34939",
    "hf": "https://huggingface.co/papers/2611.34939",
-   "score": 1.4871
+   "score": 1.4857
   },
   {
    "id": "2611.32816",
@@ -1937,7 +2259,7 @@
    "url": "https://arxiv.org/abs/2611.32816",
    "pdf": "https://arxiv.org/pdf/2611.32816",
    "hf": "https://huggingface.co/papers/2611.32816",
-   "score": 1.4848
+   "score": 1.4835
   },
   {
    "id": "2611.31977",
@@ -1962,7 +2284,7 @@
    "url": "https://arxiv.org/abs/2611.31977",
    "pdf": "https://arxiv.org/pdf/2611.31977",
    "hf": "https://huggingface.co/papers/2611.31977",
-   "score": 1.4848
+   "score": 1.4835
   },
   {
    "id": "2611.31205",
@@ -1988,7 +2310,7 @@
    "url": "https://arxiv.org/abs/2611.31205",
    "pdf": "https://arxiv.org/pdf/2611.31205",
    "hf": "https://huggingface.co/papers/2611.31205",
-   "score": 1.4759
+   "score": 1.4745
   },
   {
    "id": "2611.30597",
@@ -2019,7 +2341,7 @@
    "url": "https://arxiv.org/abs/2611.30597",
    "pdf": "https://arxiv.org/pdf/2611.30597",
    "hf": "https://huggingface.co/papers/2611.30597",
-   "score": 1.4623
+   "score": 1.4609
   },
   {
    "id": "2611.31198",
@@ -2044,7 +2366,7 @@
    "url": "https://arxiv.org/abs/2611.31198",
    "pdf": "https://arxiv.org/pdf/2611.31198",
    "hf": "https://huggingface.co/papers/2611.31198",
-   "score": 1.4614
+   "score": 1.4601
   },
   {
    "id": "2611.30495",
@@ -2071,7 +2393,7 @@
    "url": "https://arxiv.org/abs/2611.30495",
    "pdf": "https://arxiv.org/pdf/2611.30495",
    "hf": "https://huggingface.co/papers/2611.30495",
-   "score": 1.4614
+   "score": 1.4601
   },
   {
    "id": "2611.31184",
@@ -2099,7 +2421,7 @@
    "url": "https://arxiv.org/abs/2611.31184",
    "pdf": "https://arxiv.org/pdf/2611.31184",
    "hf": "https://huggingface.co/papers/2611.31184",
-   "score": 1.4423
+   "score": 1.4409
   },
   {
    "id": "2611.29338",
@@ -2129,7 +2451,7 @@
    "url": "https://arxiv.org/abs/2611.29338",
    "pdf": "https://arxiv.org/pdf/2611.29338",
    "hf": "https://huggingface.co/papers/2611.29338",
-   "score": 1.4268
+   "score": 1.4255
   },
   {
    "id": "2611.33148",
@@ -2153,7 +2475,7 @@
    "url": "https://arxiv.org/abs/2611.33148",
    "pdf": "https://arxiv.org/pdf/2611.33148",
    "hf": "https://huggingface.co/papers/2611.33148",
-   "score": 1.4265
+   "score": 1.4252
   },
   {
    "id": "2611.31619",
@@ -2173,7 +2495,7 @@
    "url": "https://arxiv.org/abs/2611.31619",
    "pdf": "https://arxiv.org/pdf/2611.31619",
    "hf": "https://huggingface.co/papers/2611.31619",
-   "score": 1.411
+   "score": 1.4097
   },
   {
    "id": "2611.30962",
@@ -2199,7 +2521,7 @@
    "url": "https://arxiv.org/abs/2611.30962",
    "pdf": "https://arxiv.org/pdf/2611.30962",
    "hf": "https://huggingface.co/papers/2611.30962",
-   "score": 1.4108
+   "score": 1.4095
   },
   {
    "id": "2611.32993",
@@ -2227,7 +2549,7 @@
    "url": "https://arxiv.org/abs/2611.32993",
    "pdf": "https://arxiv.org/pdf/2611.32993",
    "hf": "https://huggingface.co/papers/2611.32993",
-   "score": 1.4053
+   "score": 1.404
   },
   {
    "id": "2611.30472",
@@ -2255,7 +2577,7 @@
    "url": "https://arxiv.org/abs/2611.30472",
    "pdf": "https://arxiv.org/pdf/2611.30472",
    "hf": "https://huggingface.co/papers/2611.30472",
-   "score": 1.4036
+   "score": 1.4023
   },
   {
    "id": "2611.30157",
@@ -2283,7 +2605,7 @@
    "url": "https://arxiv.org/abs/2611.30157",
    "pdf": "https://arxiv.org/pdf/2611.30157",
    "hf": "https://huggingface.co/papers/2611.30157",
-   "score": 1.4036
+   "score": 1.4023
   },
   {
    "id": "2611.30219",
@@ -2307,7 +2629,7 @@
    "url": "https://arxiv.org/abs/2611.30219",
    "pdf": "https://arxiv.org/pdf/2611.30219",
    "hf": "https://huggingface.co/papers/2611.30219",
-   "score": 1.3995
+   "score": 1.3982
   },
   {
    "id": "2611.34363",
@@ -2330,7 +2652,7 @@
    "url": "https://arxiv.org/abs/2611.34363",
    "pdf": "https://arxiv.org/pdf/2611.34363",
    "hf": "https://huggingface.co/papers/2611.34363",
-   "score": 1.3979
+   "score": 1.3967
   },
   {
    "id": "2611.30287",
@@ -2360,7 +2682,7 @@
    "url": "https://arxiv.org/abs/2611.30287",
    "pdf": "https://arxiv.org/pdf/2611.30287",
    "hf": "https://huggingface.co/papers/2611.30287",
-   "score": 1.3753
+   "score": 1.374
   },
   {
    "id": "2611.30813",
@@ -2389,7 +2711,7 @@
    "url": "https://arxiv.org/abs/2611.30813",
    "pdf": "https://arxiv.org/pdf/2611.30813",
    "hf": "https://huggingface.co/papers/2611.30813",
-   "score": 1.3753
+   "score": 1.374
   },
   {
    "id": "2611.32094",
@@ -2415,7 +2737,7 @@
    "url": "https://arxiv.org/abs/2611.32094",
    "pdf": "https://arxiv.org/pdf/2611.32094",
    "hf": "https://huggingface.co/papers/2611.32094",
-   "score": 1.366
+   "score": 1.3647
   },
   {
    "id": "2611.30254",
@@ -2443,7 +2765,7 @@
    "url": "https://arxiv.org/abs/2611.30254",
    "pdf": "https://arxiv.org/pdf/2611.30254",
    "hf": "https://huggingface.co/papers/2611.30254",
-   "score": 1.3528
+   "score": 1.3515
   },
   {
    "id": "2611.30771",
@@ -2471,7 +2793,7 @@
    "url": "https://arxiv.org/abs/2611.30771",
    "pdf": "https://arxiv.org/pdf/2611.30771",
    "hf": "https://huggingface.co/papers/2611.30771",
-   "score": 1.3488
+   "score": 1.3476
   },
   {
    "id": "2611.34782",
@@ -2499,7 +2821,7 @@
    "url": "https://arxiv.org/abs/2611.34782",
    "pdf": "https://arxiv.org/pdf/2611.34782",
    "hf": "https://huggingface.co/papers/2611.34782",
-   "score": 1.3345
+   "score": 1.3333
   },
   {
    "id": "2611.34750",
@@ -2533,7 +2855,7 @@
    "url": "https://arxiv.org/abs/2611.34750",
    "pdf": "https://arxiv.org/pdf/2611.34750",
    "hf": "https://huggingface.co/papers/2611.34750",
-   "score": 1.3345
+   "score": 1.3333
   },
   {
    "id": "2611.30149",
@@ -2562,7 +2884,7 @@
    "url": "https://arxiv.org/abs/2611.30149",
    "pdf": "https://arxiv.org/pdf/2611.30149",
    "hf": "https://huggingface.co/papers/2611.30149",
-   "score": 1.3291
+   "score": 1.3279
   },
   {
    "id": "2611.34944",
@@ -2591,7 +2913,7 @@
    "url": "https://arxiv.org/abs/2611.34944",
    "pdf": "https://arxiv.org/pdf/2611.34944",
    "hf": "https://huggingface.co/papers/2611.34944",
-   "score": 1.3062
+   "score": 1.305
   },
   {
    "id": "2611.34943",
@@ -2621,7 +2943,7 @@
    "url": "https://arxiv.org/abs/2611.34943",
    "pdf": "https://arxiv.org/pdf/2611.34943",
    "hf": "https://huggingface.co/papers/2611.34943",
-   "score": 1.3062
+   "score": 1.305
   },
   {
    "id": "2611.34940",
@@ -2652,7 +2974,7 @@
    "url": "https://arxiv.org/abs/2611.34940",
    "pdf": "https://arxiv.org/pdf/2611.34940",
    "hf": "https://huggingface.co/papers/2611.34940",
-   "score": 1.3061
+   "score": 1.3049
   },
   {
    "id": "2611.34935",
@@ -2684,7 +3006,7 @@
    "url": "https://arxiv.org/abs/2611.34935",
    "pdf": "https://arxiv.org/pdf/2611.34935",
    "hf": "https://huggingface.co/papers/2611.34935",
-   "score": 1.3061
+   "score": 1.3048
   },
   {
    "id": "2611.34931",
@@ -2710,7 +3032,7 @@
    "url": "https://arxiv.org/abs/2611.34931",
    "pdf": "https://arxiv.org/pdf/2611.34931",
    "hf": "https://huggingface.co/papers/2611.34931",
-   "score": 1.306
+   "score": 1.3048
   },
   {
    "id": "2611.34914",
@@ -2737,7 +3059,7 @@
    "url": "https://arxiv.org/abs/2611.34914",
    "pdf": "https://arxiv.org/pdf/2611.34914",
    "hf": "https://huggingface.co/papers/2611.34914",
-   "score": 1.3056
+   "score": 1.3044
   },
   {
    "id": "2611.34903",
@@ -2764,7 +3086,7 @@
    "url": "https://arxiv.org/abs/2611.34903",
    "pdf": "https://arxiv.org/pdf/2611.34903",
    "hf": "https://huggingface.co/papers/2611.34903",
-   "score": 1.3046
+   "score": 1.3034
   },
   {
    "id": "2611.34899",
@@ -2795,7 +3117,7 @@
    "url": "https://arxiv.org/abs/2611.34899",
    "pdf": "https://arxiv.org/pdf/2611.34899",
    "hf": "https://huggingface.co/papers/2611.34899",
-   "score": 1.3043
+   "score": 1.3031
   },
   {
    "id": "2611.34894",
@@ -2829,7 +3151,7 @@
    "url": "https://arxiv.org/abs/2611.34894",
    "pdf": "https://arxiv.org/pdf/2611.34894",
    "hf": "https://huggingface.co/papers/2611.34894",
-   "score": 1.3034
+   "score": 1.3022
   },
   {
    "id": "2611.32002",
@@ -2852,7 +3174,7 @@
    "url": "https://arxiv.org/abs/2611.32002",
    "pdf": "https://arxiv.org/pdf/2611.32002",
    "hf": "https://huggingface.co/papers/2611.32002",
-   "score": 1.3027
+   "score": 1.3015
   },
   {
    "id": "2611.32473",
@@ -2880,7 +3202,7 @@
    "url": "https://arxiv.org/abs/2611.32473",
    "pdf": "https://arxiv.org/pdf/2611.32473",
    "hf": "https://huggingface.co/papers/2611.32473",
-   "score": 1.3027
+   "score": 1.3015
   },
   {
    "id": "2611.32351",
@@ -2911,7 +3233,7 @@
    "url": "https://arxiv.org/abs/2611.32351",
    "pdf": "https://arxiv.org/pdf/2611.32351",
    "hf": "https://huggingface.co/papers/2611.32351",
-   "score": 1.3027
+   "score": 1.3015
   },
   {
    "id": "2611.32639",
@@ -2942,7 +3264,7 @@
    "url": "https://arxiv.org/abs/2611.32639",
    "pdf": "https://arxiv.org/pdf/2611.32639",
    "hf": "https://huggingface.co/papers/2611.32639",
-   "score": 1.3027
+   "score": 1.3015
   },
   {
    "id": "2611.32423",
@@ -2971,7 +3293,7 @@
    "url": "https://arxiv.org/abs/2611.32423",
    "pdf": "https://arxiv.org/pdf/2611.32423",
    "hf": "https://huggingface.co/papers/2611.32423",
-   "score": 1.3027
+   "score": 1.3015
   },
   {
    "id": "2611.34884",
@@ -3003,7 +3325,7 @@
    "url": "https://arxiv.org/abs/2611.34884",
    "pdf": "https://arxiv.org/pdf/2611.34884",
    "hf": "https://huggingface.co/papers/2611.34884",
-   "score": 1.3018
+   "score": 1.3006
   },
   {
    "id": "2611.34881",
@@ -3033,7 +3355,7 @@
    "url": "https://arxiv.org/abs/2611.34881",
    "pdf": "https://arxiv.org/pdf/2611.34881",
    "hf": "https://huggingface.co/papers/2611.34881",
-   "score": 1.3015
+   "score": 1.3003
   },
   {
    "id": "2611.34877",
@@ -3061,7 +3383,7 @@
    "url": "https://arxiv.org/abs/2611.34877",
    "pdf": "https://arxiv.org/pdf/2611.34877",
    "hf": "https://huggingface.co/papers/2611.34877",
-   "score": 1.3012
+   "score": 1.3
   },
   {
    "id": "2611.34863",
@@ -3089,7 +3411,7 @@
    "url": "https://arxiv.org/abs/2611.34863",
    "pdf": "https://arxiv.org/pdf/2611.34863",
    "hf": "https://huggingface.co/papers/2611.34863",
-   "score": 1.2995
+   "score": 1.2983
   },
   {
    "id": "2611.34862",
@@ -3123,7 +3445,7 @@
    "url": "https://arxiv.org/abs/2611.34862",
    "pdf": "https://arxiv.org/pdf/2611.34862",
    "hf": "https://huggingface.co/papers/2611.34862",
-   "score": 1.2993
+   "score": 1.2981
   },
   {
    "id": "2611.34860",
@@ -3149,7 +3471,7 @@
    "url": "https://arxiv.org/abs/2611.34860",
    "pdf": "https://arxiv.org/pdf/2611.34860",
    "hf": "https://huggingface.co/papers/2611.34860",
-   "score": 1.2992
+   "score": 1.298
   },
   {
    "id": "2611.34854",
@@ -3178,7 +3500,7 @@
    "url": "https://arxiv.org/abs/2611.34854",
    "pdf": "https://arxiv.org/pdf/2611.34854",
    "hf": "https://huggingface.co/papers/2611.34854",
-   "score": 1.2986
+   "score": 1.2974
   },
   {
    "id": "2611.34843",
@@ -3208,7 +3530,7 @@
    "url": "https://arxiv.org/abs/2611.34843",
    "pdf": "https://arxiv.org/pdf/2611.34843",
    "hf": "https://huggingface.co/papers/2611.34843",
-   "score": 1.2972
+   "score": 1.296
   },
   {
    "id": "2611.34839",
@@ -3236,7 +3558,7 @@
    "url": "https://arxiv.org/abs/2611.34839",
    "pdf": "https://arxiv.org/pdf/2611.34839",
    "hf": "https://huggingface.co/papers/2611.34839",
-   "score": 1.2969
+   "score": 1.2957
   },
   {
    "id": "2611.34828",
@@ -3267,7 +3589,7 @@
    "url": "https://arxiv.org/abs/2611.34828",
    "pdf": "https://arxiv.org/pdf/2611.34828",
    "hf": "https://huggingface.co/papers/2611.34828",
-   "score": 1.295
+   "score": 1.2938
   },
   {
    "id": "2611.34810",
@@ -3300,7 +3622,7 @@
    "url": "https://arxiv.org/abs/2611.34810",
    "pdf": "https://arxiv.org/pdf/2611.34810",
    "hf": "https://huggingface.co/papers/2611.34810",
-   "score": 1.2922
+   "score": 1.291
   },
   {
    "id": "2611.34801",
@@ -3331,7 +3653,7 @@
    "url": "https://arxiv.org/abs/2611.34801",
    "pdf": "https://arxiv.org/pdf/2611.34801",
    "hf": "https://huggingface.co/papers/2611.34801",
-   "score": 1.2912
+   "score": 1.29
   },
   {
    "id": "2611.34795",
@@ -3363,7 +3685,7 @@
    "url": "https://arxiv.org/abs/2611.34795",
    "pdf": "https://arxiv.org/pdf/2611.34795",
    "hf": "https://huggingface.co/papers/2611.34795",
-   "score": 1.2902
+   "score": 1.289
   },
   {
    "id": "2611.34783",
@@ -3387,7 +3709,7 @@
    "url": "https://arxiv.org/abs/2611.34783",
    "pdf": "https://arxiv.org/pdf/2611.34783",
    "hf": "https://huggingface.co/papers/2611.34783",
-   "score": 1.2885
+   "score": 1.2873
   },
   {
    "id": "2611.34781",
@@ -3416,7 +3738,7 @@
    "url": "https://arxiv.org/abs/2611.34781",
    "pdf": "https://arxiv.org/pdf/2611.34781",
    "hf": "https://huggingface.co/papers/2611.34781",
-   "score": 1.2882
+   "score": 1.287
   }
  ]
 }
