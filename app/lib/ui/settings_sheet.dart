@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../config.dart';
+import '../engage/notifier.dart' show checkAndNotify;
 import '../theme.dart';
 import 'common.dart';
 
@@ -24,7 +25,7 @@ class _Settings extends StatelessWidget {
     final gen = app.news?.generatedAt;
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Görünüm', style: display(20, p.text)),
@@ -74,6 +75,38 @@ class _Settings extends StatelessWidget {
             activeColor: p.accent,
             inactiveColor: p.border,
             onChanged: app.setTextScale,
+          ),
+          const SizedBox(height: 8),
+          Divider(color: p.border),
+          const SizedBox(height: 12),
+          Text('Bildirimler', style: display(20, p.text)),
+          const SizedBox(height: 4),
+          _NotifSwitch(
+            title: 'Sabah brifi',
+            subtitle: '07:00–11:00 arası, yeni brif hazır olunca tek cümle',
+            value: app.notifMorning,
+            onChanged: (v) => _setNotif(context, morning: v),
+          ),
+          _NotifSwitch(
+            title: 'Akşam brifi',
+            subtitle: '19:00–23:00 arası',
+            value: app.notifEvening,
+            onChanged: (v) => _setNotif(context, evening: v),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () async {
+                final ok = await checkAndNotify(force: true);
+                if (!ok && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Gösterilecek brif bulunamadı ya da izin yok.')),
+                  );
+                }
+              },
+              icon: Icon(Icons.notifications_active_outlined, size: 18, color: p.accent),
+              label: Text('Test bildirimi gönder', style: TextStyle(color: p.accent)),
+            ),
           ),
           const SizedBox(height: 8),
           Divider(color: p.border),
@@ -131,6 +164,39 @@ class _Row extends StatelessWidget {
         Text(label, style: context.tt.bodyMedium),
         const Spacer(),
         Text(value, style: mono(12, context.pal.text)),
+      ]),
+    );
+  }
+}
+
+Future<void> _setNotif(BuildContext context, {bool? morning, bool? evening}) async {
+  final ok = await AppScope.read(context).setNotif(morning: morning, evening: evening);
+  if (!ok && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Bildirim izni verilmedi. Telefon ayarlarından Latent için izin verebilirsin.')),
+    );
+  }
+}
+
+class _NotifSwitch extends StatelessWidget {
+  const _NotifSwitch({required this.title, required this.subtitle, required this.value, required this.onChanged});
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  @override
+  Widget build(BuildContext context) {
+    final p = context.pal;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: context.tt.titleMedium),
+            Text(subtitle, style: context.tt.bodySmall),
+          ]),
+        ),
+        Switch(value: value, activeThumbColor: p.accent, onChanged: onChanged),
       ]),
     );
   }

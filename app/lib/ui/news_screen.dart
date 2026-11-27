@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../app_state.dart';
+import '../engage/term_deck.dart';
 import '../models.dart';
 import '../theme.dart';
 import 'common.dart';
@@ -69,6 +70,8 @@ class _NewsScreenState extends State<NewsScreen> {
           SliverToBoxAdapter(child: _Header(app: app)),
           if (app.news?.brief != null && _tag == null)
             SliverToBoxAdapter(child: _BriefCard(brief: app.news!.brief!)),
+          if (_tag == null && !app.notifAsked) const SliverToBoxAdapter(child: _NotifPrompt()),
+          if (_tag == null) const SliverToBoxAdapter(child: DailyTermsCard()),
           if (app.error != null)
             SliverToBoxAdapter(child: _Notice(text: app.error!)),
           SliverPersistentHeader(
@@ -395,7 +398,9 @@ class NewsCard extends StatelessWidget {
 
 void openNews(BuildContext context, NewsItem item) {
   HapticFeedback.selectionClick();
-  AppScope.read(context).markRead(item.id);
+  AppScope.read(context)
+    ..markRead(item.id)
+    ..collectTerms(item.terms, 'news');
   Navigator.of(context).push(MaterialPageRoute(builder: (_) => NewsDetail(item: item)));
 }
 
@@ -407,4 +412,46 @@ void toggleSaveWithToast(BuildContext context, NewsItem item) {
       duration: const Duration(milliseconds: 1400),
       content: Text(saved ? 'Kaydedildi' : 'Kayıtlılardan çıkarıldı'),
     ));
+}
+
+/// Bir kez gösterilen, sakin bildirim önerisi.
+class _NotifPrompt extends StatelessWidget {
+  const _NotifPrompt();
+  @override
+  Widget build(BuildContext context) {
+    final p = context.pal;
+    final app = AppScope.of(context);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: p.border),
+      ),
+      child: Row(children: [
+        Icon(Icons.wb_sunny_outlined, color: p.tag('chip'), size: 22),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text('Sabah brifi telefonuna tek cümle olarak gelsin mi?',
+              style: context.tt.bodyMedium?.copyWith(color: p.text)),
+        ),
+        TextButton(
+          onPressed: app.dismissNotifPrompt,
+          child: Text('Hayır', style: TextStyle(color: p.textFaint)),
+        ),
+        TextButton(
+          onPressed: () async {
+            final ok = await app.setNotif(morning: true);
+            if (!ok && context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Bildirim izni verilmedi. Ayarlardan tekrar açabilirsin.')),
+              );
+            }
+          },
+          child: Text('Evet', style: TextStyle(color: p.accent, fontWeight: FontWeight.w700)),
+        ),
+      ]),
+    ).animate().fadeIn(duration: 400.ms);
+  }
 }

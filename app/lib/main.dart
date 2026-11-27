@@ -3,15 +3,22 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
+import 'engage/notifier.dart';
 import 'theme.dart';
 import 'ui/shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  try {
+    await Notifier.init();
+  } catch (_) {}
   final prefs = await SharedPreferences.getInstance();
   final state = AppState(prefs);
   await state.init();
+  if (state.notifMorning || state.notifEvening) {
+    Notifier.sync(true).catchError((_) {});
+  }
   runApp(LatentApp(state: state));
 }
 

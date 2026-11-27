@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../app_state.dart';
+import '../methods/method_detail.dart' show openMethod;
+import '../methods/methods_data.dart' show methodsInText;
 import '../models.dart';
 import '../theme.dart';
 import 'common.dart';
@@ -102,6 +104,26 @@ class NewsDetail extends StatelessWidget {
                   ]),
                   const SizedBox(height: 16),
                   RichArticle(item.detail!, terms: item.terms),
+                ],
+                if (methodsInText('${item.title} ${item.summary ?? item.excerpt}') case final ms when ms.isNotEmpty) ...[
+                  const SizedBox(height: 26),
+                  Callout(
+                    title: 'Bunun arkasındaki teknik',
+                    icon: Icons.hub_outlined,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: ms
+                          .take(4)
+                          .map((m) => Pill(
+                                label: m.name,
+                                icon: Icons.play_circle_outline_rounded,
+                                color: p.accent,
+                                onTap: () => openMethod(context, m.id),
+                              ))
+                          .toList(),
+                    ),
+                  ),
                 ],
                 if (item.terms.isNotEmpty) ...[
                   const SizedBox(height: 26),

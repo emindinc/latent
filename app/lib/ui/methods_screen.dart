@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../app_state.dart';
+import '../engage/knowledge_map.dart';
 import '../methods/demos.dart';
 import '../methods/method_detail.dart';
 import '../methods/methods_data.dart';
@@ -84,6 +85,8 @@ class _MethodsScreenState extends State<MethodsScreen> {
             ),
           ),
         ),
+        if (_query.isEmpty) const SliverToBoxAdapter(child: MapPreviewCard()),
+        const SliverToBoxAdapter(child: SizedBox(height: 8)),
         SliverPersistentHeader(
           pinned: true,
           delegate: PinnedHeader(

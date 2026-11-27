@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'config.dart';
+import 'engage/notifier.dart';
+import 'engage/srs.dart';
 import 'models.dart';
 import 'theme.dart';
 
@@ -26,6 +28,8 @@ class AppState extends ChangeNotifier {
 
   final Set<String> _read = {};
   final Set<String> _visitedMethods = {};
+  final Map<String, String> _visitDates = {};
+  late final Srs srs = Srs(_prefs);
   final Map<String, Map<String, dynamic>> _savedNews = {};
   final Map<String, Map<String, dynamic>> _savedPapers = {};
 
@@ -45,6 +49,10 @@ class AppState extends ChangeNotifier {
     textScale = _prefs.getDouble(_kScale) ?? 1.0;
     _read.addAll(_prefs.getStringList(_kRead) ?? const []);
     _visitedMethods.addAll(_prefs.getStringList('visited_methods') ?? const []);
+    try {
+      _visitDates.addAll(Map<String, String>.from(jsonDecode(_prefs.getString('visit_dates') ?? '{}') as Map));
+    } catch (_) {}
+    srs.load();
     _savedNews.addAll(_decodeMap(_prefs.getString(_kSavedNews)));
     _savedPapers.addAll(_decodeMap(_prefs.getString(_kSavedPapers)));
 
@@ -145,11 +153,63 @@ class AppState extends ChangeNotifier {
   bool isMethodVisited(String id) => _visitedMethods.contains(id);
   int get visitedMethodCount => _visitedMethods.length;
 
+  Set<String> get visitedMethods => _visitedMethods;
+
   void markMethodVisited(String id) {
     if (_visitedMethods.add(id)) {
+      _visitDates[id] = DateTime.now().toIso8601String();
       _prefs.setStringList('visited_methods', _visitedMethods.toList());
+      _prefs.setString('visit_dates', jsonEncode(_visitDates));
       notifyListeners();
     }
+  }
+
+  /// Son 7 günde keşfedilen metot id'leri (yeniden eskiye).
+  List<String> get exploredThisWeek {
+    final since = DateTime.now().subtract(const Duration(days: 7));
+    final l = _visitDates.entries
+        .where((e) => (DateTime.tryParse(e.value) ?? DateTime(2000)).isAfter(since))
+        .toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return l.map((e) => e.key).toList();
+  }
+
+  // ------------------------------------------------------------------ günün terimleri
+  List<ReviewCard> get todayTerms => srs.todayCards(_visitedMethods);
+  Set<String> get termsDoneToday => srs.doneToday;
+
+  void collectTerms(List<Term> terms, String src) => srs.collect(terms, src);
+
+  void answerTerm(String key, bool knew) {
+    srs.answer(key, knew);
+    notifyListeners();
+  }
+
+  // ------------------------------------------------------------------ bildirimler
+  bool get notifMorning => _prefs.getBool(kNotifMorning) ?? false;
+  bool get notifEvening => _prefs.getBool(kNotifEvening) ?? false;
+  bool get notifAsked => _prefs.getBool(kNotifAsked) ?? false;
+
+  /// Değişikliği uygular; izin reddedilirse false döner.
+  Future<bool> setNotif({bool? morning, bool? evening}) async {
+    _prefs.setBool(kNotifAsked, true);
+    final turningOn = (morning ?? false) || (evening ?? false);
+    if (turningOn && !await Notifier.requestPermission()) {
+      notifyListeners();
+      return false;
+    }
+    if (morning != null) await _prefs.setBool(kNotifMorning, morning);
+    if (evening != null) await _prefs.setBool(kNotifEvening, evening);
+    try {
+      await Notifier.sync(notifMorning || notifEvening);
+    } catch (_) {}
+    notifyListeners();
+    return true;
+  }
+
+  void dismissNotifPrompt() {
+    _prefs.setBool(kNotifAsked, true);
+    notifyListeners();
   }
 
   // ------------------------------------------------------------------ kayıtlılar

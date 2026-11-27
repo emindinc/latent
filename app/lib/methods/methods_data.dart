@@ -69,6 +69,30 @@ Method? methodForTerm(String term) {
   return null;
 }
 
+/// Haberde yanlış eşleşmeye yol açabilecek genel kelimeler.
+const _genericAliases = {
+  'filter', 'kernel', 'adapter', 'router', 'gating', 'generator', 'discriminator', 'residual', 'distill',
+  'attention', 'transformer', 'transformers', 'encoder-decoder', 'denoising', 'chain rule', 'gradient descent',
+};
+
+/// Bir metinde (haber başlığı/özeti) adı geçen metotlar.
+List<Method> methodsInText(String text) {
+  final out = <Method>[];
+  for (final m in methods) {
+    final names = <String>{
+      m.name.toLowerCase(),
+      ...m.aliases.where((a) => a.length >= 4 && !_genericAliases.contains(a)),
+    };
+    for (final n in names) {
+      if (RegExp('(^|[^a-z0-9])${RegExp.escape(n)}([^a-z0-9]|\$)', caseSensitive: false).hasMatch(text)) {
+        out.add(m);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
 const methods = <Method>[
   // ============================================================ TEMELLER
   Method(

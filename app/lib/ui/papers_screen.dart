@@ -212,7 +212,9 @@ class SourceBadge extends StatelessWidget {
 
 void openPaper(BuildContext context, Paper paper) {
   HapticFeedback.selectionClick();
-  AppScope.read(context).markRead(paper.id);
+  AppScope.read(context)
+    ..markRead(paper.id)
+    ..collectTerms(paper.terms, 'paper');
   Navigator.of(context).push(MaterialPageRoute(builder: (_) => PaperDetail(paper: paper)));
 }
 
