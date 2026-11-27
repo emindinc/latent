@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T11:17:28Z",
+ "generated_at": "2026-11-27T11:54:04Z",
  "items": [
   {
    "id": "2611.34849",
@@ -30,7 +30,7 @@
    "url": "https://arxiv.org/abs/2611.34849",
    "pdf": "https://arxiv.org/pdf/2611.34849",
    "hf": "https://huggingface.co/papers/2611.34849",
-   "score": 3.3427
+   "score": 3.3215
   },
   {
    "id": "2611.34575",
@@ -63,7 +63,7 @@
    "url": "https://arxiv.org/abs/2611.34575",
    "pdf": "https://arxiv.org/pdf/2611.34575",
    "hf": "https://huggingface.co/papers/2611.34575",
-   "score": 3.2502
+   "score": 3.2296
   },
   {
    "id": "2611.34237",
@@ -80,7 +80,7 @@
    ],
    "abstract": "Code-driven video generation asks a coding agent to write and run rendering programs. This gives exact control over typography, data visualizations, synchronized audio, and multi-shot scenes, and it leaves an editable project behind. A program that exits cleanly can still render overlapping labels, a camera aimed away from its subject, broken object interactions, or narration that drifts out of sync, and none of these raise a runtime error. Feeding rendered frames and audio back into the coding session bloats its long-horizon context, while critiquing only the finished full-resolution render turns early design mistakes into costly rewrites. We introduce VibeVideoAgent, a training-free framework that lets coding agents inspect their drafts throughout production. Multimodal perception runs in short-lived contexts kept apart from the coder and returns compact, grounded Findings. Seven primitives operate on a unified multi-clock representation of assets and drafts: they explore media from coarse to fine, verify quoted requirements with evidence from every required modality, compare a draft with a reference or an earlier revision on separate clocks, and measure stream signals locally. A lightweight staged protocol has the agent test its riskiest decision on a minimal preview first. On all 239 VibeVideoBench tasks, with matched agent runtimes and a fixed perception model, VibeVideoAgent improves holistic audiovisual quality (L3) for Claude Opus 5.5 (4.03 -> 4.43, while L2 rubric compliance rises from 98.87% to 99.35%), GPT-6 Astra (4.03 -> 4.27), and Claude Sonnet 5.5 (3.97 -> 4.10), with the largest gains in audio-visual synchronization (up to +0.56). Controlled ablations show that each component contributes, and trajectory audits show that the granularity of code edits governs the trade-off between rubric adherence and perceptual quality.",
    "published": "2026-11-24T19:00:00Z",
-   "upvotes": 56,
+   "upvotes": 57,
    "github": "https://github.com/Kling-Keye/VibeVideoAgent",
    "source": "hf",
    "categories": [],
@@ -91,7 +91,7 @@
    "url": "https://arxiv.org/abs/2611.34237",
    "pdf": "https://arxiv.org/pdf/2611.34237",
    "hf": "https://huggingface.co/papers/2611.34237",
-   "score": 3.0398
+   "score": 3.0285
   },
   {
    "id": "2611.34941",
@@ -107,7 +107,7 @@
    ],
    "abstract": "Image editing models can follow a wide range of instructions, but video editing models still lag behind, limited in part by the difficulty of collecting paired source and edited videos. Is it possible to transfer advanced image editing capabilities to video editors without new paired videos? We introduce Image-to-Video Transfer (I2VT), which improves pretrained video editors and expands them to new editing tasks using an image editor. It enables efficient post-training with no architectural changes and no new videos, using only individual images. Our key idea is to let the video editor role-play as an image editor: it edits an image as a one-frame video, with the image editor guiding the video editor's predictions at each denoising step. Although the video editor sees only single images during training, at test time it applies the improved and expanded capabilities to whole video clips while preserving temporal consistency. To push the boundaries of video editing, we introduce OpenVE++, an extension of OpenVE-Bench that adds four new editing tasks useful for video production, including action changes, expression changes, body movements, and scene relighting. Our experiments across three different video editors show that I2VT improves existing editing capabilities and expands them to new tasks, and our models achieve state-of-the-art (SOTA) performance on both OpenVE-Bench and OpenVE++.",
    "published": "2026-11-24T19:00:00Z",
-   "upvotes": 44,
+   "upvotes": 45,
    "github": "https://github.com/HorizonWind2004/i2v-transfer",
    "source": "hf",
    "categories": [
@@ -120,7 +120,7 @@
    "url": "https://arxiv.org/abs/2611.34941",
    "pdf": "https://arxiv.org/pdf/2611.34941",
    "hf": "https://huggingface.co/papers/2611.34941",
-   "score": 2.9309
+   "score": 2.9224
   },
   {
    "id": "2611.34457",
@@ -148,7 +148,7 @@
    "url": "https://arxiv.org/abs/2611.34457",
    "pdf": "https://arxiv.org/pdf/2611.34457",
    "hf": "https://huggingface.co/papers/2611.34457",
-   "score": 2.8407
+   "score": 2.8227
   },
   {
    "id": "2611.34232",
@@ -165,7 +165,7 @@
    ],
    "abstract": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states. We introduce OS-Omni, a live cross-platform benchmark and execution environment for evaluating computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web environments. OS-Omni is released in versioned waves of 300 tasks each; this paper focuses on the first release, v1, which contains 48 tasks per platform and 12 cross-platform workflows that pair a desktop with an Android phone. OS-Omni provides reproducible initialization, platform-specific adapters, trajectory logging, and executable final-state evaluators, and includes controlled service-backed applications for workflows involving account, cart, budget, calendar, message, and other persistent state. Human studies show that OS-Omni tasks require 67.54 interaction steps, substantially exceeding OSWorld references of 15.0 steps. On v1, the strongest evaluated agent, Claude Opus 5.5, reaches 68.5% average success, trailing the 77.3% human reference by 8.8 points; the gap is uneven across platforms, with frontier models exceeding humans on Linux but trailing them by more than 25 points on iOS and macOS. These results indicate that current agents remain far from platform-robust, long-horizon computer use, especially when success requires sustained state tracking and durable final-state changes.",
    "published": "2026-11-24T19:00:00Z",
-   "upvotes": 94,
+   "upvotes": 95,
    "github": "https://github.com/OS-Copilot/OS-Omni",
    "source": "hf",
    "categories": [],
@@ -174,7 +174,7 @@
    "url": "https://arxiv.org/abs/2611.34232",
    "pdf": "https://arxiv.org/pdf/2611.34232",
    "hf": "https://huggingface.co/papers/2611.34232",
-   "score": 2.7633
+   "score": 2.7506
   },
   {
    "id": "2611.34420",
@@ -198,7 +198,7 @@
    "url": "https://arxiv.org/abs/2611.34420",
    "pdf": "https://arxiv.org/pdf/2611.34420",
    "hf": "https://huggingface.co/papers/2611.34420",
-   "score": 2.7285
+   "score": 2.7112
   },
   {
    "id": "2611.34051",
@@ -226,7 +226,7 @@
    "url": "https://arxiv.org/abs/2611.34051",
    "pdf": "https://arxiv.org/pdf/2611.34051",
    "hf": "https://huggingface.co/papers/2611.34051",
-   "score": 2.6558
+   "score": 2.639
   },
   {
    "id": "2611.34290",
@@ -254,7 +254,7 @@
    "url": "https://arxiv.org/abs/2611.34290",
    "pdf": "https://arxiv.org/pdf/2611.34290",
    "hf": "https://huggingface.co/papers/2611.34290",
-   "score": 2.6413
+   "score": 2.6246
   },
   {
    "id": "2611.34923",
@@ -281,7 +281,7 @@
    "url": "https://arxiv.org/abs/2611.34923",
    "pdf": "https://arxiv.org/pdf/2611.34923",
    "hf": "https://huggingface.co/papers/2611.34923",
-   "score": 2.6356
+   "score": 2.6189
   },
   {
    "id": "2611.34811",
@@ -317,7 +317,7 @@
    "url": "https://arxiv.org/abs/2611.34811",
    "pdf": "https://arxiv.org/pdf/2611.34811",
    "hf": "https://huggingface.co/papers/2611.34811",
-   "score": 2.6217
+   "score": 2.6051
   },
   {
    "id": "2611.32884",
@@ -344,7 +344,7 @@
    "url": "https://arxiv.org/abs/2611.32884",
    "pdf": "https://arxiv.org/pdf/2611.32884",
    "hf": "https://huggingface.co/papers/2611.32884",
-   "score": 2.6033
+   "score": 2.5868
   },
   {
    "id": "2611.28732",
@@ -373,7 +373,7 @@
    "url": "https://arxiv.org/abs/2611.28732",
    "pdf": "https://arxiv.org/pdf/2611.28732",
    "hf": "https://huggingface.co/papers/2611.28732",
-   "score": 2.575
+   "score": 2.5586
   },
   {
    "id": "2611.34693",
@@ -399,7 +399,7 @@
    "url": "https://arxiv.org/abs/2611.34693",
    "pdf": "https://arxiv.org/pdf/2611.34693",
    "hf": "https://huggingface.co/papers/2611.34693",
-   "score": 2.5573
+   "score": 2.5411
   },
   {
    "id": "2611.34929",
@@ -432,7 +432,7 @@
    "url": "https://arxiv.org/abs/2611.34929",
    "pdf": "https://arxiv.org/pdf/2611.34929",
    "hf": "https://huggingface.co/papers/2611.34929",
-   "score": 2.5573
+   "score": 2.5411
   },
   {
    "id": "2611.34907",
@@ -464,7 +464,7 @@
    "url": "https://arxiv.org/abs/2611.34907",
    "pdf": "https://arxiv.org/pdf/2611.34907",
    "hf": "https://huggingface.co/papers/2611.34907",
-   "score": 2.5573
+   "score": 2.5411
   },
   {
    "id": "2611.34347",
@@ -495,7 +495,7 @@
    "url": "https://arxiv.org/abs/2611.34347",
    "pdf": "https://arxiv.org/pdf/2611.34347",
    "hf": "https://huggingface.co/papers/2611.34347",
-   "score": 2.5088
+   "score": 2.4929
   },
   {
    "id": "2611.34128",
@@ -523,7 +523,7 @@
    "url": "https://arxiv.org/abs/2611.34128",
    "pdf": "https://arxiv.org/pdf/2611.34128",
    "hf": "https://huggingface.co/papers/2611.34128",
-   "score": 2.5088
+   "score": 2.4929
   },
   {
    "id": "2611.33636",
@@ -553,7 +553,7 @@
    "url": "https://arxiv.org/abs/2611.33636",
    "pdf": "https://arxiv.org/pdf/2611.33636",
    "hf": "https://huggingface.co/papers/2611.33636",
-   "score": 2.4545
+   "score": 2.439
   },
   {
    "id": "2611.33925",
@@ -582,7 +582,7 @@
    "url": "https://arxiv.org/abs/2611.33925",
    "pdf": "https://arxiv.org/pdf/2611.33925",
    "hf": "https://huggingface.co/papers/2611.33925",
-   "score": 2.393
+   "score": 2.3779
   },
   {
    "id": "2611.33915",
@@ -611,7 +611,7 @@
    "url": "https://arxiv.org/abs/2611.33915",
    "pdf": "https://arxiv.org/pdf/2611.33915",
    "hf": "https://huggingface.co/papers/2611.33915",
-   "score": 2.322
+   "score": 2.3073
   },
   {
    "id": "2611.34675",
@@ -646,7 +646,7 @@
    "url": "https://arxiv.org/abs/2611.34675",
    "pdf": "https://arxiv.org/pdf/2611.34675",
    "hf": "https://huggingface.co/papers/2611.34675",
-   "score": 2.238
+   "score": 2.2238
   },
   {
    "id": "2611.32554",
@@ -673,7 +673,7 @@
    "url": "https://arxiv.org/abs/2611.32554",
    "pdf": "https://arxiv.org/pdf/2611.32554",
    "hf": "https://huggingface.co/papers/2611.32554",
-   "score": 2.2124
+   "score": 2.1984
   },
   {
    "id": "2611.29897",
@@ -707,7 +707,7 @@
    "url": "https://arxiv.org/abs/2611.29897",
    "pdf": "https://arxiv.org/pdf/2611.29897",
    "hf": "https://huggingface.co/papers/2611.29897",
-   "score": 2.1845
+   "score": 2.1707
   },
   {
    "id": "2611.33010",
@@ -736,7 +736,7 @@
    "url": "https://arxiv.org/abs/2611.33010",
    "pdf": "https://arxiv.org/pdf/2611.33010",
    "hf": "https://huggingface.co/papers/2611.33010",
-   "score": 2.182
+   "score": 2.1682
   },
   {
    "id": "2611.33144",
@@ -766,7 +766,33 @@
    "url": "https://arxiv.org/abs/2611.33144",
    "pdf": "https://arxiv.org/pdf/2611.33144",
    "hf": "https://huggingface.co/papers/2611.33144",
-   "score": 2.163
+   "score": 2.1493
+  },
+  {
+   "id": "2611.34852",
+   "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+   "authors": [
+    "Han Huang",
+    "Yuchen Yan",
+    "Xingyu Wu",
+    "Yijun Li",
+    "Chao Deng",
+    "Jie Liu",
+    "Jin Ma",
+    "Yongliang Shen"
+   ],
+   "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target. Our automated pipeline builds local knowledge trees from Wikipedia and uses sampled subgraphs to generate research queries and evidence-grounded rubrics. Each rubric corresponds to a relation in the tree, preserving the structure of the knowledge being evaluated. Agents receive only the research query. This structure allows us to measure breadth across major research directions and depth along related knowledge chains, with their geometric mean giving overall coverage. The benchmark includes 144 cases across 24 domains and 44,102 rubrics. Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage. Rubric judgments agree closely with human annotations, and agent rankings remain stable across the tested metric configurations.",
+   "published": "2026-11-24T19:00:00Z",
+   "upvotes": 23,
+   "github": "https://github.com/ZJU-REAL/DRBenchPro",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2611.34852",
+   "pdf": "https://arxiv.org/pdf/2611.34852",
+   "hf": "https://huggingface.co/papers/2611.34852",
+   "score": 2.116
   },
   {
    "id": "2611.34079",
@@ -796,7 +822,7 @@
    "url": "https://arxiv.org/abs/2611.34079",
    "pdf": "https://arxiv.org/pdf/2611.34079",
    "hf": "https://huggingface.co/papers/2611.34079",
-   "score": 2.1284
+   "score": 2.1149
   },
   {
    "id": "2611.28010",
@@ -823,33 +849,7 @@
    "url": "https://arxiv.org/abs/2611.28010",
    "pdf": "https://arxiv.org/pdf/2611.28010",
    "hf": "https://huggingface.co/papers/2611.28010",
-   "score": 2.1284
-  },
-  {
-   "id": "2611.34852",
-   "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
-   "authors": [
-    "Han Huang",
-    "Yuchen Yan",
-    "Xingyu Wu",
-    "Yijun Li",
-    "Chao Deng",
-    "Jie Liu",
-    "Jin Ma",
-    "Yongliang Shen"
-   ],
-   "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target. Our automated pipeline builds local knowledge trees from Wikipedia and uses sampled subgraphs to generate research queries and evidence-grounded rubrics. Each rubric corresponds to a relation in the tree, preserving the structure of the knowledge being evaluated. Agents receive only the research query. This structure allows us to measure breadth across major research directions and depth along related knowledge chains, with their geometric mean giving overall coverage. The benchmark includes 144 cases across 24 domains and 44,102 rubrics. Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage. Rubric judgments agree closely with human annotations, and agent rankings remain stable across the tested metric configurations.",
-   "published": "2026-11-24T19:00:00Z",
-   "upvotes": 22,
-   "github": "https://github.com/ZJU-REAL/DRBenchPro",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2611.34852",
-   "pdf": "https://arxiv.org/pdf/2611.34852",
-   "hf": "https://huggingface.co/papers/2611.34852",
-   "score": 2.1099
+   "score": 2.1149
   },
   {
    "id": "2611.30989",
@@ -873,7 +873,7 @@
    "url": "https://arxiv.org/abs/2611.30989",
    "pdf": "https://arxiv.org/pdf/2611.30989",
    "hf": "https://huggingface.co/papers/2611.30989",
-   "score": 2.0988
+   "score": 2.0855
   },
   {
    "id": "2611.34813",
@@ -906,7 +906,7 @@
    "url": "https://arxiv.org/abs/2611.34813",
    "pdf": "https://arxiv.org/pdf/2611.34813",
    "hf": "https://huggingface.co/papers/2611.34813",
-   "score": 2.0845
+   "score": 2.0713
   },
   {
    "id": "2611.34466",
@@ -929,7 +929,7 @@
    "url": "https://arxiv.org/abs/2611.34466",
    "pdf": "https://arxiv.org/pdf/2611.34466",
    "hf": "https://huggingface.co/papers/2611.34466",
-   "score": 2.068
+   "score": 2.0549
   },
   {
    "id": "2611.33579",
@@ -957,7 +957,33 @@
    "url": "https://arxiv.org/abs/2611.33579",
    "pdf": "https://arxiv.org/pdf/2611.33579",
    "hf": "https://huggingface.co/papers/2611.33579",
-   "score": 2.0455
+   "score": 2.0325
+  },
+  {
+   "id": "2611.33457",
+   "title": "Playfulness as Feedback for Agentic Game Development",
+   "authors": [
+    "Weijia Mao",
+    "Kevin Qinghong Lin",
+    "Zhen Fang",
+    "Danze Chen",
+    "Dongxing Mao",
+    "Mike Zheng Shou"
+   ],
+   "abstract": "Coding agents can generate runnable games from natural-language descriptions. However, a runnable game does not guarantee an excellent gameplay experience for players. In our view, a playful game should provide 1) reliable core functionality, 2) appealing visual design and assets, and 3) rich gameplay that supports exploration and progression. How agents can improve these aspects of playfulness remains underexplored. In our work, we propose Play2Evolve, a recursive game development framework with three stages: Initialization, Refinement, and Evolution. Using playfulness as feedback, agents playtest the game and diagnose issues in its functionality, visual presentation, and gameplay. Their feedback guides bug fixes and asset improvements. It also helps agents propose new gameplay and aesthetic goals for continued game evolution. To enrich game materials, we combine a video generation model with code to create appealing static and dynamic assets and integrate them into interactive gameplay. Finally, Play2Evolve achieves state-of-the-art performance among the evaluated methods, scoring 60.05 on GameCraft-Bench compared with 50.81 after Game Initialization and 52.46 for Play2Code. Human overall-quality ratings reach 3.67, compared with 2.38 and 2.43, respectively. Our code will be released at https://github.com/showlab/Play2Evolve.",
+   "published": "2026-11-23T19:00:00Z",
+   "upvotes": 21,
+   "github": "https://github.com/showlab/Play2Evolve",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2611.33457",
+   "pdf": "https://arxiv.org/pdf/2611.33457",
+   "hf": "https://huggingface.co/papers/2611.33457",
+   "score": 2.013
   },
   {
    "id": "2611.32649",
@@ -986,7 +1012,7 @@
    "url": "https://arxiv.org/abs/2611.32649",
    "pdf": "https://arxiv.org/pdf/2611.32649",
    "hf": "https://huggingface.co/papers/2611.32649",
-   "score": 2.0259
+   "score": 2.013
   },
   {
    "id": "2611.32183",
@@ -1014,33 +1040,7 @@
    "url": "https://arxiv.org/abs/2611.32183",
    "pdf": "https://arxiv.org/pdf/2611.32183",
    "hf": "https://huggingface.co/papers/2611.32183",
-   "score": 2.0259
-  },
-  {
-   "id": "2611.33457",
-   "title": "Playfulness as Feedback for Agentic Game Development",
-   "authors": [
-    "Weijia Mao",
-    "Kevin Qinghong Lin",
-    "Zhen Fang",
-    "Danze Chen",
-    "Dongxing Mao",
-    "Mike Zheng Shou"
-   ],
-   "abstract": "Coding agents can generate runnable games from natural-language descriptions. However, a runnable game does not guarantee an excellent gameplay experience for players. In our view, a playful game should provide 1) reliable core functionality, 2) appealing visual design and assets, and 3) rich gameplay that supports exploration and progression. How agents can improve these aspects of playfulness remains underexplored. In our work, we propose Play2Evolve, a recursive game development framework with three stages: Initialization, Refinement, and Evolution. Using playfulness as feedback, agents playtest the game and diagnose issues in its functionality, visual presentation, and gameplay. Their feedback guides bug fixes and asset improvements. It also helps agents propose new gameplay and aesthetic goals for continued game evolution. To enrich game materials, we combine a video generation model with code to create appealing static and dynamic assets and integrate them into interactive gameplay. Finally, Play2Evolve achieves state-of-the-art performance among the evaluated methods, scoring 60.05 on GameCraft-Bench compared with 50.81 after Game Initialization and 52.46 for Play2Code. Human overall-quality ratings reach 3.67, compared with 2.38 and 2.43, respectively. Our code will be released at https://github.com/showlab/Play2Evolve.",
-   "published": "2026-11-23T19:00:00Z",
-   "upvotes": 20,
-   "github": "https://github.com/showlab/Play2Evolve",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2611.33457",
-   "pdf": "https://arxiv.org/pdf/2611.33457",
-   "hf": "https://huggingface.co/papers/2611.33457",
-   "score": 2.0092
+   "score": 2.013
   },
   {
    "id": "2611.31201",
@@ -1071,7 +1071,7 @@
    "url": "https://arxiv.org/abs/2611.31201",
    "pdf": "https://arxiv.org/pdf/2611.31201",
    "hf": "https://huggingface.co/papers/2611.31201",
-   "score": 2.0036
+   "score": 1.9909
   },
   {
    "id": "2611.32736",
@@ -1102,7 +1102,7 @@
    "url": "https://arxiv.org/abs/2611.32736",
    "pdf": "https://arxiv.org/pdf/2611.32736",
    "hf": "https://huggingface.co/papers/2611.32736",
-   "score": 1.9222
+   "score": 1.91
   },
   {
    "id": "2611.34331",
@@ -1130,7 +1130,7 @@
    "url": "https://arxiv.org/abs/2611.34331",
    "pdf": "https://arxiv.org/pdf/2611.34331",
    "hf": "https://huggingface.co/papers/2611.34331",
-   "score": 1.9187
+   "score": 1.9066
   },
   {
    "id": "2611.33143",
@@ -1159,7 +1159,7 @@
    "url": "https://arxiv.org/abs/2611.33143",
    "pdf": "https://arxiv.org/pdf/2611.33143",
    "hf": "https://huggingface.co/papers/2611.33143",
-   "score": 1.9116
+   "score": 1.8995
   },
   {
    "id": "2611.30986",
@@ -1183,7 +1183,7 @@
    "url": "https://arxiv.org/abs/2611.30986",
    "pdf": "https://arxiv.org/pdf/2611.30986",
    "hf": "https://huggingface.co/papers/2611.30986",
-   "score": 1.9116
+   "score": 1.8995
   },
   {
    "id": "2611.31974",
@@ -1200,7 +1200,7 @@
    ],
    "abstract": "Games, especially modern AAA games, challenge language models to perceive complex scenes, control actions, and make decisions over long horizons. Existing game benchmarks primarily test language models as computer-use agents that query a language model throughout play, incurring repeated inference cost and, in real-time games, acting while the environment continues to evolve. We ask whether coding agents can learn from game interaction to develop standalone game-playing programs that run without language model inference. We thus introduce Coding4Games, a benchmark for evaluating whether coding agents can develop standalone programs that play modern games through visual observations and standard game inputs. Coding4Games has three defining features: 1) Diverse Modern Games, covering 15 games with diverse visual, strategic, and control demands; 2) Development-Test Separation, in which a coding agent uses a sandbox and the standard player interface to iteratively develop a program, after which the selected program is frozen and independently tested without language-model inference; and 3) Outcome and Process Evaluation, which measures not only game performance and reliability but also how agents use feedback, revise programs, and resolve problems during development. Across 15 games, the best program per game outscores the strongest GUI baseline on 13 and ties it on one. The human player outscores all agents on 10 games. We additionally examine the effects of development budgets. Coding4Games evaluates whether coding agents can turn their understanding of complex interactive environments into programs that work reliably on their own.",
    "published": "2026-11-23T19:00:00Z",
-   "upvotes": 14,
+   "upvotes": 15,
    "github": "https://github.com/GVCLab/Coding4Games",
    "source": "hf",
    "categories": [],
@@ -1211,7 +1211,7 @@
    "url": "https://arxiv.org/abs/2611.31974",
    "pdf": "https://arxiv.org/pdf/2611.31974",
    "hf": "https://huggingface.co/papers/2611.31974",
-   "score": 1.8884
+   "score": 1.8995
   },
   {
    "id": "2611.30013",
@@ -1239,7 +1239,7 @@
    "url": "https://arxiv.org/abs/2611.30013",
    "pdf": "https://arxiv.org/pdf/2611.30013",
    "hf": "https://huggingface.co/papers/2611.30013",
-   "score": 1.8627
+   "score": 1.8509
   },
   {
    "id": "2611.31358",
@@ -1267,7 +1267,7 @@
    "url": "https://arxiv.org/abs/2611.31358",
    "pdf": "https://arxiv.org/pdf/2611.31358",
    "hf": "https://huggingface.co/papers/2611.31358",
-   "score": 1.8556
+   "score": 1.8439
   },
   {
    "id": "2611.30844",
@@ -1294,7 +1294,7 @@
    "url": "https://arxiv.org/abs/2611.30844",
    "pdf": "https://arxiv.org/pdf/2611.30844",
    "hf": "https://huggingface.co/papers/2611.30844",
-   "score": 1.8486
+   "score": 1.8369
   },
   {
    "id": "2611.30662",
@@ -1326,7 +1326,7 @@
    "url": "https://arxiv.org/abs/2611.30662",
    "pdf": "https://arxiv.org/pdf/2611.30662",
    "hf": "https://huggingface.co/papers/2611.30662",
-   "score": 1.8437
+   "score": 1.8321
   },
   {
    "id": "2611.34912",
@@ -1361,7 +1361,7 @@
    "url": "https://arxiv.org/abs/2611.34912",
    "pdf": "https://arxiv.org/pdf/2611.34912",
    "hf": "https://huggingface.co/papers/2611.34912",
-   "score": 1.8159
+   "score": 1.8044
   },
   {
    "id": "2611.32820",
@@ -1385,7 +1385,7 @@
    "url": "https://arxiv.org/abs/2611.32820",
    "pdf": "https://arxiv.org/pdf/2611.32820",
    "hf": "https://huggingface.co/papers/2611.32820",
-   "score": 1.7772
+   "score": 1.7659
   },
   {
    "id": "2611.32067",
@@ -1413,7 +1413,34 @@
    "url": "https://arxiv.org/abs/2611.32067",
    "pdf": "https://arxiv.org/pdf/2611.32067",
    "hf": "https://huggingface.co/papers/2611.32067",
-   "score": 1.7772
+   "score": 1.7659
+  },
+  {
+   "id": "2611.34147",
+   "title": "Letting Models Manage Their Own Context: Where We Stand",
+   "authors": [
+    "Alessio Devoto",
+    "Avinash Vem",
+    "Tara Safavi",
+    "Sanjay Kariyappa",
+    "Yu-Hsuan Tseng",
+    "Paul Furgale",
+    "Ricardo Silveira Cabral"
+   ],
+   "abstract": "Agent harnesses today manage context on the model's behalf: when the window fills, the harness triggers a compaction that summarizes the history. We study the alternative, model-driven context management, in which the model itself decides when and what to compact through a context API. We gave models control over their own context in \\nooa, NVIDIA's open source agent harness, and compared the two strategies on document research and machine learning engineering across context budgets from 8K to 512K tokens. Models that use the context API effectively reach higher accuracy, often with fewer input tokens, especially at tight budgets: GPT 6.1 nearly triples its score at a 32K budget on OfficeQA Pro v2 (21\\%~rightarrow~56\\%), and Kimi gains with up to 41\\% fewer input tokens. Models differ widely, however, in how often they use the API, how aggressively they compact, and when they start compacting, and prompt changes shift that timing. Finally, we show that inference engines can make model-driven edits cheaper: by reusing the KV cache of the unchanged suffix after an edit, we cut prefill compute by up to 15\\% per request with no measurable change in accuracy. Together, these results point to a new co-design frontier: models trained to manage their own context, served by inference engines that support KV cache editing.",
+   "published": "2026-11-24T19:00:00Z",
+   "upvotes": 10,
+   "github": "https://github.com/nvidia-nemo/labs-OO-Agents",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2611.34147",
+   "pdf": "https://arxiv.org/pdf/2611.34147",
+   "hf": "https://huggingface.co/papers/2611.34147",
+   "score": 1.7589
   },
   {
    "id": "2611.33922",
@@ -1439,7 +1466,7 @@
    "url": "https://arxiv.org/abs/2611.33922",
    "pdf": "https://arxiv.org/pdf/2611.33922",
    "hf": "https://huggingface.co/papers/2611.33922",
-   "score": 1.7701
+   "score": 1.7589
   },
   {
    "id": "2611.30460",
@@ -1463,7 +1490,7 @@
    "url": "https://arxiv.org/abs/2611.30460",
    "pdf": "https://arxiv.org/pdf/2611.30460",
    "hf": "https://huggingface.co/papers/2611.30460",
-   "score": 1.7652
+   "score": 1.754
   },
   {
    "id": "2611.32462",
@@ -1491,7 +1518,7 @@
    "url": "https://arxiv.org/abs/2611.32462",
    "pdf": "https://arxiv.org/pdf/2611.32462",
    "hf": "https://huggingface.co/papers/2611.32462",
-   "score": 1.7441
+   "score": 1.7331
   },
   {
    "id": "2611.32617",
@@ -1518,34 +1545,7 @@
    "url": "https://arxiv.org/abs/2611.32617",
    "pdf": "https://arxiv.org/pdf/2611.32617",
    "hf": "https://huggingface.co/papers/2611.32617",
-   "score": 1.743
-  },
-  {
-   "id": "2611.34147",
-   "title": "Letting Models Manage Their Own Context: Where We Stand",
-   "authors": [
-    "Alessio Devoto",
-    "Avinash Vem",
-    "Tara Safavi",
-    "Sanjay Kariyappa",
-    "Yu-Hsuan Tseng",
-    "Paul Furgale",
-    "Ricardo Silveira Cabral"
-   ],
-   "abstract": "Agent harnesses today manage context on the model's behalf: when the window fills, the harness triggers a compaction that summarizes the history. We study the alternative, model-driven context management, in which the model itself decides when and what to compact through a context API. We gave models control over their own context in \\nooa, NVIDIA's open source agent harness, and compared the two strategies on document research and machine learning engineering across context budgets from 8K to 512K tokens. Models that use the context API effectively reach higher accuracy, often with fewer input tokens, especially at tight budgets: GPT 6.1 nearly triples its score at a 32K budget on OfficeQA Pro v2 (21\\%~rightarrow~56\\%), and Kimi gains with up to 41\\% fewer input tokens. Models differ widely, however, in how often they use the API, how aggressively they compact, and when they start compacting, and prompt changes shift that timing. Finally, we show that inference engines can make model-driven edits cheaper: by reusing the KV cache of the unchanged suffix after an edit, we cut prefill compute by up to 15\\% per request with no measurable change in accuracy. Together, these results point to a new co-design frontier: models trained to manage their own context, served by inference engines that support KV cache editing.",
-   "published": "2026-11-24T19:00:00Z",
-   "upvotes": 9,
-   "github": "https://github.com/nvidia-nemo/labs-OO-Agents",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2611.34147",
-   "pdf": "https://arxiv.org/pdf/2611.34147",
-   "hf": "https://huggingface.co/papers/2611.34147",
-   "score": 1.7262
+   "score": 1.7319
   },
   {
    "id": "2611.34719",
@@ -1572,7 +1572,7 @@
    "url": "https://arxiv.org/abs/2611.34719",
    "pdf": "https://arxiv.org/pdf/2611.34719",
    "hf": "https://huggingface.co/papers/2611.34719",
-   "score": 1.6834
+   "score": 1.6727
   },
   {
    "id": "2611.34671",
@@ -1599,7 +1599,7 @@
    "url": "https://arxiv.org/abs/2611.34671",
    "pdf": "https://arxiv.org/pdf/2611.34671",
    "hf": "https://huggingface.co/papers/2611.34671",
-   "score": 1.6834
+   "score": 1.6727
   },
   {
    "id": "2611.34064",
@@ -1631,7 +1631,7 @@
    "url": "https://arxiv.org/abs/2611.34064",
    "pdf": "https://arxiv.org/pdf/2611.34064",
    "hf": "https://huggingface.co/papers/2611.34064",
-   "score": 1.6834
+   "score": 1.6727
   },
   {
    "id": "2611.33894",
@@ -1658,7 +1658,7 @@
    "url": "https://arxiv.org/abs/2611.33894",
    "pdf": "https://arxiv.org/pdf/2611.33894",
    "hf": "https://huggingface.co/papers/2611.33894",
-   "score": 1.6834
+   "score": 1.6727
   },
   {
    "id": "2611.33835",
@@ -1686,7 +1686,7 @@
    "url": "https://arxiv.org/abs/2611.33835",
    "pdf": "https://arxiv.org/pdf/2611.33835",
    "hf": "https://huggingface.co/papers/2611.33835",
-   "score": 1.6834
+   "score": 1.6727
   },
   {
    "id": "2611.30634",
@@ -1710,7 +1710,7 @@
    "url": "https://arxiv.org/abs/2611.30634",
    "pdf": "https://arxiv.org/pdf/2611.30634",
    "hf": "https://huggingface.co/papers/2611.30634",
-   "score": 1.6731
+   "score": 1.6625
   },
   {
    "id": "2611.31237",
@@ -1738,7 +1738,7 @@
    "url": "https://arxiv.org/abs/2611.31237",
    "pdf": "https://arxiv.org/pdf/2611.31237",
    "hf": "https://huggingface.co/papers/2611.31237",
-   "score": 1.6451
+   "score": 1.6347
   },
   {
    "id": "2611.31895",
@@ -1768,7 +1768,7 @@
    "url": "https://arxiv.org/abs/2611.31895",
    "pdf": "https://arxiv.org/pdf/2611.31895",
    "hf": "https://huggingface.co/papers/2611.31895",
-   "score": 1.5856
+   "score": 1.5755
   },
   {
    "id": "2611.30898",
@@ -1800,7 +1800,7 @@
    "url": "https://arxiv.org/abs/2611.30898",
    "pdf": "https://arxiv.org/pdf/2611.30898",
    "hf": "https://huggingface.co/papers/2611.30898",
-   "score": 1.5618
+   "score": 1.5519
   },
   {
    "id": "2611.33020",
@@ -1830,7 +1830,7 @@
    "url": "https://arxiv.org/abs/2611.33020",
    "pdf": "https://arxiv.org/pdf/2611.33020",
    "hf": "https://huggingface.co/papers/2611.33020",
-   "score": 1.5597
+   "score": 1.5498
   },
   {
    "id": "2611.32238",
@@ -1857,7 +1857,7 @@
    "url": "https://arxiv.org/abs/2611.32238",
    "pdf": "https://arxiv.org/pdf/2611.32238",
    "hf": "https://huggingface.co/papers/2611.32238",
-   "score": 1.5433
+   "score": 1.5336
   },
   {
    "id": "2611.32973",
@@ -1883,7 +1883,7 @@
    "url": "https://arxiv.org/abs/2611.32973",
    "pdf": "https://arxiv.org/pdf/2611.32973",
    "hf": "https://huggingface.co/papers/2611.32973",
-   "score": 1.513
+   "score": 1.5034
   },
   {
    "id": "2611.34939",
@@ -1911,7 +1911,7 @@
    "url": "https://arxiv.org/abs/2611.34939",
    "pdf": "https://arxiv.org/pdf/2611.34939",
    "hf": "https://huggingface.co/papers/2611.34939",
-   "score": 1.4966
+   "score": 1.4871
   },
   {
    "id": "2611.32816",
@@ -1937,7 +1937,7 @@
    "url": "https://arxiv.org/abs/2611.32816",
    "pdf": "https://arxiv.org/pdf/2611.32816",
    "hf": "https://huggingface.co/papers/2611.32816",
-   "score": 1.4943
+   "score": 1.4848
   },
   {
    "id": "2611.31977",
@@ -1962,7 +1962,7 @@
    "url": "https://arxiv.org/abs/2611.31977",
    "pdf": "https://arxiv.org/pdf/2611.31977",
    "hf": "https://huggingface.co/papers/2611.31977",
-   "score": 1.4943
+   "score": 1.4848
   },
   {
    "id": "2611.31205",
@@ -1988,7 +1988,7 @@
    "url": "https://arxiv.org/abs/2611.31205",
    "pdf": "https://arxiv.org/pdf/2611.31205",
    "hf": "https://huggingface.co/papers/2611.31205",
-   "score": 1.4853
+   "score": 1.4759
   },
   {
    "id": "2611.30597",
@@ -2019,7 +2019,7 @@
    "url": "https://arxiv.org/abs/2611.30597",
    "pdf": "https://arxiv.org/pdf/2611.30597",
    "hf": "https://huggingface.co/papers/2611.30597",
-   "score": 1.4716
+   "score": 1.4623
   },
   {
    "id": "2611.31198",
@@ -2044,7 +2044,7 @@
    "url": "https://arxiv.org/abs/2611.31198",
    "pdf": "https://arxiv.org/pdf/2611.31198",
    "hf": "https://huggingface.co/papers/2611.31198",
-   "score": 1.4707
+   "score": 1.4614
   },
   {
    "id": "2611.30495",
@@ -2071,7 +2071,7 @@
    "url": "https://arxiv.org/abs/2611.30495",
    "pdf": "https://arxiv.org/pdf/2611.30495",
    "hf": "https://huggingface.co/papers/2611.30495",
-   "score": 1.4707
+   "score": 1.4614
   },
   {
    "id": "2611.31184",
@@ -2099,7 +2099,7 @@
    "url": "https://arxiv.org/abs/2611.31184",
    "pdf": "https://arxiv.org/pdf/2611.31184",
    "hf": "https://huggingface.co/papers/2611.31184",
-   "score": 1.4514
+   "score": 1.4423
   },
   {
    "id": "2611.29338",
@@ -2129,7 +2129,7 @@
    "url": "https://arxiv.org/abs/2611.29338",
    "pdf": "https://arxiv.org/pdf/2611.29338",
    "hf": "https://huggingface.co/papers/2611.29338",
-   "score": 1.4359
+   "score": 1.4268
   },
   {
    "id": "2611.33148",
@@ -2153,7 +2153,27 @@
    "url": "https://arxiv.org/abs/2611.33148",
    "pdf": "https://arxiv.org/pdf/2611.33148",
    "hf": "https://huggingface.co/papers/2611.33148",
-   "score": 1.4356
+   "score": 1.4265
+  },
+  {
+   "id": "2611.31619",
+   "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+   "authors": [
+    "Arya Sikder",
+    "Sriram Pillutla"
+   ],
+   "abstract": "A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few public leaderboards carry most comparisons, yet none of them states how small a difference its datasets can detect. We call that quantity the resolution of a board and introduce Vernier, a tool that computes it from the files a board already publishes. Vernier also reports which entries a board cannot separate from its leader and whether its order changes when unrelated parties submit. GIFT-Eval resolves 6.8 rank places, and its displayed neighbours sit 0.91 apart. The ten places of its top ten hold fewer than two resolvable steps. fev-bench, Chronos Benchmark II and TIME show the same pattern: their resolution is 3.6 to 19 times the gap between neighbours. With each of its 2,554 series as an independent source, BOOM is the one board that resolves its top ten. Below the resolution the order depends on who else submitted: across four boards, rules that rank against the pool reversed 43 top-ten pairs with neither entry rerun, in one update in seven. Boards also do not record how much history a model receives. On 70 configurations, shortening it raised the error of three of four open models, two of them by 15%. We release Vernier, which runs this report with one command on any leaderboard that publishes per-dataset scores: https://github.com/therealram18/vernier",
+   "published": "2026-11-22T19:00:00Z",
+   "upvotes": 37,
+   "github": "https://github.com/therealram18/vernier",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2611.31619",
+   "pdf": "https://arxiv.org/pdf/2611.31619",
+   "hf": "https://huggingface.co/papers/2611.31619",
+   "score": 1.411
   },
   {
    "id": "2611.30962",
@@ -2179,7 +2199,7 @@
    "url": "https://arxiv.org/abs/2611.30962",
    "pdf": "https://arxiv.org/pdf/2611.30962",
    "hf": "https://huggingface.co/papers/2611.30962",
-   "score": 1.4198
+   "score": 1.4108
   },
   {
    "id": "2611.32993",
@@ -2207,7 +2227,7 @@
    "url": "https://arxiv.org/abs/2611.32993",
    "pdf": "https://arxiv.org/pdf/2611.32993",
    "hf": "https://huggingface.co/papers/2611.32993",
-   "score": 1.4142
+   "score": 1.4053
   },
   {
    "id": "2611.30472",
@@ -2235,7 +2255,7 @@
    "url": "https://arxiv.org/abs/2611.30472",
    "pdf": "https://arxiv.org/pdf/2611.30472",
    "hf": "https://huggingface.co/papers/2611.30472",
-   "score": 1.4126
+   "score": 1.4036
   },
   {
    "id": "2611.30157",
@@ -2263,27 +2283,7 @@
    "url": "https://arxiv.org/abs/2611.30157",
    "pdf": "https://arxiv.org/pdf/2611.30157",
    "hf": "https://huggingface.co/papers/2611.30157",
-   "score": 1.4126
-  },
-  {
-   "id": "2611.31619",
-   "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
-   "authors": [
-    "Arya Sikder",
-    "Sriram Pillutla"
-   ],
-   "abstract": "A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few public leaderboards carry most comparisons, yet none of them states how small a difference its datasets can detect. We call that quantity the resolution of a board and introduce Vernier, a tool that computes it from the files a board already publishes. Vernier also reports which entries a board cannot separate from its leader and whether its order changes when unrelated parties submit. GIFT-Eval resolves 6.8 rank places, and its displayed neighbours sit 0.91 apart. The ten places of its top ten hold fewer than two resolvable steps. fev-bench, Chronos Benchmark II and TIME show the same pattern: their resolution is 3.6 to 19 times the gap between neighbours. With each of its 2,554 series as an independent source, BOOM is the one board that resolves its top ten. Below the resolution the order depends on who else submitted: across four boards, rules that rank against the pool reversed 43 top-ten pairs with neither entry rerun, in one update in seven. Boards also do not record how much history a model receives. On 70 configurations, shortening it raised the error of three of four open models, two of them by 15%. We release Vernier, which runs this report with one command on any leaderboard that publishes per-dataset scores: https://github.com/therealram18/vernier",
-   "published": "2026-11-22T19:00:00Z",
-   "upvotes": 36,
-   "github": "https://github.com/therealram18/vernier",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2611.31619",
-   "pdf": "https://arxiv.org/pdf/2611.31619",
-   "hf": "https://huggingface.co/papers/2611.31619",
-   "score": 1.4125
+   "score": 1.4036
   },
   {
    "id": "2611.30219",
@@ -2307,7 +2307,7 @@
    "url": "https://arxiv.org/abs/2611.30219",
    "pdf": "https://arxiv.org/pdf/2611.30219",
    "hf": "https://huggingface.co/papers/2611.30219",
-   "score": 1.4084
+   "score": 1.3995
   },
   {
    "id": "2611.34363",
@@ -2330,7 +2330,7 @@
    "url": "https://arxiv.org/abs/2611.34363",
    "pdf": "https://arxiv.org/pdf/2611.34363",
    "hf": "https://huggingface.co/papers/2611.34363",
-   "score": 1.4068
+   "score": 1.3979
   },
   {
    "id": "2611.30287",
@@ -2360,7 +2360,7 @@
    "url": "https://arxiv.org/abs/2611.30287",
    "pdf": "https://arxiv.org/pdf/2611.30287",
    "hf": "https://huggingface.co/papers/2611.30287",
-   "score": 1.3841
+   "score": 1.3753
   },
   {
    "id": "2611.30813",
@@ -2389,7 +2389,7 @@
    "url": "https://arxiv.org/abs/2611.30813",
    "pdf": "https://arxiv.org/pdf/2611.30813",
    "hf": "https://huggingface.co/papers/2611.30813",
-   "score": 1.3841
+   "score": 1.3753
   },
   {
    "id": "2611.32094",
@@ -2415,7 +2415,7 @@
    "url": "https://arxiv.org/abs/2611.32094",
    "pdf": "https://arxiv.org/pdf/2611.32094",
    "hf": "https://huggingface.co/papers/2611.32094",
-   "score": 1.3747
+   "score": 1.366
   },
   {
    "id": "2611.30254",
@@ -2443,7 +2443,7 @@
    "url": "https://arxiv.org/abs/2611.30254",
    "pdf": "https://arxiv.org/pdf/2611.30254",
    "hf": "https://huggingface.co/papers/2611.30254",
-   "score": 1.3614
+   "score": 1.3528
   },
   {
    "id": "2611.30771",
@@ -2471,7 +2471,7 @@
    "url": "https://arxiv.org/abs/2611.30771",
    "pdf": "https://arxiv.org/pdf/2611.30771",
    "hf": "https://huggingface.co/papers/2611.30771",
-   "score": 1.3574
+   "score": 1.3488
   },
   {
    "id": "2611.34782",
@@ -2499,7 +2499,7 @@
    "url": "https://arxiv.org/abs/2611.34782",
    "pdf": "https://arxiv.org/pdf/2611.34782",
    "hf": "https://huggingface.co/papers/2611.34782",
-   "score": 1.343
+   "score": 1.3345
   },
   {
    "id": "2611.34750",
@@ -2533,7 +2533,7 @@
    "url": "https://arxiv.org/abs/2611.34750",
    "pdf": "https://arxiv.org/pdf/2611.34750",
    "hf": "https://huggingface.co/papers/2611.34750",
-   "score": 1.343
+   "score": 1.3345
   },
   {
    "id": "2611.30149",
@@ -2562,7 +2562,7 @@
    "url": "https://arxiv.org/abs/2611.30149",
    "pdf": "https://arxiv.org/pdf/2611.30149",
    "hf": "https://huggingface.co/papers/2611.30149",
-   "score": 1.3376
+   "score": 1.3291
   },
   {
    "id": "2611.34944",
@@ -2591,7 +2591,7 @@
    "url": "https://arxiv.org/abs/2611.34944",
    "pdf": "https://arxiv.org/pdf/2611.34944",
    "hf": "https://huggingface.co/papers/2611.34944",
-   "score": 1.3145
+   "score": 1.3062
   },
   {
    "id": "2611.34943",
@@ -2621,7 +2621,7 @@
    "url": "https://arxiv.org/abs/2611.34943",
    "pdf": "https://arxiv.org/pdf/2611.34943",
    "hf": "https://huggingface.co/papers/2611.34943",
-   "score": 1.3145
+   "score": 1.3062
   },
   {
    "id": "2611.34940",
@@ -2652,7 +2652,7 @@
    "url": "https://arxiv.org/abs/2611.34940",
    "pdf": "https://arxiv.org/pdf/2611.34940",
    "hf": "https://huggingface.co/papers/2611.34940",
-   "score": 1.3144
+   "score": 1.3061
   },
   {
    "id": "2611.34935",
@@ -2684,7 +2684,7 @@
    "url": "https://arxiv.org/abs/2611.34935",
    "pdf": "https://arxiv.org/pdf/2611.34935",
    "hf": "https://huggingface.co/papers/2611.34935",
-   "score": 1.3144
+   "score": 1.3061
   },
   {
    "id": "2611.34931",
@@ -2710,7 +2710,7 @@
    "url": "https://arxiv.org/abs/2611.34931",
    "pdf": "https://arxiv.org/pdf/2611.34931",
    "hf": "https://huggingface.co/papers/2611.34931",
-   "score": 1.3143
+   "score": 1.306
   },
   {
    "id": "2611.34914",
@@ -2737,7 +2737,7 @@
    "url": "https://arxiv.org/abs/2611.34914",
    "pdf": "https://arxiv.org/pdf/2611.34914",
    "hf": "https://huggingface.co/papers/2611.34914",
-   "score": 1.3139
+   "score": 1.3056
   },
   {
    "id": "2611.34903",
@@ -2764,7 +2764,7 @@
    "url": "https://arxiv.org/abs/2611.34903",
    "pdf": "https://arxiv.org/pdf/2611.34903",
    "hf": "https://huggingface.co/papers/2611.34903",
-   "score": 1.3129
+   "score": 1.3046
   },
   {
    "id": "2611.34899",
@@ -2795,7 +2795,7 @@
    "url": "https://arxiv.org/abs/2611.34899",
    "pdf": "https://arxiv.org/pdf/2611.34899",
    "hf": "https://huggingface.co/papers/2611.34899",
-   "score": 1.3126
+   "score": 1.3043
   },
   {
    "id": "2611.34894",
@@ -2820,14 +2820,16 @@
     "cs.GR",
     "cs.LG"
    ],
-   "methods": [],
+   "methods": [
+    "deformable"
+   ],
    "tags": [
     "cv"
    ],
    "url": "https://arxiv.org/abs/2611.34894",
    "pdf": "https://arxiv.org/pdf/2611.34894",
    "hf": "https://huggingface.co/papers/2611.34894",
-   "score": 1.3117
+   "score": 1.3034
   },
   {
    "id": "2611.32002",
@@ -2850,7 +2852,7 @@
    "url": "https://arxiv.org/abs/2611.32002",
    "pdf": "https://arxiv.org/pdf/2611.32002",
    "hf": "https://huggingface.co/papers/2611.32002",
-   "score": 1.311
+   "score": 1.3027
   },
   {
    "id": "2611.32473",
@@ -2878,7 +2880,7 @@
    "url": "https://arxiv.org/abs/2611.32473",
    "pdf": "https://arxiv.org/pdf/2611.32473",
    "hf": "https://huggingface.co/papers/2611.32473",
-   "score": 1.311
+   "score": 1.3027
   },
   {
    "id": "2611.32351",
@@ -2909,7 +2911,7 @@
    "url": "https://arxiv.org/abs/2611.32351",
    "pdf": "https://arxiv.org/pdf/2611.32351",
    "hf": "https://huggingface.co/papers/2611.32351",
-   "score": 1.311
+   "score": 1.3027
   },
   {
    "id": "2611.32639",
@@ -2940,7 +2942,7 @@
    "url": "https://arxiv.org/abs/2611.32639",
    "pdf": "https://arxiv.org/pdf/2611.32639",
    "hf": "https://huggingface.co/papers/2611.32639",
-   "score": 1.311
+   "score": 1.3027
   },
   {
    "id": "2611.32423",
@@ -2969,7 +2971,7 @@
    "url": "https://arxiv.org/abs/2611.32423",
    "pdf": "https://arxiv.org/pdf/2611.32423",
    "hf": "https://huggingface.co/papers/2611.32423",
-   "score": 1.311
+   "score": 1.3027
   },
   {
    "id": "2611.34884",
@@ -3001,7 +3003,7 @@
    "url": "https://arxiv.org/abs/2611.34884",
    "pdf": "https://arxiv.org/pdf/2611.34884",
    "hf": "https://huggingface.co/papers/2611.34884",
-   "score": 1.3101
+   "score": 1.3018
   },
   {
    "id": "2611.34881",
@@ -3031,7 +3033,7 @@
    "url": "https://arxiv.org/abs/2611.34881",
    "pdf": "https://arxiv.org/pdf/2611.34881",
    "hf": "https://huggingface.co/papers/2611.34881",
-   "score": 1.3098
+   "score": 1.3015
   },
   {
    "id": "2611.34877",
@@ -3059,7 +3061,7 @@
    "url": "https://arxiv.org/abs/2611.34877",
    "pdf": "https://arxiv.org/pdf/2611.34877",
    "hf": "https://huggingface.co/papers/2611.34877",
-   "score": 1.3095
+   "score": 1.3012
   },
   {
    "id": "2611.34863",
@@ -3087,7 +3089,7 @@
    "url": "https://arxiv.org/abs/2611.34863",
    "pdf": "https://arxiv.org/pdf/2611.34863",
    "hf": "https://huggingface.co/papers/2611.34863",
-   "score": 1.3078
+   "score": 1.2995
   },
   {
    "id": "2611.34862",
@@ -3121,7 +3123,7 @@
    "url": "https://arxiv.org/abs/2611.34862",
    "pdf": "https://arxiv.org/pdf/2611.34862",
    "hf": "https://huggingface.co/papers/2611.34862",
-   "score": 1.3076
+   "score": 1.2993
   },
   {
    "id": "2611.34860",
@@ -3147,7 +3149,7 @@
    "url": "https://arxiv.org/abs/2611.34860",
    "pdf": "https://arxiv.org/pdf/2611.34860",
    "hf": "https://huggingface.co/papers/2611.34860",
-   "score": 1.3075
+   "score": 1.2992
   },
   {
    "id": "2611.34854",
@@ -3176,7 +3178,7 @@
    "url": "https://arxiv.org/abs/2611.34854",
    "pdf": "https://arxiv.org/pdf/2611.34854",
    "hf": "https://huggingface.co/papers/2611.34854",
-   "score": 1.3069
+   "score": 1.2986
   },
   {
    "id": "2611.34843",
@@ -3206,7 +3208,7 @@
    "url": "https://arxiv.org/abs/2611.34843",
    "pdf": "https://arxiv.org/pdf/2611.34843",
    "hf": "https://huggingface.co/papers/2611.34843",
-   "score": 1.3055
+   "score": 1.2972
   },
   {
    "id": "2611.34839",
@@ -3234,7 +3236,7 @@
    "url": "https://arxiv.org/abs/2611.34839",
    "pdf": "https://arxiv.org/pdf/2611.34839",
    "hf": "https://huggingface.co/papers/2611.34839",
-   "score": 1.3051
+   "score": 1.2969
   },
   {
    "id": "2611.34828",
@@ -3265,7 +3267,7 @@
    "url": "https://arxiv.org/abs/2611.34828",
    "pdf": "https://arxiv.org/pdf/2611.34828",
    "hf": "https://huggingface.co/papers/2611.34828",
-   "score": 1.3032
+   "score": 1.295
   },
   {
    "id": "2611.34810",
@@ -3298,7 +3300,7 @@
    "url": "https://arxiv.org/abs/2611.34810",
    "pdf": "https://arxiv.org/pdf/2611.34810",
    "hf": "https://huggingface.co/papers/2611.34810",
-   "score": 1.3004
+   "score": 1.2922
   },
   {
    "id": "2611.34801",
@@ -3329,7 +3331,7 @@
    "url": "https://arxiv.org/abs/2611.34801",
    "pdf": "https://arxiv.org/pdf/2611.34801",
    "hf": "https://huggingface.co/papers/2611.34801",
-   "score": 1.2994
+   "score": 1.2912
   },
   {
    "id": "2611.34795",
@@ -3361,7 +3363,7 @@
    "url": "https://arxiv.org/abs/2611.34795",
    "pdf": "https://arxiv.org/pdf/2611.34795",
    "hf": "https://huggingface.co/papers/2611.34795",
-   "score": 1.2984
+   "score": 1.2902
   },
   {
    "id": "2611.34783",
@@ -3385,7 +3387,7 @@
    "url": "https://arxiv.org/abs/2611.34783",
    "pdf": "https://arxiv.org/pdf/2611.34783",
    "hf": "https://huggingface.co/papers/2611.34783",
-   "score": 1.2967
+   "score": 1.2885
   },
   {
    "id": "2611.34781",
@@ -3414,7 +3416,7 @@
    "url": "https://arxiv.org/abs/2611.34781",
    "pdf": "https://arxiv.org/pdf/2611.34781",
    "hf": "https://huggingface.co/papers/2611.34781",
-   "score": 1.2964
+   "score": 1.2882
   }
  ]
 }
