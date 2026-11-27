@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-25T12:11:30Z",
- "llm_provider": null,
+ "generated_at": "2026-11-27T10:54:09Z",
+ "llm_provider": "github",
  "llm_calls": 0,
- "news": 141,
+ "news": 160,
  "papers": 120,
  "news_summarized": 0,
  "papers_summarized": 0
