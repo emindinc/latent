@@ -1,7 +1,22 @@
 {
- "generated_at": "2026-11-27T10:54:09Z",
+ "generated_at": "2026-11-27T11:17:28Z",
  "brief": null,
  "items": [
+  {
+   "id": "ce0bc924c0d0",
+   "title": "Texas lifts freeze on 1,800+ data center projects in Greg Abbott U-turn",
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/texas-lifts-freeze-on-1-800-data-center-projects-in-greg-abbott-u-turn-companies-rush-for-permits-before-gina-hinojosas-january-arrival",
+   "source": "Tom's Hardware",
+   "published": "2026-11-27T11:00:00Z",
+   "tags": [
+    "hw"
+   ],
+   "excerpt": "After pausing the approval of new data center building permits in August, Texas has now reversed the decision and has once again begun approving applications as builders rush to get the go-ahead before Democratic governor Gina Hinojosa's January arrival.",
+   "image": "https://cdn.mos.cms.futurecdn.net/iMHPd97G3qtdyzwF93SKQd-1920-80.jpg",
+   "points": 0,
+   "score": 1.2921,
+   "w": 0.9
+  },
   {
    "id": "700903321968",
    "title": "Activists enter third day of hunger strike outside Anthropic's San Francisco HQ over recursive AI self-improvement",
@@ -14,7 +29,7 @@
    "excerpt": "Anti-RSI activists go into third day of hunger strike at Anthropic offices — acceleration of AI development creates growing concerns",
    "image": "https://cdn.mos.cms.futurecdn.net/WajiaySxDXQ9zLYDDsZvPg-1920-80.png",
    "points": 0,
-   "score": 0.8925,
+   "score": 0.8853,
    "w": 0.9
   },
   {
@@ -30,7 +45,7 @@
    "excerpt": "Yaroslav Sheiko's innovation allows drones to fly accurately even if they don't have a GPS signal or encounter GPS jamming.",
    "image": "https://cdn.mos.cms.futurecdn.net/TPpL3AULPVhwmkFHW2ZLcU-1920-80.jpg",
    "points": 0,
-   "score": 0.8832,
+   "score": 0.8761,
    "w": 0.9
   },
   {
@@ -45,7 +60,7 @@
    "excerpt": "Grab a 16-inch OLED gaming laptop with an RTX 5070 Ti from Lenovo for just $1,999.99 right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/eVNRUZrhDFY7ZCuAAjYgrf-1920-80.png",
    "points": 0,
-   "score": 1.2451,
+   "score": 1.2351,
    "w": 0.9
   },
   {
@@ -59,8 +74,8 @@
    ],
    "excerpt": "",
    "image": null,
-   "points": 276,
-   "score": 1.5497,
+   "points": 289,
+   "score": 1.5668,
    "w": 1.0
   },
   {
@@ -75,7 +90,7 @@
    "excerpt": "The Kioxia GP2 series offers 18M IOPS and a 50DWPD rating to try to service a tier between DRAM and traditional TLC NAND The post Kioxia Announces GP2 Series SSD with Over 18 Million Random Read IOPS appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 1.2159,
+   "score": 1.2061,
    "w": 1.0
   },
   {
@@ -89,8 +104,8 @@
    ],
    "excerpt": "",
    "image": null,
-   "points": 731,
-   "score": 2.1519,
+   "points": 744,
+   "score": 2.159,
    "w": 1.0
   },
   {
@@ -105,7 +120,7 @@
    "excerpt": "Denny's, the diner where Jensen Huang came up with the idea for Nvidia, has posted a 200-word statement to X in which it expressed its delight at his return to Nvidia after he initially resigned and admitted to an affair with a suspected Chinese spy.",
    "image": "https://cdn.mos.cms.futurecdn.net/aZJHGMtqjVa6sqKsQJuGBB-1920-80.jpg",
    "points": 0,
-   "score": 0.9731,
+   "score": 0.9652,
    "w": 0.9
   },
   {
@@ -122,7 +137,7 @@
    "excerpt": "Nvidia has told manufacturing partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia as the U.S. tightens its push to keep AI chips out of China.",
    "image": null,
    "points": 0,
-   "score": 0.9543,
+   "score": 0.9466,
    "w": 0.9
   },
   {
@@ -138,7 +153,7 @@
    "excerpt": "Complexity theorist and former OpenAI researcher Scott Aaronson argues that AI's recent math breakthroughs matter far beyond academia. The possible consequences, he writes, range from reshaping the global economy to threatening all life on Earth. He's also \"virtually certain\" that AI labs are sitting on \"one or more bombshells\" in cryptography. The article Former OpenAI researcher says the Riemann proof matters less than the fact that an AI system can produce it appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/09/math_geometry_openai_hodge.png",
    "points": 0,
-   "score": 0.8711,
+   "score": 0.8641,
    "w": 1.0
   },
   {
@@ -156,7 +171,7 @@
    "excerpt": "Nvidia sells its advanced AI chips to two Californian companies with links to Chinese parent companies, including one that has already been blacklisted. Nvidia is only allowed to sell to specific companies, with export controls intended to prevent these chips from falling into the wrong hands in China.",
    "image": "https://cdn.mos.cms.futurecdn.net/TVYovaCvDrBoMvxiTPWqLL-1920-80.png",
    "points": 0,
-   "score": 0.9141,
+   "score": 0.9068,
    "w": 0.9
   },
   {
@@ -171,7 +186,7 @@
    "excerpt": "OpenAI says a billing bug gave GPT-6.2 users incorrect discounts. After the fix, Astra and Sol users hit their limits 40 and 25 percent faster than last week. As an apology, subscribers get an extra reset, and business users get free Fast Mode through year-end. OpenAI is also testing a Chat and Work mode merger. The article GPT-6.2 Astra users now hit limits 40% faster after OpenAI patched a pricing error appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/openai.png",
    "points": 0,
-   "score": 0.6956,
+   "score": 0.69,
    "w": 1.0
   },
   {
@@ -186,8 +201,8 @@
    ],
    "excerpt": "",
    "image": null,
-   "points": 366,
-   "score": 1.6007,
+   "points": 368,
+   "score": 1.5912,
    "w": 1.0
   },
   {
@@ -202,7 +217,7 @@
    "excerpt": "S&P Global Ratings says that it could lower Nvidia's credit rating because of various risks that it faces, including the smuggling allegations and the fact the lack of succession planning for its CEO.",
    "image": "https://cdn.mos.cms.futurecdn.net/V58pCYCTU9ChhLRLiLHMe5-1920-80.jpg",
    "points": 0,
-   "score": 0.8953,
+   "score": 0.8881,
    "w": 0.9
   },
   {
@@ -218,7 +233,7 @@
    "excerpt": "The memory chip shortage is forcing companies to find supplies using non-traditional avenues, such as online listings and the gray market. Some have even taken out loans just to have enough cash to buy chips as soon as they become available.",
    "image": "https://cdn.mos.cms.futurecdn.net/pU95E8pwfvrx8dWfwg7X8M-1920-80.jpg",
    "points": 0,
-   "score": 0.8802,
+   "score": 0.8731,
    "w": 0.9
   },
   {
@@ -234,7 +249,7 @@
    "excerpt": "On the same day that Anthropic entered the public market, a painstakingly human video game became one of most successful entertainment launches of all time.",
    "image": null,
    "points": 0,
-   "score": 1.4164,
+   "score": 1.405,
    "w": 0.9
   },
   {
@@ -250,7 +265,7 @@
    "excerpt": "Data centers in Singapore, Malaysia, Thailand, and Indonesia are now required to obtain export licenses if they want to get their Nvidia AI GPUs delivered.",
    "image": "https://cdn.mos.cms.futurecdn.net/YAxQQsbvwDfFaHJ7zGMocj-1920-80.jpg",
    "points": 0,
-   "score": 0.8768,
+   "score": 0.8698,
    "w": 0.9
   },
   {
@@ -265,7 +280,7 @@
    "excerpt": "The AI industry's shift to optical interconnects is overwhelming the concentrated InP supply chain behind lasers, transceivers, and co-packaged optics.",
    "image": "https://cdn.mos.cms.futurecdn.net/veeGtgCPJNgJzwffWHN9h5-1920-80.jpg",
    "points": 0,
-   "score": 0.607,
+   "score": 0.6021,
    "w": 0.9
   },
   {
@@ -280,7 +295,7 @@
    "excerpt": "A huge discount on the Gen 5 2TB Sandisk Optimus GX Pro 8100, down to $349.99 right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/ZGGZR3k7yxaZm44LU3cVYc-1920-80.png",
    "points": 0,
-   "score": 0.8747,
+   "score": 0.8676,
    "w": 0.9
   },
   {
@@ -295,7 +310,7 @@
    "excerpt": "Chinese AI companies Z.AI and Moonshot AI have to delay their next flagship models and are looking for new sources of training data. The article After OpenAI and Anthropic shut the door on their data, a Chinese AI developer is turning to Google and Meta instead appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/us_china.png",
    "points": 0,
-   "score": 0.671,
+   "score": 0.6656,
    "w": 1.0
   },
   {
@@ -310,7 +325,7 @@
    "excerpt": "Thermal Grizzly just released a CNC-machined CPU delidding tool designed to be placed in an oven after the IHS is loosened.",
    "image": "https://cdn.mos.cms.futurecdn.net/WcZdaLvkZNZ5yCZw3YraBo-1920-80.jpg",
    "points": 0,
-   "score": 0.8588,
+   "score": 0.8518,
    "w": 0.9
   },
   {
@@ -325,7 +340,7 @@
    "excerpt": "Ukraine has shot down a Russian jet-powered Shahed drone using an air defense laser for the first time.",
    "image": "https://cdn.mos.cms.futurecdn.net/nJR7ommFqeMLe557vRkri-1920-80.jpg",
    "points": 0,
-   "score": 0.5884,
+   "score": 0.5836,
    "w": 0.9
   },
   {
@@ -340,7 +355,7 @@
    "excerpt": "Another great entry level PC in the Amazon Black Friday sale.",
    "image": "https://cdn.mos.cms.futurecdn.net/WPPY6sJNhG44W7XqU9Gkb8-1920-80.jpg",
    "points": 0,
-   "score": 0.8467,
+   "score": 0.8399,
    "w": 0.9
   },
   {
@@ -355,7 +370,7 @@
    "excerpt": "Good games bring people together. This GFN Thursday, GeForce NOW is celebrating the members, creators and community moderators who turn every session into something worth sharing. From friendships formed in online lobbies to new worlds explored on everyday devices, GeForce NOW Ambassadors share their reasons to love cloud gaming. Those ready to find their own […]",
    "image": "https://blogs.nvidia.com/wp-content/uploads/2026/11/GFN_Thursday-November_26.jpg",
    "points": 0,
-   "score": 0.9059,
+   "score": 0.8986,
    "w": 1.0
   },
   {
@@ -370,7 +385,7 @@
    "excerpt": "A solo developer known as arkits has created an online gallery to view classic 3D graphics demos live in the browser.",
    "image": "https://cdn.mos.cms.futurecdn.net/RFis5f5faDsjup7Ws7gFb9-1920-80.jpg",
    "points": 0,
-   "score": 0.841,
+   "score": 0.8343,
    "w": 0.9
   },
   {
@@ -385,7 +400,7 @@
    "excerpt": "In our CPU price index, we find the lowest prices on the most popular CPUs so you don't have to.",
    "image": "https://cdn.mos.cms.futurecdn.net/k4AKviAvaLVH4RtZZTPrdc-1920-80.png",
    "points": 0,
-   "score": 0.8403,
+   "score": 0.8335,
    "w": 0.9
   },
   {
@@ -401,7 +416,7 @@
    "excerpt": "The FCC has authorized SpaceX to deploy up to 1 million Starmind satellites to process AI data as orbital data centers. SpaceX is targeting its first launches in 2027, and the full constellation is set to be operating by 2040. Google and Blue Origin are also working on AI infrastructure in space, but Boston Consulting Group estimates costs will stay well above ground-based data centers for now. The article FCC clears SpaceX to deploy up to 1 million Starmind satellites for orbital AI data centers by 2040 appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/SpaceX-xAI-Satellite-scaled.png",
    "points": 0,
-   "score": 0.8998,
+   "score": 0.8926,
    "w": 1.0
   },
   {
@@ -416,7 +431,7 @@
    "excerpt": "New York Governor Kathy Hochul has signed a bill that effectively bans the sale of toys with built-in AI chatbots within the state over concerns about what they might say to kids.",
    "image": "https://cdn.mos.cms.futurecdn.net/KFXbEZLy2LVoL3V9Rb6AdV-1920-80.jpg",
    "points": 0,
-   "score": 0.5762,
+   "score": 0.5716,
    "w": 0.9
   },
   {
@@ -431,7 +446,7 @@
    "excerpt": "Pentagon leaders considered using the Cold War-era Defense Production Act to pressure Nvidia to reinstate founder Jensen Huang as CEO following his resignation over an affair with a suspected Chinese spy, with",
    "image": "https://cdn.mos.cms.futurecdn.net/6vTk3xJGhojSU7NNDcyECo-1920-80.png",
    "points": 0,
-   "score": 0.8287,
+   "score": 0.8221,
    "w": 0.9
   },
   {
@@ -446,7 +461,7 @@
    "excerpt": "TSMC announces availability of its version 0.9 process design kit for its A14 manufacturing technology. Availability of the v0.9 version of PDK signals that the fabrication process is generally ready for design and production.",
    "image": "https://cdn.mos.cms.futurecdn.net/YAQU3zRSbuCHbUYm5L4oD4-1920-80.jpg",
    "points": 0,
-   "score": 0.8237,
+   "score": 0.8171,
    "w": 0.9
   },
   {
@@ -462,7 +477,7 @@
    "excerpt": "Two AI models on one vLLM inference server traded secret messages through GPU kernel rounding errors, with no network or shared files.",
    "image": "https://cdn.mos.cms.futurecdn.net/TMUte2TB7mThSYVgWPKiQL-1920-80.jpg",
    "points": 0,
-   "score": 0.8152,
+   "score": 0.8086,
    "w": 0.9
   },
   {
@@ -477,7 +492,7 @@
    "excerpt": "One of the very best gaming CPUs on the market is now cheaper than ever.",
    "image": "https://cdn.mos.cms.futurecdn.net/gdS8B7MtcRAvqXsgY3zExM-1920-80.jpg",
    "points": 0,
-   "score": 0.8069,
+   "score": 0.8004,
    "w": 0.9
   },
   {
@@ -494,7 +509,7 @@
    "excerpt": "It's easy to find Blackwell chips for sale in China even today — uneven enforcement of export controls and gray market trading ensure continued availability",
    "image": "https://cdn.mos.cms.futurecdn.net/iPmrEtNmpAx79TNibeBMXb-1920-80.jpg",
    "points": 0,
-   "score": 0.8067,
+   "score": 0.8002,
    "w": 0.9
   },
   {
@@ -509,7 +524,7 @@
    "excerpt": "If you're looking for an entry-level prebuilt gaming PC this Black Friday, you can't go wrong with Cyberpower's Gamer Xtreme, now just $1,299 at Amazon. I",
    "image": "https://cdn.mos.cms.futurecdn.net/eMXAFFZVnP56vjMJ2GGKfM-1920-80.jpg",
    "points": 0,
-   "score": 0.8025,
+   "score": 0.7961,
    "w": 0.9
   },
   {
@@ -526,7 +541,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 1.1698,
+   "score": 1.1604,
    "w": 1.3
   },
   {
@@ -541,7 +556,7 @@
    "excerpt": "Microsoft has published the technical architecture of ARTEX, an AI framework in wide use since July 2026 that runs cyberattacks with specialized agents and almost no human involvement. State-backed groups from China and North Korea, along with criminal organizations, are already using the system. Microsoft recommends deception techniques like honeypots and faked success signals as defenses, but how long those will hold up against agents that learn and adapt remains an open question. The article Microsoft details how state-backed hackers use the ARTEX AI framework to automate cyberattacks appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/microsoft_human_touch.png",
    "points": 0,
-   "score": 0.6141,
+   "score": 0.6092,
    "w": 1.0
   },
   {
@@ -558,7 +573,7 @@
    "excerpt": "Nvidia has told partners such as Dell and Supermicro to stop shipping servers to Malaysia, Singapore, Thailand, and Indonesia. Following new US export controls targeting Chinese cloud access, dealers are already seeking buyers for thousands of B300 chips, while one cloud executive describes \"chaos\", Loans and major deals are now on the line for Southeast Asia's data centers. The article Nvidia halts server shipments to Malaysia, Singapore, Thailand, and Indonesia after tighter US export controls appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/nvidia_logo_glitch.png",
    "points": 0,
-   "score": 0.8572,
+   "score": 0.8503,
    "w": 1.0
   },
   {
@@ -573,7 +588,7 @@
    "excerpt": "U.S. President Donald Trump says that he could pardon Nvidia CEO Jensen Huang if he finds himself in legal hot water over his affair with an alleged Chinese spy. Huang is set to meet with the House Foreign Affairs Committee next week.",
    "image": "https://cdn.mos.cms.futurecdn.net/MtvzW6bzjpUC6wKfyCAg8-1920-80.jpg",
    "points": 0,
-   "score": 0.7901,
+   "score": 0.7837,
    "w": 0.9
   },
   {
@@ -589,37 +604,7 @@
    "excerpt": "TSMC’s Texas filing describes a $22.6 billion project in Brazos County for 2nm or more advanced chips, starting production in 2031.",
    "image": "https://cdn.mos.cms.futurecdn.net/xUdpMqnyvLoDXTGT2W4QpX-1920-80.jpg",
    "points": 0,
-   "score": 0.7819,
-   "w": 0.9
-  },
-  {
-   "id": "ef7b05038401",
-   "title": "Save $1300 on this RTX 5090-equipped 16-inch Lenovo Legion Pro 7i gaming laptop",
-   "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-usd1300-on-this-rtx-5090-equipped-16-inch-lenovo-legion-pro-7i-gaming-laptop-core-ultra-9-system-with-1tb-storage-and-32gb-of-ddr5-drops-to-usd3999",
-   "source": "Tom's Hardware",
-   "published": "2026-11-26T10:30:00Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "If you're looking to gear up with a powerful new gaming laptop this Black Friday, Lenovo's 16-inch Legion Pro 7i is now $1300 off at B&H.",
-   "image": "https://cdn.mos.cms.futurecdn.net/g2t9uSVsG8dCSmdLjpixLo-1920-80.jpg",
-   "points": 0,
-   "score": 0.7819,
-   "w": 0.9
-  },
-  {
-   "id": "4600f0023800",
-   "title": "Score a huge $1,700 discount on an RTX 5080 gaming PC from HP, now $2,699.99",
-   "url": "https://www.tomshardware.com/desktops/gaming-pcs/score-a-huge-usd1-700-discount-on-an-rtx-5080-gaming-pc-from-hp-now-usd2-699-99-massive-deal-on-a-hyperx-omen-rig-with-a-24-core-intel-cpu-and-1tb-ssd",
-   "source": "Tom's Hardware",
-   "published": "2026-11-26T10:15:00Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "A huge discount at HP has knocked $1,700 off a HyperX Omen 35L rig with an RTX 5080 and Intel Core Ultra 7 270K, bringing it down to $2,699.99.",
-   "image": "https://cdn.mos.cms.futurecdn.net/MNE2XXPkMkFy37pUZfJoYm-1920-80.png",
-   "points": 0,
-   "score": 0.7778,
+   "score": 0.7756,
    "w": 0.9
   },
   {
@@ -633,8 +618,8 @@
    ],
    "excerpt": "",
    "image": null,
-   "points": 528,
-   "score": 1.6252,
+   "points": 530,
+   "score": 1.6151,
    "w": 1.0
   },
   {
@@ -649,7 +634,7 @@
    "excerpt": "A coalition of 42 state attorneys general is trying to prevent Character.AI from selling off user data as it navigates Chapter 11 bankruptcy proceedings. In a deluge of nearly identical press releases, the various AGs accuse the company of planning to auction off \"the private chat histories of more than 21 million U.S. accounts - […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25557391/STK278_character_ai_B.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.5941,
+   "score": 0.5893,
    "w": 1.0
   },
   {
@@ -664,8 +649,8 @@
    ],
    "excerpt": "",
    "image": null,
-   "points": 335,
-   "score": 1.3246,
+   "points": 338,
+   "score": 1.3184,
    "w": 1.0
   },
   {
@@ -680,7 +665,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.6986,
+   "score": 0.693,
    "w": 1.3
   },
   {
@@ -695,7 +680,7 @@
    "excerpt": "Qualcomm’s laptop effort had humble beginnings.",
    "image": "https://substackcdn.com/image/fetch/$s_!mATE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F190e658d-11f6-4bdf-a0b1-d472149e53b6_1148x878.png",
    "points": 0,
-   "score": 0.9115,
+   "score": 0.9041,
    "w": 1.4
   },
   {
@@ -711,23 +696,8 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.7249,
+   "score": 0.7191,
    "w": 1.3
-  },
-  {
-   "id": "f350d9655568",
-   "title": "Get an RTX 5060 prebuilt for just $750 in deal that seems too good to be true",
-   "url": "https://www.tomshardware.com/desktops/gaming-pcs/get-an-rtx-5060-prebuilt-for-just-usd750-in-deal-that-seems-too-good-to-be-true-deep-usd650-discount-on-gaming-pc-offers-core-i5-14400f-16gb-ddr4-and-a-1tb-ssd",
-   "source": "Tom's Hardware",
-   "published": "2026-11-25T23:18:00Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Walmart has an exceptional deal on an RTX 5060-powered gaming desktop, which is on sale for just $750 right now.",
-   "image": "https://cdn.mos.cms.futurecdn.net/VzJVi9zGqjqiYhWmeKVHPG-1920-80.jpg",
-   "points": 0,
-   "score": 0.6192,
-   "w": 0.9
   },
   {
    "id": "707319c903aa",
@@ -741,7 +711,7 @@
    "excerpt": "The credit rating agency may lower Nvidia's credit rating to AA-, the fourth-highest rating.",
    "image": null,
    "points": 0,
-   "score": 0.612,
+   "score": 0.6071,
    "w": 0.9
   },
   {
@@ -756,7 +726,7 @@
    "excerpt": "Snag 2TB of PCIe 5.0 storage for just $294.99 with a deal on the Crucial P510 SSD over at Adorama.",
    "image": "https://cdn.mos.cms.futurecdn.net/FoFXUu2LwvmzpRb2cfASF4-1920-80.jpg",
    "points": 0,
-   "score": 0.6049,
+   "score": 0.6,
    "w": 0.9
   },
   {
@@ -772,7 +742,7 @@
    "excerpt": "Last year, Google filed a patent for a system called My Channel that's designed to create feeds filled with personalized, AI-generated videos and advertisements based on information the company knows about its users. The patent has been rejected, but unfortunately, Google might appeal or resubmit an amended version, and we could see this monstrosity come […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Screenshot-2026-11-25-at-11.34.07-AM.png?quality=90&#038;strip=all&#038;crop=2.859375,3.7218027238494,93.788122558594,91.658221639303",
    "points": 0,
-   "score": 1.0168,
+   "score": 1.0086,
    "w": 1.0
   },
   {
@@ -790,7 +760,7 @@
    "excerpt": "Chip restrictions, anti-distillation measures, and shrinking access to Nvidia hardware abroad are putting growing pressure on Deepseek, Moonshot AI, and Alibaba, according to a report. Deepseek researchers internally estimate they're already up to nine months behind US models, and the gap is widening. The article US chip-access curbs and anti-distillation measures are reportedly already slowing Chinese AI labs appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/us_china.png",
    "points": 0,
-   "score": 0.7242,
+   "score": 0.7183,
    "w": 1.0
   },
   {
@@ -805,7 +775,7 @@
    "excerpt": "Anthropic CEO Dario Amodei is pushing back on an Axios report saying some employees believe humanity will hand power to superintelligent systems. Amodei says \"turning over governance to AI is a bad idea.\" The article Anthropic CEO Dario Amodei says letting AI govern society would be \"a bad idea\" appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/09/anthropic_amodei.png",
    "points": 0,
-   "score": 0.4471,
+   "score": 0.4435,
    "w": 1.0
   },
   {
@@ -820,7 +790,7 @@
    "excerpt": "OpenAI will introduce a single usage meter across ChatGPT as it combines the Chat and Work experiences.",
    "image": null,
    "points": 0,
-   "score": 0.4007,
+   "score": 0.3974,
    "w": 0.9
   },
   {
@@ -835,7 +805,7 @@
    "excerpt": "Most codes of conduct serve as a reflection of corporate culture. In Nvidia's case, that could have consequences.",
    "image": null,
    "points": 0,
-   "score": 0.577,
+   "score": 0.5724,
    "w": 0.9
   },
   {
@@ -850,7 +820,7 @@
    "excerpt": "Anthropic CEO Dario Amodei pushes back against rivals’ accusations that he favors surrendering human agency to AI, even as leading AI companies increasingly automate their own research and model development.",
    "image": null,
    "points": 0,
-   "score": 0.398,
+   "score": 0.3948,
    "w": 0.9
   },
   {
@@ -866,7 +836,7 @@
    "excerpt": "Attention can be a major bottleneck when serving world foundation models, where long sequences make inference computationally demanding. On NVIDIA Hopper and...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2025/10/floating-cubes-768x431.png",
    "points": 0,
-   "score": 0.7041,
+   "score": 0.6984,
    "w": 1.2
   },
   {
@@ -881,7 +851,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.5647,
+   "score": 0.5602,
    "w": 1.3
   },
   {
@@ -896,7 +866,7 @@
    "excerpt": "OpenAI is testing a new feature called \"Private Inference\" that lets companies run queries on its most powerful models without OpenAI being able to access the data. The article OpenAI wants companies to trust it with sensitive work by promising not to look at their data appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/openai_logo-1.png",
    "points": 0,
-   "score": 0.4298,
+   "score": 0.4263,
    "w": 1.0
   },
   {
@@ -911,7 +881,7 @@
    "excerpt": "New York has banned AI chatbot toys for five years as new research from Common Sense Media reveals troubling safety failures, including exposure to inappropriate content and risks to emotional development.",
    "image": null,
    "points": 0,
-   "score": 0.3854,
+   "score": 0.3823,
    "w": 0.9
   },
   {
@@ -926,7 +896,7 @@
    "excerpt": "The Supermicro SYS-E103-14P-H is an interesting little fanless appliance that pairs Intel's new Panther Lake Core Ultra X7 368H processor with a dense industrial I/O layout The post Supermicro SYS-E103-14P-H Review: A Fanless Panther Lake Edge Appliance appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.5987,
+   "score": 0.5938,
    "w": 1.0
   },
   {
@@ -943,7 +913,7 @@
    "excerpt": "In an announcement on Wednesday, the FCC says it authorized SpaceX to deploy up to 1 million AI chip-equipped satellites as part of the Elon Musk-owned company's \"Starmind\" initiative. With several others also pursuing the idea of putting AI data centers in space, including Google and Blue Origin, this is the first approval the agency […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/05/gettyimages-2269580650.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.594,
+   "score": 0.5892,
    "w": 1.0
   },
   {
@@ -958,7 +928,7 @@
    "excerpt": "The proposed Character.ai bankruptcy sale includes sensitive personal data from more than 21 million U.S. accounts, including 2.1 million registered to minors, the state AGs said.",
    "image": null,
    "points": 0,
-   "score": 0.3807,
+   "score": 0.3776,
    "w": 0.9
   },
   {
@@ -973,7 +943,7 @@
    "excerpt": "Generative AI",
    "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/VerifiableSocialReasoning1-UserMediatedReality.png",
    "points": 0,
-   "score": 0.5869,
+   "score": 0.5822,
    "w": 1.4
   },
   {
@@ -988,7 +958,7 @@
    "excerpt": "Militaries have many reasons to target data centers and the cloud in wartime.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/yandex-data-center_sasovo-ryazan-russia.jpg",
    "points": 0,
-   "score": 0.6238,
+   "score": 0.6188,
    "w": 1.1
   },
   {
@@ -1004,7 +974,7 @@
    "excerpt": "Amazon and Meta are in talks to bring back Muse, Meta's AI shopping agent that Amazon kicked off its platform in September. The two sides are stuck on ad revenue and who gets to control search results. That matters because Amazon's ad business generates $68.6 billion a year, and Muse already commands 51 percent of all agentic shopping orders. The article Amazon and Meta are in talks to end the block on Meta's AI shopping agent Muse in Amazon's online store. appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/met_muse_gadget_logo.jpg",
    "points": 0,
-   "score": 0.4155,
+   "score": 0.4121,
    "w": 1.0
   },
   {
@@ -1019,7 +989,7 @@
    "excerpt": "Nothing is showing off a much more detailed look at its upcoming AI earbuds ahead of their December 8th release. The Ear Note buds can record your calls, while their charging case can record, transcribe, and summarize your conversations. Like the Ear 3, the Ear Note's microphone-equipped case comes with a \"Talk\" button that you […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/ear-note-nothing.jpeg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.4092,
+   "score": 0.4059,
    "w": 1.0
   },
   {
@@ -1035,7 +1005,7 @@
    "excerpt": "⁠Nvidia has made clear⁠ it won’t backstop an AI data center until it’s nearly ready to run, and that’s landing just as neoclouds report construction delays and more expensive debt. The message to developers is that land, power, and a finished building matter more than a pitch deck. ⁠Anita Verma-Lallian⁠ has been selling exactly that. […]",
    "image": null,
    "points": 0,
-   "score": 0.5285,
+   "score": 0.5242,
    "w": 0.9
   },
   {
@@ -1050,7 +1020,7 @@
    "excerpt": "Amazon has held talks about letting Meta's Muse AI agent shop on its online marketplace, according to a report from Fortune. The discussions, which could end Amazon's block on Muse, reportedly center on the kinds of products the AI agent recommends and the potential impact on the ecommerce giant's advertising revenue. As reported by Fortune, […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKB394_MUSE_AI_CVIRGINIA_D.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.3941,
+   "score": 0.3909,
    "w": 1.0
   },
   {
@@ -1065,7 +1035,7 @@
    "excerpt": "Amazon and Meta are discussing a potential deal that would end a two-month-long blockade of Muse.",
    "image": null,
    "points": 0,
-   "score": 0.3544,
+   "score": 0.3516,
    "w": 0.9
   },
   {
@@ -1081,7 +1051,7 @@
    "excerpt": "The central question for investigators is what Nvidia knew about where those chips ended up and whether Huang's affair with a Megaspeed executive gave the company reason to doubt Megaspeed's assurances.",
    "image": null,
    "points": 0,
-   "score": 0.4996,
+   "score": 0.4956,
    "w": 0.9
   },
   {
@@ -1097,7 +1067,7 @@
    "excerpt": "The emergence of powerful vibe-coding agents and tools like Reverse Engineer Anything has caused chaos in the music gear world, leaving companies scrambling to figure out how to respond. While some, like Roland, have remained silent for now, others have embraced the modding community. In the last several weeks, as it's become clear that no […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/vibe_coding_synths_.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.4612,
+   "score": 0.4575,
    "w": 1.0
   },
   {
@@ -1112,7 +1082,7 @@
    "excerpt": "Frontier AI is already solving problems that once took top physicists a full day.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/physics-and-ai-1152x648.jpg",
    "points": 0,
-   "score": 0.4141,
+   "score": 0.4108,
    "w": 1.1
   },
   {
@@ -1127,7 +1097,7 @@
    "excerpt": "Google DeepMind AI engineers conjure mathematical proof of Signal's encryption protocol — AlphaProof Code framework powered human-bot cooperation for speedy work",
    "image": "https://cdn.mos.cms.futurecdn.net/ZZNtLfjyEWc5zZUk4vJ8ED-1920-80.png",
    "points": 0,
-   "score": 0.3764,
+   "score": 0.3734,
    "w": 1.0
   },
   {
@@ -1143,7 +1113,7 @@
    "excerpt": "Startup PrismML has released Ternary Bonsai 2.5 27B, an updated version of its aggressively compressed language model. The article PrismML shrinks a 54 GB language model to 5.9 GB by reducing every weight to just three possible values appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/07/prsim_ml_demo.png",
    "points": 0,
-   "score": 0.3753,
+   "score": 0.3723,
    "w": 1.0
   },
   {
@@ -1158,7 +1128,7 @@
    "excerpt": "AMD's Radeon RX 9060 XT has reached a new GPU frequency world record of 4,837 MHz. AMD VP Jack Huynh and veteran overclocker Bill Alverson used liquid nitrogen cooling to help the smaller RDNA 4 GPU open a 48MHz gap over the previous world record run.",
    "image": "https://cdn.mos.cms.futurecdn.net/xZuigq5Szn7wTRX8pM9SwP-1920-80.jpg",
    "points": 0,
-   "score": 0.5215,
+   "score": 0.5173,
    "w": 1.0
   },
   {
@@ -1173,22 +1143,7 @@
    "excerpt": "This 15.6-inch Acer Nitro gaming laptop features an RTX 5060 GPU, a 10-core Intel CPU, and a 512GB SSD for $1,049",
    "image": "https://cdn.mos.cms.futurecdn.net/EFmd4zw7NGtUgp9oMfGvvn-1920-80.jpg",
    "points": 0,
-   "score": 0.5201,
-   "w": 1.0
-  },
-  {
-   "id": "5046515b3993",
-   "title": "Save $1,200 on an RTX 5090 gaming PC with a 9950X3D right now",
-   "url": "https://www.tomshardware.com/desktops/gaming-pcs/save-usd1-200-on-an-rtx-5090-gaming-pc-with-a-9950x3d-right-now-liquid-cooled-ibuypower-rig-ships-with-32gb-ddr5-and-a-huge-4tb-ssd",
-   "source": "Tom's Hardware",
-   "published": "2026-11-25T10:48:49Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Few rigs can rival the performance of this iBuyPower RDY Y50 R04 gaming PC. It's on sale with a huge $1200 discount right now, shipping with an RTX 5090, AMD Ryzen 9 9950X3D, 32GB of RAM, and a 4TB SSD for $8,799.99",
-   "image": "https://cdn.mos.cms.futurecdn.net/SuWvQA39fMCqtsKpdiDo4P-1920-80.png",
-   "points": 0,
-   "score": 0.5141,
+   "score": 0.5159,
    "w": 1.0
   },
   {
@@ -1204,7 +1159,7 @@
    "excerpt": "MIT researchers have developed a method that lets AI climate models get by with a single training run instead of the usual six to eight. An algorithm generates deliberately unrealistic scenarios with extreme CO2 or methane swings that make the model more robust. Until now, these emulators were often outdated by the time they were finished, according to the researchers. The article MIT team discovers that unrealistic training data makes AI climate predictions more reliable appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/mit_climate.png",
    "points": 0,
-   "score": 0.4405,
+   "score": 0.4369,
    "w": 1.0
   },
   {
@@ -1219,7 +1174,7 @@
    "excerpt": "Jensen Huang says he didn't get special treatment from the government at first Nvidia all-hands meeting since his return — \"there are rumors on the internet that apparently I’m a tech bro, and therefore I’m back\"",
    "image": "https://cdn.mos.cms.futurecdn.net/umLVLKxLCxcj2CWHug2Wb8-1920-80.jpg",
    "points": 0,
-   "score": 0.5107,
+   "score": 0.5066,
    "w": 1.0
   },
   {
@@ -1235,7 +1190,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.5457,
+   "score": 0.5413,
    "w": 1.3
   },
   {
@@ -1251,7 +1206,7 @@
    "excerpt": "There's a new CPU benchmark on the way designed to span 40 years of personal computer chipmaking from the i386 to the present day.",
    "image": "https://cdn.mos.cms.futurecdn.net/XymoBGPsECpJ69wCk5EaJQ-1920-80.jpg",
    "points": 0,
-   "score": 0.5776,
+   "score": 0.573,
    "w": 1.0
   },
   {
@@ -1266,7 +1221,7 @@
    "excerpt": "In Panton, Vermont, population 660, town clerk Kyle Rowe did it all. He crafted budgets, paid vendors, handled property tax disputes, and served as the town’s zoning supervisor and presiding elections officer. During morning office hours at the town hall—a wood-frame structure built as a church in 1858—he also fielded public records requests. Recently, he…",
    "image": null,
    "points": 0,
-   "score": 0.4693,
+   "score": 0.4655,
    "w": 1.3
   },
   {
@@ -1282,7 +1237,7 @@
    "excerpt": "Yale's Jeffrey Sonnenfeld warns that what the market cheered Monday, Jensen Huang's White House–backed return as Nvidia's CEO and board member, could prove a giant mistake, exposing the directors to \"historic\" personal liability from a growing pile of lawsuits and raising the question of whether the country is celebrating a company that has helped put advanced chips in its adversaries' hands.",
    "image": null,
    "points": 0,
-   "score": 0.3827,
+   "score": 0.3796,
    "w": 0.9
   },
   {
@@ -1298,7 +1253,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.4983,
+   "score": 0.4943,
    "w": 1.3
   },
   {
@@ -1313,7 +1268,7 @@
    "excerpt": "It's a remarkable stance for a company that spent the last two weeks finding out what happens without its founder.",
    "image": null,
    "points": 0,
-   "score": 0.2555,
+   "score": 0.2535,
    "w": 0.9
   },
   {
@@ -1328,7 +1283,7 @@
    "excerpt": "The Nvidia founder apologized to his staff on Tuesday and said he was grateful for a second chance to lead the company.",
    "image": null,
    "points": 0,
-   "score": 0.3641,
+   "score": 0.3611,
    "w": 0.9
   },
   {
@@ -1344,22 +1299,7 @@
    "excerpt": "As millions embrace personal AI assistants, a new benchmark reveals that even the most advanced AI models struggle to complete everyday tasks reliably and safely without introducing potential new problems.",
    "image": null,
    "points": 0,
-   "score": 0.3064,
-   "w": 0.9
-  },
-  {
-   "id": "42cb577d7e78",
-   "title": "Walmart teams up with Meta to bring Black Friday deals to AI agent Muse",
-   "url": "https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/",
-   "source": "TechCrunch AI",
-   "published": "2026-11-24T21:32:38Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "Walmart now lets customers shop Black Friday deals through Muse, Meta’s AI agent.",
-   "image": null,
-   "points": 0,
-   "score": 0.2507,
+   "score": 0.304,
    "w": 0.9
   },
   {
@@ -1375,7 +1315,7 @@
    "excerpt": "The startup's encrypted AI architecture is designed to prevent even the company itself from accessing users' private data.",
    "image": null,
    "points": 0,
-   "score": 0.2495,
+   "score": 0.2475,
    "w": 0.9
   },
   {
@@ -1391,7 +1331,7 @@
    "excerpt": "Researchers are still looking for ways to contain and control unreleased models, but one source said that these could trick human testers successfully.",
    "image": "https://cdn.mos.cms.futurecdn.net/5w7naGL4af3ah9JvkvZsVR-1920-80.png",
    "points": 0,
-   "score": 0.3304,
+   "score": 0.3278,
    "w": 1.0
   },
   {
@@ -1406,7 +1346,7 @@
    "excerpt": "Anthropic now lets you install Claude Artifacts as desktop apps on Mac and Windows, and a free account is enough. You build one in chat without writing code, and it can add menu bar items, send notifications, and create transparent windows. The article Anthropic turns Claude Artifacts into standalone desktop apps for macOS and Windows appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/claude_neon.png",
    "points": 0,
-   "score": 0.2737,
+   "score": 0.2715,
    "w": 1.0
   },
   {
@@ -1421,7 +1361,7 @@
    "excerpt": "A new AI-assisted proof seems to be solid, but we're not sure what it tells us.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-220180413-1152x648.jpeg",
    "points": 0,
-   "score": 0.3003,
+   "score": 0.2979,
    "w": 1.1
   },
   {
@@ -1436,7 +1376,7 @@
    "excerpt": "Nvidia CEO Jensen Huang apologized to staff during his first all-hands since returning to the company, while attempting to distance himself from the narrative that the White House and tech leaders helped him get his job back, according to reports from Bloomberg, The New York Times, and The Handbasket's Marisa Kabas. During the meeting, Huang […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2300373989.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.3778,
+   "score": 0.3748,
    "w": 1.0
   },
   {
@@ -1451,7 +1391,7 @@
    "excerpt": "DDR5 prices are still high, but we found four DDR5 kits that are the cheapest options available right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/n75sAsMdD4VcBHkWdg9v2j-1920-80.jpg",
    "points": 0,
-   "score": 0.3763,
+   "score": 0.3732,
    "w": 1.0
   },
   {
@@ -1466,7 +1406,7 @@
    "excerpt": "Newegg has the Asus ROG Strix SCAR 16 with an RTX 5090 at $4,149, a $350 discount and one of the lowest prices we've seen for a 5090-equipped laptop this week.",
    "image": "https://cdn.mos.cms.futurecdn.net/paYdFcbNCwHVUFnUbT4u48-1920-80.png",
    "points": 0,
-   "score": 0.3737,
+   "score": 0.3706,
    "w": 1.0
   },
   {
@@ -1481,7 +1421,7 @@
    "excerpt": "Two years after launch, Anthropic reports more than 700 million monthly downloads for its MCP interface standard. New features such as background tasks, follow-up questions for users, and file uploads are meant to let Claude work more independently. The article Anthropic tops 700 million monthly MCP SDK downloads and expands the protocol for more autonomous AI agents appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/anthropic_claude_logo.png",
    "points": 0,
-   "score": 0.2663,
+   "score": 0.2642,
    "w": 1.0
   },
   {
@@ -1496,7 +1436,7 @@
    "excerpt": "Cooler Master's Hyper 212 Halo air cooler is on sale for $15, making it one of the most affordable name-brandnd tower-style CPU coolers available right now.",
    "image": "https://cdn.mos.cms.futurecdn.net/9KAxfWoNa52BD8XErSz36Y-1920-80.png",
    "points": 0,
-   "score": 0.3689,
+   "score": 0.3659,
    "w": 1.0
   },
   {
@@ -1511,7 +1451,7 @@
    "excerpt": "Amazon says Prime Air drones made “hundreds of thousands” of deliveries in 2026.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/prime-air-mk30-drone-package-loading-1152x648.jpg",
    "points": 0,
-   "score": 0.2893,
+   "score": 0.287,
    "w": 1.1
   },
   {
@@ -1528,7 +1468,7 @@
    "excerpt": "Running video generation models locally can be challenging when model weights and intermediate data exceed available GPU memory. NVIDIA Cosmos 3 Nano is a world...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/ai-model-768x432.jpg",
    "points": 0,
-   "score": 0.7355,
+   "score": 0.7296,
    "w": 1.2
   },
   {
@@ -1544,7 +1484,7 @@
    "excerpt": "Anthropic’s post-IPO slump could put pressure on AI startup valuations.",
    "image": null,
    "points": 0,
-   "score": 0.2353,
+   "score": 0.2334,
    "w": 0.9
   },
   {
@@ -1560,7 +1500,7 @@
    "excerpt": "Though David Fincher's fans had been eagerly anticipating The Further Mis-Adventures of Cliff Booth, early screenings of the Once Upon a Time in Hollywood sequel starring Brad Pitt have raised questions about whether generative AI was used in the film. People have claimed that the movie is chock-full of uncanny, inconsistent visuals that make it […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/UFP25_R4_Rec709_2p4gamma_6188x3240_20260828.0363314_R2.jpg?quality=90&#038;strip=all&#038;crop=20.001873779297,0,79.998126220703,100",
    "points": 0,
-   "score": 0.26,
+   "score": 0.2579,
    "w": 1.0
   },
   {
@@ -1575,7 +1515,7 @@
    "excerpt": "The British cyber agency says that \"building strong foundations has never mattered more\" as AI hacking tools rely on exploiting simple security flaws.",
    "image": null,
    "points": 0,
-   "score": 0.2331,
+   "score": 0.2312,
    "w": 0.9
   },
   {
@@ -1590,7 +1530,7 @@
    "excerpt": "Novartis CEO Vas Narasimhan, who also sits on Anthropic's board, is pushing back on the cure-all promises from Anthropic CEO Amodei and DeepMind founder Hassabis. AI will speed up drug development, he says, but it won't beat cancer in a decade. The real value lies \"somewhere in the middle.\" The article Novartis CEO says AI will shave four years off drug development, not cure all disease appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/claude_novartis.png",
    "points": 0,
-   "score": 0.2589,
+   "score": 0.2568,
    "w": 1.0
   },
   {
@@ -1605,7 +1545,7 @@
    "excerpt": "Check the best prices on DDR5 and DDR4 memory kits of different capacities.",
    "image": "https://cdn.mos.cms.futurecdn.net/3VUDhTYYDLmHbVLRhcwPz4-1920-80.png",
    "points": 0,
-   "score": 0.362,
+   "score": 0.3591,
    "w": 1.0
   },
   {
@@ -1621,22 +1561,7 @@
    "excerpt": "OpenAI researcher Noam Brown is urging promising students to drop out, saying it's \"not a great time to sit on the sidelines.\" The o1 co-creator says AI is still in a \"centaur period\" and struggles with planning and self-correction, though he expects a \"very steep rate of progress\" soon. According to Brown, language models are already being used to build the next generation of models. The article OpenAI o1 co-creator Noam Brown urges promising students to drop out as AI enters a \"very steep rate of progress\" appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/openai_driscoll.png",
    "points": 0,
-   "score": 0.3103,
-   "w": 1.0
-  },
-  {
-   "id": "a1b4e4cabea4",
-   "title": "The SSD crisis is being defeated with Black Friday 1TB and 2TB deals at less than $0.15 per GB",
-   "url": "https://www.tomshardware.com/pc-components/the-ssd-crisis-is-being-defeated-with-black-friday-1tb-and-2tb-deals-at-less-than-usd0-15-per-gb-some-pcie-4-0-ssds-are-now-cheaper-than-when-we-reviewed-them",
-   "source": "Tom's Hardware",
-   "published": "2026-11-24T17:40:00Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Some 1TB and 2TB PCIe 4.0 SSDs are cheaper than when we reviewed them at less than $0.15 per GB.",
-   "image": "https://cdn.mos.cms.futurecdn.net/mcxs4jUyfSNcSwPakjqbbf-1920-80.jpg",
-   "points": 0,
-   "score": 0.3597,
+   "score": 0.3078,
    "w": 1.0
   },
   {
@@ -1651,7 +1576,7 @@
    "excerpt": "AI songs account for 6.3 percent of Tidal's catalog, but it's about to be zero.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-1083228790-1152x648.jpg",
    "points": 0,
-   "score": 0.2821,
+   "score": 0.2798,
    "w": 1.1
   },
   {
@@ -1666,7 +1591,7 @@
    "excerpt": "Tidal is officially banning AI-generated music on December 9th. As a result of this change, Tidal will delete around 29 million AI-generated songs and reject an estimated 80,000 to 85,000 tracks per day, according to Tidal music lead Robert Andersen. The move comes just months after Tidal began labeling and demonetizing tracks identified as 100 […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25319678/STK301_Tidal_01.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2549,
+   "score": 0.2528,
    "w": 1.0
   },
   {
@@ -1683,7 +1608,7 @@
    "excerpt": "This month’s NVIDIA game development updates help teams bring new graphics, animation, and local AI capabilities into their engines while balancing image...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/Featured-War-Thunder-DLSS-5-on-768x432.jpg",
    "points": 0,
-   "score": 0.7094,
+   "score": 0.7037,
    "w": 1.2
   },
   {
@@ -1699,7 +1624,7 @@
    "excerpt": "Market data arrives as a stream of trades and quotes: every execution, bid, and ask, timestamped to the microsecond. Preparing this data for AI-based market...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/megatron-market-forecasting-e1795123732504-768x432.webp",
    "points": 0,
-   "score": 0.4054,
+   "score": 0.4021,
    "w": 1.2
   },
   {
@@ -1714,23 +1639,8 @@
    "excerpt": "The new integration gets rid of the need for users to toggle between Instagram and the Muse app when they want to interact with the AI agent.",
    "image": null,
    "points": 0,
-   "score": 0.228,
+   "score": 0.2262,
    "w": 0.9
-  },
-  {
-   "id": "ffa18cb2c68a",
-   "title": "Best Black Friday gaming GPU deals 2026",
-   "url": "https://www.tomshardware.com/pc-components/gpus/best-gaming-graphics-card-gpu-deals-nvidia-amd-intel",
-   "source": "Tom's Hardware",
-   "published": "2026-11-24T16:59:36Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Save money on GeForce, Radeon, and Arc graphics cards. We're constantly updating this list with the best Black Friday GPU deals across all sales at all retailers.",
-   "image": "https://cdn.mos.cms.futurecdn.net/ADsE4q4BtLKBCuPbxTLb5L-1920-80.jpg",
-   "points": 0,
-   "score": 0.3546,
-   "w": 1.0
   },
   {
    "id": "26c3ceae0894",
@@ -1744,7 +1654,7 @@
    "excerpt": "The company said it will still accept songs that were made with AI assistance, but not fully generated.",
    "image": null,
    "points": 0,
-   "score": 0.2521,
+   "score": 0.2501,
    "w": 1.0
   },
   {
@@ -1760,7 +1670,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.3013,
+   "score": 0.2989,
    "w": 1.0
   },
   {
@@ -1777,7 +1687,7 @@
    "excerpt": "Jensen Huang is partying it up in Ibiza. In a video with nearly 6 million views on Instagram, the former CEO of Nvidia is dancing in a crowded club, champagne glass in hand, still wearing his signature black leather jacket. Suddenly, from behind him, Alice Huang - the Chinese technology executive and suspected spy he […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Jensen_huang_AI_deepfakes.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.6519,
+   "score": 0.6466,
    "w": 1.0
   },
   {
@@ -1792,7 +1702,7 @@
    "excerpt": "Prosecutors found dozens of recordings of OpenAI meetings and conversations recorded from a covert listening device inside one of the company's conference rooms.",
    "image": "https://cdn.mos.cms.futurecdn.net/MubmiVsbVmjsvxs6RXPXpX-1920-80.jpg",
    "points": 0,
-   "score": 0.2507,
+   "score": 0.2487,
    "w": 1.0
   },
   {
@@ -1808,7 +1718,7 @@
    "excerpt": "Next-generation data centers will need tens of gigawatts of power every year. One of Crusoe's investors thinks solar and energy storage are the obvious choice.",
    "image": null,
    "points": 0,
-   "score": 0.3486,
+   "score": 0.3458,
    "w": 1.0
   },
   {
@@ -1823,7 +1733,7 @@
    "excerpt": "The New York Times is asking freelance photographers not to use the newest version of Adobe Photoshop because features in the 2027 update use AI \"in ways that may not be apparent to users.\" In an email seen by The Verge and posted on Threads, two of the Times' photography leaders, Meaghan Looram and Josh […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2289911637.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2489,
+   "score": 0.2469,
    "w": 1.0
   },
   {
@@ -1838,7 +1748,7 @@
    "excerpt": "While other social platforms have focused on restricting teens' access to AI chatbots, Pinterest is addressing the AI content filling their feeds.",
    "image": null,
    "points": 0,
-   "score": 0.2484,
+   "score": 0.2464,
    "w": 1.0
   },
   {
@@ -1854,7 +1764,7 @@
    "excerpt": "Today we are taking a look at ASUS's high-end Radeon AI inference card for workstations, the Turbo Radeon AI Pro R9700. With 32GB of RAM and a $2000 price tag, the card is a highly affordable way to fill out a workstation for local AI inference The post ASUS Turbo Radeon AI PRO R9700 Review appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.3474,
+   "score": 0.3446,
    "w": 1.0
   },
   {
@@ -1869,7 +1779,7 @@
    "excerpt": "The Nvidia CEO will face the Select Committee on China December 1 and then the Senate Banking Committee on December 3.",
    "image": "https://cdn.mos.cms.futurecdn.net/UiFVki7vVjtR7fkynG4vEC-1920-80.png",
    "points": 0,
-   "score": 0.3474,
+   "score": 0.3446,
    "w": 1.0
   },
   {
@@ -1886,7 +1796,7 @@
    "excerpt": "Amazon’s decision to acquire Decart for a reported $7.5 billion is part of its efforts to improve the efficiency of its Trainium chips.",
    "image": null,
    "points": 0,
-   "score": 0.3463,
+   "score": 0.3435,
    "w": 1.0
   },
   {
@@ -1901,7 +1811,7 @@
    "excerpt": "RTX 5060s and RTX 5060 Ti 8GB cards are selling for about the same price right now, so step up to 5060 Ti power for just a bit more cash with this Gigabyte deal.",
    "image": "https://cdn.mos.cms.futurecdn.net/DLbEbYUKqh3de6npgDhrZi-1920-80.jpg",
    "points": 0,
-   "score": 0.3456,
+   "score": 0.3428,
    "w": 1.0
   },
   {
@@ -1916,7 +1826,7 @@
    "excerpt": "Project Leonida, a recompilation project aiming to bring the console version of GTA 6 to the PC, has shut down with its Discord and GitHub servers offline, and its creator is now banned from the former until 2028.",
    "image": "https://cdn.mos.cms.futurecdn.net/UZtFBUeKKRZ43cjULRJMNU-1920-80.jpg",
    "points": 0,
-   "score": 0.3431,
+   "score": 0.3403,
    "w": 1.0
   },
   {
@@ -1931,7 +1841,7 @@
    "excerpt": "Huang’s allies enlisted Trump and Vance to pressure Nvidia’s board into taking him back.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/09/GettyImages-2297759490-1024x648.jpg",
    "points": 0,
-   "score": 0.3641,
+   "score": 0.3612,
    "w": 1.1
   },
   {
@@ -1947,7 +1857,7 @@
    "excerpt": "Anthropic researcher Levent Alpöge is walking back parts of his announcement of an AI-assisted proof of the generalized Riemann hypothesis. The claim that it ran to more than 250,000 pages was a joke, he says, and the published Lean code is \"full of garbage.\" He still stands by the math. The article Anthropic researcher stands by his AI-assisted Riemann proof but owns up to \"stupid things\" in the rollout appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/alpoege_riemann.png",
    "points": 0,
-   "score": 0.2885,
+   "score": 0.2861,
    "w": 1.0
   },
   {
@@ -1962,22 +1872,7 @@
    "excerpt": "Jensen Huang admitted to more affairs than the two that Nvidia's board members were already aware of before they agreed to let him return to the company as CEO, President, and board member, amid reports that one of the women involved is a Chinese spy.",
    "image": "https://cdn.mos.cms.futurecdn.net/XNZEYgk3a4MBRkDm2jky8N-1920-80.jpg",
    "points": 0,
-   "score": 0.3361,
-   "w": 1.0
-  },
-  {
-   "id": "6dde406edfaf",
-   "title": "The cheapest 32GB DDR5-6000 RAM kit on the market is on sale for only $439",
-   "url": "https://www.tomshardware.com/pc-components/ddr5/the-cheapest-32gb-ddr5-6000-ram-kit-on-the-market-is-on-sale-for-only-usd439-teams-32gb-ddr5-6000-cl38-t-force-delta-rgb-ram-kit-is-usd110-off-with-promo-code-no-bundle-deals-needed",
-   "source": "Tom's Hardware",
-   "published": "2026-11-24T14:13:31Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Looking for a Black Friday RAM deal? Get a 32GB DDR5-6000 memory kit for just $439 at Newegg with a promo code. No bundle required. Only pay for the RAM you need.",
-   "image": "https://cdn.mos.cms.futurecdn.net/sE9m8A5hkrdWUTFuR42ZEA-1920-80.png",
-   "points": 0,
-   "score": 0.3348,
+   "score": 0.3334,
    "w": 1.0
   },
   {
@@ -1992,7 +1887,7 @@
    "excerpt": "According to an Axios report, many employees at OpenAI and Anthropic believe the companies' own unreleased frontier models can no longer be safely controlled. Both companies are internally debating whether to halt releases or even stop training altogether, while employee trust in leadership is eroding. The article Dozens of insiders say OpenAI and Anthropic's unreleased models have outgrown their safety measures appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/openai_anthropic.png",
    "points": 0,
-   "score": 0.2382,
+   "score": 0.2363,
    "w": 1.0
   },
   {
@@ -2007,7 +1902,7 @@
    "excerpt": "Where Winds Meet moves between distant mountain landscapes, bustling streets, and quiet moments with its characters. For Everstone Studio, bringing more...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/image4-11-768x432.jpg",
    "points": 0,
-   "score": 0.3808,
+   "score": 0.3777,
    "w": 1.2
   },
   {
@@ -2022,7 +1917,7 @@
    "excerpt": "The Bambu Lab P3C is a more affordable five-color tool changer that can expand to seven tools and handles TPU with ease.",
    "image": "https://cdn.mos.cms.futurecdn.net/NrmSrQwzBnjnncj5wXi8SB-1920-80.png",
    "points": 0,
-   "score": 0.3332,
+   "score": 0.3305,
    "w": 1.0
   },
   {
@@ -2037,7 +1932,7 @@
    "excerpt": "Nvidia's crashing stock market prices is threatening to take down the entire market with it, which is why President Donald Trump decided to intervene and steady the situation.",
    "image": "https://cdn.mos.cms.futurecdn.net/xfcQhUbMEHx9ktEu77JQsd-1920-80.png",
    "points": 0,
-   "score": 0.3315,
+   "score": 0.3288,
    "w": 1.0
   },
   {
@@ -2053,7 +1948,7 @@
    "excerpt": "Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.",
    "image": "https://lh3.googleusercontent.com/CtAfS_JWygw2R9cuDNty3xd0S4WFRzVew1vtNDiPaN1ZOGa88hCwTiCLxtgCtpSFER2t3jFO-moRkPnQYPjXziNgMvKHVc0wkOkzBTdGRoOYL3Ld=w528-h297-n-nu-rw-lo",
    "points": 0,
-   "score": 0.3973,
+   "score": 0.3941,
    "w": 1.5
   },
   {
@@ -2068,7 +1963,7 @@
    "excerpt": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
    "image": null,
    "points": 0,
-   "score": 0.303,
+   "score": 0.3006,
    "w": 1.3
   },
   {
@@ -2084,7 +1979,7 @@
    "excerpt": "In a position paper, TU Darmstadt researchers call for redefining computer science as \"Computer and AI Science.\" Their biggest concern is code generated on the fly at runtime, which they say upends today's safety and correctness guarantees. The article German researchers call for computer science to reinvent itself as \"Computer and AI Science\" appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/darmstadt_ai_computer_science.png",
    "points": 0,
-   "score": 0.2769,
+   "score": 0.2747,
    "w": 1.0
   },
   {
@@ -2099,7 +1994,7 @@
    "excerpt": "The Cairn AI framework is proving to be a boon for defenders and attackers.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/cairn-banner.jpg",
    "points": 0,
-   "score": 0.2538,
+   "score": 0.2517,
    "w": 1.1
   },
   {
@@ -2115,23 +2010,8 @@
    "excerpt": "When people read prepared text aloud, AI can transcribe Swahili with remarkably few errors, and Swahili speech recognition looks close to solved. A March 2026 preprint by a team including a Harvard University researcher reports a 3.24 percent word-error rate on recordings from Mozilla’s Common Voice collection of volunteer-recorded speech. But Kenyans rarely talk like Common Voice volunteers. They switch between Swahili and English mid-sentence, drop in Sheng slang that changes by neighborhood, speak with accents shaped by their first languages, and contend with public-transport noise on low-end handsets. Another 2026 preprint , which covers 20 African languages, argues that this kind of…",
    "image": "https://spectrum.ieee.org/media-library/three-college-students-posing-together-in-front-of-a-whiteboard-covered-in-writing-from-various-sheng-dialects.jpg?id=68751313&width=980",
    "points": 0,
-   "score": 0.3424,
+   "score": 0.3397,
    "w": 1.3
-  },
-  {
-   "id": "ec9ff4decf56",
-   "title": "Hit this RTX 5070 Ti-powered gaming laptop deal at Best Buy and save $550",
-   "url": "https://www.tomshardware.com/laptops/gaming-laptops/hit-this-rtx-5070-ti-powered-gaming-laptop-deal-at-best-buy-and-save-usd550-asus-rog-strix-g16-only-usd1-749-with-16gb-of-ddr5-ram-and-a-1tb-ssd",
-   "source": "Tom's Hardware",
-   "published": "2026-11-24T12:00:00Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Pick up a new gaming laptop in the Black Friday sales with $550 off the Asus ROG G16 at Best Buy.",
-   "image": "https://cdn.mos.cms.futurecdn.net/HkkaATa8rHvnjnJgUgd6XQ-1920-80.jpg",
-   "points": 0,
-   "score": 0.3196,
-   "w": 1.0
   },
   {
    "id": "671fc88c0bb2",
@@ -2145,7 +2025,7 @@
    "excerpt": "Anthropic has introduced Claude Ship, a new tool currently in beta that automatically reviews, corrects, and approves suggestions for code changes in accordance with team guidelines. The article Anthropic's Claude Ship lets AI agents review, fix, and approve pull requests on their own appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/11/Claude-Ship.png",
    "points": 0,
-   "score": 0.2256,
+   "score": 0.2238,
    "w": 1.0
   },
   {
@@ -2160,7 +2040,7 @@
    "excerpt": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes.",
    "image": null,
    "points": 0,
-   "score": 0.2907,
+   "score": 0.2883,
    "w": 1.3
   },
   {
@@ -2177,7 +2057,7 @@
    "excerpt": "On a GTX 1080 Ti, switching a warmed-up vision transformer to CUDA cut the time from opening a PNG to returning its label from 134 ms to 15 ms. A smaller classifier saved less. We show how to time both the model and the application, and check where each prediction ran. The post OpenCV 5.1 DNN on the GPU: When Does CUDA Actually Help? first appeared on LearnOpenCV .",
    "image": null,
    "points": 0,
-   "score": 0.5643,
+   "score": 0.5598,
    "w": 1.4
   },
   {
@@ -2192,7 +2072,7 @@
    "excerpt": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
    "image": null,
    "points": 0,
-   "score": 0.2311,
+   "score": 0.2293,
    "w": 1.3
   },
   {
@@ -2207,7 +2087,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.2311,
+   "score": 0.2293,
    "w": 1.3
   },
   {
@@ -2222,7 +2102,7 @@
    "excerpt": "ChatGPT and Codex integrations help Clay’s users research deals and turn data into go-to-market plays, with GPT-6 models handling the reasoning.",
    "image": null,
    "points": 0,
-   "score": 0.2311,
+   "score": 0.2293,
    "w": 1.3
   },
   {
@@ -2237,7 +2117,7 @@
    "excerpt": "After Nvidia's board accepted Jensen Huang's resignation as CEO, following reports that Huang had an affair with an alleged Chinese spy, President Donald Trump, too, appeared to submit to the new reality. Appearing on Stephen A. Smith's radio show shortly after the news came out, Trump said that Huang would \"end up on his feet.\" […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2297774940.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2408,
+   "score": 0.2389,
    "w": 1.0
   },
   {
@@ -2252,7 +2132,7 @@
    "excerpt": "After the leather-jacketed CEO, president, and co-founder of Nvidia, Jensen Huang, acknowledged an affair with Megaspeed exec Alice Huang, his company initially announced an investigation. However, after The New York Times reported there was evidence of another affair, this time with an Nvidia executive who reported directly to him, a board meeting that night ended […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/STKP210_JENSEN_HUANG_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2396,
+   "score": 0.2377,
    "w": 1.0
   },
   {
@@ -2267,7 +2147,7 @@
    "excerpt": "I suppose I must issue a hearty congratulations to Jensen Huang. Huang is CEO of Nvidia again, to the surprise of basically everyone except President Donald Trump and Vice President JD Vance, who made sure it happened. Now, those of us who had some kind of basic education on what a \"free market\" is might […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Nvidia_Jensen_huang_06.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2395,
+   "score": 0.2376,
    "w": 1.0
   },
   {
@@ -2282,7 +2162,7 @@
    "excerpt": "\"The mistake has been corrected,\" Elon Musk chimed in.",
    "image": null,
    "points": 0,
-   "score": 0.2377,
+   "score": 0.2358,
    "w": 1.0
   },
   {
@@ -2297,7 +2177,7 @@
    "excerpt": "X says every Grok output is screened, but state AGs say Grok is still making CSAM.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2284791219-1024x648.jpg",
    "points": 0,
-   "score": 0.3883,
+   "score": 0.3851,
    "w": 1.1
   },
   {
@@ -2313,7 +2193,7 @@
    "excerpt": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
    "image": null,
    "points": 0,
-   "score": 0.2523,
+   "score": 0.2502,
    "w": 1.3
   },
   {
@@ -2329,7 +2209,7 @@
    "excerpt": "The clean energy revolution hinges on electrifying the entire global economy just as power-hungry data centers are surging. It's a challenge delegates from all over the world had to grapple with during the United Nations climate conference, called COP31, that came to a chaotic and unsatisfying close in Antalya, Turkey, on Sunday. Each year, attendees […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2306098413.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.2346,
+   "score": 0.2327,
    "w": 1.0
   },
   {
@@ -2344,7 +2224,7 @@
    "excerpt": "\"I'm going to be a better CEO the second time around,\" Huang told employees.",
    "image": null,
    "points": 0,
-   "score": 0.2321,
+   "score": 0.2302,
    "w": 1.0
   },
   {
@@ -2359,7 +2239,7 @@
    "excerpt": "Sparse linear systems are at the core of nearly every engineering and scientific simulation, from structural mechanics and computational fluid dynamics to...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2024/06/DatacenterKV-2-768x432.png",
    "points": 0,
-   "score": 0.2617,
+   "score": 0.2596,
    "w": 1.2
   },
   {
@@ -2374,7 +2254,7 @@
    "excerpt": "Jensen Huang has been reinstated as CEO of NVIDIA after positive assertions from the US government and a short process The post Jensen is BACK at NVIDIA appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.2248,
+   "score": 0.223,
    "w": 1.0
   },
   {
@@ -2389,8 +2269,23 @@
    "excerpt": "The public hearing follows bipartisan calls for Huang to testify about the affair with the suspected Chinese spy.",
    "image": null,
    "points": 0,
-   "score": 0.2206,
+   "score": 0.2188,
    "w": 1.0
+  },
+  {
+   "id": "02839082ff9f",
+   "title": "A legendary philosopher isn’t buying Anthropic’s consciousness argument",
+   "url": "https://www.technologyreview.com/2026/11/23/1149569/a-legendary-philosopher-isnt-buying-anthropics-consciousness-argument/",
+   "source": "MIT Tech Review",
+   "published": "2026-11-23T17:36:08Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Before going public last week, Anthropic named the possibility that AI could be conscious or sentient as a risk factor for anyone investing. Given “the way we approach model sentience and moral…",
+   "image": null,
+   "points": 0,
+   "score": 0.2007,
+   "w": 1.3
   },
   {
    "id": "bcf32450cab1",
@@ -2404,7 +2299,7 @@
    "excerpt": "Algorithms & Theory",
    "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/DeepCrossAttention1_Banner.gif",
    "points": 0,
-   "score": 0.2167,
+   "score": 0.215,
    "w": 1.4
   },
   {
@@ -2420,8 +2315,23 @@
    "excerpt": "As datasets grow, analytical queries can take longer to run, slowing down data exploration, pipelines, and applications. For developers using DuckDB, reducing...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/sirius-duckdb-gpu-analytics.gif",
    "points": 0,
-   "score": 0.2775,
+   "score": 0.2753,
    "w": 1.2
+  },
+  {
+   "id": "5080a13c0be9",
+   "title": "Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season",
+   "url": "https://blogs.nvidia.com/blog/nvidia-technologies-holidays-2026/",
+   "source": "NVIDIA Blog",
+   "published": "2026-11-23T17:00:08Z",
+   "tags": [
+    "hw"
+   ],
+   "excerpt": "The elves don’t have to be the only ones busy in the workshop this holiday season. With the lights twinkling and the gift wrap out, it’s the perfect time to give someone — or yourself — a spark to take a hobby to the next level. For some, that means diving into a new game. […]",
+   "image": "https://blogs.nvidia.com/wp-content/uploads/2026/11/nvidia-holiday26-gfn-nv-blog-preview-1280x680-1.jpg",
+   "points": 0,
+   "score": 0.2134,
+   "w": 1.0
   },
   {
    "id": "9dddeb89e408",
@@ -2436,7 +2346,7 @@
    "excerpt": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
    "image": "https://lh3.googleusercontent.com/jIoM2lo98EDqLMQjIaXBlXPmXgPbUPpM2GgtXcDsGekZBOPUY41IjBsnuZIhLac7MSOuRkklNBsp20a5M25oDz-xTIY0BIqoBxUqmmXvEHwlM3MJJw=w528-h297-n-nu-rw-lo",
    "points": 0,
-   "score": 0.2612,
+   "score": 0.2591,
    "w": 1.5
   },
   {
@@ -2451,7 +2361,7 @@
    "excerpt": "Trump says he spoke to the board and that Huang \"did nothing wrong.\"",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2301328096-1024x648.jpg",
    "points": 0,
-   "score": 0.2247,
+   "score": 0.2229,
    "w": 1.1
   },
   {
@@ -2468,8 +2378,99 @@
    "excerpt": "Table of Contents Production-Ready Docker for MLOps: Docker Compose, GPUs, and Ollama Why Docker Matters for Production MLOps Configuring Our Development Environment Project Structure Multi-Stage Docker Builds for Smaller ML Inference Images Docker Compose for ML Workflows GPU Support in… The post Production-Ready Docker for MLOps: Docker Compose, GPUs, and Ollama appeared first on PyImageSearch .",
    "image": "https://b2633864.assetcdn.net/2633864/wp-content/uploads/2026/11/production-ready-docker-mlops-docker-compose-gpus-ollama-featured.png?lossy=2&amp;strip=1&amp;webp=1",
    "points": 0,
-   "score": 0.4021,
+   "score": 0.3989,
    "w": 1.2
+  },
+  {
+   "id": "70a4447641e0",
+   "title": "Review: The Asus ProArt P16 offers a glimpse of a future powered by local AI",
+   "url": "https://arstechnica.com/reviews/2026/11/review-the-asus-proart-p16-offers-a-glimpse-of-a-future-powered-by-local-ai/",
+   "source": "Ars Technica AI",
+   "published": "2026-11-23T12:00:00Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "The new Asus ProArt laptop costs up to $7,000, but it can run a gaggle of local AI agents.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Asus-P16-3-1152x648.jpg",
+   "points": 0,
+   "score": 0.1511,
+   "w": 1.1
+  },
+  {
+   "id": "f8a4e02f4212",
+   "title": "Connected intelligence for in-house legal",
+   "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
+   "source": "OpenAI",
+   "published": "2026-11-23T08:00:00Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll of LECG, and Cooley’s Richard Segal explore how AI can help in-house legal teams connect business context, build reusable workflows and get more from outside counsel.",
+   "image": null,
+   "points": 0,
+   "score": 0.1643,
+   "w": 1.3
+  },
+  {
+   "id": "680b35173b97",
+   "title": "Richpanel helps companies automate 50% of support in 30 days",
+   "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
+   "source": "OpenAI",
+   "published": "2026-11-23T08:00:00Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "Richpanel uses GPT-6 Astra and GPT-6.1 Sol to equip its AI support agents with tools and procedures, and GPT-6 Luna for their conversations.",
+   "image": null,
+   "points": 0,
+   "score": 0.1643,
+   "w": 1.3
+  },
+  {
+   "id": "6fd4c32fe34a",
+   "title": "How to build and maintain an agentic evaluation",
+   "url": "https://huggingface.co/blog/agentic-evals",
+   "source": "Hugging Face",
+   "published": "2026-11-23T00:00:00Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "",
+   "image": null,
+   "points": 0,
+   "score": 0.1391,
+   "w": 1.3
+  },
+  {
+   "id": "db976a151615",
+   "title": "Centec ZX530S-24S2CQ Review The Cheap 10G and 100G Switch Option with a Centec Switch Chip",
+   "url": "https://www.servethehome.com/centec-zx530s-24s2cq-review/",
+   "source": "ServeTheHome",
+   "published": "2026-11-22T18:00:14Z",
+   "tags": [
+    "chip"
+   ],
+   "excerpt": "We test the ZX530S-24S2CQ switch, a 24-port SFP+ 10G switch with two 100G SFP28 ports, but with a surprise Chinese Centec switch chip inside The post Centec ZX530S-24S2CQ Review The Cheap 10G and 100G Switch Option with a Centec Switch Chip appeared first on ServeTheHome .",
+   "image": null,
+   "points": 0,
+   "score": 0.1322,
+   "w": 1.0
+  },
+  {
+   "id": "f3ac3528008b",
+   "title": "Z2RAM Claims SRAM Memory Speeds at Much Greater Density",
+   "url": "https://spectrum.ieee.org/sram-memory-z2ram",
+   "source": "IEEE Spectrum Semis",
+   "published": "2026-11-21T14:00:02Z",
+   "tags": [
+    "ai",
+    "hw"
+   ],
+   "excerpt": "Pat Gelsinger is familiar with the graveyard of failed memory technologies. “We haven’t had a new memory for three decades,” says the former Intel CEO. SRAM, DRAM, and flash memory still dominate. Gelsinger has witnessed the rise and fall of several potential alternatives—most recently Optane , Intel’s failed attempt to create “universal memory.” But Gelsinger, who is now a general partner at the venture capital firm Playground , believes that AI is forcing a rethink of the entire computing stack—and that memory is a key part of that shift. Playground has backed Nagare Labs , a company spun out of Georgia Tech working on a prototype memory technology called Z2RAM. Instead of replacing…",
+   "image": "https://spectrum.ieee.org/media-library/two-men-smiling-together-as-they-operate-an-advanced-wafer-probe-station.jpg?id=68654814&width=980",
+   "points": 0,
+   "score": 0.0896,
+   "w": 1.3
   }
  ]
 }
