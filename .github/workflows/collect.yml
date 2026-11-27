@@ -1,0 +1,49 @@
+name: Latent veri toplayıcı
+
+on:
+  schedule:
+    # 04:00 ve 16:00 UTC = Türkiye saatiyle 07:00 ve 19:00
+    - cron: "0 4,16 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # data/*.json dosyalarını commit etmek için
+  models: read      # GitHub Models (ücretsiz LLM) için
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collector/requirements.txt
+
+      - run: pip install -r collector/requirements.txt
+
+      - name: Haberleri ve makaleleri topla
+        run: python collector/collect.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # İsteğe bağlı: Gemini ücretsiz key'i eklersen otomatik onu kullanır
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Değişiklikleri kaydet
+        run: |
+          git config user.name "latent-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "data: $(date -u +'%Y-%m-%d %H:%M') güncellemesi"
+            git push
+          fi
