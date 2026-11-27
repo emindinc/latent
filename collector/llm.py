@@ -50,7 +50,7 @@ def _providers():
         out["gemini"] = {
             "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
             "key": gem,
-            "models": ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.0-flash"],
+            "models": ["gemini-flash-latest", "gemini-3.8-flash", "gemini-flash-lite-latest"],
             "interval": 6.5,
             "max_out": 8000,
             "extra": {"reasoning_effort": "low"},

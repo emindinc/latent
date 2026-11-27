@@ -133,7 +133,8 @@ YAZIM KURALLARI:
 3. Şirket, ürün, model ve kişi adlarına (NVIDIA, GPT-5, H100) parantez ekleme.
 4. Abartı, reklam dili, tekrar yok. Net ve bilgi yoğun yaz. Rakamları ve somut detayları koru.
 5. Sadece verilen metne dayan; bilmediğin bir şeyi uydurma.
-6. Yanıtın SADECE geçerli JSON olsun."""
+6. LaTeX kullanma. Matematik gerekiyorsa düz metin/Unicode yaz (ör. O(N²), α, √d).
+7. Yanıtın SADECE geçerli JSON olsun."""
 
 
 def clean_terms(v):
@@ -156,7 +157,7 @@ def apply_fields(item, data, fields):
         if f == "terms":
             v = clean_terms(v)
         elif isinstance(v, str):
-            v = v.strip()
+            v = re.sub(r"\\[()\[\]]", "", v).replace("$", "").strip()
         if v:
             item[f] = v
             ok = True
