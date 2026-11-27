@@ -5,6 +5,11 @@ on:
     # 04:00 ve 16:00 UTC = Türkiye saatiyle 07:00 ve 19:00
     - cron: "0 4,16 * * *"
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "collector/**"
+      - ".github/workflows/collect.yml"
 
 permissions:
   contents: write   # data/*.json dosyalarını commit etmek için
@@ -17,7 +22,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +38,7 @@ jobs:
         run: python collector/collect.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # İsteğe bağlı: Gemini ücretsiz key'i eklersen otomatik onu kullanır
+          # İsteğe bağlı: Gemini ücretsiz key'i eklersen GitHub Models düşünce ona geçer
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Değişiklikleri kaydet
@@ -43,7 +48,11 @@ jobs:
           git add data/
           if git diff --cached --quiet; then
             echo "Değişiklik yok"
-          else
-            git commit -m "data: $(date -u +'%Y-%m-%d %H:%M') güncellemesi"
-            git push
+            exit 0
           fi
+          git commit -m "data: $(date -u +'%Y-%m-%d %H:%M') güncellemesi"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

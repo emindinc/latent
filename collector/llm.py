@@ -1,11 +1,11 @@
-"""Ücretsiz LLM istemcisi (OpenAI uyumlu uç noktalar).
+"""Ücretsiz LLM istemcisi (OpenAI uyumlu uç noktalar) — sağlayıcı zinciriyle.
 
-Öncelik sırası:
-  1) GEMINI_API_KEY varsa  -> Google Gemini (ücretsiz katman)
-  2) GITHUB_TOKEN varsa    -> GitHub Models (Actions içinde otomatik, ücretsiz)
-  3) Hiçbiri yoksa         -> LLM devre dışı, ham içerik yayınlanır
-
-Model listesini LLM_MODELS ortam değişkeniyle (virgülle) değiştirebilirsin.
+Kullanılabilir sağlayıcılar sırayla denenir; biri kalıcı hata verirse (yetki,
+günlük limit) bir sonrakine geçilir:
+  1) GitHub Models  (GITHUB_TOKEN / GH_MODELS_TOKEN — Actions içinde otomatik)
+  2) Google Gemini  (GEMINI_API_KEY — ücretsiz katman)
+LLM_ORDER=gemini,github ile sırayı değiştirebilirsin.
+Tüm olaylar self.events listesine yazılır (meta.json'a kaydedilir).
 """
 import json
 import os
@@ -13,10 +13,6 @@ import re
 import time
 
 import requests
-
-
-def _log(*a):
-    print("[llm]", *a, flush=True)
 
 
 def parse_json(text: str):
@@ -36,39 +32,87 @@ def parse_json(text: str):
     return None
 
 
+def _providers():
+    out = {}
+    gh = (os.getenv("GH_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
+    if gh:
+        out["github"] = {
+            "url": "https://models.github.ai/inference/chat/completions",
+            "key": gh,
+            "models": ["openai/gpt-4.1-mini", "openai/gpt-4o-mini"],
+            "interval": 5.0,
+            "max_out": 4000,
+            "extra": {},
+        }
+    gem = os.getenv("GEMINI_API_KEY", "").strip()
+    if gem:
+        out["gemini"] = {
+            "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+            "key": gem,
+            "models": ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.0-flash"],
+            "interval": 6.5,
+            "max_out": 8000,
+            "extra": {"reasoning_effort": "low"},
+        }
+    order = [p.strip() for p in os.getenv("LLM_ORDER", "github,gemini").split(",") if p.strip()]
+    chain = [dict(name=n, **out[n]) for n in order if n in out]
+    custom = [m.strip() for m in os.getenv("LLM_MODELS", "").split(",") if m.strip()]
+    if custom and chain:
+        chain[0]["models"] = custom
+    return chain
+
+
 class LLM:
     def __init__(self):
-        gemini = os.getenv("GEMINI_API_KEY", "").strip()
-        github = (os.getenv("GH_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
-        custom = [m.strip() for m in os.getenv("LLM_MODELS", "").split(",") if m.strip()]
-        self.enabled = True
+        self.chain = _providers()
         self.calls = 0
+        self.failures = 0
+        self.events = []
         self._last = 0.0
-        self.extra = {}
-        if gemini:
-            self.provider = "gemini"
-            self.url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-            self.key = gemini
-            self.models = custom or ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
-            self.min_interval = 7.0
-            self.extra = {"reasoning_effort": "low"}
-        elif github:
-            self.provider = "github"
-            self.url = "https://models.github.ai/inference/chat/completions"
-            self.key = github
-            self.models = custom or ["openai/gpt-4.1-mini", "openai/gpt-4o-mini"]
-            self.min_interval = 5.0
-        else:
-            self.provider = None
-            self.enabled = False
-        _log("sağlayıcı:", self.provider or "YOK (özetsiz mod)")
+        self._fails_in_row = 0
+        self.used = set()
+        self._log("zincir: " + (", ".join(p["name"] for p in self.chain) or "YOK (özetsiz mod)"))
 
-    def json_chat(self, system: str, user: str, max_tokens: int = 4000):
-        if not self.enabled:
-            return None
-        for model in list(self.models):
+    def _log(self, msg):
+        print("[llm]", msg, flush=True)
+        if len(self.events) < 60:
+            self.events.append(f"{time.strftime('%H:%M:%S')} {msg}"[:300])
+
+    @property
+    def enabled(self):
+        return bool(self.chain)
+
+    @property
+    def provider(self):
+        return self.chain[0]["name"] if self.chain else None
+
+    def _drop_provider(self, reason):
+        p = self.chain.pop(0)
+        self._log(f"{p['name']} devre dışı: {reason}")
+        self._fails_in_row = 0
+
+    def json_chat(self, system: str, user: str, max_tokens: int = 3500):
+        while self.chain:
+            result = self._try_provider(self.chain[0], system, user, max_tokens)
+            if result == "DROP":
+                continue
+            if result is None:
+                self.failures += 1
+                self._fails_in_row += 1
+                if self._fails_in_row >= 3:
+                    self._drop_provider("art arda 3 başarısız istek")
+                    continue
+                return None
+            self._fails_in_row = 0
+            self.calls += 1
+            self.used.add(self.chain[0]["name"])
+            return result
+        return None
+
+    def _try_provider(self, p, system, user, max_tokens):
+        for model in list(p["models"]):
             for attempt in range(3):
-                wait = self.min_interval - (time.time() - self._last)
+                wait = p["interval"] - (time.time() - self._last)
                 if wait > 0:
                     time.sleep(wait)
                 self._last = time.time()
@@ -79,44 +123,55 @@ class LLM:
                         {"role": "user", "content": user},
                     ],
                     "temperature": 0.3,
-                    "max_tokens": max_tokens,
-                    **self.extra,
+                    "max_tokens": min(max_tokens, p["max_out"]),
+                    **p["extra"],
                 }
                 try:
                     r = requests.post(
-                        self.url,
-                        headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"},
+                        p["url"],
+                        headers={"Authorization": f"Bearer {p['key']}", "Content-Type": "application/json"},
                         json=body,
-                        timeout=150,
+                        timeout=180,
                     )
                 except requests.RequestException as e:
-                    _log(f"{model}: ağ hatası {e}")
-                    time.sleep(5)
+                    self._log(f"{model}: ağ hatası {type(e).__name__}")
+                    time.sleep(4)
                     continue
-                if r.status_code == 429:
-                    _log(f"{model}: hız limiti, bekleniyor…")
-                    time.sleep(20 * (attempt + 1))
+                code = r.status_code
+                if code == 200:
+                    try:
+                        choice = r.json()["choices"][0]
+                        content = choice["message"]["content"]
+                    except (KeyError, IndexError, ValueError, TypeError):
+                        self._log(f"{model}: beklenmeyen yanıt {r.text[:160]}")
+                        continue
+                    data = parse_json(content)
+                    if data is not None:
+                        p["models"] = [model] + [m for m in p["models"] if m != model]
+                        return data
+                    self._log(f"{model}: JSON çözülemedi (finish={choice.get('finish_reason')})")
                     continue
-                if r.status_code in (401, 403):
-                    _log(f"{model}: yetki hatası {r.status_code} {r.text[:200]}")
-                    self.enabled = False
-                    return None
-                if r.status_code in (400, 404, 422):
-                    _log(f"{model}: kullanılamıyor ({r.status_code}) {r.text[:200]}")
-                    break  # sıradaki modele geç
-                if r.status_code >= 500:
-                    time.sleep(5)
+                snippet = r.text[:220].replace("\n", " ")
+                if code in (401, 403):
+                    self._log(f"{model}: yetki {code} {snippet}")
+                    self._drop_provider(f"yetki hatası {code}")
+                    return "DROP"
+                if code == 429:
+                    retry = r.headers.get("retry-after")
+                    try:
+                        retry_s = float(retry) if retry else 0.0
+                    except ValueError:
+                        retry_s = 0.0
+                    self._log(f"{model}: 429 retry-after={retry} {snippet}")
+                    low = snippet.lower()
+                    if retry_s > 90 or "per day" in low or "86400" in low or "quota" in low:
+                        self._drop_provider("kota doldu")
+                        return "DROP"
+                    time.sleep(max(retry_s, 15 * (attempt + 1)))
                     continue
-                try:
-                    content = r.json()["choices"][0]["message"]["content"]
-                except (KeyError, IndexError, ValueError, TypeError):
-                    _log(f"{model}: beklenmeyen yanıt {r.text[:200]}")
-                    continue
-                data = parse_json(content)
-                if data is not None:
-                    self.calls += 1
-                    # çalışan modeli öne al
-                    self.models = [model] + [m for m in self.models if m != model]
-                    return data
-                _log(f"{model}: JSON çözülemedi, tekrar deneniyor")
+                if code in (400, 404, 413, 422):
+                    self._log(f"{model}: {code} {snippet}")
+                    break  # sıradaki model
+                self._log(f"{model}: {code} {snippet}")
+                time.sleep(5)
         return None

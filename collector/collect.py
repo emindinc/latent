@@ -1,7 +1,7 @@
-"""Latent toplayıcı: haberleri ve makaleleri çeker, etiketler, sıralar, Türkçe özetler.
+"""Latent toplayıcı: haberleri ve makaleleri çeker, etiketler, sıralar, Türkçe anlatır.
 
 Çalıştırma:  python collector/collect.py
-Çıktı:       data/news.json, data/papers.json
+Çıktı:       data/news.json, data/papers.json, data/meta.json
 """
 import calendar
 import datetime as dt
@@ -17,24 +17,34 @@ from pathlib import Path
 import feedparser
 import requests
 
+try:
+    import trafilatura
+except ImportError:  # yerelde kurulu değilse tam metin olmadan çalışır
+    trafilatura = None
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from llm import LLM  # noqa: E402
-from sources import METHOD_RULES, NEWS_FEEDS, TAG_RULES, TOPIC_TAGS  # noqa: E402
+from sources import EXCLUDE, METHOD_RULES, NEWS_FEEDS, TAG_RULES, TOPIC_TAGS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 UA = "Mozilla/5.0 (compatible; LatentReader/1.0; RSS reader)"
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 NOW = time.time()
+START = time.monotonic()
 
 NEWS_KEEP_DAYS = 7
 PAPER_KEEP_DAYS = 14
 MAX_NEWS = 160
 MAX_PAPERS = 120
-MAX_NEWS_LLM = 40      # bir çalıştırmada özetlenecek en fazla haber
-MAX_PAPERS_LLM = 24    # bir çalıştırmada özetlenecek en fazla makale
-BATCH = 8              # LLM isteği başına öğe sayısı
+MAX_NEWS_LLM = 30       # bir çalıştırmada Türkçeleştirilecek en fazla haber
+MAX_PAPERS_LLM = 12     # bir çalıştırmada Türkçeleştirilecek en fazla makale
+LLM_BUDGET_S = 34 * 60  # LLM işlerine ayrılan toplam süre
+NEWS_TEXT_CHARS = 10000
+PAPER_TEXT_CHARS = 14000
 
-SUMMARY_FIELDS = ("title_tr", "summary", "why", "terms", "tldr")
+SUMMARY_FIELDS = ("title_tr", "summary", "detail", "why", "terms", "tldr", "abstract_tr")
 
 
 def log(*a):
@@ -93,6 +103,66 @@ def http_get(url, **kw):
     return r
 
 
+def budget_left():
+    return LLM_BUDGET_S - (time.monotonic() - START)
+
+
+def page_text(url, limit):
+    """Sayfanın ana metnini çıkarır (reklam/menü olmadan). Başarısızsa boş döner."""
+    if trafilatura is None:
+        return ""
+    try:
+        r = requests.get(url, headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.8"}, timeout=20)
+        if r.status_code != 200 or "html" not in r.headers.get("content-type", "html"):
+            return ""
+        txt = trafilatura.extract(r.text, url=url, include_comments=False, include_tables=False,
+                                  favor_recall=True) or ""
+    except Exception:  # noqa: BLE001
+        return ""
+    txt = re.sub(r"\n{3,}", "\n\n", txt).strip()
+    return txt[:limit]
+
+
+# --------------------------------------------------------------------------- yazım kuralları
+
+SYSTEM_TR = """Sen Türkçe yazan, titiz bir teknoloji editörüsün. Okuyucun görüntü işleme (computer vision) alanında çalışan bir bilgisayar mühendisi.
+
+YAZIM KURALLARI:
+1. Tüm açıklamalar akıcı, doğal TÜRKÇE olacak.
+2. Teknik terimler ve kısaltmalar İNGİLİZCE kalır. Bir teknik terim metinde İLK kez geçtiğinde hemen ardından parantez içinde kısa Türkçe karşılığını yaz. Örnekler: "inference (çıkarım)", "fine-tuning (ince ayar)", "latency (gecikme)", "backbone (omurga ağ)", "throughput (işlem hacmi)". Aynı terim tekrar geçerse parantez kullanma.
+3. Şirket, ürün, model ve kişi adlarına (NVIDIA, GPT-5, H100) parantez ekleme.
+4. Abartı, reklam dili, tekrar yok. Net ve bilgi yoğun yaz. Rakamları ve somut detayları koru.
+5. Sadece verilen metne dayan; bilmediğin bir şeyi uydurma.
+6. Yanıtın SADECE geçerli JSON olsun."""
+
+
+def clean_terms(v):
+    out = []
+    for t in v or []:
+        if not isinstance(t, dict):
+            continue
+        term, d = str(t.get("term", "")).strip(), str(t.get("def", "")).strip()
+        if term and d:
+            out.append({"term": term, "tr": str(t.get("tr", "")).strip(), "def": d})
+    return out[:6]
+
+
+def apply_fields(item, data, fields):
+    if not isinstance(data, dict):
+        return False
+    ok = False
+    for f in fields:
+        v = data.get(f)
+        if f == "terms":
+            v = clean_terms(v)
+        elif isinstance(v, str):
+            v = v.strip()
+        if v:
+            item[f] = v
+            ok = True
+    return ok
+
+
 # --------------------------------------------------------------------------- haberler
 
 def entry_image(e):
@@ -135,7 +205,9 @@ def fetch_feed(src):
         if "hnrss" in src["url"]:
             m = re.search(r"Points:\s*(\d+)", body or "")
             points = int(m.group(1)) if m else 0
-            excerpt = ""  # HN açıklaması sadece meta veri
+            excerpt = ""
+        if EXCLUDE.search(title):
+            continue
         tags = tags_for(f"{title} {excerpt}")
         if src.get("filter") and not (set(tags) & TOPIC_TAGS):
             continue
@@ -160,7 +232,7 @@ def fetch_feed(src):
 def news_score(it):
     ts = parse_iso(it["published"]) or NOW
     age_h = max(0.0, (NOW - ts) / 3600)
-    s = it.get("_w", 1.0)
+    s = it.get("_w", it.get("w", 1.0))
     tags = set(it["tags"])
     if "cv" in tags:
         s += 1.2
@@ -179,23 +251,22 @@ def collect_news(llm):
         fresh.extend(fetch_feed(src))
 
     old = {i["id"]: i for i in load_json("news.json").get("items", [])}
-    merged, seen_titles = {}, {}
-    # yeni gelenler + eski arşiv (aynı id varsa yeni meta, eski özet)
+    merged, seen_titles = {}, set()
     for it in fresh + list(old.values()):
-        if it["id"] in merged:
+        if it["id"] in merged or EXCLUDE.search(it["title"]):
             continue
         ts = parse_iso(it["published"]) or NOW
         if NOW - ts > NEWS_KEEP_DAYS * 86400:
             continue
         nt = norm_title(it["title"])
-        if nt in seen_titles:  # aynı haber farklı kaynaktan
+        if nt in seen_titles:
             continue
-        seen_titles[nt] = it["id"]
+        seen_titles.add(nt)
         prev = old.get(it["id"], {})
         for f in SUMMARY_FIELDS:
             if prev.get(f) and not it.get(f):
                 it[f] = prev[f]
-        it.setdefault("_w", prev.get("_w", 1.0))
+        it.setdefault("_w", prev.get("w", 1.0))
         merged[it["id"]] = it
 
     items = list(merged.values())
@@ -204,85 +275,65 @@ def collect_news(llm):
     items.sort(key=lambda x: x["score"], reverse=True)
     items = items[:MAX_NEWS]
 
-    pending = [i for i in items if not i.get("summary")][:MAX_NEWS_LLM]
+    pending = [i for i in items if not i.get("detail")][:MAX_NEWS_LLM]
     if llm.enabled and pending:
-        log(f"LLM: {len(pending)} haber özetlenecek")
-        for k in range(0, len(pending), BATCH):
-            summarize_news(llm, pending[k:k + BATCH])
+        log(f"LLM: {len(pending)} haber Türkçeleştirilecek")
+        done = 0
+        for it in pending:
+            if not llm.enabled or budget_left() < 6 * 60:
+                log("  (süre/kota sınırı — kalanlar sonraki çalıştırmaya)")
+                break
+            done += summarize_news(llm, it)
+        log(f"  ✓ {done}/{len(pending)} haber hazır")
 
-    brief = build_brief(llm, items) if llm.enabled else load_json("news.json").get("brief")
+    brief = None
+    if llm.enabled and budget_left() > 60:
+        brief = build_brief(llm, items)
+    brief = brief or load_json("news.json").get("brief")
     items.sort(key=lambda x: x["published"], reverse=True)
     for it in items:
-        it["w"] = it.pop("_w", 1.0)
+        it["w"] = it.pop("_w", it.get("w", 1.0))
     return {"generated_at": iso(NOW), "brief": brief, "items": items}
 
 
-SYSTEM_TR = (
-    "Sen Türkçe yazan, titiz bir teknoloji editörüsün. Okuyucun görüntü işleme (computer vision) "
-    "alanında çalışan bir bilgisayar mühendisi. Teknik terimleri ve kısaltmaları İngilizce bırak "
-    "(ör. attention, inference, GPU, backbone, fine-tuning). Abartı, reklam dili ve tekrar yok; "
-    "net, bilgi yoğun, akıcı Türkçe yaz. Bilmediğin bir şeyi uydurma; sadece verilen metne dayan. "
-    "Yanıtın SADECE geçerli JSON olsun."
-)
-
-
-def apply_results(batch, data, fields):
-    if not data:
-        return 0
-    by_id = {str(r.get("id")): r for r in data.get("items", []) if isinstance(r, dict)}
-    n = 0
-    for it in batch:
-        r = by_id.get(it["id"])
-        if not r:
-            continue
-        for f in fields:
-            v = r.get(f)
-            if f == "terms":
-                v = [
-                    {"term": str(t.get("term", "")).strip(), "def": str(t.get("def", "")).strip()}
-                    for t in (v or []) if isinstance(t, dict) and t.get("term") and t.get("def")
-                ][:4]
-            if v:
-                it[f] = v
-        n += 1
-    return n
-
-
-def summarize_news(llm, batch):
-    payload = [
-        {"id": i["id"], "source": i["source"], "title": i["title"], "text": i["excerpt"][:600]}
-        for i in batch
-    ]
+def summarize_news(llm, it):
+    text = page_text(it["url"], NEWS_TEXT_CHARS)
+    if len(text) < 400:
+        text = it.get("excerpt", "")
+    payload = {"source": it["source"], "title": it["title"], "text": text or "(metin yok — sadece başlık)"}
     user = (
-        "Aşağıdaki haberlerin her biri için şu alanları üret:\n"
-        "- title_tr: Türkçe, kısa ve net başlık (en fazla 90 karakter)\n"
-        "- summary: 2-3 cümlelik Türkçe özet\n"
+        "Aşağıdaki haber için JSON üret:\n"
+        "- title_tr: Türkçe, net başlık (en fazla 90 karakter)\n"
+        "- summary: 3-4 cümlelik Türkçe özet (haberin özü)\n"
+        "- detail: haberin DETAYLI Türkçe anlatımı. Haberdeki tüm önemli bilgileri (ne oldu, kim, nasıl, "
+        "teknik detaylar, rakamlar, alıntıların özü, bağlam ve sonraki adımlar) kapsayan 3-7 paragraflık akıcı "
+        "bir metin (kaynak uzunsa 300-600 kelime, kısaysa daha kısa). Birebir çeviri yapma; kendi cümlelerinle, "
+        "eksiksiz anlat. Paragrafları boş satırla (\\n\\n) ayır. Uygunsa '### Alt başlık' satırları kullan.\n"
         "- why: okuyucu için neden önemli olduğunu anlatan TEK cümle\n"
-        "- terms: haberdeki 0-3 teknik terim/kısaltma; her biri {\"term\": \"İngilizce terim\", "
-        "\"def\": \"1-2 cümlelik Türkçe tanım\"}. 'AI' gibi herkesin bildiği terimleri alma.\n"
-        "Metin çok kısaysa başlıktan makul bir özet çıkar ama uydurma ayrıntı ekleme.\n"
-        'Biçim: {"items": [{"id": "...", "title_tr": "...", "summary": "...", "why": "...", "terms": [...]}]}\n\n'
+        "- terms: metindeki 2-5 teknik terim; her biri {\"term\": \"İngilizce terim\", \"tr\": \"kısa Türkçe "
+        "karşılık\", \"def\": \"1-2 cümlelik Türkçe açıklama\"}. Herkesin bildiği terimleri (AI, internet) alma.\n"
+        'Biçim: {"title_tr": "...", "summary": "...", "detail": "...", "why": "...", "terms": [...]}\n\n'
         + json.dumps(payload, ensure_ascii=False)
     )
-    n = apply_results(batch, llm.json_chat(SYSTEM_TR, user), ("title_tr", "summary", "why", "terms"))
-    log(f"  ✓ {n}/{len(batch)} haber özetlendi")
+    data = llm.json_chat(SYSTEM_TR, user, max_tokens=3500)
+    return 1 if apply_fields(it, data, ("title_tr", "summary", "detail", "why", "terms")) else 0
 
 
 def build_brief(llm, items):
     top = sorted(items, key=lambda x: x["score"], reverse=True)[:10]
-    payload = [{"title": i.get("title_tr") or i["title"], "summary": i.get("summary", "")[:300],
+    payload = [{"title": i.get("title_tr") or i["title"], "summary": (i.get("summary") or i.get("excerpt", ""))[:300],
                 "tags": i["tags"]} for i in top]
     user = (
-        "Bunlar son 12 saatin en önemli teknoloji haberleri. Bir sabah brifi hazırla:\n"
+        "Bunlar son 12 saatin en önemli teknoloji haberleri. Bir brif hazırla:\n"
         "- hook: telefona bildirim olarak gidecek, merak uyandıran ama clickbait olmayan TEK cümle "
-        "(en fazla 110 karakter, sayı/istatistik değil içerik odaklı)\n"
+        "(en fazla 110 karakter, içerik odaklı)\n"
         "- bullets: en önemli 3 gelişme, her biri tek cümle\n"
         'Biçim: {"hook": "...", "bullets": ["...", "...", "..."]}\n\n'
         + json.dumps(payload, ensure_ascii=False)
     )
     data = llm.json_chat(SYSTEM_TR, user, max_tokens=1200)
-    if not data or not data.get("hook"):
-        return load_json("news.json").get("brief")
+    if not isinstance(data, dict) or not data.get("hook"):
+        return None
     return {"hook": data["hook"], "bullets": [b for b in data.get("bullets", []) if b][:3], "generated_at": iso(NOW)}
 
 
@@ -384,7 +435,7 @@ def collect_papers(llm):
     for p in hf + ax:
         if not p["id"] or not p["title"]:
             continue
-        if p["id"] in merged:  # HF önce geldiği için upvote'u korunur; kategori bilgisini ekle
+        if p["id"] in merged:
             merged[p["id"]]["categories"] = merged[p["id"]]["categories"] or p["categories"]
             continue
         merged[p["id"]] = p
@@ -403,30 +454,43 @@ def collect_papers(llm):
 
     items = [paper_enrich(p) for p in merged.values()]
     items.sort(key=lambda x: x["score"], reverse=True)
-    # arXiv'den gelen ve hiç ilgi görmeyenleri sınırla, HF'tekileri koru
     items = items[:MAX_PAPERS]
 
-    pending = [p for p in items if not p.get("tldr")][:MAX_PAPERS_LLM]
+    pending = [p for p in items if not p.get("detail")][:MAX_PAPERS_LLM]
     if llm.enabled and pending:
-        log(f"LLM: {len(pending)} makale özetlenecek")
-        for k in range(0, len(pending), BATCH):
-            summarize_papers(llm, pending[k:k + BATCH])
+        log(f"LLM: {len(pending)} makale Türkçeleştirilecek")
+        done = 0
+        for p in pending:
+            if not llm.enabled or budget_left() < 60:
+                log("  (süre/kota sınırı — kalanlar sonraki çalıştırmaya)")
+                break
+            done += summarize_paper(llm, p)
+        log(f"  ✓ {done}/{len(pending)} makale hazır")
     return {"generated_at": iso(NOW), "items": items}
 
 
-def summarize_papers(llm, batch):
-    payload = [{"id": p["id"], "title": p["title"], "abstract": p["abstract"][:1100]} for p in batch]
+def summarize_paper(llm, p):
+    body = page_text(f"https://arxiv.org/html/{p['id']}", PAPER_TEXT_CHARS)
+    payload = {"title": p["title"], "abstract": p["abstract"],
+               "full_text_excerpt": body or "(tam metin alınamadı — sadece abstract'a dayan)"}
     user = (
-        "Aşağıdaki akademik makalelerin her biri için şu alanları üret:\n"
-        "- tldr: 2-3 cümlelik Türkçe özet: problem ne, yöntem ne, sonuç ne\n"
-        "- why: bir computer vision mühendisi için neden ilginç/önemli olduğunu anlatan TEK cümle\n"
-        "- terms: makaledeki 2-4 önemli teknik terim/kısaltma; her biri {\"term\": \"İngilizce\", "
-        "\"def\": \"1-2 cümlelik Türkçe tanım\"}\n"
-        'Biçim: {"items": [{"id": "...", "tldr": "...", "why": "...", "terms": [...]}]}\n\n'
+        "Aşağıdaki akademik makale için JSON üret:\n"
+        "- tldr: 2-3 cümlelik Türkçe özet (problem, yöntem, sonuç)\n"
+        "- detail: KAPSAMLI Türkçe özet, şu alt başlıklarla:\n"
+        "  '### Problem' (hangi sorunu çözüyor, mevcut yöntemlerin eksiği ne)\n"
+        "  '### Yöntem' (önerilen yaklaşım adım adım; mimari, loss, veri gibi teknik detaylar)\n"
+        "  '### Sonuçlar' (benchmark'lar, rakamlar, kıyaslamalar — metinde varsa)\n"
+        "  '### Sınırlamalar ve Notlar' (varsa sınırlamalar, pratik çıkarımlar)\n"
+        "  Toplam 350-650 kelime. Paragrafları boş satırla (\\n\\n) ayır. Metinde olmayan sonuç uydurma.\n"
+        "- abstract_tr: abstract'ın akıcı Türkçe çevirisi (terim kuralına uyarak)\n"
+        "- why: bir computer vision mühendisi için neden ilginç olduğunu anlatan TEK cümle\n"
+        "- terms: 3-6 önemli teknik terim; her biri {\"term\": \"İngilizce\", \"tr\": \"kısa Türkçe karşılık\", "
+        "\"def\": \"1-2 cümlelik Türkçe açıklama\"}\n"
+        'Biçim: {"tldr": "...", "detail": "...", "abstract_tr": "...", "why": "...", "terms": [...]}\n\n'
         + json.dumps(payload, ensure_ascii=False)
     )
-    n = apply_results(batch, llm.json_chat(SYSTEM_TR, user, max_tokens=5000), ("tldr", "why", "terms"))
-    log(f"  ✓ {n}/{len(batch)} makale özetlendi")
+    data = llm.json_chat(SYSTEM_TR, user, max_tokens=4000)
+    return 1 if apply_fields(p, data, ("tldr", "detail", "abstract_tr", "why", "terms")) else 0
 
 
 # --------------------------------------------------------------------------- main
@@ -439,15 +503,18 @@ def main():
     save_json("papers.json", papers)
     meta = {
         "generated_at": iso(NOW),
-        "llm_provider": llm.provider,
+        "llm_used": sorted(llm.used),
         "llm_calls": llm.calls,
+        "llm_failures": llm.failures,
         "news": len(news["items"]),
         "papers": len(papers["items"]),
-        "news_summarized": sum(1 for i in news["items"] if i.get("summary")),
-        "papers_summarized": sum(1 for p in papers["items"] if p.get("tldr")),
+        "news_detailed": sum(1 for i in news["items"] if i.get("detail")),
+        "papers_detailed": sum(1 for p in papers["items"] if p.get("detail")),
+        "fulltext_lib": trafilatura is not None,
+        "llm_log": llm.events,
     }
     save_json("meta.json", meta)
-    log("Bitti:", json.dumps(meta, ensure_ascii=False))
+    log("Bitti:", json.dumps({k: v for k, v in meta.items() if k != "llm_log"}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

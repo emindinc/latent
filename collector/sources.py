@@ -69,6 +69,11 @@ TAG_RULES = {
         r"regulation|antitrust|export controls?|tariffs?|layoffs?)\b", I),
 }
 
+# İndirim / kampanya / alışveriş haberleri hiç alınmaz
+EXCLUDE = re.compile(
+    r"(\bsave \$|\bdeals?\b|\bdiscount\w*|% off\b|\bprice drop|\blowest price|\bcoupon|black friday|"
+    r"cyber monday|prime day|\bon sale\b|\bbuying guide|\bbest .{0,30} to buy\b|\bgift guide)", I)
+
 # Bir habere "konu" sayılması için en az biri eşleşmeli (filter=True kaynaklarda)
 TOPIC_TAGS = {"cv", "ai", "chip", "hw", "robot"}
 
