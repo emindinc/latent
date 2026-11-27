@@ -25,6 +25,7 @@ class AppState extends ChangeNotifier {
   DateTime? previousVisit;
 
   final Set<String> _read = {};
+  final Set<String> _visitedMethods = {};
   final Map<String, Map<String, dynamic>> _savedNews = {};
   final Map<String, Map<String, dynamic>> _savedPapers = {};
 
@@ -43,6 +44,7 @@ class AppState extends ChangeNotifier {
     themeKind = ThemeKind.values[(_prefs.getInt(_kTheme) ?? 0).clamp(0, ThemeKind.values.length - 1)];
     textScale = _prefs.getDouble(_kScale) ?? 1.0;
     _read.addAll(_prefs.getStringList(_kRead) ?? const []);
+    _visitedMethods.addAll(_prefs.getStringList('visited_methods') ?? const []);
     _savedNews.addAll(_decodeMap(_prefs.getString(_kSavedNews)));
     _savedPapers.addAll(_decodeMap(_prefs.getString(_kSavedPapers)));
 
@@ -137,6 +139,17 @@ class AppState extends ChangeNotifier {
     final items = news?.items ?? const <NewsItem>[];
     if (pv == null) return items.where((i) => DateTime.now().difference(i.published).inHours < 24).length;
     return items.where((i) => i.published.isAfter(pv)).length;
+  }
+
+  // ------------------------------------------------------------------ metotlar
+  bool isMethodVisited(String id) => _visitedMethods.contains(id);
+  int get visitedMethodCount => _visitedMethods.length;
+
+  void markMethodVisited(String id) {
+    if (_visitedMethods.add(id)) {
+      _prefs.setStringList('visited_methods', _visitedMethods.toList());
+      notifyListeners();
+    }
   }
 
   // ------------------------------------------------------------------ kayıtlılar

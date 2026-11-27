@@ -2,9 +2,10 @@
 
 Kullanılabilir sağlayıcılar sırayla denenir; biri kalıcı hata verirse (yetki,
 günlük limit) bir sonrakine geçilir:
-  1) GitHub Models  (GITHUB_TOKEN / GH_MODELS_TOKEN — Actions içinde otomatik)
-  2) Google Gemini  (GEMINI_API_KEY — ücretsiz katman)
-LLM_ORDER=gemini,github ile sırayı değiştirebilirsin.
+  1) Google Gemini  (GEMINI_API_KEY — ücretsiz katman, önerilen)
+  2) Groq           (GROQ_API_KEY — ücretsiz katman, yedek)
+  3) GitHub Models  (GITHUB_TOKEN — Actions içinde otomatik; servis kapanmış olabilir)
+LLM_ORDER=groq,gemini,github ile sırayı değiştirebilirsin.
 Tüm olaylar self.events listesine yazılır (meta.json'a kaydedilir).
 """
 import json
@@ -54,7 +55,17 @@ def _providers():
             "max_out": 8000,
             "extra": {"reasoning_effort": "low"},
         }
-    order = [p.strip() for p in os.getenv("LLM_ORDER", "github,gemini").split(",") if p.strip()]
+    groq = os.getenv("GROQ_API_KEY", "").strip()
+    if groq:
+        out["groq"] = {
+            "url": "https://api.groq.com/openai/v1/chat/completions",
+            "key": groq,
+            "models": ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"],
+            "interval": 20.0,
+            "max_out": 4000,
+            "extra": {},
+        }
+    order = [p.strip() for p in os.getenv("LLM_ORDER", "gemini,groq,github").split(",") if p.strip()]
     chain = [dict(name=n, **out[n]) for n in order if n in out]
     custom = [m.strip() for m in os.getenv("LLM_MODELS", "").split(",") if m.strip()]
     if custom and chain:
@@ -140,9 +151,16 @@ class LLM:
                 code = r.status_code
                 if code == 200:
                     try:
-                        choice = r.json()["choices"][0]
+                        payload = r.json()
+                    except ValueError:
+                        # JSON olmayan 200 (ör. "OK"): servis ölü/taşınmış
+                        self._log(f"{model}: JSON olmayan yanıt {r.text[:80]!r}")
+                        self._drop_provider("geçersiz yanıt (servis kapalı olabilir)")
+                        return "DROP"
+                    try:
+                        choice = payload["choices"][0]
                         content = choice["message"]["content"]
-                    except (KeyError, IndexError, ValueError, TypeError):
+                    except (KeyError, IndexError, TypeError):
                         self._log(f"{model}: beklenmeyen yanıt {r.text[:160]}")
                         continue
                     data = parse_json(content)
@@ -152,7 +170,7 @@ class LLM:
                     self._log(f"{model}: JSON çözülemedi (finish={choice.get('finish_reason')})")
                     continue
                 snippet = r.text[:220].replace("\n", " ")
-                if code in (401, 403):
+                if code in (401, 403) or (code == 400 and "api key" in snippet.lower()):
                     self._log(f"{model}: yetki {code} {snippet}")
                     self._drop_provider(f"yetki hatası {code}")
                     return "DROP"

@@ -105,5 +105,10 @@ METHOD_RULES = {
     "moe": re.compile(r"\b(?i:mixture[- ]of[- ]experts)\b|\bMoE\b"),
     "dino": re.compile(r"\bDINO\w*\b"),
     "mamba": re.compile(r"\bMamba\w*\b|\b(?i:state[- ]space models?)\b"),
+    "deformable": re.compile(r"\b(?i:deformable)\b"),
+    "anchors": re.compile(r"\b(?i:anchor[- ]?(boxes|box|free|based))\b"),
+    "normalization": re.compile(r"\b(?i:batch ?norm\w*|layer ?norm\w*|group ?norm\w*|rms ?norm)\b"),
+    "receptive-field": re.compile(r"\b(?i:receptive field)\b"),
+    "pooling": re.compile(r"\b(?i:max[- ]pooling|average[- ]pooling)\b"),
     "rl": re.compile(r"\b(?i:reinforcement learning)\b|\bRLHF\b|\bGRPO\b|\bPPO\b"),
 }

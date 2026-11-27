@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../methods/method_detail.dart' show openMethod;
+import '../methods/methods_data.dart' show methodForTerm;
 import '../models.dart';
 import '../theme.dart';
 
@@ -163,8 +165,37 @@ void showTermSheet(BuildContext context, Term t) {
             Text('TERİM', style: mono(11, p.textFaint)),
             const SizedBox(height: 8),
             Text(t.term, style: mono(24, p.accent, w: FontWeight.w600)),
+            if (t.tr.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(t.tr, style: display(17, p.textMuted, w: FontWeight.w500)),
+            ],
             const SizedBox(height: 14),
             Text(t.def, style: context.tt.bodyLarge),
+            if (methodForTerm(t.term) case final m?) ...[
+              const SizedBox(height: 18),
+              Pressable(
+                onTap: () {
+                  Navigator.pop(context);
+                  openMethod(context, m.id);
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: p.accentSoft,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(children: [
+                    Icon(Icons.hub_rounded, size: 18, color: p.accent),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text('${m.name} metodunu öğren',
+                          style: TextStyle(color: p.accent, fontWeight: FontWeight.w600)),
+                    ),
+                    Icon(Icons.arrow_forward_rounded, size: 18, color: p.accent),
+                  ]),
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -457,3 +488,73 @@ class NetImage extends StatelessWidget {
     );
   }
 }
+
+/// LLM'in ürettiği uzun Türkçe anlatımı gösterir: '### başlık', '- madde', paragraflar.
+/// Her paragrafta terimler tıklanabilir.
+class RichArticle extends StatelessWidget {
+  const RichArticle(this.text, {super.key, required this.terms});
+  final String text;
+  final List<Term> terms;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.pal;
+    final body = context.tt.bodyLarge!;
+    final children = <Widget>[];
+    final lines = text.replaceAll('\r', '').replaceAll('**', '').split('\n');
+    final para = StringBuffer();
+
+    void flush() {
+      final s = para.toString().trim();
+      para.clear();
+      if (s.isEmpty) return;
+      children.add(Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: TermText(s, terms: terms, style: body),
+      ));
+    }
+
+    for (final raw in lines) {
+      final line = raw.trim();
+      if (line.isEmpty) {
+        flush();
+        continue;
+      }
+      final h = RegExp(r'^#{1,4}\s+(.*)$').firstMatch(line);
+      if (h != null) {
+        flush();
+        children.add(Padding(
+          padding: EdgeInsets.only(top: children.isEmpty ? 0 : 8, bottom: 10),
+          child: Row(children: [
+            Container(width: 3, height: 18, decoration: BoxDecoration(color: p.accent, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(width: 10),
+            Expanded(child: Text(h.group(1)!, style: display(18, p.text))),
+          ]),
+        ));
+        continue;
+      }
+      final b = RegExp(r'^[-•*]\s+(.*)$').firstMatch(line);
+      if (b != null) {
+        flush();
+        children.add(Padding(
+          padding: const EdgeInsets.only(bottom: 8, left: 2),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 10, right: 10),
+              child: Container(width: 5, height: 5, decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle)),
+            ),
+            Expanded(child: TermText(b.group(1)!, terms: terms, style: body)),
+          ]),
+        ));
+        continue;
+      }
+      if (para.isNotEmpty) para.write(' ');
+      para.write(line);
+    }
+    flush();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: children);
+  }
+}
+
+/// Tahmini okuma süresi (dakika).
+int readMinutes(String text) => (text.split(RegExp(r'\s+')).length / 180).ceil().clamp(1, 60);

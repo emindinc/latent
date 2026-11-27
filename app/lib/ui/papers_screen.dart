@@ -7,6 +7,8 @@ import '../models.dart';
 import '../theme.dart';
 import 'common.dart';
 import 'news_detail.dart' show RoundBtn;
+import '../methods/method_detail.dart' show openMethod;
+import '../methods/methods_data.dart' show methodById;
 
 enum _PaperFilter { trend, cv, fresh, code }
 
@@ -102,8 +104,9 @@ class _PapersScreenState extends State<PapersScreen> {
 }
 
 class PaperCard extends StatelessWidget {
-  const PaperCard({super.key, required this.paper});
+  const PaperCard({super.key, required this.paper, this.inset = true});
   final Paper paper;
+  final bool inset;
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +114,7 @@ class PaperCard extends StatelessWidget {
     final p = context.pal;
     final read = app.isRead(paper.id);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      padding: EdgeInsets.fromLTRB(inset ? 16 : 0, 0, inset ? 16 : 0, 10),
       child: Pressable(
         onTap: () => openPaper(context, paper),
         onLongPress: () {
@@ -183,7 +186,7 @@ class _MethodChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(color: p.surfaceHi, borderRadius: BorderRadius.circular(7)),
-      child: Text(methodLabels[id] ?? id, style: mono(11, p.textMuted)),
+      child: Text(methodById(id)?.name ?? methodLabels[id] ?? id, style: mono(11, p.textMuted)),
     );
   }
 }
@@ -222,6 +225,7 @@ class PaperDetail extends StatefulWidget {
 
 class _PaperDetailState extends State<PaperDetail> {
   bool _abstractOpen = false;
+  bool _abstractEn = false;
 
   @override
   Widget build(BuildContext context) {
@@ -278,21 +282,32 @@ class _PaperDetailState extends State<PaperDetail> {
                     child: TermText(paper.why!, terms: paper.terms, style: context.tt.bodyLarge?.copyWith(fontSize: 15.5)),
                   ),
                 ],
+                if (paper.detail != null) ...[
+                  const SizedBox(height: 30),
+                  Row(children: [
+                    Text('KAPSAMLI ÖZET', style: mono(11, p.textFaint, w: FontWeight.w600)),
+                    const SizedBox(width: 10),
+                    Expanded(child: Divider(color: p.border, height: 1)),
+                    const SizedBox(width: 10),
+                    Text('${readMinutes(paper.detail!)} dk okuma', style: context.tt.bodySmall),
+                  ]),
+                  const SizedBox(height: 16),
+                  RichArticle(paper.detail!, terms: paper.terms),
+                ],
                 if (paper.methods.isNotEmpty) ...[
-                  const SizedBox(height: 26),
-                  Text('KULLANILAN METOTLAR', style: mono(11, p.textFaint, w: FontWeight.w600)),
+                  const SizedBox(height: 18),
+                  Text('KULLANILAN METOTLAR · öğrenmek için dokun', style: mono(11, p.textFaint, w: FontWeight.w600)),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: paper.methods
+                        .where((m) => methodById(m) != null)
                         .map((m) => Pill(
-                              label: methodLabels[m] ?? m,
-                              icon: Icons.auto_awesome_outlined,
+                              label: methodById(m)!.name,
+                              icon: Icons.hub_outlined,
                               color: p.tag('ai'),
-                              onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Metot anlatımları bir sonraki sürümde geliyor')),
-                              ),
+                              onTap: () => openMethod(context, m),
                             ))
                         .toList(),
                   ),
@@ -313,7 +328,7 @@ class _PaperDetailState extends State<PaperDetail> {
                 Pressable(
                   onTap: () => setState(() => _abstractOpen = !_abstractOpen),
                   child: Row(children: [
-                    Text('ABSTRACT (orijinal)', style: mono(11, p.textFaint, w: FontWeight.w600)),
+                    Text('ABSTRACT', style: mono(11, p.textFaint, w: FontWeight.w600)),
                     const Spacer(),
                     AnimatedRotation(
                       turns: _abstractOpen ? 0.5 : 0,
@@ -328,8 +343,28 @@ class _PaperDetailState extends State<PaperDetail> {
                   alignment: Alignment.topCenter,
                   child: _abstractOpen || paper.tldr == null
                       ? Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: Text(paper.abstract, style: context.tt.bodyMedium?.copyWith(height: 1.6)),
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            if (paper.abstractTr != null) ...[
+                              Row(children: [
+                                _LangTab(label: 'Türkçe', on: !_abstractEn, onTap: () => setState(() => _abstractEn = false)),
+                                const SizedBox(width: 8),
+                                _LangTab(label: 'English', on: _abstractEn, onTap: () => setState(() => _abstractEn = true)),
+                              ]),
+                              const SizedBox(height: 12),
+                            ],
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 220),
+                              child: (paper.abstractTr != null && !_abstractEn)
+                                  ? TermText(paper.abstractTr!,
+                                      key: const ValueKey('tr'),
+                                      terms: paper.terms,
+                                      style: context.tt.bodyLarge?.copyWith(fontSize: 15.5))
+                                  : Text(paper.abstract,
+                                      key: const ValueKey('en'),
+                                      style: context.tt.bodyMedium?.copyWith(height: 1.6)),
+                            ),
+                          ]),
                         )
                       : const SizedBox(width: double.infinity),
                 ),
@@ -383,6 +418,31 @@ class _LinkBtn extends StatelessWidget {
           const SizedBox(width: 6),
           Text(label, style: TextStyle(color: fg, fontWeight: FontWeight.w600)),
         ]),
+      ),
+    );
+  }
+}
+
+class _LangTab extends StatelessWidget {
+  const _LangTab({required this.label, required this.on, required this.onTap});
+  final String label;
+  final bool on;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final p = context.pal;
+    return Pressable(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: on ? p.accent.withValues(alpha: 0.15) : Colors.transparent,
+          borderRadius: BorderRadius.circular(99),
+          border: Border.all(color: on ? p.accent.withValues(alpha: 0.5) : p.border),
+        ),
+        child: Text(label,
+            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: on ? p.accent : p.textMuted)),
       ),
     );
   }

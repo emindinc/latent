@@ -1,230 +1,212 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import '../app_state.dart';
+import '../methods/demos.dart';
+import '../methods/method_detail.dart';
+import '../methods/methods_data.dart';
 import '../theme.dart';
 import 'common.dart';
 
-/// Faz 4'te interaktif anlatımlar gelecek; şimdilik yol haritası + bir tadımlık animasyon.
-class MethodsScreen extends StatelessWidget {
+class MethodsScreen extends StatefulWidget {
   const MethodsScreen({super.key});
+  @override
+  State<MethodsScreen> createState() => _MethodsScreenState();
+}
 
-  static const _plan = <(String, String, List<String>)>[
-    ('Temel', 'cv', ['Convolution', 'Pooling', 'Backprop', 'BatchNorm / LayerNorm', 'Receptive Field']),
-    ('Mimari', 'ai', ['ResNet', 'U-Net', 'FPN', 'ViT', 'Self-Attention']),
-    ('Tespit & Segmentasyon', 'chip', ['IoU', 'NMS', 'Anchor Boxes', 'YOLO', 'DETR', 'SAM']),
-    ('Üretken', 'robot', ['VAE', 'GAN', 'Diffusion', 'Flow Matching']),
-    ('Niş / İleri', 'hw', ['Deformable Attention', 'NeRF', '3D Gaussian Splatting', 'CLIP', 'Distillation', 'Quantization']),
+class _MethodsScreenState extends State<MethodsScreen> {
+  String? _level;
+  String _query = '';
+
+  static const _filters = <(String?, String)>[
+    (null, 'Tümü'),
+    ('Temel', 'Temel'),
+    ('Orta', 'Orta'),
+    ('İleri', 'İleri'),
+    ('demo', '▶ İnteraktif'),
   ];
+
+  bool _match(Method m) {
+    if (_level == 'demo' && !demoIds.contains(m.id)) return false;
+    if (_level != null && _level != 'demo' && m.level != _level) return false;
+    if (_query.isEmpty) return true;
+    final q = _query.toLowerCase();
+    return m.name.toLowerCase().contains(q) ||
+        m.full.toLowerCase().contains(q) ||
+        m.oneLiner.toLowerCase().contains(q) ||
+        m.aliases.any((a) => a.contains(q));
+  }
 
   @override
   Widget build(BuildContext context) {
     final p = context.pal;
+    final app = AppScope.of(context);
+    final list = methods.where(_match).toList();
+    final showFeatured = _level == null && _query.isEmpty;
+    final featured = methods.where((m) => demoIds.contains(m.id)).toList();
+
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         SliverToBoxAdapter(
           child: SafeArea(
             bottom: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 6),
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Metotlar', style: display(30, p.text)),
                 const SizedBox(height: 6),
-                Text('Animasyonlu, interaktif anlatımlar — temelden nişe', style: context.tt.bodyMedium),
+                Text(
+                  '${methods.length} metot · ${demoIds.length} interaktif · ${app.visitedMethodCount} keşfedildi',
+                  style: context.tt.bodyMedium,
+                ),
+                const SizedBox(height: 14),
+                TextField(
+                  onChanged: (v) => setState(() => _query = v.trim()),
+                  style: TextStyle(color: p.text, fontSize: 15),
+                  cursorColor: p.accent,
+                  decoration: InputDecoration(
+                    hintText: 'Ara: attention, segmentasyon, LoRA…',
+                    hintStyle: TextStyle(color: p.textFaint),
+                    prefixIcon: Icon(Icons.search_rounded, color: p.textFaint),
+                    filled: true,
+                    fillColor: p.surface,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: p.border)),
+                    enabledBorder:
+                        OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: p.border)),
+                    focusedBorder:
+                        OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: p.accent)),
+                  ),
+                ),
               ]),
             ),
           ),
         ),
-        SliverToBoxAdapter(
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: p.surface,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: p.border),
-            ),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Text('ÖNİZLEME', style: mono(11, p.accent, w: FontWeight.w600)),
-                const Spacer(),
-                Pill(label: 'Temel', color: p.tag('cv')),
-              ]),
-              const SizedBox(height: 10),
-              Text('Convolution', style: display(22, p.text)),
-              const SizedBox(height: 6),
-              Text(
-                '3×3 bir kernel görüntünün üzerinde kayar; her konumda komşu pikselleri ağırlıklarla çarpıp toplar '
-                've çıktı feature map\'inde tek bir değer üretir.',
-                style: context.tt.bodyMedium,
-              ),
-              const SizedBox(height: 16),
-              const AspectRatio(aspectRatio: 2.1, child: _ConvTeaser()),
-            ]),
-          ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.05),
+        SliverPersistentHeader(
+          pinned: true,
+          delegate: PinnedHeader(
+            child: FilterBar(options: _filters, selected: _level, onSelect: (v) => setState(() => _level = v)),
+          ),
         ),
-        for (final (title, tag, items) in _plan) ...[
-          SliverToBoxAdapter(child: SectionLabel(title)),
+        if (showFeatured) ...[
+          const SliverToBoxAdapter(child: SectionLabel('İnteraktif anlatımlar')),
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: items.map((m) => Pill(label: m, color: p.tag(tag))).toList(),
+            child: SizedBox(
+              height: 128,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: featured.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (_, i) => _FeaturedCard(m: featured[i]),
               ),
             ),
           ),
         ],
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
-            child: Text(
-              'Bu bölüm bir sonraki sürümde açılıyor: her metot için sezgisel anlatım, interaktif animasyon, '
-              'formül, tıklanabilir terimler ve makalelere köprüler.',
-              style: context.tt.bodySmall,
-            ),
+        if (list.isEmpty)
+          const SliverToBoxAdapter(
+            child: EmptyState(icon: Icons.search_off_rounded, title: 'Sonuç yok', subtitle: 'Başka bir terimle dene.'),
           ),
-        ),
+        for (final g in methodGroups)
+          if (list.any((m) => m.group == g)) ...[
+            SliverToBoxAdapter(child: SectionLabel(g)),
+            SliverList.list(
+              children: (list.where((m) => m.group == g).toList()
+                    ..sort((a, b) => levelOrder[a.level]!.compareTo(levelOrder[b.level]!)))
+                  .map((m) => _MethodCard(m: m))
+                  .toList()
+                  .animate(interval: 25.ms)
+                  .fadeIn(duration: 260.ms)
+                  .slideY(begin: 0.05),
+            ),
+          ],
         const SliverToBoxAdapter(child: SizedBox(height: 130)),
       ],
     );
   }
 }
 
-class _ConvTeaser extends StatefulWidget {
-  const _ConvTeaser();
-  @override
-  State<_ConvTeaser> createState() => _ConvTeaserState();
-}
-
-class _ConvTeaserState extends State<_ConvTeaser> with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(seconds: 9))..repeat();
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
+class _FeaturedCard extends StatelessWidget {
+  const _FeaturedCard({required this.m});
+  final Method m;
   @override
   Widget build(BuildContext context) {
     final p = context.pal;
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (_, _) => CustomPaint(painter: _ConvPainter(_c.value, p)),
+    final c = levelColor(p, m.level);
+    return Pressable(
+      onTap: () => openMethod(context, m.id),
+      child: Container(
+        width: 150,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [c.withValues(alpha: 0.22), p.surface],
+          ),
+          border: Border.all(color: c.withValues(alpha: 0.25)),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.play_circle_fill_rounded, color: c, size: 26),
+          const Spacer(),
+          Text(m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: display(17, p.text)),
+          const SizedBox(height: 3),
+          Text(m.level, style: TextStyle(fontSize: 12, color: c, fontWeight: FontWeight.w600)),
+        ]),
+      ),
     );
   }
 }
 
-class _ConvPainter extends CustomPainter {
-  _ConvPainter(this.t, this.p);
-  final double t;
-  final Palette p;
-
-  static const n = 7; // giriş boyutu
-  static const k = 3; // kernel
-  static const m = n - k + 1; // çıktı boyutu (5)
-
-  // sabit "görüntü": ortada parlak bir çapraz şekil
-  static final _img = List.generate(
-    n,
-    (y) => List.generate(n, (x) {
-      final d = math.min((x - y).abs(), (x + y - (n - 1)).abs());
-      return d == 0 ? 1.0 : (d == 1 ? 0.45 : 0.08);
-    }),
-  );
-
+class _MethodCard extends StatelessWidget {
+  const _MethodCard({required this.m});
+  final Method m;
   @override
-  void paint(Canvas canvas, Size size) {
-    final cell = math.min(size.height / n, size.width / (n + m + 2.2));
-    final inW = cell * n;
-    final outCell = cell;
-    final gap = cell * 2.2;
-    final left = (size.width - (inW + gap + outCell * m)) / 2;
-    final top = (size.height - inW) / 2;
-    final outLeft = left + inW + gap;
-    final outTop = top + (inW - outCell * m) / 2;
-
-    final steps = m * m;
-    final pos = (t * steps).floor().clamp(0, steps - 1);
-    final kx = pos % m, ky = pos ~/ m;
-
-    final fill = Paint();
-    final rr = Radius.circular(cell * 0.18);
-
-    // giriş ızgarası
-    for (var y = 0; y < n; y++) {
-      for (var x = 0; x < n; x++) {
-        fill.color = Color.lerp(p.surfaceHi, p.text, _img[y][x] * 0.75)!;
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(left + x * cell + 1.5, top + y * cell + 1.5, cell - 3, cell - 3), rr),
-          fill,
-        );
-      }
-    }
-
-    // çıktı ızgarası (hesaplanan konumlar dolar)
-    double conv(int ox, int oy) {
-      var s = 0.0;
-      for (var j = 0; j < k; j++) {
-        for (var i = 0; i < k; i++) {
-          s += _img[oy + j][ox + i];
-        }
-      }
-      return s / 9;
-    }
-
-    for (var y = 0; y < m; y++) {
-      for (var x = 0; x < m; x++) {
-        final idx = y * m + x;
-        final done = idx <= pos;
-        fill.color = done ? Color.lerp(p.accentSoft, p.accent, conv(x, y) * 1.6)! : p.surfaceHi.withValues(alpha: 0.5);
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-              Rect.fromLTWH(outLeft + x * outCell + 1.5, outTop + y * outCell + 1.5, outCell - 3, outCell - 3), rr),
-          fill,
-        );
-      }
-    }
-
-    // kernel çerçevesi
-    final kRect = Rect.fromLTWH(left + kx * cell, top + ky * cell, cell * k, cell * k);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(kRect, Radius.circular(cell * 0.25)),
-      Paint()
-        ..color = p.accent.withValues(alpha: 0.18)
-        ..style = PaintingStyle.fill,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(kRect, Radius.circular(cell * 0.25)),
-      Paint()
-        ..color = p.accent
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
-
-    // hedef çıktı hücresi + bağlantı çizgisi
-    final oRect = Rect.fromLTWH(outLeft + kx * outCell, outTop + ky * outCell, outCell, outCell);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(oRect, rr),
-      Paint()
-        ..color = p.accent
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
-    canvas.drawLine(
-      kRect.centerRight,
-      oRect.centerLeft,
-      Paint()
-        ..color = p.accent.withValues(alpha: 0.45)
-        ..strokeWidth = 1.2,
+  Widget build(BuildContext context) {
+    final p = context.pal;
+    final app = AppScope.of(context);
+    final visited = app.isMethodVisited(m.id);
+    final c = levelColor(p, m.level);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: Pressable(
+        onTap: () => openMethod(context, m.id),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          decoration: BoxDecoration(
+            color: p.surface,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: p.border.withValues(alpha: 0.6)),
+          ),
+          child: Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Container(width: 7, height: 7, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+                  const SizedBox(width: 6),
+                  Text(m.level, style: TextStyle(fontSize: 11.5, color: c, fontWeight: FontWeight.w600)),
+                  if (demoIds.contains(m.id)) ...[
+                    const SizedBox(width: 10),
+                    Icon(Icons.play_circle_outline_rounded, size: 14, color: p.accent),
+                    const SizedBox(width: 3),
+                    Text('interaktif', style: TextStyle(fontSize: 11.5, color: p.accent)),
+                  ],
+                ]),
+                const SizedBox(height: 6),
+                Text(m.name, style: context.tt.titleMedium?.copyWith(color: p.text)),
+                const SizedBox(height: 4),
+                Text(m.oneLiner, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.tt.bodyMedium),
+              ]),
+            ),
+            const SizedBox(width: 10),
+            Icon(visited ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
+                color: visited ? p.accent.withValues(alpha: 0.7) : p.textFaint, size: visited ? 20 : 22),
+          ]),
+        ),
+      ),
     );
   }
-
-  @override
-  bool shouldRepaint(_ConvPainter old) => old.t != t || old.p != p;
 }

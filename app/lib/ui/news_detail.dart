@@ -73,11 +73,15 @@ class NewsDetail extends StatelessWidget {
                 Wrap(spacing: 14, runSpacing: 6, children: item.tags.map((t) => TagDot(t)).toList()),
                 const SizedBox(height: 22),
                 if (item.summary != null) ...[
-                  TermText(item.summary!, terms: item.terms),
+                  Text('ÖZET', style: mono(11, p.accent, w: FontWeight.w600)),
+                  const SizedBox(height: 8),
+                  TermText(item.summary!,
+                      terms: item.terms,
+                      style: context.tt.bodyLarge?.copyWith(fontSize: 17, fontWeight: FontWeight.w500)),
                 ] else if (item.excerpt.isNotEmpty) ...[
                   Text(item.excerpt, style: context.tt.bodyLarge),
                   const SizedBox(height: 8),
-                  Text('Türkçe özet bir sonraki güncellemede gelecek.', style: context.tt.bodySmall),
+                  Text('Türkçe anlatım bir sonraki güncellemede gelecek.', style: context.tt.bodySmall),
                 ] else
                   Text('Bu haberin özeti yok; ayrıntılar için kaynağa git.', style: context.tt.bodyMedium),
                 if (item.why != null) ...[
@@ -86,6 +90,18 @@ class NewsDetail extends StatelessWidget {
                     title: 'Neden önemli?',
                     child: TermText(item.why!, terms: item.terms, style: context.tt.bodyLarge?.copyWith(fontSize: 15.5)),
                   ),
+                ],
+                if (item.detail != null) ...[
+                  const SizedBox(height: 30),
+                  Row(children: [
+                    Text('DETAYLI ANLATIM', style: mono(11, p.textFaint, w: FontWeight.w600)),
+                    const SizedBox(width: 10),
+                    Expanded(child: Divider(color: p.border, height: 1)),
+                    const SizedBox(width: 10),
+                    Text('${readMinutes(item.detail!)} dk okuma', style: context.tt.bodySmall),
+                  ]),
+                  const SizedBox(height: 16),
+                  RichArticle(item.detail!, terms: item.terms),
                 ],
                 if (item.terms.isNotEmpty) ...[
                   const SizedBox(height: 26),

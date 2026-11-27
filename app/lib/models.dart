@@ -12,13 +12,14 @@ String? _str(dynamic v) {
 class Term {
   final String term;
   final String def;
-  const Term(this.term, this.def);
+  final String tr; // kısa Türkçe karşılık
+  const Term(this.term, this.def, [this.tr = '']);
 
   static List<Term> listFrom(dynamic v) {
     if (v is! List) return const [];
     return v
         .whereType<Map>()
-        .map((m) => Term(m['term']?.toString() ?? '', m['def']?.toString() ?? ''))
+        .map((m) => Term(m['term']?.toString() ?? '', m['def']?.toString() ?? '', m['tr']?.toString() ?? ''))
         .where((t) => t.term.isNotEmpty && t.def.isNotEmpty)
         .toList();
   }
@@ -36,6 +37,7 @@ class NewsItem {
   final double score;
   final String excerpt;
   final String? summary;
+  final String? detail;
   final String? why;
   final List<Term> terms;
   final String? image;
@@ -51,6 +53,7 @@ class NewsItem {
         score = (raw['score'] as num?)?.toDouble() ?? 0,
         excerpt = raw['excerpt']?.toString() ?? '',
         summary = _str(raw['summary']),
+        detail = _str(raw['detail']),
         why = _str(raw['why']),
         terms = Term.listFrom(raw['terms']),
         image = _str(raw['image']);
@@ -103,6 +106,8 @@ class Paper {
   final String hf;
   final double score;
   final String? tldr;
+  final String? detail;
+  final String? abstractTr;
   final String? why;
   final List<Term> terms;
 
@@ -123,6 +128,8 @@ class Paper {
         hf = raw['hf']?.toString() ?? '',
         score = (raw['score'] as num?)?.toDouble() ?? 0,
         tldr = _str(raw['tldr']),
+        detail = _str(raw['detail']),
+        abstractTr = _str(raw['abstract_tr']),
         why = _str(raw['why']),
         terms = Term.listFrom(raw['terms']);
 

@@ -37,12 +37,15 @@ GitHub Actions (07:00 & 19:00 TR)  →  collector/collect.py  →  data/*.json  
 
 > ⚠️ Projeyi yolunda Türkçe karakter (ç, ş, ğ…) olan bir klasörde derleme: Android derleyicisi hata verir.
 
-## LLM (ücretsiz)
-- Varsayılan: **GitHub Models** — Actions içindeki `GITHUB_TOKEN` ile çalışır, key gerekmez.
-- Alternatif: [Google AI Studio](https://aistudio.google.com/apikey)'dan ücretsiz Gemini key al →
-  repo **Settings → Secrets → Actions → New secret**: `GEMINI_API_KEY`. Varsa otomatik onu kullanır.
-- Model değiştirmek için `LLM_MODELS` ortam değişkeni (virgülle).
+## LLM (ücretsiz) — Gemini key ekle
+GitHub Models'in API'si kapandığı için Türkçe özetler **Gemini**'nin ücretsiz katmanıyla üretilir:
+1. https://aistudio.google.com/apikey → Google hesabınla gir → **Create API key** (kart gerekmez).
+2. Repo → **Settings → Secrets and variables → Actions → New repository secret**
+   - Name: `GEMINI_API_KEY`  ·  Secret: kopyaladığın key
+3. **Actions → Latent veri toplayıcı → Run workflow**.
 
+İsteğe bağlı yedek: https://console.groq.com/keys → `GROQ_API_KEY` secret'ı (Gemini kotası dolarsa devreye girer).
+Çalıştırmanın LLM durumu `data/meta.json` içindeki `llm_log`'da görünür.
 ## Yerelde toplayıcıyı çalıştırma
 ```bash
 pip install -r collector/requirements.txt

@@ -38,8 +38,9 @@ jobs:
         run: python collector/collect.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # İsteğe bağlı: Gemini ücretsiz key'i eklersen GitHub Models düşünce ona geçer
+          # Ücretsiz key'ler: repo Settings → Secrets and variables → Actions
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Değişiklikleri kaydet
         run: |
