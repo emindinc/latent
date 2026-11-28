@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T12:06:57Z",
+ "generated_at": "2026-11-27T23:59:23Z",
  "llm_used": [
   "gemini"
  ],
@@ -7,17 +7,17 @@
  "llm_failures": 0,
  "news": 160,
  "papers": 120,
- "news_detailed": 60,
- "papers_detailed": 24,
+ "news_detailed": 90,
+ "papers_detailed": 36,
  "fulltext_lib": true,
  "llm_log": [
-  "12:06:57 zincir: gemini, github",
-  "12:07:04 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "12:10:10 gemini-flash-latest: ağ hatası ReadTimeout",
-  "12:10:17 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "12:10:29 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "12:10:36 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "12:11:04 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "12:13:23 gemini-flash-lite-latest: JSON çözülemedi (finish=stop)"
+  "23:59:23 zincir: gemini, github",
+  "00:02:20 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "00:05:25 gemini-flash-latest: ağ hatası ReadTimeout",
+  "00:06:21 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "00:06:44 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "00:09:49 gemini-3.8-flash: ağ hatası ReadTimeout",
+  "00:09:53 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "00:13:59 gemini-flash-lite-latest: JSON çözülemedi (finish=stop)"
  ]
 }
