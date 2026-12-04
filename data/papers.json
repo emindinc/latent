@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T13:51:49Z",
+ "generated_at": "2026-12-04T23:06:22Z",
  "items": [
   {
    "id": "2612.05086",
@@ -16,7 +16,7 @@
    ],
    "abstract": "Simulating a hypothetical scenario in a real city requires more than rendering it: one must determine what the scenario implies at that location, and where and from what height to observe it. A flood spreading across a district is best seen from above; a tree falling onto a street, from the ground. A recent real-city world model, Seoul World Model (SWM1), renders long-range videos across Seoul from retrieved street-view images, but it leaves these decisions to user-specified text prompts and camera paths, and it observes the city only from street level. To mitigate these limitations, we present Seoul World Model 2 (SWM2), an agentic world simulator that makes these decisions from a natural-language query and observes the city from street level to aerial views. Its agentic workflow derives scenario constraints from terrain, building, and other geospatial records, and plans a camera route at the altitude the scenario calls for. It then edits the retrieved references into a simulation draft that shows the scenario's extent and progression while preserving the surrounding cityscape, and the world model synthesizes the dynamics between these states. To observe the city from above, we synthesize flight videos from sparse aerial panoramas. The world model is trained jointly on aerial and street-level videos, with camera motion normalized to a shared scale so that the same camera control applies at both altitudes. SWM2 reduces street-level FVD by 27.3% and aerial camera error by 65.9% relative to SWM1. It also achieves the best simulation performance among the evaluated video world models and video editing models.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 77,
+   "upvotes": 84,
    "github": "https://github.com/naver-ai/seoul-world-model-2",
    "source": "hf",
    "categories": [],
@@ -27,7 +27,7 @@
    "url": "https://arxiv.org/abs/2612.05086",
    "pdf": "https://arxiv.org/pdf/2612.05086",
    "hf": "https://huggingface.co/papers/2612.05086",
-   "score": 3.9806
+   "score": 3.6602
   },
   {
    "id": "2612.06322",
@@ -44,7 +44,7 @@
    ],
    "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 54,
+   "upvotes": 68,
    "github": null,
    "source": "hf",
    "categories": [
@@ -58,7 +58,7 @@
    "url": "https://arxiv.org/abs/2612.06322",
    "pdf": "https://arxiv.org/pdf/2612.06322",
    "hf": "https://huggingface.co/papers/2612.06322",
-   "score": 3.5875
+   "score": 3.3768
   },
   {
    "id": "2612.05396",
@@ -73,7 +73,7 @@
    ],
    "abstract": "Interactive world models must follow navigation commands and preserve spatial memory over long interactions. Existing benchmarks rarely evaluate interactions beyond several minutes. We introduce WBench-Long, a benchmark of 840 first-person navigation sessions across 120 environments, with durations from one minute to one hour. Our evaluation uses shared equal-duration inverse-action scripts, local motion estimation to limit accumulated pose estimation drift, and gated revisit verification to exclude stationary or collapsed rollouts. We validate the metrics through controlled failure tests and human studies. Evaluation of 17 open-weight models reveals three failure modes missed by short-session benchmarks. Nearly half reach their native generation limits within minutes and rarely recover earlier places after restarts. Of the 9 models that generate continuously for an hour, 6 show a statistically significant rise in rotation error on identical commands. Optical flow confirms a loss of turn direction in 3 of these models. Revisit success also declines with the interval between visits across all architectures. Even the strongest model passes 82.52% of revisits within 2 minutes but only 19.39% beyond 10 minutes. Sustained control and spatial memory remain open challenges for hour-long interactive world modeling.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 29,
+   "upvotes": 30,
    "github": "https://github.com/meituan-longcat/WBench-Long",
    "source": "hf",
    "categories": [],
@@ -84,7 +84,38 @@
    "url": "https://arxiv.org/abs/2612.05396",
    "pdf": "https://arxiv.org/pdf/2612.05396",
    "hf": "https://huggingface.co/papers/2612.05396",
-   "score": 3.4304
+   "score": 3.1327
+  },
+  {
+   "id": "2612.05524",
+   "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+   "authors": [
+    "Yuchao Gu",
+    "Guian Fang",
+    "Yiren Song",
+    "Junyi Wu",
+    "Lan Chen",
+    "Jingyu Xin",
+    "Yuxin Jiang",
+    "Guanqi Zhan"
+   ],
+   "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student's output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 38,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "diffusion",
+    "distillation"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.05524",
+   "pdf": "https://arxiv.org/pdf/2612.05524",
+   "hf": "https://huggingface.co/papers/2612.05524",
+   "score": 3.0784
   },
   {
    "id": "2612.05163",
@@ -115,38 +146,7 @@
    "url": "https://arxiv.org/abs/2612.05163",
    "pdf": "https://arxiv.org/pdf/2612.05163",
    "hf": "https://huggingface.co/papers/2612.05163",
-   "score": 3.3895
-  },
-  {
-   "id": "2612.05524",
-   "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
-   "authors": [
-    "Yuchao Gu",
-    "Guian Fang",
-    "Yiren Song",
-    "Junyi Wu",
-    "Lan Chen",
-    "Jingyu Xin",
-    "Yuxin Jiang",
-    "Guanqi Zhan"
-   ],
-   "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student's output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 36,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "diffusion",
-    "distillation"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.05524",
-   "pdf": "https://arxiv.org/pdf/2612.05524",
-   "hf": "https://huggingface.co/papers/2612.05524",
-   "score": 3.3592
+   "score": 3.0784
   },
   {
    "id": "2612.03216",
@@ -163,7 +163,7 @@
    ],
    "abstract": "Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Models (UMMs) remains challenging. Rather than relying on independent diffusion backbones or auxiliary VAE representations, we introduce Beers, an end-to-end UMM that directly preserves the native visual encoder and language backbone of a pretrained VLM, fully sharing multimodal computation across understanding, generation, and editing. To address the challenges of direct RGB prediction, we introduce a Dimension Bottleneck into the gated detail-residual pathway and append three Transformer blocks in the pixel prediction head. Furthermore, we construct a progressive training paradigm by incorporating Masked Image Reconstruction during pretraining and continuously co-training on instruction-based editing, which mitigates task conflicts, enables a smooth transfer from understanding to generation, and unlocks zero-shot generalization to multi-turn image editing. Extensive experiments demonstrate that Beers achieves state-of-the-art generation performance among UMMs of comparable scale while nearly fully preserving the VLM's understanding capabilities.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 108,
+   "upvotes": 109,
    "github": "https://github.com/ernie-research/Beers",
    "source": "hf",
    "categories": [],
@@ -177,7 +177,7 @@
    "url": "https://arxiv.org/abs/2612.03216",
    "pdf": "https://arxiv.org/pdf/2612.03216",
    "hf": "https://huggingface.co/papers/2612.03216",
-   "score": 3.2502
+   "score": 2.9556
   },
   {
    "id": "2612.04362",
@@ -231,7 +231,33 @@
    "url": "https://arxiv.org/abs/2612.04362",
    "pdf": "https://arxiv.org/pdf/2612.04362",
    "hf": "https://huggingface.co/papers/2612.04362",
-   "score": 3.1114
+   "score": 2.8258
+  },
+  {
+   "id": "2612.06310",
+   "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+   "authors": [
+    "Hao Phung",
+    "Matan Levy",
+    "Kfir Aberman",
+    "Hadar Averbuch-Elor"
+   ],
+   "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source video. This creates a paradoxical compute regime: editing requires additional computation to process the source video, even though source tokens encode content that is given and need not be synthesized from scratch. In this work, we uncover a consistent computational asymmetry between the source and target tokens, finding that source features are more redundant than target features across both denoising steps and neighboring frames. Motivated by this observation, we introduce DnA, a training-free, role-aware acceleration framework that independently optimizes feature caching and temporal token reduction for source and target tokens under a given compute budget. Across diverse video editors, editing tasks, and acceleration methods, our approach consistently improves the quality-compute trade-off, preserving visual fidelity even at aggressive acceleration rates of up to 10x in FLOPs.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 22,
+   "github": null,
+   "source": "hf",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06310",
+   "pdf": "https://arxiv.org/pdf/2612.06310",
+   "hf": "https://huggingface.co/papers/2612.06310",
+   "score": 2.8022
   },
   {
    "id": "2612.05439",
@@ -261,7 +287,32 @@
    "url": "https://arxiv.org/abs/2612.05439",
    "pdf": "https://arxiv.org/pdf/2612.05439",
    "hf": "https://huggingface.co/papers/2612.05439",
-   "score": 3.0854
+   "score": 2.8022
+  },
+  {
+   "id": "2612.05233",
+   "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+   "authors": [
+    "Marco Garosi",
+    "Niccolò Biondi",
+    "Tatiana Tommasi",
+    "Massimiliano Mancini",
+    "Elisa Ricci"
+   ],
+   "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without original task data. We introduce a new Continual Learning (CL) setting in which the base model is replaced mid-stream without past task data, and learning resumes. A successful upgrade achieves a compatible replacement: retaining acquired skills, improving general abilities over the old system, and outperforming the unadapted new model on prior tasks. Transferring knowledge at replacement time risks propagating the forgetting accumulated by the old model. To address this, we propose CoBe, which captures behavior when each task is learned, before it can be forgotten. After every task, CoBe writes a task bequest of web-retrieved images, generated questions, and model answers, storing no original examples. At replacement, training on bequests requires neither the retired model nor architectural correspondence. Across 72 configurations (three benchmarks, eight model upgrades, three CL methods), CoBe achieves 38 compatible replacements (vs. at most 10 for baselines) and outperforms the old system in 61 cases.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 15,
+   "github": "https://github.com/marco-garosi/CoBe",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.05233",
+   "pdf": "https://arxiv.org/pdf/2612.05233",
+   "hf": "https://huggingface.co/papers/2612.05233",
+   "score": 2.7867
   },
   {
    "id": "2612.05986",
@@ -294,7 +345,7 @@
    "url": "https://arxiv.org/abs/2612.05986",
    "pdf": "https://arxiv.org/pdf/2612.05986",
    "hf": "https://huggingface.co/papers/2612.05986",
-   "score": 3.0598
+   "score": 2.7789
   },
   {
    "id": "2612.04349",
@@ -347,7 +398,7 @@
    "url": "https://arxiv.org/abs/2612.04349",
    "pdf": "https://arxiv.org/pdf/2612.04349",
    "hf": "https://huggingface.co/papers/2612.04349",
-   "score": 3.0579
+   "score": 2.7773
   },
   {
    "id": "2612.03900",
@@ -363,7 +414,7 @@
    ],
    "abstract": "Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation. However, existing few-step RL methods still rely on pretrained teachers, composite training objectives, reward gradients or learned proxies, or explicit policy likelihoods. To eliminate these dependencies, we introduce DiffusionPOND, an online RL framework for few-step generators based solely on distribution matching over rollouts from the evolving policy. Using black-box rewards, DiffusionPOND ranks rollouts into positive and negative distributions and matches a mixture of the online and negative distributions to the positive target, pulling the generator toward high-reward outputs while pushing it away from low-reward ones. In text-to-image RL at four function evaluations (NFE = 4) on SD3.5-M-Turbo, DiffusionPOND leads few-step baselines on six of seven metrics and ranks among the top two methods on five of seven metrics against 40-step RL baselines. In text-to-video RL at NFE = 4 on Wan2.1, DiffusionPOND outperforms both multi-step and few-step baselines at 1.3B with a VBench score of 84.25, and scales to 14B to improve Gemini-judged test-set video quality by 20.1% over the four-step initialization and 10.9% over the 50-step base model. Scaling further to 33B MiniMax-H3 for joint audio-video RL at NFE = 6, DiffusionPOND effectively reinforces the Pika initialization and achieves competitive performance among open-source few-step H3 models. Beyond bidirectional generators, DiffusionPOND also directly reinforces autoregressive video models, providing a simple and scalable RL framework across few-step generative paradigms. Project page: https://zhenglin-cheng.com/diffusion_pond",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 63,
+   "upvotes": 64,
    "github": "https://github.com/Tencent-TEXCH/DiffusionPOND",
    "source": "hf",
    "categories": [],
@@ -409,32 +460,33 @@
    "url": "https://arxiv.org/abs/2612.03900",
    "pdf": "https://arxiv.org/pdf/2612.03900",
    "hf": "https://huggingface.co/papers/2612.03900",
-   "score": 3.0114
+   "score": 2.7413
   },
   {
-   "id": "2612.05233",
-   "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+   "id": "2612.05501",
+   "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
    "authors": [
-    "Marco Garosi",
-    "Niccolò Biondi",
-    "Tatiana Tommasi",
-    "Massimiliano Mancini",
-    "Elisa Ricci"
+    "Merav Keidar",
+    "Tzofi Klinghoffer",
+    "Tomer Borreda",
+    "Or Litany"
    ],
-   "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without original task data. We introduce a new Continual Learning (CL) setting in which the base model is replaced mid-stream without past task data, and learning resumes. A successful upgrade achieves a compatible replacement: retaining acquired skills, improving general abilities over the old system, and outperforming the unadapted new model on prior tasks. Transferring knowledge at replacement time risks propagating the forgetting accumulated by the old model. To address this, we propose CoBe, which captures behavior when each task is learned, before it can be forgotten. After every task, CoBe writes a task bequest of web-retrieved images, generated questions, and model answers, storing no original examples. At replacement, training on bequests requires neither the retired model nor architectural correspondence. Across 72 configurations (three benchmarks, eight model upgrades, three CL methods), CoBe achieves 38 compatible replacements (vs. at most 10 for baselines) and outperforms the old system in 61 cases.",
+   "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar generators derive radar from camera or LiDAR data, so a radar scenario can be specified only through that sensor. In poor visibility, the camera carries too little of the scene to specify a safety-critical event such as a truck braking 50 m ahead, and so does the radar derived from it. We present RadGB, to our knowledge the first generative model of joint camera and radar sequences. The user describes a scene with any combination of 3D object boxes over time, ego trajectory, text, and camera frames, and RadGB generates both sensors from it, keeping the radar tied to the scene even when the camera sees little. Building on a pretrained video diffusion model, we find, strikingly, that video pretraining transfers to radar, which the model never saw, halving the Doppler error compared with random initialization. On MAN TruckScenes, a camera-radar detector trained on real data keeps 70% of its real-data mAP on our scenes in poor visibility, versus 29% on scenes from a cascade of existing video and camera-to-radar generators retrained with the same inputs. On nuScenes, with a different vehicle and radar, a camera-radar detector keeps 84% on our scenes, versus 52%. Added to limited real data, our scenes improve fusion detection by 3.6 mAP, and editing the scene description changes both sensors. Together, these results make it practical to train and test radar perception across scenarios and visibilities, specified directly rather than through a camera.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 13,
-   "github": "https://github.com/marco-garosi/CoBe",
+   "upvotes": 12,
+   "github": "https://github.com/RadGB/RadGB",
    "source": "hf",
    "categories": [],
-   "methods": [],
+   "methods": [
+    "diffusion"
+   ],
    "tags": [
     "cv"
    ],
-   "url": "https://arxiv.org/abs/2612.05233",
-   "pdf": "https://arxiv.org/pdf/2612.05233",
-   "hf": "https://huggingface.co/papers/2612.05233",
-   "score": 2.9915
+   "url": "https://arxiv.org/abs/2612.05501",
+   "pdf": "https://arxiv.org/pdf/2612.05501",
+   "hf": "https://huggingface.co/papers/2612.05501",
+   "score": 2.6781
   },
   {
    "id": "2612.04169",
@@ -489,7 +541,7 @@
    "url": "https://arxiv.org/abs/2612.04169",
    "pdf": "https://arxiv.org/pdf/2612.04169",
    "hf": "https://huggingface.co/papers/2612.04169",
-   "score": 2.8633
+   "score": 2.6005
   },
   {
    "id": "2612.04359",
@@ -546,7 +598,35 @@
    "url": "https://arxiv.org/abs/2612.04359",
    "pdf": "https://arxiv.org/pdf/2612.04359",
    "hf": "https://huggingface.co/papers/2612.04359",
-   "score": 2.8534
+   "score": 2.5915
+  },
+  {
+   "id": "2612.05810",
+   "title": "Probabilistic Transformers for Generative Models",
+   "authors": [
+    "Hyunsoo Lee",
+    "Jihwan Kim",
+    "Sanghyeok Chu",
+    "Jin Young Choi",
+    "Sungsu Hur",
+    "Bohyung Han"
+   ],
+   "abstract": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each probabilistic token is modeled as a Gaussian centered at its original deterministic representation, with variance characterizing its uncertainty. We then analytically propagate this uncertainty through pretrained Transformer blocks as an auxiliary state while preserving the original deterministic operations. In visual generation, this propagated uncertainty enables fine-grained control across three tasks: image refinement, video refinement, and image diversification. Empirically, we observe that high-uncertainty regions closely align with visible artifacts, suggesting that token-level uncertainty faithfully captures localized instability. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that its propagated uncertainty provides informative signals beyond deterministic features.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 10,
+   "github": "https://github.com/Hleephilip/ProbFormer_public",
+   "source": "hf",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.05810",
+   "pdf": "https://arxiv.org/pdf/2612.05810",
+   "hf": "https://huggingface.co/papers/2612.05810",
+   "score": 2.5908
   },
   {
    "id": "2612.03907",
@@ -574,87 +654,39 @@
    "url": "https://arxiv.org/abs/2612.03907",
    "pdf": "https://arxiv.org/pdf/2612.03907",
    "hf": "https://huggingface.co/papers/2612.03907",
-   "score": 2.8239
+   "score": 2.5647
   },
   {
-   "id": "2612.06310",
-   "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+   "id": "2612.06318",
+   "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
    "authors": [
-    "Hao Phung",
-    "Matan Levy",
-    "Kfir Aberman",
-    "Hadar Averbuch-Elor"
+    "Mian-Heng Shan",
+    "Cheng-De Fan",
+    "Cheng-Yu Yang",
+    "Cheng-Kuan Lin",
+    "Yu-Chee Tseng",
+    "Yu-Lun Liu"
    ],
-   "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source video. This creates a paradoxical compute regime: editing requires additional computation to process the source video, even though source tokens encode content that is given and need not be synthesized from scratch. In this work, we uncover a consistent computational asymmetry between the source and target tokens, finding that source features are more redundant than target features across both denoising steps and neighboring frames. Motivated by this observation, we introduce DnA, a training-free, role-aware acceleration framework that independently optimizes feature caching and temporal token reduction for source and target tokens under a given compute budget. Across diverse video editors, editing tasks, and acceleration methods, our approach consistently improves the quality-compute trade-off, preserving visual fidelity even at aggressive acceleration rates of up to 10x in FLOPs.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 13,
-   "github": null,
-   "source": "hf",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06310",
-   "pdf": "https://arxiv.org/pdf/2612.06310",
-   "hf": "https://huggingface.co/papers/2612.06310",
-   "score": 2.7995
-  },
-  {
-   "id": "2612.05501",
-   "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
-   "authors": [
-    "Merav Keidar",
-    "Tzofi Klinghoffer",
-    "Tomer Borreda",
-    "Or Litany"
-   ],
-   "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar generators derive radar from camera or LiDAR data, so a radar scenario can be specified only through that sensor. In poor visibility, the camera carries too little of the scene to specify a safety-critical event such as a truck braking 50 m ahead, and so does the radar derived from it. We present RadGB, to our knowledge the first generative model of joint camera and radar sequences. The user describes a scene with any combination of 3D object boxes over time, ego trajectory, text, and camera frames, and RadGB generates both sensors from it, keeping the radar tied to the scene even when the camera sees little. Building on a pretrained video diffusion model, we find, strikingly, that video pretraining transfers to radar, which the model never saw, halving the Doppler error compared with random initialization. On MAN TruckScenes, a camera-radar detector trained on real data keeps 70% of its real-data mAP on our scenes in poor visibility, versus 29% on scenes from a cascade of existing video and camera-to-radar generators retrained with the same inputs. On nuScenes, with a different vehicle and radar, a camera-radar detector keeps 84% on our scenes, versus 52%. Added to limited real data, our scenes improve fusion detection by 3.6 mAP, and editing the scene description changes both sensors. Together, these results make it practical to train and test radar perception across scenarios and visibilities, specified directly rather than through a camera.",
+   "abstract": "Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank for different memory budgets. We further introduce Test-Time Correction to improve generation quality without changing the original forecasting method. Experiments on recent DiT models show that LiteCa reduces feature-cache memory by 90-99% compared with module-level caching, while improving both inference speed and generation quality and achieving state-of-the-art performance. Project page: https://samynhn.github.io/LiteCa/",
    "published": "2026-12-02T19:00:00Z",
    "upvotes": 9,
-   "github": "https://github.com/RadGB/RadGB",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "diffusion"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.05501",
-   "pdf": "https://arxiv.org/pdf/2612.05501",
-   "hf": "https://huggingface.co/papers/2612.05501",
-   "score": 2.7977
-  },
-  {
-   "id": "2612.05810",
-   "title": "Probabilistic Transformers for Generative Models",
-   "authors": [
-    "Hyunsoo Lee",
-    "Jihwan Kim",
-    "Sanghyeok Chu",
-    "Jin Young Choi",
-    "Sungsu Hur",
-    "Bohyung Han"
-   ],
-   "abstract": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each probabilistic token is modeled as a Gaussian centered at its original deterministic representation, with variance characterizing its uncertainty. We then analytically propagate this uncertainty through pretrained Transformer blocks as an auxiliary state while preserving the original deterministic operations. In visual generation, this propagated uncertainty enables fine-grained control across three tasks: image refinement, video refinement, and image diversification. Empirically, we observe that high-uncertainty regions closely align with visible artifacts, suggesting that token-level uncertainty faithfully captures localized instability. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that its propagated uncertainty provides informative signals beyond deterministic features.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 8,
-   "github": "https://github.com/Hleephilip/ProbFormer_public",
+   "github": "https://github.com/samynhn/LiteCa",
    "source": "hf",
    "categories": [
-    "cs.CV"
+    "cs.CV",
+    "cs.AI"
    ],
-   "methods": [],
+   "methods": [
+    "diffusion",
+    "normalization"
+   ],
    "tags": [
     "cv"
    ],
-   "url": "https://arxiv.org/abs/2612.05810",
-   "pdf": "https://arxiv.org/pdf/2612.05810",
-   "hf": "https://huggingface.co/papers/2612.05810",
-   "score": 2.737
+   "url": "https://arxiv.org/abs/2612.06318",
+   "pdf": "https://arxiv.org/pdf/2612.06318",
+   "hf": "https://huggingface.co/papers/2612.06318",
+   "score": 2.5409
   },
   {
    "id": "2612.00725",
@@ -666,7 +698,7 @@
    ],
    "abstract": "As multimodal large language models (MLLMs) move from static perception into embodied agents, they must do more than interpret a curated frame: they must actively explore an environment, synthesize scattered clues, and act reliably as their own interventions reshape the world. Yet existing benchmarks rarely disentangle whether an agent fails to find evidence, reason over it, or execute multi-stage dependencies. We introduce PuzzleMixEscape, an interactive 3D escape-room benchmark of 94 levels spanning six core capabilities and four difficulty tiers that cross exploration scope with puzzle complexity. Across six frontier MLLMs, we uncover a striking knowing--doing chasm: models readily solve standalone puzzles---and reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every level. Trajectory diagnostics show that models usually locate key clues and act purposefully, but struggle to perceive failed physical actions visually and to sustain multi-stage plans. To mitigate long-horizon state loss, we propose CoordMem, an evidence-grounded memory architecture that decouples memory curation from action selection; selectively surfacing task-relevant context lifts escape rate by +4.2%, whereas dumping full memory yields zero gain.",
    "published": "2026-11-30T19:00:00Z",
-   "upvotes": 172,
+   "upvotes": 231,
    "github": "https://github.com/r1234chen/PuzzleMixEscape",
    "source": "hf",
    "categories": [],
@@ -678,7 +710,37 @@
    "url": "https://arxiv.org/abs/2612.00725",
    "pdf": "https://arxiv.org/pdf/2612.00725",
    "hf": "https://huggingface.co/papers/2612.00725",
-   "score": 2.6926
+   "score": 2.5386
+  },
+  {
+   "id": "2612.05210",
+   "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+   "authors": [
+    "Yuye Li",
+    "Liulei Li",
+    "Ruoyu Qi",
+    "Guanghui Ren",
+    "Wei-Shi Zheng",
+    "Wenguan Wang"
+   ],
+   "abstract": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decoding reduces this cost by letting a cheap draft propose the chunk and the original model, i.e., the teacher, verify it. However, it treats the draft and the teacher as alternatives, ignoring that an accepted draft can still be improved and that a rejected one still carries useful information. To tackle this, we present SpecWAM, a draft-and-correct framework in which the draft and the frozen teacher produce every executed chunk together. A cache-aware draft student reads the teacher's cache and drafts the whole chunk in one pass. An in-batch check-and-redraw then noises the draft to a low and a high level and takes one teacher step on each in a single batched call: the low-noise copy corrects an accepted draft, and the high-noise copy redraws a rejected one. Only 3.3M LoRA parameters are trained, and training takes less than one GPU-hour, over 180times less than reported for one-step students. With the same draft, SpecWAM outperforms speculative decoding by 18.84\\% on RoboTwin 2.0, while using one teacher call instead of 2.70. Built upon two cached-video WAMs, it performs on par with its ten-step teachers on RoboTwin 2.0 and LIBERO, and zero-shot on LIBERO-Plus. With a bit-invariant execution engine, it further runs up to 23.7times faster than the official teacher.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 12,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "lora"
+   ],
+   "tags": [
+    "cv",
+    "hw",
+    "robot"
+   ],
+   "url": "https://arxiv.org/abs/2612.05210",
+   "pdf": "https://arxiv.org/pdf/2612.05210",
+   "hf": "https://huggingface.co/papers/2612.05210",
+   "score": 2.5038
   },
   {
    "id": "2612.04334",
@@ -709,7 +771,33 @@
    "url": "https://arxiv.org/abs/2612.04334",
    "pdf": "https://arxiv.org/pdf/2612.04334",
    "hf": "https://huggingface.co/papers/2612.04334",
-   "score": 2.6863
+   "score": 2.4397
+  },
+  {
+   "id": "2612.05675",
+   "title": "Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?",
+   "authors": [
+    "Tong Zheng",
+    "Yanshuo Chen",
+    "Xidong Wu",
+    "Zheng Zhang",
+    "Ruoqiao Wei",
+    "Meiqi Guo",
+    "Huiwen Bao",
+    "Rui Liu"
+   ],
+   "abstract": "Over the past week, frontier AI labs and independent researchers have reported a series of results suggesting that general-purpose AI agents can draw on knowledge of proteins to perform tasks ranging from sequence understanding to protein design. These demonstrations leave a basic question open: how reliably can coding agents predict three-dimensional protein structures from amino acid sequences across a standardized set of targets? To answer this question, we introduce Dream-Folding-Bench, a benchmark that asks coding agents to predict all-atom structures under fixed time budgets without using auxiliary neural networks. We evaluate 12 frontier coding agents from Google, OpenAI, and Anthropic on CASP16 targets, with access to sequence and structure databases in the open-book setting and without access to those databases in the closed-book setting. The best agents, Fable 5.2, achieve a mean GDT\\_TS of 56.9 in the open-book setting and 24.1 in the closed-book setting. With database access, agents approach AlphaFold~3 on targets with close structural templates, while their mean GDT\\_TS falls below half of AlphaFold~3's on targets for which template search finds no match. We also find that the feedback from Rosetta and the traditional force field barely outperforms random guessing when selecting the better of two attempts by the same agent during a session. Together, these results show that we have totally underestimated the power of coding agents on protein folding.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 22,
+   "github": "https://github.com/google-research/dream-folding-bench",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.05675",
+   "pdf": "https://arxiv.org/pdf/2612.05675",
+   "hf": "https://huggingface.co/papers/2612.05675",
+   "score": 2.3954
   },
   {
    "id": "2612.03306",
@@ -732,7 +820,7 @@
    "url": "https://arxiv.org/abs/2612.03306",
    "pdf": "https://arxiv.org/pdf/2612.03306",
    "hf": "https://huggingface.co/papers/2612.03306",
-   "score": 2.6243
+   "score": 2.3834
   },
   {
    "id": "2612.02428",
@@ -786,39 +874,7 @@
    "url": "https://arxiv.org/abs/2612.02428",
    "pdf": "https://arxiv.org/pdf/2612.02428",
    "hf": "https://huggingface.co/papers/2612.02428",
-   "score": 2.5955
-  },
-  {
-   "id": "2612.06318",
-   "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
-   "authors": [
-    "Mian-Heng Shan",
-    "Cheng-De Fan",
-    "Cheng-Yu Yang",
-    "Cheng-Kuan Lin",
-    "Yu-Chee Tseng",
-    "Yu-Lun Liu"
-   ],
-   "abstract": "Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank for different memory budgets. We further introduce Test-Time Correction to improve generation quality without changing the original forecasting method. Experiments on recent DiT models show that LiteCa reduces feature-cache memory by 90-99% compared with module-level caching, while improving both inference speed and generation quality and achieving state-of-the-art performance. Project page: https://samynhn.github.io/LiteCa/",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 6,
-   "github": "https://github.com/samynhn/LiteCa",
-   "source": "hf",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "methods": [
-    "diffusion",
-    "normalization"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06318",
-   "pdf": "https://arxiv.org/pdf/2612.06318",
-   "hf": "https://huggingface.co/papers/2612.06318",
-   "score": 2.5923
+   "score": 2.3572
   },
   {
    "id": "2612.04177",
@@ -872,33 +928,7 @@
    "url": "https://arxiv.org/abs/2612.04177",
    "pdf": "https://arxiv.org/pdf/2612.04177",
    "hf": "https://huggingface.co/papers/2612.04177",
-   "score": 2.5898
-  },
-  {
-   "id": "2612.05675",
-   "title": "Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?",
-   "authors": [
-    "Tong Zheng",
-    "Yanshuo Chen",
-    "Xidong Wu",
-    "Zheng Zhang",
-    "Ruoqiao Wei",
-    "Meiqi Guo",
-    "Huiwen Bao",
-    "Rui Liu"
-   ],
-   "abstract": "Over the past week, frontier AI labs and independent researchers have reported a series of results suggesting that general-purpose AI agents can draw on knowledge of proteins to perform tasks ranging from sequence understanding to protein design. These demonstrations leave a basic question open: how reliably can coding agents predict three-dimensional protein structures from amino acid sequences across a standardized set of targets? To answer this question, we introduce Dream-Folding-Bench, a benchmark that asks coding agents to predict all-atom structures under fixed time budgets without using auxiliary neural networks. We evaluate 12 frontier coding agents from Google, OpenAI, and Anthropic on CASP16 targets, with access to sequence and structure databases in the open-book setting and without access to those databases in the closed-book setting. The best agents, Fable 5.2, achieve a mean GDT\\_TS of 56.9 in the open-book setting and 24.1 in the closed-book setting. With database access, agents approach AlphaFold~3 on targets with close structural templates, while their mean GDT\\_TS falls below half of AlphaFold~3's on targets for which template search finds no match. We also find that the feedback from Rosetta and the traditional force field barely outperforms random guessing when selecting the better of two attempts by the same agent during a session. Together, these results show that we have totally underestimated the power of coding agents on protein folding.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 20,
-   "github": "https://github.com/google-research/dream-folding-bench",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.05675",
-   "pdf": "https://arxiv.org/pdf/2612.05675",
-   "hf": "https://huggingface.co/papers/2612.05675",
-   "score": 2.5851
+   "score": 2.3521
   },
   {
    "id": "2612.06137",
@@ -924,7 +954,7 @@
    "url": "https://arxiv.org/abs/2612.06137",
    "pdf": "https://arxiv.org/pdf/2612.06137",
    "hf": "https://huggingface.co/papers/2612.06137",
-   "score": 2.579
+   "score": 2.3423
   },
   {
    "id": "2612.06090",
@@ -953,37 +983,7 @@
    "url": "https://arxiv.org/abs/2612.06090",
    "pdf": "https://arxiv.org/pdf/2612.06090",
    "hf": "https://huggingface.co/papers/2612.06090",
-   "score": 2.5035
-  },
-  {
-   "id": "2612.05210",
-   "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
-   "authors": [
-    "Yuye Li",
-    "Liulei Li",
-    "Ruoyu Qi",
-    "Guanghui Ren",
-    "Wei-Shi Zheng",
-    "Wenguan Wang"
-   ],
-   "abstract": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decoding reduces this cost by letting a cheap draft propose the chunk and the original model, i.e., the teacher, verify it. However, it treats the draft and the teacher as alternatives, ignoring that an accepted draft can still be improved and that a rejected one still carries useful information. To tackle this, we present SpecWAM, a draft-and-correct framework in which the draft and the frozen teacher produce every executed chunk together. A cache-aware draft student reads the teacher's cache and drafts the whole chunk in one pass. An in-batch check-and-redraw then noises the draft to a low and a high level and takes one teacher step on each in a single batched call: the low-noise copy corrects an accepted draft, and the high-noise copy redraws a rejected one. Only 3.3M LoRA parameters are trained, and training takes less than one GPU-hour, over 180times less than reported for one-step students. With the same draft, SpecWAM outperforms speculative decoding by 18.84\\% on RoboTwin 2.0, while using one teacher call instead of 2.70. Built upon two cached-video WAMs, it performs on par with its ten-step teachers on RoboTwin 2.0 and LIBERO, and zero-shot on LIBERO-Plus. With a bit-invariant execution engine, it further runs up to 23.7times faster than the official teacher.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 7,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "lora"
-   ],
-   "tags": [
-    "cv",
-    "hw",
-    "robot"
-   ],
-   "url": "https://arxiv.org/abs/2612.05210",
-   "pdf": "https://arxiv.org/pdf/2612.05210",
-   "hf": "https://huggingface.co/papers/2612.05210",
-   "score": 2.4772
+   "score": 2.2737
   },
   {
    "id": "2612.01618",
@@ -1013,7 +1013,7 @@
    "url": "https://arxiv.org/abs/2612.01618",
    "pdf": "https://arxiv.org/pdf/2612.01618",
    "hf": "https://huggingface.co/papers/2612.01618",
-   "score": 2.4565
+   "score": 2.231
   },
   {
    "id": "2612.04347",
@@ -1044,7 +1044,100 @@
    "url": "https://arxiv.org/abs/2612.04347",
    "pdf": "https://arxiv.org/pdf/2612.04347",
    "hf": "https://huggingface.co/papers/2612.04347",
-   "score": 2.4425
+   "score": 2.2183
+  },
+  {
+   "id": "2612.06207",
+   "title": "Diffusion-Based View Synthesis Revisited",
+   "authors": [
+    "Jian Zhang",
+    "Bangya Liu",
+    "Nuo Chen",
+    "Hao Wang",
+    "Sisong Bei",
+    "Xinyu Gong",
+    "Gordon Wetzstein",
+    "Yipeng Wang"
+   ],
+   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 4,
+   "github": "https://github.com/phai-lab/ViewNext",
+   "source": "hf",
+   "categories": [
+    "cs.CV",
+    "cs.GR",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "methods": [
+    "diffusion"
+   ],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.06207",
+   "pdf": "https://arxiv.org/pdf/2612.06207",
+   "hf": "https://huggingface.co/papers/2612.06207",
+   "score": 2.1784
+  },
+  {
+   "id": "2612.06312",
+   "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+   "authors": [
+    "Jerry Xiong",
+    "Ying Shen",
+    "Ismini Lourentzou"
+   ],
+   "abstract": "Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments. However, existing video diffusion models are typically highly expensive to train, which can often limit open-source research to fine-tuning of existing models or inference-time approaches with limited flexibility. In this work, we introduce WDDQ, a computationally efficient training recipe for a world model for Minecraft. In particular, we develop an autoencoder with a highly compressed latent space, a high-fidelity causal diffusion decoder, and a world model architecture combining an efficient masked predictor with a diffusion model that generates latent frames conditional on predictor outputs. Using this recipe, we train a world model that outperforms existing open-source models while training from scratch using less than 50 GPU hours. Unlike prior work, we accomplish this without distilling pretrained visual encoders, overfitting on specific scenes, or leveraging privileged information about 3D positions or geometry",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 4,
+   "github": "https://github.com/PLAN-Lab/WDDQ",
+   "source": "hf",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "methods": [
+    "diffusion",
+    "distillation"
+   ],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.06312",
+   "pdf": "https://arxiv.org/pdf/2612.06312",
+   "hf": "https://huggingface.co/papers/2612.06312",
+   "score": 2.1784
+  },
+  {
+   "id": "2612.04946",
+   "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+   "authors": [
+    "Qingyao Li",
+    "Xinyi Dai",
+    "Di Yin",
+    "Xing Sun",
+    "Weiwen Liu",
+    "Weinan Zhang",
+    "Yong Yu"
+   ],
+   "abstract": "World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whether or not it fixes a bug, and local tests can disagree with official outcomes. We argue that world models for coding agents should forecast the state of the product these agents build: whether the code passes official tests and how the rendered program behaves. We propose PreVision, a training approach that internalizes product-level world modeling to guide action selection. By writing verified product forecasts into the agent's reasoning at key decision points during training, PreVision teaches the agent to anticipate outcomes and act on its own predictions. On ProWM-Bench, which evaluates agent and world-model ability on the same real repository tasks, PreVision improves trial-level task success over agent-only training by 10.4 percentage points on SWE-MM and 7.7 points on SWE-rebench V2 + ScaleSWE, while also improving product-level prediction. These results show that learning to forecast product outcomes within the agent's reasoning translates world-model capability into better task completion.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 4,
+   "github": "https://github.com/SIMONLQY/PreVision",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.04946",
+   "pdf": "https://arxiv.org/pdf/2612.04946",
+   "hf": "https://huggingface.co/papers/2612.04946",
+   "score": 2.1784
   },
   {
    "id": "2612.04209",
@@ -1061,7 +1154,7 @@
    ],
    "abstract": "PaddleOCR-VL-1.8 keeps the two-stage design and the 0.9B recognition model of the PaddleOCR-VL series and targets the errors that remain: layout mistakes on photographed and deformed pages, and long-tail content the recognizer rarely sees. Its new layout model, PP-DocLayoutV4, predicts quadrilateral boxes, estimates page geometry for rectification and orders elements by jointly modeling successor and precedence relations. The recognition data are rebuilt around rare characters, ethnic-minority scripts, complex tables and formulas through decontaminated mining, consensus labeling, targeted synthesis and error-driven iteration. PaddleOCR-VL-1.8 scores 97.44 on OmniDocBench v1.6, 94.67 on Real5-OmniDocBench, 91.02 on the 17-language MDPBench and 91.18 on Wild-OmniDocBench, the highest among the specialized OCR models and general-purpose multimodal models we evaluate. It also ranks first on in-house tests of tables, ancient books, rare characters, text lines and text detection, reaches 0.868 (1-CER) on CMLOCRBench, eight Chinese ethnic-minority languages (strongest baseline 0.703), and parses 4.34 pages per second on a single A100 GPU, the fastest among the systems we time.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 14,
+   "upvotes": 15,
    "github": "https://github.com/PaddlePaddle/PaddleOCR",
    "source": "hf",
    "categories": [],
@@ -1099,7 +1192,7 @@
    "url": "https://arxiv.org/abs/2612.04209",
    "pdf": "https://arxiv.org/pdf/2612.04209",
    "hf": "https://huggingface.co/papers/2612.04209",
-   "score": 2.3607
+   "score": 2.1703
   },
   {
    "id": "2612.02084",
@@ -1116,7 +1209,7 @@
    ],
    "abstract": "Assistants for everyday life and scientific work must engage with users in real time while carrying out tasks that can take substantially longer than a conversational response. We present Sage-Interaction, an interaction omni-model that combines full-duplex communication with agentic task delegation through asynchronous background execution. To train Sage-Interaction, we develop a role-playing multi-agent system that generates interaction data from real-world scenarios, such as travel planning and scientific calculation. We further introduce an asymmetric objective for audio-video supervision to account for denser audio signals and sparser video signals. At inference time, a real-time frontend delegates longer-running tasks to a backend while continuing to interact with the user; the frontend then incorporates returned results into the ongoing conversation. Across full-duplex audio evaluations, Sage-Interaction achieves state-of-the-art performance on FD-Bench V1.5 with an aggregate score of 80.73 and a turn-taking latency of 1.29 seconds. It also achieves strong performance on streaming video understanding, leading open-source video models. On agentic tasks, it achieves state-of-the-art delegation F1 on Daily Delegation, with a time-to-speech latency of 1.02 seconds.",
    "published": "2026-11-30T19:00:00Z",
-   "upvotes": 58,
+   "upvotes": 59,
    "github": "https://github.com/InternLM/Sage-Interaction",
    "source": "hf",
    "categories": [],
@@ -1153,7 +1246,7 @@
    "url": "https://arxiv.org/abs/2612.02084",
    "pdf": "https://arxiv.org/pdf/2612.02084",
    "hf": "https://huggingface.co/papers/2612.02084",
-   "score": 2.3169
+   "score": 2.1095
   },
   {
    "id": "2612.02442",
@@ -1170,7 +1263,7 @@
    ],
    "abstract": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
    "published": "2026-11-30T19:00:00Z",
-   "upvotes": 173,
+   "upvotes": 176,
    "github": "https://github.com/microsoft/FreeHand",
    "source": "hf",
    "categories": [],
@@ -1205,7 +1298,7 @@
    "url": "https://arxiv.org/abs/2612.02442",
    "pdf": "https://arxiv.org/pdf/2612.02442",
    "hf": "https://huggingface.co/papers/2612.02442",
-   "score": 2.3065
+   "score": 2.1002
   },
   {
    "id": "2612.01413",
@@ -1222,7 +1315,7 @@
    ],
    "abstract": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, complex game remains unclear, as the long production pipeline makes end-to-end evaluation difficult and existing benchmarks cover only short or narrowly scoped game-generation tasks. We present 3AGameFactory-GameBench, a full-cycle game benchmark and, to our knowledge, the first to evaluate the capability of current models to build games across the entire production pipeline. Rather than judging only the final outcome, 3AGameFactory-GameBench decomposes game production into three stages: white-box construction, standalone asset generation, and playtesting with refinement. This design enables stage-level diagnosis while retaining the final integrated game as the ultimate evaluation target. We construct multiple complex game-production cases that cover a wide range of assets and refinement tests, and evaluate LLM-based agents and state-of-the-art generative models at each stage. Our results show that current systems remain far from reliably producing complete games: reference consistency remains generally weak, while white-box quality varies substantially across models. Moreover, high-quality standalone assets do not guarantee successful integration into a playable game. We hope 3AGameFactory-GameBench provides a foundation for diagnosing bottlenecks and guiding future research on full-cycle game generation.",
    "published": "2026-11-30T19:00:00Z",
-   "upvotes": 55,
+   "upvotes": 57,
    "github": "https://github.com/OpenDCAI/GameFactory-3A",
    "source": "hf",
    "categories": [],
@@ -1264,7 +1357,7 @@
    "url": "https://arxiv.org/abs/2612.01413",
    "pdf": "https://arxiv.org/pdf/2612.01413",
    "hf": "https://huggingface.co/papers/2612.01413",
-   "score": 2.2986
+   "score": 2.0988
   },
   {
    "id": "2612.04354",
@@ -1327,7 +1420,7 @@
    "url": "https://arxiv.org/abs/2612.04354",
    "pdf": "https://arxiv.org/pdf/2612.04354",
    "hf": "https://huggingface.co/papers/2612.04354",
-   "score": 2.2965
+   "score": 2.0857
   },
   {
    "id": "2612.03411",
@@ -1356,64 +1449,34 @@
    "url": "https://arxiv.org/abs/2612.03411",
    "pdf": "https://arxiv.org/pdf/2612.03411",
    "hf": "https://huggingface.co/papers/2612.03411",
-   "score": 2.2793
+   "score": 2.0701
   },
   {
-   "id": "2612.06312",
-   "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+   "id": "2612.04657",
+   "title": "PixelProof: Visual Question Generation through Forward-Inverse Agreement",
    "authors": [
-    "Jerry Xiong",
-    "Ying Shen",
-    "Ismini Lourentzou"
+    "Mohammad Reza Taesiri",
+    "Brandon Collins",
+    "Logan Bolton",
+    "JP Lewis",
+    "Anh Totti Nguyen"
    ],
-   "abstract": "Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments. However, existing video diffusion models are typically highly expensive to train, which can often limit open-source research to fine-tuning of existing models or inference-time approaches with limited flexibility. In this work, we introduce WDDQ, a computationally efficient training recipe for a world model for Minecraft. In particular, we develop an autoencoder with a highly compressed latent space, a high-fidelity causal diffusion decoder, and a world model architecture combining an efficient masked predictor with a diffusion model that generates latent frames conditional on predictor outputs. Using this recipe, we train a world model that outperforms existing open-source models while training from scratch using less than 50 GPU hours. Unlike prior work, we accomplish this without distilling pretrained visual encoders, overfitting on specific scenes, or leveraging privileged information about 3D positions or geometry",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 3,
-   "github": "https://github.com/PLAN-Lab/WDDQ",
-   "source": "hf",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "methods": [
-    "diffusion",
-    "distillation"
-   ],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.06312",
-   "pdf": "https://arxiv.org/pdf/2612.06312",
-   "hf": "https://huggingface.co/papers/2612.06312",
-   "score": 2.27
-  },
-  {
-   "id": "2612.04946",
-   "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
-   "authors": [
-    "Qingyao Li",
-    "Xinyi Dai",
-    "Di Yin",
-    "Xing Sun",
-    "Weiwen Liu",
-    "Weinan Zhang",
-    "Yong Yu"
-   ],
-   "abstract": "World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whether or not it fixes a bug, and local tests can disagree with official outcomes. We argue that world models for coding agents should forecast the state of the product these agents build: whether the code passes official tests and how the rendered program behaves. We propose PreVision, a training approach that internalizes product-level world modeling to guide action selection. By writing verified product forecasts into the agent's reasoning at key decision points during training, PreVision teaches the agent to anticipate outcomes and act on its own predictions. On ProWM-Bench, which evaluates agent and world-model ability on the same real repository tasks, PreVision improves trial-level task success over agent-only training by 10.4 percentage points on SWE-MM and 7.7 points on SWE-rebench V2 + ScaleSWE, while also improving product-level prediction. These results show that learning to forecast product outcomes within the agent's reasoning translates world-model capability into better task completion.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 3,
-   "github": "https://github.com/SIMONLQY/PreVision",
+   "abstract": "From pre-training on human-written tokens to reinforcement learning on verifiable rewards (RLVR), obtaining cheaply verifiable data is the fuel for current large language models. RLVR often works in mathematics and similar domains because the labels are verifiable by construction and establish a strong self-supervision loop that bootstraps model capabilities. Constructing this loop outside math domains, especially in vision, is an interesting open challenge. We introduce PixelProof, a method that takes human-input prompts and automatically synthesizes novel visual-question images via Python where labels are verifiable by the generation loop itself (without human supervision). That is, PixelProof parameterizes a set of questions by 3 Python programs: (1) a Forward program that translates scene specifications into an expected answer; (2) a Renderer that renders an image from a specification; and (3) an Inverse program that progressively transforms the input image using image processing tools to derive its own verification answer independently. Comparing the answers between the Forward (what is designed) vs. Inverse programs (what is observed) self-supervises the generation. Generation can be steered toward (a) a human-defined topic, e.g., music; (b) where in the image the answer's evidence lies; and (c) harder questions. As an initial demonstration of PixelProof, five coding agents working across nine visual reasoning directions produced over 2,400 verified question worlds (over 850,000 image--question pairs). Fine-tuning three open-weight models on the newly generated questions improves their performance on held-out questions by an average of +10.7 points, and by +1.3 points on average across 15 external benchmarks. PixelProof is a promising paradigm for automatically synthesizing visual questions for evaluating and training vision--language models.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 11,
+   "github": "https://github.com/ProjectPixelProof/PixelProof",
    "source": "hf",
    "categories": [],
-   "methods": [],
+   "methods": [
+    "rl"
+   ],
    "tags": [
     "cv"
    ],
-   "url": "https://arxiv.org/abs/2612.04946",
-   "pdf": "https://arxiv.org/pdf/2612.04946",
-   "hf": "https://huggingface.co/papers/2612.04946",
-   "score": 2.27
+   "url": "https://arxiv.org/abs/2612.04657",
+   "pdf": "https://arxiv.org/pdf/2612.04657",
+   "hf": "https://huggingface.co/papers/2612.04657",
+   "score": 2.0531
   },
   {
    "id": "2612.02557",
@@ -1430,7 +1493,7 @@
    ],
    "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks, without expert demonstrations or external action policies. To facilitate efficient reinforcement learning (RL) for Neso-27B, we devise Neso-RL that uses a tree-structured curriculum to accelerate exploration on full tasks, verifiable task progress to address sparse rewards, and staged context annealing to reduce the cost of long rollouts. We further distill the successful RL rollouts of Neso-27B into Neso-4B and refine it with RL to enable local deployment of RUA. On LIBERO-Spatial, post-training raises the success rate of Neso-27B from 0.2% to 70.6%, and the 4B model even reaches 71.6%. In addition, Neso-27B shows strong robustness to various task perturbations, obtaining 67.8% and 68.2% success rates on the Spatial subsets of LIBERO-Plus and LIBERO-PRO, respectively. More surprisingly, although trained only on a single-arm Franka in simulation, it achieves 60.0% zero-shot success rate on the general-pickup task of RoboDojo (dual-arm ARX-X5 in simulation) and succeeds in 12 of 40 trials on four unseen real-robot tasks (OpenARM). This study provides an efficient approach for robot-use agent training, showing promising potential for scaling and generalizing to demanding real-world tasks",
    "published": "2026-11-30T19:00:00Z",
-   "upvotes": 47,
+   "upvotes": 48,
    "github": "https://github.com/molinx-ai/Neso",
    "source": "hf",
    "categories": [],
@@ -1476,7 +1539,7 @@
    "url": "https://arxiv.org/abs/2612.02557",
    "pdf": "https://arxiv.org/pdf/2612.02557",
    "hf": "https://huggingface.co/papers/2612.02557",
-   "score": 2.2448
+   "score": 2.0453
   },
   {
    "id": "2612.03230",
@@ -1504,7 +1567,59 @@
    "url": "https://arxiv.org/abs/2612.03230",
    "pdf": "https://arxiv.org/pdf/2612.03230",
    "hf": "https://huggingface.co/papers/2612.03230",
-   "score": 2.2216
+   "score": 2.0177
+  },
+  {
+   "id": "2612.04357",
+   "title": "Grounded Policy Learning for Computer Use Agents",
+   "authors": [
+    "Hyunseo Yang",
+    "Byungwoo Jeon",
+    "Jinheon Baek",
+    "Jinwoo Shin"
+   ],
+   "abstract": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when only the current screenshot is edited. With only 1K AgentNet demonstrations, GPL improves the OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B and from 63.6% to 68.3% on UI-Venus-2-9B, while increasing screen sensitivity index from 54.7 to 63.0 on Qwen3.5-9B.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 32,
+   "github": "https://github.com/yanghyeonseo/GPL",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.04357",
+   "pdf": "https://arxiv.org/pdf/2612.04357",
+   "hf": "https://huggingface.co/papers/2612.04357",
+   "score": 2.0126
+  },
+  {
+   "id": "2612.02018",
+   "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+   "authors": [
+    "Chenxing Jiang",
+    "Zihao Yang",
+    "Zhaohai Li",
+    "Xinyu Fang",
+    "Shifeng Liu",
+    "Songtao Jiang",
+    "Shuming Liu",
+    "Xin Zhou"
+   ],
+   "abstract": "Modern video generators produce photorealistic imagery, but often struggle to maintain physical plausibility or follow precise directorial instructions for scene layout, trajectories, interactions, and camera staging. Agentic 3D previsualization bridges this gap by using code agents to construct executable Blender scenes and render proxy animations that guide downstream omni-reference video models. However, current agentic video pipelines combine multiple components, including the code agent, execution harness, proxy granularity, prompt engineering, and generative backend. Evaluating only the final videos makes it difficult to assess the contribution of each component or identify key bottlenecks. To disentangle this pipeline, we introduce PrevisWorld, a benchmark organized around three carefully designed proxy levels: spatial blockouts (L1), articulated actions (L2), and detailed part geometry (L3). The benchmark covers 205 tasks across text, image, and video inputs, varying proxy detail while keeping each task's creative goal fixed. This design supports a systematic evaluation of component capabilities and failure modes across proxy levels. We use an evidence-grounded evaluation protocol to track task requirements from upstream proxy correctness to downstream conditioning fidelity, perceptual realism, and end-to-end task fulfillment. Experiments with eight frontier code agents and six state-of-the-art omni-reference video models reveals how upstream 3D construction, cross-modal prompting, and downstream reference conditioning interact across proxy levels, providing clear design principles for controllable agentic video generation.",
+   "published": "2026-11-30T19:00:00Z",
+   "upvotes": 43,
+   "github": "https://github.com/PrevisWorld/PrevisWorld",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.02018",
+   "pdf": "https://arxiv.org/pdf/2612.02018",
+   "hf": "https://huggingface.co/papers/2612.02018",
+   "score": 2.0111
   },
   {
    "id": "2612.05654",
@@ -1528,59 +1643,93 @@
    "url": "https://arxiv.org/abs/2612.05654",
    "pdf": "https://arxiv.org/pdf/2612.05654",
    "hf": "https://huggingface.co/papers/2612.05654",
-   "score": 2.2127
+   "score": 2.0096
   },
   {
-   "id": "2612.02018",
-   "title": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+   "id": "2612.06003",
+   "title": "Towards Training Your Language Flow Model from Scratch",
    "authors": [
-    "Chenxing Jiang",
-    "Zihao Yang",
-    "Zhaohai Li",
-    "Xinyu Fang",
-    "Shifeng Liu",
-    "Songtao Jiang",
-    "Shuming Liu",
-    "Xin Zhou"
+    "Adnen Abdessaied",
+    "Ravichandra Addanki",
+    "Axel Sauer",
+    "Dustin Podell",
+    "Robin Rombach"
    ],
-   "abstract": "Modern video generators produce photorealistic imagery, but often struggle to maintain physical plausibility or follow precise directorial instructions for scene layout, trajectories, interactions, and camera staging. Agentic 3D previsualization bridges this gap by using code agents to construct executable Blender scenes and render proxy animations that guide downstream omni-reference video models. However, current agentic video pipelines combine multiple components, including the code agent, execution harness, proxy granularity, prompt engineering, and generative backend. Evaluating only the final videos makes it difficult to assess the contribution of each component or identify key bottlenecks. To disentangle this pipeline, we introduce PrevisWorld, a benchmark organized around three carefully designed proxy levels: spatial blockouts (L1), articulated actions (L2), and detailed part geometry (L3). The benchmark covers 205 tasks across text, image, and video inputs, varying proxy detail while keeping each task's creative goal fixed. This design supports a systematic evaluation of component capabilities and failure modes across proxy levels. We use an evidence-grounded evaluation protocol to track task requirements from upstream proxy correctness to downstream conditioning fidelity, perceptual realism, and end-to-end task fulfillment. Experiments with eight frontier code agents and six state-of-the-art omni-reference video models reveals how upstream 3D construction, cross-modal prompting, and downstream reference conditioning interact across proxy levels, providing clear design principles for controllable agentic video generation.",
-   "published": "2026-11-30T19:00:00Z",
-   "upvotes": 42,
-   "github": "https://github.com/PrevisWorld/PrevisWorld",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.02018",
-   "pdf": "https://arxiv.org/pdf/2612.02018",
-   "hf": "https://huggingface.co/papers/2612.02018",
-   "score": 2.2064
-  },
-  {
-   "id": "2612.04357",
-   "title": "Grounded Policy Learning for Computer Use Agents",
-   "authors": [
-    "Hyunseo Yang",
-    "Byungwoo Jeon",
-    "Jinheon Baek",
-    "Jinwoo Shin"
-   ],
-   "abstract": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when only the current screenshot is edited. With only 1K AgentNet demonstrations, GPL improves the OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B and from 63.6% to 68.3% on UI-Venus-2-9B, while increasing screen sensitivity index from 54.7 to 63.0 on Qwen3.5-9B.",
-   "published": "2026-12-01T19:00:00Z",
-   "upvotes": 31,
-   "github": "https://github.com/yanghyeonseo/GPL",
+   "abstract": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 4,
+   "github": null,
    "source": "hf",
    "categories": [],
    "methods": [
-    "rl"
+    "diffusion",
+    "flow-matching",
+    "distillation"
    ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06003",
+   "pdf": "https://arxiv.org/pdf/2612.06003",
+   "hf": "https://huggingface.co/papers/2612.06003",
+   "score": 2.004
+  },
+  {
+   "id": "2611.41659",
+   "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+   "authors": [
+    "Chenhao Dang",
+    "Jiahe Song",
+    "Tonghan Wang",
+    "Xiaoce Wang",
+    "Li Meng",
+    "Chuang Wang",
+    "Hengrui Kang",
+    "Zhutao Lv"
+   ],
+   "abstract": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet this trade-off lacks systematic human-referenced evaluation. We introduce ScreenSpot-Efficiency (SS-E), the most comprehensive GUI grounding efficiency benchmark to date. Its 9,160 tasks from real screen recordings span 36 scenario types across diverse devices, covering the vast majority of everyday work and life scenarios. These tasks cover routine grounding for fast localization in common operations and time-sensitive grounding for timely responses to interface changes and other participants' actions. We annotate every task in SS-E and 4 influential grounding benchmarks with human expert completion times. We propose Human-referenced Grounding Accuracy-Time Efficiency (H-GATE), a metric jointly evaluating accuracy and latency against per-task references. Our evaluation spans 5 benchmarks, 7 GPU types, 14 model families, 38 models, and 87 inference configurations. State-of-the-art agents approach human expert efficiency on simple tasks, yet all evaluated agents lag substantially behind on tasks involving small targets, complex interfaces, and stringent response-time requirements, as in SS-E. Extended reasoning and zooming generally reduce efficiency. Moderate reductions in visual-token budgets improve efficiency for some models. Some reduced budgets increase latency relative to the default setting, while aggressive reductions sharply lower grounding accuracy. The most efficient model varies across hardware, and mixture-of-experts models show strong efficiency potential. SS-E and H-GATE support human-referenced efficiency evaluation and guide the development of accurate, responsive GUI agents.",
+   "published": "2026-11-29T19:00:00Z",
+   "upvotes": 253,
+   "github": "https://github.com/DANG-ai/ScreenSpot-Efficiency-Code",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "moe"
+   ],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2611.41659",
+   "pdf": "https://arxiv.org/pdf/2611.41659",
+   "hf": "https://huggingface.co/papers/2611.41659",
+   "score": 1.9994
+  },
+  {
+   "id": "2612.03329",
+   "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+   "authors": [
+    "Bohan Lyu",
+    "Hengyu Fu",
+    "Zhifei Li",
+    "Siqiao Huang",
+    "Jiaru Zhang",
+    "Fang Wu",
+    "Wenduo Cheng",
+    "Wenkun He"
+   ],
+   "abstract": "Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustworthy verification of progress. Benchmarks for AI-driven ML research have proliferated, but many are built automatically or by crowdsourcing, with limited involvement and validation by domain experts, and recent audits report issues in many of them. We introduce FantasticML, an expert-verified benchmark at the active frontier of ML research, with 48 tasks whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art. Its environment tests generalization and transfer, lets an agent change anything the question concerns and withstands reward hacking. At least two experts from the relevant field are deeply involved in every aspect of each task, holding it to the field's own standards. We also propose the first scoring rule that models how a research field actually progresses without heuristic anchors. Our results show that frontier LLMs develop methods that outperform the human state of the art on nearly every task. Expert review finds some non-trivial improvements and a few new mechanisms. Most methods, however, show breadth more than depth, exploiting existing techniques without diagnosing why existing methods fall short. All tasks still leave ample headroom above these methods, and we will maintain FantasticML as an open, living benchmark that tracks progress on each research question. To facilitate more efficient model development, we also develop FanML-Alchemy, a lightweight question-answering dataset that predicts a model's performance without agent runs.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 30,
+   "github": "https://github.com/imbernoulli/fantastic-ml",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
    "tags": [],
-   "url": "https://arxiv.org/abs/2612.04357",
-   "pdf": "https://arxiv.org/pdf/2612.04357",
-   "hf": "https://huggingface.co/papers/2612.04357",
-   "score": 2.2022
+   "url": "https://arxiv.org/abs/2612.03329",
+   "pdf": "https://arxiv.org/pdf/2612.03329",
+   "hf": "https://huggingface.co/papers/2612.03329",
+   "score": 1.9871
   },
   {
    "id": "2612.04228",
@@ -1611,7 +1760,7 @@
    "url": "https://arxiv.org/abs/2612.04228",
    "pdf": "https://arxiv.org/pdf/2612.04228",
    "hf": "https://huggingface.co/papers/2612.04228",
-   "score": 2.1803
+   "score": 1.9801
   },
   {
    "id": "2611.40556",
@@ -1670,33 +1819,29 @@
    "url": "https://arxiv.org/abs/2611.40556",
    "pdf": "https://arxiv.org/pdf/2611.40556",
    "hf": "https://huggingface.co/papers/2611.40556",
-   "score": 2.1789
+   "score": 1.9789
   },
   {
-   "id": "2612.03329",
-   "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+   "id": "2612.04123",
+   "title": "Variable-size Discovery and Representation of Atomic Propositions",
    "authors": [
-    "Bohan Lyu",
-    "Hengyu Fu",
-    "Zhifei Li",
-    "Siqiao Huang",
-    "Jiaru Zhang",
-    "Fang Wu",
-    "Wenduo Cheng",
-    "Wenkun He"
+    "Francesco Ortame",
+    "Roberto Navigli"
    ],
-   "abstract": "Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustworthy verification of progress. Benchmarks for AI-driven ML research have proliferated, but many are built automatically or by crowdsourcing, with limited involvement and validation by domain experts, and recent audits report issues in many of them. We introduce FantasticML, an expert-verified benchmark at the active frontier of ML research, with 48 tasks whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art. Its environment tests generalization and transfer, lets an agent change anything the question concerns and withstands reward hacking. At least two experts from the relevant field are deeply involved in every aspect of each task, holding it to the field's own standards. We also propose the first scoring rule that models how a research field actually progresses without heuristic anchors. Our results show that frontier LLMs develop methods that outperform the human state of the art on nearly every task. Expert review finds some non-trivial improvements and a few new mechanisms. Most methods, however, show breadth more than depth, exploiting existing techniques without diagnosing why existing methods fall short. All tasks still leave ample headroom above these methods, and we will maintain FantasticML as an open, living benchmark that tracks progress on each research question. To facilitate more efficient model development, we also develop FanML-Alchemy, a lightweight question-answering dataset that predicts a model's performance without agent runs.",
+   "abstract": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 28,
-   "github": "https://github.com/imbernoulli/fantastic-ml",
+   "upvotes": 8,
+   "github": "https://github.com/SapienzaNLP/APE",
    "source": "hf",
    "categories": [],
    "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.03329",
-   "pdf": "https://arxiv.org/pdf/2612.03329",
-   "hf": "https://huggingface.co/papers/2612.03329",
-   "score": 2.158
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.04123",
+   "pdf": "https://arxiv.org/pdf/2612.04123",
+   "hf": "https://huggingface.co/papers/2612.04123",
+   "score": 1.9359
   },
   {
    "id": "2612.02942",
@@ -1723,7 +1868,7 @@
    "url": "https://arxiv.org/abs/2612.02942",
    "pdf": "https://arxiv.org/pdf/2612.02942",
    "hf": "https://huggingface.co/papers/2612.02942",
-   "score": 2.1316
+   "score": 1.9359
   },
   {
    "id": "2612.02077",
@@ -1785,7 +1930,7 @@
    "url": "https://arxiv.org/abs/2612.02077",
    "pdf": "https://arxiv.org/pdf/2612.02077",
    "hf": "https://huggingface.co/papers/2612.02077",
-   "score": 2.1139
+   "score": 1.9199
   },
   {
    "id": "2612.06298",
@@ -1819,7 +1964,36 @@
    "url": "https://arxiv.org/abs/2612.06298",
    "pdf": "https://arxiv.org/pdf/2612.06298",
    "hf": "https://huggingface.co/papers/2612.06298",
-   "score": 2.1044
+   "score": 1.9112
+  },
+  {
+   "id": "2612.06293",
+   "title": "Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning",
+   "authors": [
+    "Saman Motamed",
+    "Minghao Chen",
+    "Luc Van Gool",
+    "Iro Laina"
+   ],
+   "abstract": "Many visual question answering (VQA) tasks on video depend on how specific objects move, change and interact, such as which one moved, what hit it, how many landed in a basket, or whether what happened was physically plausible. A person could answer such questions from a clip that shows only the objects, with everything else blanked out. Is that enough for a video language model (VLM), and if not, what else does it need to see? To address this question, we analyze object-centric reasoning in VLMs, tracing which visual tokens carry information about individual objects. For this analysis, we build two synthetic video benchmarks with training splits and exact per-object masks, one on physical plausibility, and one on causes, counterfactuals and counts. We train two state-of-the-art VLMs, Qwen3-VL-8B and InternVL3.5-8B, on the training splits of both benchmarks with a single recipe, varying only which visual tokens they see. We find that object tokens alone fall short of the full-token counterparts, but adding the halo of tokens around each object closes the gap. Our analysis shows that the vision encoder places object information in surrounding tokens, selected by position rather than image content, through their direct attention to the object. Building on these findings, we propose HaloTok, a token pruning method that uses a small trained head to predict object locations, keeps those tokens with their halo, and drops all other patches before the vision encoder. Across both synthetic benchmarks and real videos from Perception Test, HaloTok performs comparably to the full-token models for both VLMs, with no significant loss in any setting, using about half the tokens and up to twice the training speed.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 2,
+   "github": "https://github.com/insait-institute/halotok",
+   "source": "hf",
+   "categories": [
+    "cs.CV",
+    "cs.AI"
+   ],
+   "methods": [
+    "attention"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06293",
+   "pdf": "https://arxiv.org/pdf/2612.06293",
+   "hf": "https://huggingface.co/papers/2612.06293",
+   "score": 1.9112
   },
   {
    "id": "2612.05164",
@@ -1847,38 +2021,7 @@
    "url": "https://arxiv.org/abs/2612.05164",
    "pdf": "https://arxiv.org/pdf/2612.05164",
    "hf": "https://huggingface.co/papers/2612.05164",
-   "score": 2.1044
-  },
-  {
-   "id": "2611.41659",
-   "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
-   "authors": [
-    "Chenhao Dang",
-    "Jiahe Song",
-    "Tonghan Wang",
-    "Xiaoce Wang",
-    "Li Meng",
-    "Chuang Wang",
-    "Hengrui Kang",
-    "Zhutao Lv"
-   ],
-   "abstract": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet this trade-off lacks systematic human-referenced evaluation. We introduce ScreenSpot-Efficiency (SS-E), the most comprehensive GUI grounding efficiency benchmark to date. Its 9,160 tasks from real screen recordings span 36 scenario types across diverse devices, covering the vast majority of everyday work and life scenarios. These tasks cover routine grounding for fast localization in common operations and time-sensitive grounding for timely responses to interface changes and other participants' actions. We annotate every task in SS-E and 4 influential grounding benchmarks with human expert completion times. We propose Human-referenced Grounding Accuracy-Time Efficiency (H-GATE), a metric jointly evaluating accuracy and latency against per-task references. Our evaluation spans 5 benchmarks, 7 GPU types, 14 model families, 38 models, and 87 inference configurations. State-of-the-art agents approach human expert efficiency on simple tasks, yet all evaluated agents lag substantially behind on tasks involving small targets, complex interfaces, and stringent response-time requirements, as in SS-E. Extended reasoning and zooming generally reduce efficiency. Moderate reductions in visual-token budgets improve efficiency for some models. Some reduced budgets increase latency relative to the default setting, while aggressive reductions sharply lower grounding accuracy. The most efficient model varies across hardware, and mixture-of-experts models show strong efficiency potential. SS-E and H-GATE support human-referenced efficiency evaluation and guide the development of accurate, responsive GUI agents.",
-   "published": "2026-11-29T19:00:00Z",
-   "upvotes": 169,
-   "github": "https://github.com/DANG-ai/ScreenSpot-Efficiency-Code",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "moe"
-   ],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2611.41659",
-   "pdf": "https://arxiv.org/pdf/2611.41659",
-   "hf": "https://huggingface.co/papers/2611.41659",
-   "score": 2.0922
+   "score": 1.9112
   },
   {
    "id": "2612.02632",
@@ -1890,7 +2033,7 @@
    ],
    "abstract": "Diffusion transformers (DiTs) dominate visual generation, yet they still rely on guidance to produce high-quality samples, which comes with its own drawbacks. We identify an overlooked bottleneck in the sampling process: each step computes rich internal features, yet consecutive steps communicate only through the much lower-dimensional sample space. We propose fwDiT, which forwards late-layer features from one sampling step to the next: a trainable projector maps them to forwarded features that are added to the model's input, and a LoRA adapter on the frozen pre-trained model learns to use them. Remarkably, about two epochs of fine-tuning suffice to reduce the unguided ImageNet 256x256 FID of SiT-XL/2 from 8.67 to 1.74 and that of REPA from 6.00 to 1.36, outperforming the pre-trained models with classifier-free guidance (CFG) at a matched sampling budget. Even shorter fine-tuning is effective: a single epoch allows SiT-L/2 to outperform the larger and longer-trained SiT-XL/2, and about half an hour on a single GPU more than halves the unguided FID of SiT-XL/2. Interestingly, we find that the forwarded features alone, without the adapter trained to process them, dramatically improve the pre-trained model. We further propose two inference-time knobs specific to our framework: adapter scaling, which controls the adapter's influence, and feature-space CFG (F-CFG), which amplifies the condition-specific component of the forwarded features. We study their behavior and use them to further improve results, e.g., to 1.30 FID on REPA. Beyond its strong performance and cheap adaptation, fwDiT opens the door to studying information pathways in feature space to further improve DiTs. Project page: https://danielgilo.github.io/fwdit/",
    "published": "2026-11-30T19:00:00Z",
-   "upvotes": 29,
+   "upvotes": 30,
    "github": "https://github.com/DanielGilo/fwdit",
    "source": "hf",
    "categories": [],
@@ -1905,7 +2048,95 @@
    "url": "https://arxiv.org/abs/2612.02632",
    "pdf": "https://arxiv.org/pdf/2612.02632",
    "hf": "https://huggingface.co/papers/2612.02632",
-   "score": 2.0806
+   "score": 1.9001
+  },
+  {
+   "id": "2612.06161",
+   "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+   "authors": [
+    "Jonathan Liu",
+    "Alex L. Zhang",
+    "Seth Karten"
+   ],
+   "abstract": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL_{min} to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL_{min}, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL_{min} and 34.7% BAL_{max}, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL_{min} and 30.9% BAL_{max}, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 3,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06161",
+   "pdf": "https://arxiv.org/pdf/2612.06161",
+   "hf": "https://huggingface.co/papers/2612.06161",
+   "score": 1.8873
+  },
+  {
+   "id": "2612.06302",
+   "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+   "authors": [
+    "Maya Vishnevsky",
+    "Shelly Golan",
+    "Guy Ohayon",
+    "Daniel Cohen-Or",
+    "Or Patashnik"
+   ],
+   "abstract": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 3,
+   "github": null,
+   "source": "hf",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.GR",
+    "cs.LG"
+   ],
+   "methods": [
+    "diffusion"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06302",
+   "pdf": "https://arxiv.org/pdf/2612.06302",
+   "hf": "https://huggingface.co/papers/2612.06302",
+   "score": 1.8873
+  },
+  {
+   "id": "2612.06314",
+   "title": "ScaleTok: How Should Latent Token Budgets Scale for Diffusion Transformers?",
+   "authors": [
+    "Yusuf Dalva",
+    "Arpit Bansal",
+    "Ashwini Pokle",
+    "Peyman Milanfar",
+    "Mauricio Delbracio"
+   ],
+   "abstract": "Training generative vision models natively across multiple resolutions and aspect ratios is costly with standard patch-based tokenizers. The visual token count grows linearly with image area, while the cost of computing self-attention scores in a diffusion transformer (DiT) grows quadratically with token count. We introduce ScaleTok, a continuous visual tokenizer that decouples latent sequence length from the patch grid. Its Continuous Aspect-Aware Positional Embeddings (CAPE) crop a shared coordinate grid to each aspect ratio before interpolation, enabling us to compare fixed, square-root, and linear allocation while training a single tokenizer per configuration jointly across four ImageNet-1K geometries. To distinguish the capacity available inside the tokenizer from the visual budget passed to the generator, we vary the number of padded text positions while holding the class name and visual budget fixed. With a ViT-B/16 backbone, these additional positions improve reconstruction FID under fixed and square-root allocation at larger image sizes but worsen it under linear allocation, suggesting a register-like role when the visual budget is constrained. We show that the visual budget can grow with the square root of image area while retaining both reconstruction fidelity and generation quality. At 512x512 with 256 text-token positions, square-root allocation approaches linear reconstruction fidelity with half as many visual tokens and yields comparable generation FID at roughly half the estimated DiT-XL cost per denoising step.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 3,
+   "github": null,
+   "source": "hf",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [
+    "attention",
+    "vit",
+    "diffusion"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06314",
+   "pdf": "https://arxiv.org/pdf/2612.06314",
+   "hf": "https://huggingface.co/papers/2612.06314",
+   "score": 1.8873
   },
   {
    "id": "2612.02452",
@@ -1961,7 +2192,7 @@
    "url": "https://arxiv.org/abs/2612.02452",
    "pdf": "https://arxiv.org/pdf/2612.02452",
    "hf": "https://huggingface.co/papers/2612.02452",
-   "score": 2.0647
+   "score": 1.8752
   },
   {
    "id": "2612.02403",
@@ -2017,7 +2248,7 @@
    "url": "https://arxiv.org/abs/2612.02403",
    "pdf": "https://arxiv.org/pdf/2612.02403",
    "hf": "https://huggingface.co/papers/2612.02403",
-   "score": 2.0438
+   "score": 1.8562
   },
   {
    "id": "2612.00589",
@@ -2043,7 +2274,7 @@
    "url": "https://arxiv.org/abs/2612.00589",
    "pdf": "https://arxiv.org/pdf/2612.00589",
    "hf": "https://huggingface.co/papers/2612.00589",
-   "score": 2.0306
+   "score": 1.8443
   },
   {
    "id": "2612.03790",
@@ -2073,7 +2304,7 @@
    "url": "https://arxiv.org/abs/2612.03790",
    "pdf": "https://arxiv.org/pdf/2612.03790",
    "hf": "https://huggingface.co/papers/2612.03790",
-   "score": 2.0189
+   "score": 1.8336
   },
   {
    "id": "2612.03471",
@@ -2099,7 +2330,7 @@
    "url": "https://arxiv.org/abs/2612.03471",
    "pdf": "https://arxiv.org/pdf/2612.03471",
    "hf": "https://huggingface.co/papers/2612.03471",
-   "score": 2.0189
+   "score": 1.8336
   },
   {
    "id": "2612.02431",
@@ -2156,7 +2387,37 @@
    "url": "https://arxiv.org/abs/2612.02431",
    "pdf": "https://arxiv.org/pdf/2612.02431",
    "hf": "https://huggingface.co/papers/2612.02431",
-   "score": 1.9934
+   "score": 1.8105
+  },
+  {
+   "id": "2612.04874",
+   "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+   "authors": [
+    "Zaid Khan",
+    "Joykirat Singh",
+    "Runchu Tian",
+    "Justin Chih-Yao Chen",
+    "Akshay Nambi",
+    "Hyunji Lee",
+    "Elias Stengel-Eskin",
+    "Mohit Bansal"
+   ],
+   "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model's level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 6,
+   "github": "https://github.com/joykirat18/Tmin",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.04874",
+   "pdf": "https://arxiv.org/pdf/2612.04874",
+   "hf": "https://huggingface.co/papers/2612.04874",
+   "score": 1.7732
   },
   {
    "id": "2612.02356",
@@ -2203,70 +2464,37 @@
    "url": "https://arxiv.org/abs/2612.02356",
    "pdf": "https://arxiv.org/pdf/2612.02356",
    "hf": "https://huggingface.co/papers/2612.02356",
-   "score": 1.9461
+   "score": 1.7675
   },
   {
-   "id": "2612.06302",
-   "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+   "id": "2612.04174",
+   "title": "Fast and Adaptive Visual Memory for Video and World Models",
    "authors": [
-    "Maya Vishnevsky",
-    "Shelly Golan",
-    "Guy Ohayon",
-    "Daniel Cohen-Or",
-    "Or Patashnik"
+    "Liyuan Zhu",
+    "Chao Liu",
+    "Julius Berner",
+    "Tao Sun",
+    "Ying Shen",
+    "Shengyu Huang",
+    "Tianye Li",
+    "Amrita Mazumdar"
    ],
-   "abstract": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 2,
+   "abstract": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame. On our benchmark that jointly tests retrieval, tracking, and spatial memory with up to 60 s of context, CodecMem ranks first among 12 compressed-memory baselines with 18times fewer inference FLOPs than dense attention, surpassing it on tracking beyond the training length. It also learns the best long-context policy among world action models (WAMs) on RoboMME, enables in-context learning over multiple trials, and preserves subject consistency better than dense attention in long video generation at lower cost.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 7,
    "github": null,
    "source": "hf",
-   "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.GR",
-    "cs.LG"
-   ],
+   "categories": [],
    "methods": [
-    "diffusion"
+    "attention"
    ],
    "tags": [
     "cv"
    ],
-   "url": "https://arxiv.org/abs/2612.06302",
-   "pdf": "https://arxiv.org/pdf/2612.06302",
-   "hf": "https://huggingface.co/papers/2612.06302",
-   "score": 1.9124
-  },
-  {
-   "id": "2612.06314",
-   "title": "ScaleTok: How Should Latent Token Budgets Scale for Diffusion Transformers?",
-   "authors": [
-    "Yusuf Dalva",
-    "Arpit Bansal",
-    "Ashwini Pokle",
-    "Peyman Milanfar",
-    "Mauricio Delbracio"
-   ],
-   "abstract": "Training generative vision models natively across multiple resolutions and aspect ratios is costly with standard patch-based tokenizers. The visual token count grows linearly with image area, while the cost of computing self-attention scores in a diffusion transformer (DiT) grows quadratically with token count. We introduce ScaleTok, a continuous visual tokenizer that decouples latent sequence length from the patch grid. Its Continuous Aspect-Aware Positional Embeddings (CAPE) crop a shared coordinate grid to each aspect ratio before interpolation, enabling us to compare fixed, square-root, and linear allocation while training a single tokenizer per configuration jointly across four ImageNet-1K geometries. To distinguish the capacity available inside the tokenizer from the visual budget passed to the generator, we vary the number of padded text positions while holding the class name and visual budget fixed. With a ViT-B/16 backbone, these additional positions improve reconstruction FID under fixed and square-root allocation at larger image sizes but worsen it under linear allocation, suggesting a register-like role when the visual budget is constrained. We show that the visual budget can grow with the square root of image area while retaining both reconstruction fidelity and generation quality. At 512x512 with 256 text-token positions, square-root allocation approaches linear reconstruction fidelity with half as many visual tokens and yields comparable generation FID at roughly half the estimated DiT-XL cost per denoising step.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 2,
-   "github": null,
-   "source": "hf",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [
-    "attention",
-    "vit",
-    "diffusion"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06314",
-   "pdf": "https://arxiv.org/pdf/2612.06314",
-   "hf": "https://huggingface.co/papers/2612.06314",
-   "score": 1.9124
+   "url": "https://arxiv.org/abs/2612.04174",
+   "pdf": "https://arxiv.org/pdf/2612.04174",
+   "hf": "https://huggingface.co/papers/2612.04174",
+   "score": 1.7522
   },
   {
    "id": "2612.01153",
@@ -2321,7 +2549,37 @@
    "url": "https://arxiv.org/abs/2612.01153",
    "pdf": "https://arxiv.org/pdf/2612.01153",
    "hf": "https://huggingface.co/papers/2612.01153",
-   "score": 1.9022
+   "score": 1.7276
+  },
+  {
+   "id": "2612.06280",
+   "title": "IPE: Inverse Physics Engine for Video",
+   "authors": [
+    "Nuo Chen",
+    "Bangya Liu",
+    "Jian Zhang",
+    "Guandao Yang",
+    "Wuyang Chen",
+    "Atlas Wang",
+    "Leonidas Guibas",
+    "Gordon Wetzstein"
+   ],
+   "abstract": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames. Accordingly, IPE formulates estimation via Bayesian fusion in a shared latent space, computing the per-cell product of an appearance prior and a kinematic likelihood to yield a dense posterior. To ensure the kinematic likelihood extracts physical properties exclusively from motion, we introduce counterfactual mid-training, which adapts a pretrained video generator on counterfactual groups of simulated clips sharing an identical initial frame while varying a single attribute. Because both the appearance prior and the kinematic likelihood predict their own variance, the resulting posterior naturally weights each cue by its precision and handles scenes both with and without physical interaction. IPE outperforms the strongest closed-source baseline GPT-6 Astra across most real-world video benchmarks.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 1,
+   "github": "https://github.com/phai-lab/IPE",
+   "source": "hf",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06280",
+   "pdf": "https://arxiv.org/pdf/2612.06280",
+   "hf": "https://huggingface.co/papers/2612.06280",
+   "score": 1.6991
   },
   {
    "id": "2611.40308",
@@ -2352,93 +2610,7 @@
    "url": "https://arxiv.org/abs/2611.40308",
    "pdf": "https://arxiv.org/pdf/2611.40308",
    "hf": "https://huggingface.co/papers/2611.40308",
-   "score": 1.8709
-  },
-  {
-   "id": "2612.06293",
-   "title": "Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning",
-   "authors": [
-    "Saman Motamed",
-    "Minghao Chen",
-    "Luc Van Gool",
-    "Iro Laina"
-   ],
-   "abstract": "Many visual question answering (VQA) tasks on video depend on how specific objects move, change and interact, such as which one moved, what hit it, how many landed in a basket, or whether what happened was physically plausible. A person could answer such questions from a clip that shows only the objects, with everything else blanked out. Is that enough for a video language model (VLM), and if not, what else does it need to see? To address this question, we analyze object-centric reasoning in VLMs, tracing which visual tokens carry information about individual objects. For this analysis, we build two synthetic video benchmarks with training splits and exact per-object masks, one on physical plausibility, and one on causes, counterfactuals and counts. We train two state-of-the-art VLMs, Qwen3-VL-8B and InternVL3.5-8B, on the training splits of both benchmarks with a single recipe, varying only which visual tokens they see. We find that object tokens alone fall short of the full-token counterparts, but adding the halo of tokens around each object closes the gap. Our analysis shows that the vision encoder places object information in surrounding tokens, selected by position rather than image content, through their direct attention to the object. Building on these findings, we propose HaloTok, a token pruning method that uses a small trained head to predict object locations, keeps those tokens with their halo, and drops all other patches before the vision encoder. Across both synthetic benchmarks and real videos from Perception Test, HaloTok performs comparably to the full-token models for both VLMs, with no significant loss in any setting, using about half the tokens and up to twice the training speed.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 1,
-   "github": "https://github.com/insait-institute/halotok",
-   "source": "hf",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "methods": [
-    "attention"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06293",
-   "pdf": "https://arxiv.org/pdf/2612.06293",
-   "hf": "https://huggingface.co/papers/2612.06293",
-   "score": 1.8709
-  },
-  {
-   "id": "2612.04657",
-   "title": "PixelProof: Visual Question Generation through Forward-Inverse Agreement",
-   "authors": [
-    "Mohammad Reza Taesiri",
-    "Brandon Collins",
-    "Logan Bolton",
-    "JP Lewis",
-    "Anh Totti Nguyen"
-   ],
-   "abstract": "From pre-training on human-written tokens to reinforcement learning on verifiable rewards (RLVR), obtaining cheaply verifiable data is the fuel for current large language models. RLVR often works in mathematics and similar domains because the labels are verifiable by construction and establish a strong self-supervision loop that bootstraps model capabilities. Constructing this loop outside math domains, especially in vision, is an interesting open challenge. We introduce PixelProof, a method that takes human-input prompts and automatically synthesizes novel visual-question images via Python where labels are verifiable by the generation loop itself (without human supervision). That is, PixelProof parameterizes a set of questions by 3 Python programs: (1) a Forward program that translates scene specifications into an expected answer; (2) a Renderer that renders an image from a specification; and (3) an Inverse program that progressively transforms the input image using image processing tools to derive its own verification answer independently. Comparing the answers between the Forward (what is designed) vs. Inverse programs (what is observed) self-supervises the generation. Generation can be steered toward (a) a human-defined topic, e.g., music; (b) where in the image the answer's evidence lies; and (c) harder questions. As an initial demonstration of PixelProof, five coding agents working across nine visual reasoning directions produced over 2,400 verified question worlds (over 850,000 image--question pairs). Fine-tuning three open-weight models on the newly generated questions improves their performance on held-out questions by an average of +10.7 points, and by +1.3 points on average across 15 external benchmarks. PixelProof is a promising paradigm for automatically synthesizing visual questions for evaluating and training vision--language models.",
-   "published": "2026-12-01T19:00:00Z",
-   "upvotes": 6,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "rl"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.04657",
-   "pdf": "https://arxiv.org/pdf/2612.04657",
-   "hf": "https://huggingface.co/papers/2612.04657",
-   "score": 1.8694
-  },
-  {
-   "id": "2612.04174",
-   "title": "Fast and Adaptive Visual Memory for Video and World Models",
-   "authors": [
-    "Liyuan Zhu",
-    "Chao Liu",
-    "Julius Berner",
-    "Tao Sun",
-    "Ying Shen",
-    "Shengyu Huang",
-    "Tianye Li",
-    "Amrita Mazumdar"
-   ],
-   "abstract": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame. On our benchmark that jointly tests retrieval, tracking, and spatial memory with up to 60 s of context, CodecMem ranks first among 12 compressed-memory baselines with 18times fewer inference FLOPs than dense attention, surpassing it on tracking beyond the training length. It also learns the best long-context policy among world action models (WAMs) on RoboMME, enables in-context learning over multiple trials, and preserves subject consistency better than dense attention in long video generation at lower cost.",
-   "published": "2026-12-01T19:00:00Z",
-   "upvotes": 6,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "attention"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.04174",
-   "pdf": "https://arxiv.org/pdf/2612.04174",
-   "hf": "https://huggingface.co/papers/2612.04174",
-   "score": 1.8694
+   "score": 1.6991
   },
   {
    "id": "2612.03426",
@@ -2467,7 +2639,28 @@
    "url": "https://arxiv.org/abs/2612.03426",
    "pdf": "https://arxiv.org/pdf/2612.03426",
    "hf": "https://huggingface.co/papers/2612.03426",
-   "score": 1.8694
+   "score": 1.6978
+  },
+  {
+   "id": "2612.06254",
+   "title": "Rethinking Text Simplification Evaluation as Preference Learning",
+   "authors": [
+    "Michele Papucci",
+    "Felice Dell'Orletta",
+    "Giulia Venturi"
+   ],
+   "abstract": "Learned evaluation metrics have recently become a promising direction for Text Simplification, yet they formulate evaluation as the prediction of absolute targets, such as human quality ratings, reading levels, or edit quality. We instead formulate simplification evaluation as a preference learning problem and introduce the SIMPLE Score (SImplicity Metric via Preference LEarning), a reference-free learned metric that jointly predicts an interpretable quality score and its uncertainty. Experiments across multiple evaluation benchmarks show that SIMPLE consistently outperforms previous metrics, achieving the strongest agreement with human judgments, better capturing human perceptions of simplicity, and generalizing to outof-domain scenarios.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 5,
+   "github": "https://github.com/michelepapucci/simple-score",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.06254",
+   "pdf": "https://arxiv.org/pdf/2612.06254",
+   "hf": "https://huggingface.co/papers/2612.06254",
+   "score": 1.6926
   },
   {
    "id": "2612.01964",
@@ -2480,7 +2673,7 @@
    ],
    "abstract": "We address personalized segmentation, where given a single reference image with a masked object, the goal is to segment all objects sharing its identity in a new image, and nothing when it is absent. SAM3, the most capable segmentation foundation model, does not support this task since language cannot always describe what sets an object apart from its look-alikes. We show that the prompt space of SAM3, though trained with semantic supervision, can encode object identity. We introduce MySAM, which inverts the masked reference into prompt embeddings of a frozen SAM3, without additional pre-training on labeled object identities; optimization runs once per reference object, and each test image needs one forward pass. Augmented views of the reference alone are not enough to learn the discrimination of the object from its look-alikes. The key is hard but diverse negatives, retrieved from unlabeled images, which steer MySAM from the object's semantics to its identity. MySAM sets a new state of the art on the largest personalized segmentation benchmark to date, the first to include hard negatives, i.e. images with look-alikes present and the object absent.",
    "published": "2026-11-30T19:00:00Z",
-   "upvotes": 13,
+   "upvotes": 14,
    "github": "https://github.com/TilemahosAravanis/MySAM",
    "source": "hf",
    "categories": [],
@@ -2493,7 +2686,7 @@
    "url": "https://arxiv.org/abs/2612.01964",
    "pdf": "https://arxiv.org/pdf/2612.01964",
    "hf": "https://huggingface.co/papers/2612.01964",
-   "score": 1.8144
+   "score": 1.6698
   },
   {
    "id": "2612.02432",
@@ -2523,7 +2716,7 @@
    "url": "https://arxiv.org/abs/2612.02432",
    "pdf": "https://arxiv.org/pdf/2612.02432",
    "hf": "https://huggingface.co/papers/2612.02432",
-   "score": 1.8144
+   "score": 1.6479
   },
   {
    "id": "2611.40972",
@@ -2582,7 +2775,7 @@
    "url": "https://arxiv.org/abs/2611.40972",
    "pdf": "https://arxiv.org/pdf/2611.40972",
    "hf": "https://huggingface.co/papers/2611.40972",
-   "score": 1.7997
+   "score": 1.6345
   },
   {
    "id": "2612.01681",
@@ -2608,7 +2801,7 @@
    "url": "https://arxiv.org/abs/2612.01681",
    "pdf": "https://arxiv.org/pdf/2612.01681",
    "hf": "https://huggingface.co/papers/2612.01681",
-   "score": 1.793
+   "score": 1.6284
   },
   {
    "id": "2611.41909",
@@ -2659,7 +2852,7 @@
    "url": "https://arxiv.org/abs/2611.41909",
    "pdf": "https://arxiv.org/pdf/2611.41909",
    "hf": "https://huggingface.co/papers/2611.41909",
-   "score": 1.7902
+   "score": 1.6259
   },
   {
    "id": "2612.02332",
@@ -2688,7 +2881,7 @@
    "url": "https://arxiv.org/abs/2612.02332",
    "pdf": "https://arxiv.org/pdf/2612.02332",
    "hf": "https://huggingface.co/papers/2612.02332",
-   "score": 1.7885
+   "score": 1.6244
   },
   {
    "id": "2612.01173",
@@ -2711,7 +2904,7 @@
    "url": "https://arxiv.org/abs/2612.01173",
    "pdf": "https://arxiv.org/pdf/2612.01173",
    "hf": "https://huggingface.co/papers/2612.01173",
-   "score": 1.7606
+   "score": 1.599
   },
   {
    "id": "2612.02439",
@@ -2760,7 +2953,7 @@
    "url": "https://arxiv.org/abs/2612.02439",
    "pdf": "https://arxiv.org/pdf/2612.02439",
    "hf": "https://huggingface.co/papers/2612.02439",
-   "score": 1.7606
+   "score": 1.599
   },
   {
    "id": "2612.04204",
@@ -2788,7 +2981,7 @@
    "url": "https://arxiv.org/abs/2612.04204",
    "pdf": "https://arxiv.org/pdf/2612.04204",
    "hf": "https://huggingface.co/papers/2612.04204",
-   "score": 1.7185
+   "score": 1.5607
   },
   {
    "id": "2612.02243",
@@ -2818,36 +3011,7 @@
    "url": "https://arxiv.org/abs/2612.02243",
    "pdf": "https://arxiv.org/pdf/2612.02243",
    "hf": "https://huggingface.co/papers/2612.02243",
-   "score": 1.6969
-  },
-  {
-   "id": "2612.06003",
-   "title": "Towards Training Your Language Flow Model from Scratch",
-   "authors": [
-    "Adnen Abdessaied",
-    "Ravichandra Addanki",
-    "Axel Sauer",
-    "Dustin Podell",
-    "Robin Rombach"
-   ],
-   "abstract": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 1,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "diffusion",
-    "flow-matching",
-    "distillation"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06003",
-   "pdf": "https://arxiv.org/pdf/2612.06003",
-   "hf": "https://huggingface.co/papers/2612.06003",
-   "score": 1.6789
+   "score": 1.5411
   },
   {
    "id": "2612.02329",
@@ -2875,7 +3039,7 @@
    "url": "https://arxiv.org/abs/2612.02329",
    "pdf": "https://arxiv.org/pdf/2612.02329",
    "hf": "https://huggingface.co/papers/2612.02329",
-   "score": 1.6789
+   "score": 1.5248
   },
   {
    "id": "2612.03383",
@@ -2905,7 +3069,7 @@
    "url": "https://arxiv.org/abs/2612.03383",
    "pdf": "https://arxiv.org/pdf/2612.03383",
    "hf": "https://huggingface.co/papers/2612.03383",
-   "score": 1.6789
+   "score": 1.5248
   },
   {
    "id": "2611.40699",
@@ -2936,7 +3100,7 @@
    "url": "https://arxiv.org/abs/2611.40699",
    "pdf": "https://arxiv.org/pdf/2611.40699",
    "hf": "https://huggingface.co/papers/2611.40699",
-   "score": 1.6623
+   "score": 1.5097
   },
   {
    "id": "2612.02438",
@@ -2961,7 +3125,7 @@
    "url": "https://arxiv.org/abs/2612.02438",
    "pdf": "https://arxiv.org/pdf/2612.02438",
    "hf": "https://huggingface.co/papers/2612.02438",
-   "score": 1.6601
+   "score": 1.5077
   },
   {
    "id": "2612.00853",
@@ -2989,7 +3153,7 @@
    "url": "https://arxiv.org/abs/2612.00853",
    "pdf": "https://arxiv.org/pdf/2612.00853",
    "hf": "https://huggingface.co/papers/2612.00853",
-   "score": 1.6601
+   "score": 1.5077
   },
   {
    "id": "2611.41879",
@@ -3018,7 +3182,7 @@
    "url": "https://arxiv.org/abs/2611.41879",
    "pdf": "https://arxiv.org/pdf/2611.41879",
    "hf": "https://huggingface.co/papers/2611.41879",
-   "score": 1.6463
+   "score": 1.4952
   },
   {
    "id": "2612.06320",
@@ -3046,7 +3210,7 @@
    "url": "https://arxiv.org/abs/2612.06320",
    "pdf": "https://arxiv.org/pdf/2612.06320",
    "hf": "https://huggingface.co/papers/2612.06320",
-   "score": 1.6432
+   "score": 1.4924
   },
   {
    "id": "2612.06316",
@@ -3082,7 +3246,7 @@
    "url": "https://arxiv.org/abs/2612.06316",
    "pdf": "https://arxiv.org/pdf/2612.06316",
    "hf": "https://huggingface.co/papers/2612.06316",
-   "score": 1.6431
+   "score": 1.4923
   },
   {
    "id": "2612.06315",
@@ -3114,7 +3278,7 @@
    "url": "https://arxiv.org/abs/2612.06315",
    "pdf": "https://arxiv.org/pdf/2612.06315",
    "hf": "https://huggingface.co/papers/2612.06315",
-   "score": 1.6431
+   "score": 1.4923
   },
   {
    "id": "2612.06311",
@@ -3144,7 +3308,7 @@
    "url": "https://arxiv.org/abs/2612.06311",
    "pdf": "https://arxiv.org/pdf/2612.06311",
    "hf": "https://huggingface.co/papers/2612.06311",
-   "score": 1.643
+   "score": 1.4922
   },
   {
    "id": "2612.06306",
@@ -3171,7 +3335,7 @@
    "url": "https://arxiv.org/abs/2612.06306",
    "pdf": "https://arxiv.org/pdf/2612.06306",
    "hf": "https://huggingface.co/papers/2612.06306",
-   "score": 1.6429
+   "score": 1.4921
   },
   {
    "id": "2612.06304",
@@ -3199,7 +3363,7 @@
    "url": "https://arxiv.org/abs/2612.06304",
    "pdf": "https://arxiv.org/pdf/2612.06304",
    "hf": "https://huggingface.co/papers/2612.06304",
-   "score": 1.6429
+   "score": 1.4921
   },
   {
    "id": "2612.06297",
@@ -3236,7 +3400,7 @@
    "url": "https://arxiv.org/abs/2612.06297",
    "pdf": "https://arxiv.org/pdf/2612.06297",
    "hf": "https://huggingface.co/papers/2612.06297",
-   "score": 1.6424
+   "score": 1.4916
   },
   {
    "id": "2612.06292",
@@ -3263,37 +3427,7 @@
    "url": "https://arxiv.org/abs/2612.06292",
    "pdf": "https://arxiv.org/pdf/2612.06292",
    "hf": "https://huggingface.co/papers/2612.06292",
-   "score": 1.6423
-  },
-  {
-   "id": "2612.06280",
-   "title": "IPE: Inverse Physics Engine for Video",
-   "authors": [
-    "Nuo Chen",
-    "Bangya Liu",
-    "Jian Zhang",
-    "Guandao Yang",
-    "Wuyang Chen",
-    "Atlas Wang",
-    "Leonidas Guibas",
-    "Gordon Wetzstein"
-   ],
-   "abstract": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames. Accordingly, IPE formulates estimation via Bayesian fusion in a shared latent space, computing the per-cell product of an appearance prior and a kinematic likelihood to yield a dense posterior. To ensure the kinematic likelihood extracts physical properties exclusively from motion, we introduce counterfactual mid-training, which adapts a pretrained video generator on counterfactual groups of simulated clips sharing an identical initial frame while varying a single attribute. Because both the appearance prior and the kinematic likelihood predict their own variance, the resulting posterior naturally weights each cue by its precision and handles scenes both with and without physical interaction. IPE outperforms the strongest closed-source baseline GPT-6 Astra across most real-world video benchmarks.",
-   "published": "2026-12-03T18:53:52Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06280",
-   "pdf": "https://arxiv.org/pdf/2612.06280",
-   "hf": "https://huggingface.co/papers/2612.06280",
-   "score": 1.6415
+   "score": 1.4915
   },
   {
    "id": "2612.06279",
@@ -3323,7 +3457,7 @@
    "url": "https://arxiv.org/abs/2612.06279",
    "pdf": "https://arxiv.org/pdf/2612.06279",
    "hf": "https://huggingface.co/papers/2612.06279",
-   "score": 1.6414
+   "score": 1.4907
   },
   {
    "id": "2612.06274",
@@ -3352,7 +3486,7 @@
    "url": "https://arxiv.org/abs/2612.06274",
    "pdf": "https://arxiv.org/pdf/2612.06274",
    "hf": "https://huggingface.co/papers/2612.06274",
-   "score": 1.6408
+   "score": 1.4902
   },
   {
    "id": "2612.06273",
@@ -3381,7 +3515,7 @@
    "url": "https://arxiv.org/abs/2612.06273",
    "pdf": "https://arxiv.org/pdf/2612.06273",
    "hf": "https://huggingface.co/papers/2612.06273",
-   "score": 1.6408
+   "score": 1.4902
   },
   {
    "id": "2611.40933",
@@ -3440,7 +3574,36 @@
    "url": "https://arxiv.org/abs/2611.40933",
    "pdf": "https://arxiv.org/pdf/2611.40933",
    "hf": "https://huggingface.co/papers/2611.40933",
-   "score": 1.64
+   "score": 1.4895
+  },
+  {
+   "id": "2612.06255",
+   "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
+   "authors": [
+    "Gaia Borghi",
+    "João Carlos Virgolino Soares",
+    "Claudio Semini"
+   ],
+   "abstract": "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident when residuals share common errors. We propose CR-GS SLAM, a joint tracker that estimates the camera pose through a Gauss-Newton optimization over robust G-ICP residuals, a map-to-frame photometric term, and a constant-velocity motion prior. Instead of trusting each term's Hessian, we correct its information using a cluster-robust sandwich estimator over image tiles, reducing confidence along directions affected by correlated residuals. Errors shared by the whole frame, which may escape tile statistics, are addressed through innovation tests between the registration estimates and the motion prior. As a result, each source of information contributes constraints according to its estimated directional reliability. Experiments on TUM RGB-D and OpenLORIS datasets show lower ATE RMSE in structureless and self-similar environments compared with several state-of-the-art methods. On OpenLORIS corridors, our method achieves the lowest error among the evaluated methods, with up to 69% reduction compared with GS-ICP SLAM, and 21% compared with Spectral GS-SLAM. The corrected information also reduces the average normalized estimation error squared (ANEES) by approximately a factor of 2.3, while running at 27 FPS on a laptop GPU.",
+   "published": "2026-12-03T18:44:55Z",
+   "upvotes": 0,
+   "github": null,
+   "source": "arxiv",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "methods": [
+    "gaussian-splatting"
+   ],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.06255",
+   "pdf": "https://arxiv.org/pdf/2612.06255",
+   "hf": "https://huggingface.co/papers/2612.06255",
+   "score": 1.4885
   },
   {
    "id": "2612.03722",
@@ -3471,7 +3634,7 @@
    "url": "https://arxiv.org/abs/2612.03722",
    "pdf": "https://arxiv.org/pdf/2612.03722",
    "hf": "https://huggingface.co/papers/2612.03722",
-   "score": 1.6389
+   "score": 1.4884
   },
   {
    "id": "2612.03464",
@@ -3494,36 +3657,7 @@
    "url": "https://arxiv.org/abs/2612.03464",
    "pdf": "https://arxiv.org/pdf/2612.03464",
    "hf": "https://huggingface.co/papers/2612.03464",
-   "score": 1.6389
-  },
-  {
-   "id": "2612.06255",
-   "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
-   "authors": [
-    "Gaia Borghi",
-    "João Carlos Virgolino Soares",
-    "Claudio Semini"
-   ],
-   "abstract": "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident when residuals share common errors. We propose CR-GS SLAM, a joint tracker that estimates the camera pose through a Gauss-Newton optimization over robust G-ICP residuals, a map-to-frame photometric term, and a constant-velocity motion prior. Instead of trusting each term's Hessian, we correct its information using a cluster-robust sandwich estimator over image tiles, reducing confidence along directions affected by correlated residuals. Errors shared by the whole frame, which may escape tile statistics, are addressed through innovation tests between the registration estimates and the motion prior. As a result, each source of information contributes constraints according to its estimated directional reliability. Experiments on TUM RGB-D and OpenLORIS datasets show lower ATE RMSE in structureless and self-similar environments compared with several state-of-the-art methods. On OpenLORIS corridors, our method achieves the lowest error among the evaluated methods, with up to 69% reduction compared with GS-ICP SLAM, and 21% compared with Spectral GS-SLAM. The corrected information also reduces the average normalized estimation error squared (ANEES) by approximately a factor of 2.3, while running at 27 FPS on a laptop GPU.",
-   "published": "2026-12-03T18:44:55Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "methods": [
-    "gaussian-splatting"
-   ],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.06255",
-   "pdf": "https://arxiv.org/pdf/2612.06255",
-   "hf": "https://huggingface.co/papers/2612.06255",
-   "score": 1.6389
+   "score": 1.4884
   },
   {
    "id": "2612.06251",
@@ -3548,7 +3682,7 @@
    "url": "https://arxiv.org/abs/2612.06251",
    "pdf": "https://arxiv.org/pdf/2612.06251",
    "hf": "https://huggingface.co/papers/2612.06251",
-   "score": 1.6385
+   "score": 1.4881
   },
   {
    "id": "2612.06248",
@@ -3578,7 +3712,7 @@
    "url": "https://arxiv.org/abs/2612.06248",
    "pdf": "https://arxiv.org/pdf/2612.06248",
    "hf": "https://huggingface.co/papers/2612.06248",
-   "score": 1.6381
+   "score": 1.4878
   },
   {
    "id": "2612.06237",
@@ -3605,7 +3739,7 @@
    "url": "https://arxiv.org/abs/2612.06237",
    "pdf": "https://arxiv.org/pdf/2612.06237",
    "hf": "https://huggingface.co/papers/2612.06237",
-   "score": 1.6365
+   "score": 1.4863
   },
   {
    "id": "2612.06233",
@@ -3633,7 +3767,7 @@
    "url": "https://arxiv.org/abs/2612.06233",
    "pdf": "https://arxiv.org/pdf/2612.06233",
    "hf": "https://huggingface.co/papers/2612.06233",
-   "score": 1.636
+   "score": 1.4858
   },
   {
    "id": "2611.41901",
@@ -3659,7 +3793,7 @@
    "url": "https://arxiv.org/abs/2611.41901",
    "pdf": "https://arxiv.org/pdf/2611.41901",
    "hf": "https://huggingface.co/papers/2611.41901",
-   "score": 1.6345
+   "score": 1.4845
   },
   {
    "id": "2612.06223",
@@ -3693,43 +3827,7 @@
    "url": "https://arxiv.org/abs/2612.06223",
    "pdf": "https://arxiv.org/pdf/2612.06223",
    "hf": "https://huggingface.co/papers/2612.06223",
-   "score": 1.6345
-  },
-  {
-   "id": "2612.06207",
-   "title": "Diffusion-Based View Synthesis Revisited",
-   "authors": [
-    "Jian Zhang",
-    "Bangya Liu",
-    "Nuo Chen",
-    "Hao Wang",
-    "Sisong Bei",
-    "Xinyu Gong",
-    "Gordon Wetzstein",
-    "Yipeng Wang"
-   ],
-   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
-   "published": "2026-12-03T18:18:46Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV",
-    "cs.GR",
-    "cs.LG",
-    "cs.RO"
-   ],
-   "methods": [
-    "diffusion"
-   ],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.06207",
-   "pdf": "https://arxiv.org/pdf/2612.06207",
-   "hf": "https://huggingface.co/papers/2612.06207",
-   "score": 1.6315
+   "score": 1.4845
   },
   {
    "id": "2612.06201",
@@ -3754,28 +3852,7 @@
    "url": "https://arxiv.org/abs/2612.06201",
    "pdf": "https://arxiv.org/pdf/2612.06201",
    "hf": "https://huggingface.co/papers/2612.06201",
-   "score": 1.6312
-  },
-  {
-   "id": "2612.06254",
-   "title": "Rethinking Text Simplification Evaluation as Preference Learning",
-   "authors": [
-    "Michele Papucci",
-    "Felice Dell'Orletta",
-    "Giulia Venturi"
-   ],
-   "abstract": "Learned evaluation metrics have recently become a promising direction for Text Simplification, yet they formulate evaluation as the prediction of absolute targets, such as human quality ratings, reading levels, or edit quality. We instead formulate simplification evaluation as a preference learning problem and introduce the SIMPLE Score (SImplicity Metric via Preference LEarning), a reference-free learned metric that jointly predicts an interpretable quality score and its uncertainty. Experiments across multiple evaluation benchmarks show that SIMPLE consistently outperforms previous metrics, achieving the strongest agreement with human judgments, better capturing human perceptions of simplicity, and generalizing to outof-domain scenarios.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 3,
-   "github": "https://github.com/michelepapucci/simple-score",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.06254",
-   "pdf": "https://arxiv.org/pdf/2612.06254",
-   "hf": "https://huggingface.co/papers/2612.06254",
-   "score": 1.6302
+   "score": 1.4814
   },
   {
    "id": "2612.06185",
@@ -3809,7 +3886,7 @@
    "url": "https://arxiv.org/abs/2612.06185",
    "pdf": "https://arxiv.org/pdf/2612.06185",
    "hf": "https://huggingface.co/papers/2612.06185",
-   "score": 1.6291
+   "score": 1.4796
   },
   {
    "id": "2612.06177",
@@ -3835,7 +3912,7 @@
    "url": "https://arxiv.org/abs/2612.06177",
    "pdf": "https://arxiv.org/pdf/2612.06177",
    "hf": "https://huggingface.co/papers/2612.06177",
-   "score": 1.6273
+   "score": 1.4779
   },
   {
    "id": "2612.06169",
@@ -3868,7 +3945,7 @@
    "url": "https://arxiv.org/abs/2612.06169",
    "pdf": "https://arxiv.org/pdf/2612.06169",
    "hf": "https://huggingface.co/papers/2612.06169",
-   "score": 1.6254
+   "score": 1.4762
   },
   {
    "id": "2612.06155",
@@ -3896,7 +3973,7 @@
    "url": "https://arxiv.org/abs/2612.06155",
    "pdf": "https://arxiv.org/pdf/2612.06155",
    "hf": "https://huggingface.co/papers/2612.06155",
-   "score": 1.6218
+   "score": 1.473
   },
   {
    "id": "2612.06138",
@@ -3928,7 +4005,7 @@
    "url": "https://arxiv.org/abs/2612.06138",
    "pdf": "https://arxiv.org/pdf/2612.06138",
    "hf": "https://huggingface.co/papers/2612.06138",
-   "score": 1.6202
+   "score": 1.4714
   },
   {
    "id": "2612.01656",
@@ -3953,7 +4030,7 @@
    "url": "https://arxiv.org/abs/2612.01656",
    "pdf": "https://arxiv.org/pdf/2612.01656",
    "hf": "https://huggingface.co/papers/2612.01656",
-   "score": 1.6189
+   "score": 1.4704
   },
   {
    "id": "2612.06124",
@@ -3984,7 +4061,7 @@
    "url": "https://arxiv.org/abs/2612.06124",
    "pdf": "https://arxiv.org/pdf/2612.06124",
    "hf": "https://huggingface.co/papers/2612.06124",
-   "score": 1.618
+   "score": 1.4695
   },
   {
    "id": "2612.06109",
@@ -4014,92 +4091,7 @@
    "url": "https://arxiv.org/abs/2612.06109",
    "pdf": "https://arxiv.org/pdf/2612.06109",
    "hf": "https://huggingface.co/papers/2612.06109",
-   "score": 1.6163
-  },
-  {
-   "id": "2612.06105",
-   "title": "DuetCrafter: Agentic Hybrid 3D Modeling with Geometric Tools for High-Fidelity Mesh Generation",
-   "authors": [
-    "Jiarui Liu",
-    "Weiyu Li",
-    "Xiao Chen",
-    "Zihao Zhang",
-    "Jiazheng Liu",
-    "Ping Tan"
-   ],
-   "abstract": "Agentic coding has made 3D modeling increasingly interactive, yet existing modeling agents rely primarily on procedural scripts and struggle to represent intricate free-form geometry. We present \\method, a hybrid agentic 3D modeling framework that integrates native 3D generation as a first-class primitive alongside procedural modeling, linking high-level visual reasoning with geometry-aware manipulation through three components. First, a whole-to-part visual planner uses whole-object multi-view images as shared context to guide multi-view part completion. The resulting part images condition native 3D generation, promoting spatial and geometric consistency across independently generated 3D components. Second, agent-accessible geometric tools operate directly on generated meshes: contact-region alignment estimates rigid placement from rendered surface correspondences, while as-rigid-as-possible (ARAP) deformation resolves residual interpenetrations and surface mismatches. Third, an agentic orchestrator coordinates hybrid part selection, typed assembly relations, and rendered feedback, supported by dependency-aware execution and a four-step distilled native generator to curb per-part inference cost. Across a diverse benchmark, \\method outperforms both 3D-code agents and recent part-level generation models in geometric quality, aesthetics, and alignment with the input image.",
-   "published": "2026-12-03T17:22:03Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [
-    "distillation"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06105",
-   "pdf": "https://arxiv.org/pdf/2612.06105",
-   "hf": "https://huggingface.co/papers/2612.06105",
-   "score": 1.6155
-  },
-  {
-   "id": "2612.06101",
-   "title": "Decodable, Not Transferable: Latent Actions Across Worlds",
-   "authors": [
-    "Alessio Colombo",
-    "May Lee",
-    "Elyanne Oey",
-    "Isabelle A. Kampono",
-    "Stipe Frkovic",
-    "Dheeraj Varghese",
-    "Cees G. M. Snoek"
-   ],
-   "abstract": "Latent action models aim to make unlabeled video useful for learning controllable world models by inferring latent actions from visual transitions. For these latents to serve as reusable action representations, however, their semantics must remain consistent across changes in visual context and environment. We ask what action-related structure can be identified in pretrained latent action model representations, and whether this structure can support action prediction in known and unknown environments. We answer it as three nested questions: (i) how is action information (controller labels) encoded in the latents, (ii) is it decodable into actions inside a seen environment, and (iii) does the same decoder transfer to an environment never seen during probe fitting? We evaluate two recent latent action models, AdaWorld and Olaf-World, on a 193-game Stable Retro corpus and a subset of Open Pixels2Play.",
-   "published": "2026-12-03T17:21:00Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV",
-    "cs.AI"
-   ],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06101",
-   "pdf": "https://arxiv.org/pdf/2612.06101",
-   "hf": "https://huggingface.co/papers/2612.06101",
-   "score": 1.6152
-  },
-  {
-   "id": "2612.06022",
-   "title": "CAMP: Selection-Free Test-Time Out-of-Distribution Detection with Vision-Language Models",
-   "authors": [
-    "Hyunwoo Park",
-    "Saerin Lim",
-    "Seoung Bum Kim"
-   ],
-   "abstract": "Out-of-distribution (OOD) detection, which identifies test samples outside the in-distribution (ID) classes, is essential for reliable open-world deployment. Pretrained vision-language models enable zero-shot OOD detection using ID class names, and test-time methods further adapt the detector using an unlabeled test stream. However, existing test-time methods typically update their memories or proxies using only high-confidence samples. This selection bias overrepresents easy samples and excludes ambiguous ones, potentially limiting detection performance. To address this issue, we propose covariance-adjusted mean-difference projection (CAMP). Our key observation is that OOD samples shift the stream mean away from the ID mean toward the OOD feature region. CAMP computes the stream mean with equal weights and estimates the ID mean with confidence weights, both from all recent samples. It then adjusts their difference with the ID covariance to suppress variation within the known classes. Finally, each sample is scored by its projection onto this adjusted direction. CAMP requires no additional training or sample selection. Under the ideal condition, its score can be interpreted as a least-squares linear approximation of the density ratio between the stream and ID distributions. Across benchmarks built on ImageNet-1K, CIFAR-10, and CIFAR-100, CAMP achieved the best average performance in six of seven settings against zero-shot and test-time methods. On the ImageNet-1K benchmark, its false positive rate at a 95% true positive rate was 5.30%, compared with 9.98% for the strongest competing method. Further analyses showed that using all samples, rather than only confidently classified ones, improves CAMP's detection performance.",
-   "published": "2026-12-03T16:32:16Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06022",
-   "pdf": "https://arxiv.org/pdf/2612.06022",
-   "hf": "https://huggingface.co/papers/2612.06022",
-   "score": 1.6016
+   "score": 1.4679
   }
  ]
 }

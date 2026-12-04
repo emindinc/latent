@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T13:51:49Z",
+ "generated_at": "2026-12-04T23:06:22Z",
  "brief": {
   "hook": "Hugging Face Molmo 3 ve Tether VisionPsy2 ile sahne geometrisini uç cihazlara taşıyor.",
   "bullets": [
@@ -10,6 +10,448 @@
   "generated_at": "2026-12-03T18:00:11Z"
  },
  "items": [
+  {
+   "id": "0e8759300aa8",
+   "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+   "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-04T22:07:35Z",
+   "tags": [
+    "chip",
+    "industry"
+   ],
+   "excerpt": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
+   "image": null,
+   "points": 0,
+   "score": 1.2737,
+   "w": 0.9
+  },
+  {
+   "id": "d457c1c6b88c",
+   "title": "Intel’s Nova Lake processors will not require new CPU cooler — chips require new motherboard, but existing LGA 1851 hardware gets compatibility support",
+   "url": "https://www.tomshardware.com/pc-components/cooling/intels-nova-lake-processors-will-not-require-new-cpu-cooler-chips-require-new-motherboard-but-existing-lga-1851-hardware-gets-compatibility-support",
+   "source": "Tom's Hardware",
+   "published": "2026-12-04T21:30:00Z",
+   "tags": [
+    "chip",
+    "hw"
+   ],
+   "excerpt": "Intel's next-generation chips will require a new motherboard, but manufacturers are confirming that existing LGA 1851-compatible coolers will support Nova Lake.",
+   "image": "https://cdn.mos.cms.futurecdn.net/mPLeYQKmwFYAvaM68oVSb7-1920-80.jpg",
+   "points": 0,
+   "score": 1.2572,
+   "w": 0.9
+  },
+  {
+   "id": "a37aed59ac67",
+   "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+   "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-04T21:02:42Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "OpenAI's pilot for hosting independent evaluators in its lab is already running into complaints.",
+   "image": null,
+   "points": 0,
+   "score": 0.8622,
+   "w": 0.9
+  },
+  {
+   "id": "63e40cfe3384",
+   "title": "Japanese artist creates 600 million fake records with AI to poison the well of stolen data sold online",
+   "url": "https://www.tomshardware.com/tech-industry/cyber-security/japanese-artist-creates-600-million-fake-records-with-ai-to-poison-the-well-of-stolen-data-sold-online-spoof-database-hosted-on-deliberately-flimsy-website-envision-every-country-having-fictional-information-in-the-future",
+   "source": "Tom's Hardware",
+   "published": "2026-12-04T21:00:00Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "Sogen Handa said that they built the website as a form of social activism.",
+   "image": "https://cdn.mos.cms.futurecdn.net/ggTmmFBapbhz9HsKxnu2ej-1920-80.png",
+   "points": 0,
+   "score": 0.8614,
+   "w": 0.9
+  },
+  {
+   "id": "dc32cb4e3f5d",
+   "title": "Kioxia CD9P-R 7.68TB SSD Review: Rock-steady Gen 5 performance for read-heavy servers",
+   "url": "https://www.tomshardware.com/pc-components/ssds/kioxia-cd9p-r-7-68tb-ssd-review",
+   "source": "Tom's Hardware",
+   "published": "2026-12-04T20:44:46Z",
+   "tags": [
+    "hw"
+   ],
+   "excerpt": "The Kioxia CD9P-R 7.68TB E3.S data center SSD beats its rated speeds and holds a steady write rate, though sequential writes cap near 7.2 GB/s.",
+   "image": "https://cdn.mos.cms.futurecdn.net/DXH9e4KkprEfkgFszMFEoQ-1920-80.jpg",
+   "points": 0,
+   "score": 1.2376,
+   "w": 0.9
+  },
+  {
+   "id": "d11da8cbbe9c",
+   "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+   "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/",
+   "source": "Ars Technica AI",
+   "published": "2026-12-04T20:37:49Z",
+   "tags": [
+    "ai",
+    "industry"
+   ],
+   "excerpt": "Co-founder’s lawsuit accuses Foundation’s CEO of being a “serial fraudster.”",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Foundation-Future-Industries-founder-and-robot-with-flags-1152x648.jpg",
+   "points": 0,
+   "score": 1.0447,
+   "w": 1.1
+  },
+  {
+   "id": "bc43c86f3078",
+   "title": "Ars Live: How to make sure AI benefits society",
+   "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/",
+   "source": "Ars Technica AI",
+   "published": "2026-12-04T19:48:39Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "Join us for a talk with Alondra Nelson, who helped develop an AI Bill of Rights.",
+   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1296738401-1024x648.jpg",
+   "points": 0,
+   "score": 1.027,
+   "w": 1.1
+  },
+  {
+   "id": "6a964fdf8df0",
+   "title": "World's wealthiest investors are putting AI at the center of their riskiest future bets",
+   "url": "https://the-decoder.com/worlds-wealthiest-investors-are-putting-ai-at-the-center-of-their-riskiest-future-bets/",
+   "source": "The Decoder",
+   "published": "2026-12-04T19:11:44Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "According to the UBS Billionaire Ambitions Report, global billionaire wealth rose nearly 25 percent to a record $19.7 trillion. 440 so-called \"moonshot\" billionaires are investing nearly 40 percent of their capital in AI. Their wealth is growing twice as fast as that of billionaires overall, and nearly three-quarters plan to put even more into risky future projects. The article World's wealthiest investors are putting AI at the center of their riskiest future bets appeared first on The Decoder .",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/wireframe_robot_dollar.png",
+   "points": 0,
+   "score": 0.9218,
+   "w": 1.0
+  },
+  {
+   "id": "fc1d27cd5f62",
+   "title": "Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster",
+   "url": "https://www.servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster/",
+   "source": "ServeTheHome",
+   "published": "2026-12-04T19:00:12Z",
+   "tags": [
+    "hw",
+    "research"
+   ],
+   "excerpt": "We take the new Amazon Ergo, a 1.1T parameter MoE open-weight model for a spin on the 8x NVIDIA GB10 cluster in a real-world example The post Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster appeared first on ServeTheHome .",
+   "image": null,
+   "points": 0,
+   "score": 1.4689,
+   "w": 1.0
+  },
+  {
+   "id": "b8ef15878878",
+   "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
+   "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-04T18:52:15Z",
+   "tags": [
+    "chip",
+    "hw"
+   ],
+   "excerpt": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
+   "image": null,
+   "points": 0,
+   "score": 1.1902,
+   "w": 0.9
+  },
+  {
+   "id": "4e02ed2490cf",
+   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+   "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+   "source": "The Verge AI",
+   "published": "2026-12-04T18:45:03Z",
+   "tags": [
+    "hw"
+   ],
+   "excerpt": "President Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang's two-day grilling before the Senate Banking Committee, Trump told reporters that he came away from the hearings thinking there had been \"nothing criminal, certainly.\" Just one day earlier, Trump told The New York Times that \"Republicans should […]",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2297774940.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "points": 0,
+   "score": 1.2786,
+   "w": 1.0
+  },
+  {
+   "id": "cc13afb9ee73",
+   "title": "The Future of Transistor Wires Is the Topological Conductor",
+   "url": "https://spectrum.ieee.org/semiconductor-transistor-interconnects-topological-conductors",
+   "source": "IEEE Spectrum Semis",
+   "published": "2026-12-04T18:00:01Z",
+   "tags": [
+    "chip",
+    "research"
+   ],
+   "excerpt": "As microchip manufacturers continue packing more computing power in a given area by miniaturizing chip components, they are heading toward a major engineering obstacle. Interconnects, the tiny copper wires that link transistors with the other parts of a chip, start to exhibit speed-throttling levels of electrical resistance when their diameters are shrunk to about 10 nanometers or less. But researchers are increasingly optimistic that a strange class of materials known as topological conductors—which can conduct electrons efficiently along their surfaces—may offer a way out of this bind. Such conductors reverse the normal interconnect scaling trend: When they are made smaller, they become…",
+   "image": "https://spectrum.ieee.org/media-library/microscope-image-of-two-pieces-on-a-computer-chip-that-are-connected-by-a-very-thin-wire.jpg?id=68829582&width=980",
+   "points": 0,
+   "score": 1.7083,
+   "w": 1.3
+  },
+  {
+   "id": "807580af0300",
+   "title": "Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015",
+   "url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/",
+   "source": "The Decoder",
+   "published": "2026-12-04T17:56:52Z",
+   "tags": [
+    "cv"
+   ],
+   "excerpt": "Black Forest Labs says FLUX 3.1 Image can generate or edit a 1-megapixel image in three seconds and handle up to 16 megapixels in under 15 seconds. Its two modes start at 1.5 cents per 1-megapixel image. Advertisers can use masks for targeted edits and keep people looking consistent across images. The article Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015 appeared first on The Decoder .",
+   "image": null,
+   "points": 0,
+   "score": 1.9758,
+   "w": 1.0
+  },
+  {
+   "id": "d61545bda0eb",
+   "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+   "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+   "source": "NVIDIA Developer",
+   "published": "2026-12-04T17:49:23Z",
+   "tags": [
+    "ai",
+    "hw"
+   ],
+   "excerpt": "When a new open model is released, inference teams need to get it into production quickly and efficiently. That means selecting a compatible checkpoint,...",
+   "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2024/11/nim-microservices-fine-tuning-featured-768x432.jpg",
+   "points": 0,
+   "score": 1.4332,
+   "w": 1.2
+  },
+  {
+   "id": "8339a48e48e5",
+   "title": "Alibaba’s Qwen3.8-27B becomes Hugging Face’s most-liked model",
+   "url": "https://the-decoder.com/alibabas-qwen3-8-27b-becomes-hugging-faces-most-liked-model/",
+   "source": "The Decoder",
+   "published": "2026-12-04T17:12:56Z",
+   "tags": [
+    "ai",
+    "robot",
+    "research"
+   ],
+   "excerpt": "Hugging Face's fall report puts open models two to five months behind proprietary rivals on benchmarks. Three of the platform's five most-liked models now come from China, with Alibaba's Qwen3.8-27B in first place. Coding agents created one in seven new repositories in September, and robotics dataset uploads are running at 15 times last year's pace. The article Alibaba’s Qwen3.8-27B becomes Hugging Face’s most-liked model appeared first on The Decoder .",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/09/hugging_face_blue.png",
+   "points": 0,
+   "score": 1.0614,
+   "w": 1.0
+  },
+  {
+   "id": "f4cb6af35dc8",
+   "title": "EU and eight major corporations launch chip and industrial AI push to catch up with the US and China",
+   "url": "https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china/",
+   "source": "The Decoder",
+   "published": "2026-12-04T17:01:32Z",
+   "tags": [
+    "ai",
+    "chip",
+    "industry"
+   ],
+   "excerpt": "At the Paris Tech Creators Summit, the EU and eight companies, including ASML, SAP, Siemens, and Mistral, announced eight chip and industrial AI projects. One, an industry-funded chipmaker, expects its first designs by 2028. Funding remains undisclosed, but participants project up to €150 billion in added annual output from 2030 to 2035. The article EU and eight major corporations launch chip and industrial AI push to catch up with the US and China appeared first on The Decoder .",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/eu_ai_summit.png",
+   "points": 0,
+   "score": 1.2334,
+   "w": 1.0
+  },
+  {
+   "id": "964880bd9fec",
+   "title": "Commitment tuning: Training reasoning models without annotated rationales",
+   "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+   "source": "Google Research",
+   "published": "2026-12-04T16:05:12Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "General Science",
+   "image": "https://storage.googleapis.com/gweb-research2023-media/original_images/CommitmentTuning1_Continuum.png",
+   "points": 0,
+   "score": 1.2095,
+   "w": 1.4
+  },
+  {
+   "id": "28b623dd60bf",
+   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+   "url": "https://an.dywa.ng/ecc.html",
+   "source": "Hacker News",
+   "published": "2026-12-04T16:00:11Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "",
+   "image": null,
+   "points": 667,
+   "score": 2.3006,
+   "title_tr": "Yapay Zeka NSA'in 2015'ten Beri Bildiği Eliptik Eğri Açığını Yeniden mi Keşfetti?",
+   "summary": "NSA, kullanımda olan bazı eliptik eğri kriptografisi (ECC) sistemlerini etkileyen yeni güvenlik açıklarının keşfedildiğini duyurdu. Gelişmeler, LLM (büyük dil modeli) tabanlı sistemlerin matematiksel zafiyetleri bağımsız olarak türetebilmesiyle bu açığın NSA tarafından 2015'ten beri bilinen ancak gizlenen bir saldırı yöntemi olduğu şüphesini doğurdu. Başta Chrome ve Signal olmak üzere internet genelinde varsayılan olan 256-bit eğrilerin terk edilerek PQC (kuantum sonrası kriptografi) veya daha yüksek bitli klasik sistemlere geçilmesi tavsiye ediliyor.",
+   "detail": "NSA tarafından yapılan son açıklamada, yaygın olarak kullanılan eliptik eğri tabanlı kriptografik sistemlerin güvenliğini doğrudan sarsan yeni keşiflere işaret edildi. Söz konusu gelişme, RSA algoritmasını etkilemezken özellikle 256-bit eğriler üzerindeki zafiyet iddialarını yeniden alevlendirdi. Kriptoloji çevrelerinde bu durumun tamamen yeni bir bulgu olmadığı, NSA'in en geç 2015 yılından bu yana 256-bit eğrileri kırmaya yönelik maliyetli ancak uygulanabilir bir saldırıyı bildiği yönündeki şüpheler güçleniyor. LLM (büyük dil modeli) sistemlerinin matematiksel araştırma yeteneklerinin artmasıyla bu açığın bağımsız olarak yeniden üretilebilir hale gelmesi, istihbarat kurumlarının zafiyeti gizli tutma stratejisini sürdürülemez kıldı.\n\n### 2015'teki Gizemli Geçiş ve CNSA Standartları\n\nTarihsel arka plan incelendiğinde, NSA'in 2015 yılında yayımladığı CNSA 1.0 standartlarında şüpheli tutumlar sergilediği görülüyor. O dönemde kurum, Suite B standardında yer alan P-256 eğrisini aniden listeden çıkarmış ve ECC (eliptik eğri kriptografisi) için 192-bit güvenlik seviyesini zorunlu kılmıştı. Buna karşın, ayrık logaritma mantığına dayanan Diffie-Hellman ve RSA için 128-bit güvenlik seviyesi yeterli görülmüş, hatta 'eski' kabul edilen RSA listeye tekrar dahil edilmişti. Aynı süreçte NSA, tedarikçilerine ECC'ye geçiş için masraf yapmamalarını ve doğrudan PQC (kuantum sonrası kriptografi) algoritmalarını beklemelerini tavsiye etmişti. O tarihte kuantum bilgisayarların bu düzeyde bir tehdit oluşturmadığı bilinmesine rağmen yalnızca eliptik eğrilerin hedef alınması, kurumsal düzeyde bir ECC zafiyetinin zaten bilindiği tezini destekliyor.\n\n### Karma Sistemlere Direnç ve Güncel Etkiler\n\nIETF bünyesindeki PQC standardizasyon süreçlerinde NSA ve GCHQ, klasik ECC ile kafes tabanlı PQC algoritmalarını birleştiren karma sistemlere güçlü bir muhalefet göstermişti. Kurumlar karma yapıların karmaşık ve verimsiz olduğunu öne sürse de ECC'nin operasyonel maliyetinin düşüklüğü bu gerekçeyi zayıflatıyordu. Analistler, bu direncin arkasında ECC'nin zayıf olduğunun bilinmesi ve artık tamamen terk edilmesinin istenmesi gerçeğinin yattığını belirtiyor.\n\nCurve25519 ve P-256 gibi 256-bit eğrilerin uzun yıllardır Chrome, Firefox, WireGuard, WhatsApp ve Signal gibi kritik platformlarda varsayılan standart olduğu göz önüne alındığında, Five Eyes ittifakının kayıt altına alınan ağ trafiğinde hedefli decryption (şifre çözme) yeteneğine sahip olabileceği değerlendiriliyor. Chrome'un P-256 sertifikalarını devre dışı bırakması ve NSA'in acil geçiş çağrısı yapması, matematiksel sınırların LLM desteğiyle hızla aşındığı yeni bir dönemi işaret ediyor.",
+   "why": "Modern veri iletişiminde ve güvenli model/veri dağıtım hatlarında varsayılan kabul edilen Curve25519 ve P-256 gibi şifreleme mekanizmalarının güvenilirliğini yitirmesi doğrudan altyapı güvenliğinizi etkiler.",
+   "terms": [
+    {
+     "term": "elliptic curve cryptography (ECC)",
+     "tr": "eliptik eğri kriptografisi",
+     "def": "Eliptik eğrilerin cebirsel yapısına dayanan ve daha küçük anahtar boyutlarıyla yüksek güvenlik sağlamayı hedefleyen bir açık anahtarlı şifreleme yaklaşımı."
+    },
+    {
+     "term": "post-quantum cryptography (PQC)",
+     "tr": "kuantum sonrası kriptografi",
+     "def": "Kuantum bilgisayarların Shor algoritması gibi yöntemlerle çözemeyeceği varsayılan matematiksel problemler üzerine kurulu yeni nesil şifreleme algoritmaları."
+    },
+    {
+     "term": "decryption",
+     "tr": "şifre çözme",
+     "def": "Şifrelenmiş veriyi yetkili bir anahtar veya kriptanaliz teknikleri kullanarak tekrar okunabilir orijinal metne dönüştürme işlemi."
+    }
+   ],
+   "w": 1.0
+  },
+  {
+   "id": "911ede9dcad8",
+   "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+   "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+   "source": "NVIDIA Developer",
+   "published": "2026-12-04T16:00:00Z",
+   "tags": [
+    "ai",
+    "hw"
+   ],
+   "excerpt": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+   "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/hpc-for-dev-efficiency-tech-blog-sc26-social-1920x1080-5948212-768x432.jpeg",
+   "points": 0,
+   "score": 1.3798,
+   "w": 1.2
+  },
+  {
+   "id": "9d2088865661",
+   "title": "Expanding AI access for California’s public servants",
+   "url": "https://openai.com/index/expanding-ai-access-california-government",
+   "source": "OpenAI",
+   "published": "2026-12-04T16:00:00Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+   "image": null,
+   "points": 0,
+   "score": 1.1211,
+   "w": 1.3
+  },
+  {
+   "id": "294380d1fa5d",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "source": "Hugging Face",
+   "published": "2026-12-04T15:30:06Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "",
+   "image": null,
+   "points": 0,
+   "score": 1.1095,
+   "w": 1.3
+  },
+  {
+   "id": "f0e0ac9f1d80",
+   "title": "Intel Foundry customers mulling equity investments, CFO reveals",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/intel-foundry-customers-mulling-equity-investments-cfo-reveals-we-do-not-need-to-raise-money-company-says-prepayments-also-being-considered",
+   "source": "Tom's Hardware",
+   "published": "2026-12-04T15:30:00Z",
+   "tags": [
+    "chip",
+    "hw"
+   ],
+   "excerpt": "Intel is set to tangibly increase CapEx spending on new production capacity as some customers are mulling to make equity investments in the company to secure production capacity in the future.",
+   "image": "https://cdn.mos.cms.futurecdn.net/sc4jMRDcUQARDogxU6vbKM-1920-80.jpg",
+   "points": 0,
+   "score": 1.1095,
+   "w": 0.9
+  },
+  {
+   "id": "5383725d35cf",
+   "title": "Bill Gates warns an unprecedented wave of AI cyberattacks will hit banks and hospitals before AI code secures them",
+   "url": "https://the-decoder.com/bill-gates-warns-an-unprecedented-wave-of-ai-cyberattacks-will-hit-banks-and-hospitals-before-ai-code-secures-them/",
+   "source": "The Decoder",
+   "published": "2026-12-04T15:18:53Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "AI-generated code will replace insecure human-written code within five to six years and restore stability to cybersecurity, Gates says. But until then, humanity has a problem. The article Bill Gates warns an unprecedented wave of AI cyberattacks will hit banks and hospitals before AI code secures them appeared first on The Decoder .",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/bill_gates_synthwave.png",
+   "points": 0,
+   "score": 0.8502,
+   "w": 1.0
+  },
+  {
+   "id": "36fd20141333",
+   "title": "AMD’s rebadged Steam Deck chip begins to appear in budget Chinese laptops",
+   "url": "https://www.tomshardware.com/laptops/amds-rebadged-steam-deck-chip-begins-to-appear-in-budget-chinese-laptops-processor-resurfaces-as-ryzen-5-7525u-cpu-for-the-budget-market",
+   "source": "Tom's Hardware",
+   "published": "2026-12-04T14:45:00Z",
+   "tags": [
+    "chip",
+    "hw"
+   ],
+   "excerpt": "As Valve struggles to stock its Steam Deck due to ongoing supply chain problems, AMD has rereleased its APU as the Ryzen 5 7525U for budget laptops.",
+   "image": "https://cdn.mos.cms.futurecdn.net/YZyzJanYmorEVRZ5yxqfwX-1920-80.jpg",
+   "points": 0,
+   "score": 1.0923,
+   "w": 0.9
+  },
+  {
+   "id": "b0e6af31d40c",
+   "title": "US senators grill Jensen Huang on chip smuggling during brutal hearing",
+   "url": "https://www.tomshardware.com/tech-industry/big-tech/us-senators-grill-jensen-huang-on-chip-smuggling-during-brutal-hearing-your-only-priority-is-nvidias-profits-and-u-s-national-security-be-damned",
+   "source": "Tom's Hardware",
+   "published": "2026-12-04T14:16:19Z",
+   "tags": [
+    "chip"
+   ],
+   "excerpt": "Jensen Huang stood in front of the U.S. Senate Banking committee as they investigated the allegations of chip smuggling into China.",
+   "image": "https://cdn.mos.cms.futurecdn.net/KWuz3gxFWkGVHapXjGyBGo-1920-80.jpg",
+   "points": 0,
+   "score": 1.0815,
+   "w": 0.9
+  },
+  {
+   "id": "977b13d55e77",
+   "title": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",
+   "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+   "source": "IEEE Spectrum AI",
+   "published": "2026-12-04T14:00:01Z",
+   "tags": [
+    "ai",
+    "research",
+    "industry"
+   ],
+   "excerpt": "Last month, I was watching news of Anthropic’s initial public offering with a mix of awe and trepidation. Awe because this was the biggest IPO in history, valuing the company at a trillion and a half dollars; trepidation because of my security concerns with chatbots in general, and Claude in particular. Anthropic has consistently positioned itself as the responsible, safety-conscious AI company. Yet in my professional experience, it’s paid the same amount of attention to security issues with its software as its competitors: approximately zero. I’m a researcher focused on security and interpretability of artificial intelligence models. Back in July, I wrote about my work finding numerous…",
+   "image": "https://spectrum.ieee.org/media-library/photo-of-giant-ads-for-anthropic-loom-over-people-sitting-on-steps-outside-in-times-square.jpg?id=68770548&width=980",
+   "points": 0,
+   "score": 1.2408,
+   "w": 1.3
+  },
+  {
+   "id": "3acae8b22898",
+   "title": "DoorDash systems were hacked using ‘automated AI tools’",
+   "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+   "source": "The Verge AI",
+   "published": "2026-12-04T13:57:34Z",
+   "tags": [
+    "ai"
+   ],
+   "excerpt": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using \"automated AI tools,\" and users who have had their information exposed have been directly contacted. \"The user data impacted […]",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23999787/acastro_STK073_01.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+   "points": 0,
+   "score": 0.8265,
+   "w": 1.0
+  },
   {
    "id": "178a046f2a3c",
    "title": "Enterprise SSD roadmaps examined: who has dated 512TB drives and 100 million IOPS",
@@ -22,7 +464,7 @@
    "excerpt": "Where large enterprise SSD roadmaps stand on capacity and speed, from the NAND makers to DapuStor, Phison and FADU, date by date.",
    "image": "https://cdn.mos.cms.futurecdn.net/EWskDsxDYseCaTQ3rpWrqh-1920-80.jpg",
    "points": 0,
-   "score": 1.2768,
+   "score": 1.0532,
    "w": 0.9
   },
   {
@@ -37,7 +479,7 @@
    "excerpt": "A surprisingly mundane obstacle may be keeping AI agents from spreading unchecked: finding and paying for the computing power they need to survive.",
    "image": null,
    "points": 0,
-   "score": 0.8839,
+   "score": 0.7291,
    "w": 0.9
   },
   {
@@ -52,7 +494,7 @@
    "excerpt": "Starting March 15, 2027, Chrome plans to stop trusting certificate chains that use ECDSA P-256 keys in a root or intermediate certificate. Visitors to affected sites will see a full-page warning. Google says the change will speed up the shift to post-quantum cryptography. The NSA, CISA, and Germany’s BSI have warned that AI could put current encryption systems at risk, and tech companies including Anthropic, OpenAI, and Microsoft support the transition. The article Google is forcing websites to upgrade their encryption by March 2027 or face full-screen Chrome warnings appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/chrome_browser.png",
    "points": 0,
-   "score": 0.9691,
+   "score": 0.7994,
    "w": 1.0
   },
   {
@@ -67,7 +509,7 @@
    "excerpt": "A YouTuber has added AI agents to his 1994 Jeep Cherokee, originally using it to pass an emissions test; it now can control the entire vehicle.",
    "image": "https://cdn.mos.cms.futurecdn.net/T9BoZcTAABrisDLhPY8da6-1920-80.jpg",
    "points": 0,
-   "score": 0.8688,
+   "score": 0.7166,
    "w": 0.9
   },
   {
@@ -83,7 +525,6 @@
    "excerpt": "AI-generated video isn't real. But how would you feel about a video that started with real footage, showed you real people, but also presented them from fake camera angles? In 2026, that's not a hypothetical idea. The latest video tools can use actual footage shot in the real world to anchor the video they create, […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/bo-moore-higgsfield-angle.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 2.1162,
    "title_tr": "Yapay Zeka Destekli Video Yeniden Çerçeveleme ile Gerçeklik Sınırları Bulanıklaşıyor",
    "summary": "Yeni nesil yapay zeka araçları, tek veya çoklu kamera ile çekilen gerçek görüntüleri temel alarak sentetik kamera açıları ve üç boyutlu uçuş sahneleri üretebiliyor. Higgsfield ve World Labs gibi platformlar, eksik görsel verileri tahmin ederek Matrix tarzı sahneleri birkaç akıllı telefonla oluşturulabilir hale getiriyor. Gerçek ile sentetik verinin birleşmesi, dijital içeriklerde neyin gerçek neyin halüsinasyon olduğunu tespit etmeyi giderek zorlaştırıyor.",
    "detail": "Görsel üretim teknolojilerinde yaşanan son gelişmeler, gerçek dünyada kaydedilmiş videolar ile sentetik içerikler arasındaki çizgiyi neredeyse tamamen ortadan kaldırıyor. Yalnızca text prompt (metin istemi) tabanlı sıfırdan video üretimi yerine, mevcut fiziksel görüntüleri referans alarak sahneyi yeniden kurgulayan generative AI (üretken yapay zeka) sistemleri öne çıkıyor. Artık tek bir tripod ve akıllı telefonla çekilen bir video, farklı açılardan çekilmiş hissi veren çoklu kamera planlarına veya havadan drone çekimlerine dönüştürülebiliyor.\n\n### Tek Kameradan Çoklu Perspektife\n\nHiggsfield platformunda yer alan Seedance gibi modeller, tek bir cephe kamerasından alınan görüntüyü analiz ederek sahneyi farklı açılardan yeniden oluşturabiliyor. Sisteme tek bir referans video ve yönlendirme istemi verildiğinde, model görünmeyen açıları tahmin ederek sahneyi dolduruyor. Ancak girdi verisi kısıtlı olduğunda, sistem görmediği alanları hallucinate (halüsinasyon görme / uydurma) yoluyla üretmek zorunda kalıyor. Bu durum, arka plandaki metinlerin bozulması, mekansal sürekliliğin (örneğin mutfak tezgahının yer değiştirmesi) kaybolması veya sahnede aniden tutarsız nesnelerin belirmesi gibi görsel hatalara yol açabiliyor. Mekana ait ek fotoğraflar sağlandığında bu hatalar azalsa da nihai çıktının doğruluğu modelin tahmin yeteneğine bağımlı kalıyor.\n\n### Çoklu Sensör ve Mekansal Zeka\n\nSüreçte daha az boşluk bırakmak için çoklu kamera kurulumlarına yönelen World Labs ise Atlas adlı mekansal modelini kullanıyor. Geçmişte The Matrix filmindeki ünlü 'bullet-time' efektini oluşturmak için 120 adet senkronize kamera gerekirken, Atlas bu etkiyi yalnızca dört adet iPhone ile elde edebiliyor. Sistem, 2D durağan karelerden depth map (derinlik haritası) çıkarımı yaparak üç boyutlu sahneler inşa ediyor ve kameralar arasındaki ortak geometrileri eşleştiriyor. Kameraların görmediği boşluklar ise modelin mekansal bilgisiyle tamamlanıyor. AMD'nin 8,2 milyar dolara World Labs'i bünyesine katması, donanım üreticilerinin bu 'spatial intelligence' (mekansal zeka) alanına verdiği stratejik önemi gösteriyor.\n\n### Volumetrik Video ve Gelecek\n\nYelpazenin diğer ucunda ise üretken modellerin tahminlerine bel bağlamak yerine ortamı bütünüyle kaydeden volumetric video (hacimsel video) yakalama teknikleri bulunuyor. Apple etkinliklerinde The Reids ikilisinin sergilediği teknikler, aksiyon gerçekleştikten sonra kamera yörüngesinin serbestçe ayarlanmasına olanak tanıyor. Bu yaklaşımlar, görüntü düzenlemede piksel manipülasyonunun ötesine geçerek fiziksel dünyayı doğrudan üç boyutlu uzayda yeniden işlemeyi mümkün kılıyor. Ancak gerçek aktörlerin ve mekanların yapay açılarla yeniden çerçevelenmesi, adli bilişim ve video doğrulama süreçlerinde 'Bu video gerçek mi?' sorusu yerine 'Videonun ne kadarı gerçek?' sorusunu gündeme getiriyor.",
@@ -105,6 +546,7 @@
      "def": "Yapay zeka modellerinin eğitim verisindeki eksiklik veya belirsizlikler nedeniyle gerçekte var olmayan bilgileri veya görsel desenleri ikna edici şekilde üretmesi durumu."
     }
    ],
+   "score": 1.7456,
    "w": 1.0
   },
   {
@@ -120,7 +562,6 @@
    "excerpt": "Meta will block unlabeled, photorealistic AI content on Instagram from recommendations and is expanding its labeling requirement to AI-generated images. Repeat offenders will have their entire profile removed from recommendations. Meta acknowledges, however, that its own detection technology is error-prone. The article Meta blocks unlabeled AI content from Instagram recommendations as synthetic influencers flood the platform appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/instagram_ai_images.png",
    "points": 0,
-   "score": 2.1006,
    "title_tr": "Meta, Instagram'da Etiketsiz Yapay Zeka İçeriklerini Önerilerden Kaldırıyor",
    "summary": "Meta, Instagram üzerinde etiketlenmemiş fotogerçekçi yapay zeka içeriklerini öneri algoritmasından çıkarma kararı aldı. Daha önce yalnızca video ve ses için geçerli olan zorunlu etiketleme kuralı, sentetik içerik üreticilerinin artışı nedeniyle artık durağan görselleri de kapsıyor. Şirket, içerik tespitinde C2PA ve IPTC gibi provenance (köken/kaynak doğrulama) standartlarından ve dosya üst verilerinden yararlanıyor.",
    "detail": "### Sentetik İçeriklere Karşı Yeni Önlemler\n\nMeta, Instagram platformunda etiketlenmemiş gerçekçi yapay zeka içeriklerinin tavsiye sistemleri üzerinden yayılmasını engelliyor. Önceden sadece video ve ses formatlarını kapsayan etiket zorunluluğu, fotogerçekçi görselleri de içerecek şekilde genişletildi. Bu kararın arkasında, ayırt edilmesi giderek zorlaşan synthetic influencers (yapay zeka tabanlı etkileyici hesaplar) ve dezenformasyon dalgası yatıyor. Şirket, hafif düzeyde düzenlenmiş içeriklerin veya çizgi/karikatür tarzı görsellerin etiketleme gerektirmediğini belirtiyor.\n\n### İhlal Eden Hesaplara Ağır Yaptırımlar\n\nYeni kurallara göre içerik üreticilerinin kendi paylaşımlarını manuel olarak etiketlemesi gerekiyor. Etiketin eksik olması durumunda Instagram ilgili gönderinin erişimini kısıtlıyor. Kuralı art arda ihlal eden kullanıcılar içinse yaptırımlar çok daha ağır: Bu profillerin tamamı ve paylaştıkları tüm içerikler öneri akışlarından bütünüyle çıkarılıyor. Benzer bir denetim Facebook tarafında da uygulanıyor; platformdaki \"AI creator\" etiketi \"AI-generated Page\" olarak güncellenirken, yapay zeka ile üretilmiş kişileri barındıran etiketsiz sayfaların erişimi de sınırlandırılıyor.\n\n### Tespit Standartları ve Hata Payı\n\nMeta, üretken içerikleri tespit etmek için dosyalara gömülü provenance (köken/kaynak doğrulama) verilerine ve metadata (üst veri) bilgilerine dayanıyor. Bu süreçte Coalition for Content Provenance and Authenticity (C2PA) ve International Press Telecommunications Council (IPTC) gibi endüstriyel teknik standartlar kullanılıyor. Bununla birlikte Meta, mevcut tespit teknolojisinin hata payı içerdiğini kabul ediyor; sistem zaman zaman gerçek fotoğrafları yapay zeka içeriği olarak damgalayabiliyor veya gerçek yapay zeka üretimlerini gözden kaçırabiliyor. Şirket, yanlış etiketlemelerin önüne geçmek için Instagram ve Edits uygulamalarının yakında içerik üreticilerine sistem yapay zeka sinyali aldığında önceden uyarı göstereceğini açıkladı.",
@@ -142,6 +583,7 @@
      "def": "Dijital içeriklerin kaynağını, geçmişini ve bütünlüğünü doğrulamak için kriptografik meta veriler geliştiren açık bir teknik standart."
     }
    ],
+   "score": 1.7327,
    "w": 1.0
   },
   {
@@ -157,7 +599,7 @@
    "excerpt": "Unpublished research from OpenAI and Anthropic triggered the latest encryption warnings from US agencies, according to the Financial Times. AI could threaten existing cryptography standards sooner than expected. Widely used RSA-2048 hasn't been affected so far, the paper says, but the NSA asked both companies to pause their research and limit future work to small teams. The article Confidential Anthropic and OpenAI research prompted the call to move to post-quantum cryptography appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/Anthropic-Kryptographie.png",
    "points": 0,
-   "score": 1.1414,
+   "score": 0.9415,
    "w": 1.0
   },
   {
@@ -173,7 +615,7 @@
    "excerpt": "OpenAI is missing its internal revenue forecast by nearly 20 percent. Its annualized revenue has stalled at $50 billion, mainly because of GPT-6.2's weak launch. Meanwhile, rival Anthropic raised $81 billion in its IPO. The article OpenAI falls nearly 20 percent short of its own revenue forecast ahead of potential IPO, report says appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/10/openai_logo-1.png",
    "points": 0,
-   "score": 0.9498,
+   "score": 0.7835,
    "w": 1.0
   },
   {
@@ -190,7 +632,6 @@
    "excerpt": "Chinese satellite company trains AI on Nvidia GPUs, then sells satellite images to Iran's Revolutionary Guard.",
    "image": "https://cdn.mos.cms.futurecdn.net/NDYmvnj6HbULJUmwLheCRG-1920-80.jpg",
    "points": 0,
-   "score": 2.3308,
    "title_tr": "Çinli Şirket Nvidia GPU'larıyla Askeri Hedef Tespiti Yapan Model Eğitti",
    "summary": "Çin merkezli uydu şirketi Chang Guang Satellite Technology, Nvidia A800 GPU'ları kullanarak askeri varlıkları tespit edebilen CGEarthEye adlı uzaktan algılama temel modelini eğitti. Şirket, Jilin-1 takımyıldızının bir parçası olan TEE-01B uydusunu İran Devrim Muhafızları'na sattı ve Tahran yönetiminin bu verileri ABD üslerini hedef almak için kullandığı öne sürüldü. CGEarthEye modeli doğrudan uydu üzerinde gömülü çalışmasa da yer tabanlı analiz altyapısı ve donanım ihracatı kısıtlamaları açısından kritik bir jeopolitik tartışma başlattı.",
    "detail": "Çin merkezli ticari uydu üreticisi ve işletmecisi Chang Guang Satellite Technology, uzaktan algılama alanında geliştirdiği CGEarthEye adlı vision foundation model (görüntü temel modeli) sistemini eğitmek için 16 adet Nvidia A800 GPU'dan oluşan bir küme kullandı. Şirketin yayımladığı araştırma makalesine göre bu model; Çin'in en büyük ticari satellite constellation (uydu takımyıldızı) ağı olan Jilin-1 üzerinden elde edilen yüksek çözünürlüklü görüntüleri işliyor. Sistem; scene classification (sahne sınıflandırma), object detection (nesne tespiti), semantic segmentation (anlamsal bölütleme) ve change detection (değişiklik tespiti) olmak üzere dört temel yer gözlem görevini yerine getirebiliyor.\n\n### Askeri Amaçlı Veri Tabanı ve İran Bağlantısı\nChang Guang, resmi bildirimlerinde geliştirdiği teknolojinin dünya çapındaki askeri varlıkların haritalandırılması ve bir veri tabanı oluşturulmasında kullanıldığını doğruladı. Financial Times ve CNBC tarafından aktarılan bilgilere göre, İran Devrim Muhafızları Ordusu yalnızca bu şirketten istihbarat görüntüleri temin etmekle kalmadı; Eylül 2024'te yörüngeye fırlatılan TEE-01B adlı uyduyu doğrudan Chang Guang'dan satın aldı. Elde edilen askeri belgelere göre İran, bu uydu aracılığıyla sağlanan verileri Mart 2026'da Suudi Arabistan ve Ürdün'deki Amerikan üslerine yönelik operasyonlarda istihbarat toplamak amacıyla kullandı.\n\n### Model Mimarisi ve Yaptırımlar\nRaporlar, CGEarthEye yazılımının doğrudan TEE-01B uydusu üzerinde çalışan bir embedded software (gömülü yazılım) olmadığını, yer istasyonlarındaki Nvidia donanımlı sunucularda çalıştığını gösteriyor. Dolayısıyla uydunun satışı ile modelin kendisinin transferi teknik olarak birbirinden bağımsız kalsa da uzaydaki donanım tedarikinin yerdeki görüntü işleme ve analiz hizmetleriyle entegre biçimde sunulduğu anlaşılıyor.\n\nChang Guang, daha önce 2022'de Ukrayna savaşı sırasında Wagner Grubu'na uydu görüntüsü sağladığı gerekçesiyle Aralık 2023'te ABD Hazine Bakanlığı tarafından yaptırım listesine alınmıştı. Mayıs 2026'da ise ABD Dışişleri Bakanlığı, İran'a askeri istihbarat sağlayan Chang Guang ve üç diğer kuruluşa yeni yaptırımlar uyguladı. Nvidia, A800 yongalarının 2022 ve 2023 yıllarında Çinli ticari müşterilere yasal olarak satılabildiğini ancak askeri son kullanıcılara tedarikin her zaman yasak olduğunu belirterek bu işlemcilerin satışını 2023 yılında tamamen durdurduğunu ifade ediyor.",
@@ -212,6 +653,7 @@
      "def": "Belli bir bölgeyi veya tüm Dünya'yı kesintisiz ve yüksek tekrarlama sıklığıyla gözlemlemek için koordineli çalışan uydu ağı grubu."
     }
    ],
+   "score": 1.9226,
    "w": 0.9
   },
   {
@@ -228,7 +670,6 @@
    "excerpt": "Qwen has released Qwen4-35B-A3B, an open language model with image processing that uses the flagship Qwen4-Max architecture with only 3 billion of its 35 billion parameters active. According to Artificial Analysis, it's the smartest model under 150 billion parameters and costs $0.55 per task, about 6 times less than Qwen3.8-27B. The weights run locally on Ollama, vLLM, and SGLang. The article Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/08/qwenlogo.png",
    "points": 0,
-   "score": 2.0423,
    "title_tr": "Alibaba, Açık Kaynaklı ve Verimli Qwen4-35B-A3B Modelini Duyurdu",
    "summary": "Alibaba, uzun soluklu ajan görevleri ve görüntü işleme kabiliyetine sahip yeni açık yapay zekâ modeli Qwen4-35B-A3B'yi kullanıma sundu. Amiral gemisi Qwen4-Max mimarisini temel alan model, toplam 35 milyar parametresinden her çıkarımda yalnızca 3 milyarını aktif hale getiriyor. Görev başına maliyeti yaklaşık altı kat düşürerek 0,55 dolara çeken model, Apache 2.0 lisansı altında yerel ve bulut tabanlı dağıtıma açıldı.",
    "detail": "Alibaba'nın yapay zekâ ekibi Qwen, uzun süreli agent (ajan) görevleri için optimize edilen açık ağırlıklı yeni modeli Qwen4-35B-A3B'yi duyurdu. Çok modlu yapısıyla hem doğal dil hem de image processing (görüntü işleme) kabiliyetlerine sahip olan model, firmanın amiral gemisi Qwen4-Max ile aynı mimariyi paylaşıyor. Model, sparse activation (seyrek aktivasyon) yaklaşımı sayesinde toplam 35 milyar parametreye sahip olmasına rağmen her bir işlem anında yalnızca 3 milyar parametresini aktif hale getiriyor.\n\n### Yüksek Bağlam Penceresi ve Akıl Yürütme Kontrolü\nQwen tarafından paylaşılan teknik verilere göre model, düşük bellek gereksinimiyle 1 milyon token'a kadar girdi işleyebiliyor. Özellikle frontend, 3D ve oyun geliştirme gibi karmaşık alanlardaki görevleri daha az ara adım kullanarak çözebiliyor. Geliştiriciler, modelin reasoning (akıl yürütme) çabasını aşamalı olarak kontrol edebiliyor ya da bu özelliği tamamen devre dışı bırakabiliyor.\n\n### Performans ve Düşük Maliyet Analizi\nArtificial Analysis tarafından sağlanan verilere göre Qwen4-35B-A3B, Intelligence Index üzerinde 25 puan elde etti. Bu skor, modeli 150 milyar parametre altındaki sistemler arasında en yetenekli konuma yerleştiriyor; nitekim Inkling 2 Mini, Nanbeige4.3-33B ve Qwen3.8-27B gibi benzer ölçekteki diğer modeller 20 puanda kalıyor. Finansal açıdan bakıldığında ise model, görev başına 0,55 dolarlık işletim maliyetiyle selefi Qwen3.8-27B'nin (3,53 dolar) yaklaşık 6 kat daha ucuz bir alternatifini sunuyor.\n\nModelin weights (ağırlıklar) verisi, ticari kullanıma da izin veren Apache 2.0 lisansı altında yayımlandı. Çıkarım süreçleri için Ollama, vLLM ve SGLang gibi popüler araçlar üzerinden yerel olarak çalıştırılabilen model, bulut tabanlı kullanım için Qwen Cloud API üzerinden de erişime açıldı.",
@@ -250,6 +691,7 @@
      "def": "Büyük dil modellerinin metin veya görsel verileri işlerken parçaladığı en küçük anlamlı karakter veya veri birimi."
     }
    ],
+   "score": 1.6846,
    "w": 1.0
   },
   {
@@ -265,7 +707,7 @@
    "excerpt": "Modder finally overclock his RTX 3050 after three years with Claude's help — automating testing and data collection proved invaluable in locating hidden power limit",
    "image": "https://cdn.mos.cms.futurecdn.net/zvzatDnWkmuZurZoRJVYaY-1920-80.png",
    "points": 0,
-   "score": 1.1995,
+   "score": 0.9894,
    "w": 0.9
   },
   {
@@ -279,8 +721,8 @@
    ],
    "excerpt": "",
    "image": null,
-   "points": 247,
-   "score": 1.4141,
+   "points": 434,
+   "score": 1.5035,
    "w": 1.0
   },
   {
@@ -295,7 +737,7 @@
    "excerpt": "",
    "image": null,
    "points": 292,
-   "score": 1.4156,
+   "score": 1.1677,
    "w": 1.0
   },
   {
@@ -310,7 +752,7 @@
    "excerpt": "",
    "image": null,
    "points": 690,
-   "score": 2.0813,
+   "score": 1.7168,
    "title_tr": "Büyük Teknoloji Şirketini Bırakıp Yapay Zekayla Ürün Geliştiren Mühendisin Çıkarımları",
    "summary": "23 yıllık donanım ve ürün tasarımı mühendisi, büyük teknoloji şirketindeki işinden ayrılarak yazılım ajanlarıyla DrawSolve adlı geniş kapsamlı bir mühendislik hesaplayıcısı geliştirdi. Beş ay boyunca haftada 100 saatin üzerinde çalışarak 300.000 satırdan fazla kod üreten mühendis, yapay zekanın rutin işleri ortadan kaldırıp insanı yalnızca zor mimari kararlarla baş başa bıraktığını vurguladı. Ayrıca hızla gelişen modellerin karmaşık yazılım iskelelerini hızla hükümsüz kıldığını ve sistem güvenliğinin kontrolsüz döngüleri engellemekten geçtiğini aktardı.",
    "detail": "Büyük teknoloji şirketindeki güvenli ürün tasarımı kariyerini 23 yılın ardından bırakan bir mühendis, coding agent (kodlama ajanı) sistemleri yardımıyla tek başına yazılım geliştirme sürecine dair edindiği beş aylık tecrübelerini paylaştı. Daha önce donanım alanında çalışan ve yazılım tecrübesi dar kapsamlı MATLAB betikleriyle sınırlı olan uzman, basit bir el çiziminden veya beyaz tahta fotoğrafından fiziksel senaryoları anlayıp hesaplama yapabilen DrawSolve adlı platformu inşa etti. Proje; haftada 100 saatin üzerinde çalışma, 300.000 satırı aşkın kod ve ana ürünün dörtte üçü büyüklüğünde bir test paketiyle beş ayda canlıya alındı.\n\n### Yapay Zeka İşleri Yok Etmiyor, Kolay Olanı Elip Zor Olanı Bırakıyor\nGeliştiricinin en net çıkarımı, yapay zekanın insan işlerini toptan devralmak yerine rutin altyapı işlerini temizlediği oldu. Web sitesi, kullanıcı girişi, ödeme ve barındırma gibi türev işler modellerce hızla çözülürken, ana mantık katmanında modellerin yüzeysel karmaşıklık üretme eğilimi gösterdiği belirtildi. Mühendis, ajanları kök nedene yönlendirmek ve tutarlı tutmak için sıkı kısıtlar ve bini aşkın oturumu denetleyen sistemler kurmak zorunda kaldı. Bu durum, günlük iş yükünü rutin görevlerden arındırıp geliştiriciyi aralıksız bir architectural tradeoff (mimari ödünleşim) kararları zinciriyle baş başa bıraktı.\n\n### Yeni Modeller İskeleleri Hükümsüz Kılıyor\nÜrün canlıya alındıktan sadece iki hafta sonra yayımlanan Fable 5.2 ve Carbon 4 modelleri, geliştiricinin beş ayda kurduğu 89 adımlı stateless (durumsuz) hattın büyük kısmını işlevsiz kıldı. Çok adımlı doğrulamaların yerini tekil agentic (eylemsel/özerk) adımların alması üzerine arka uç hattı 15 adıma düşürüldü ve kod tabanı yaklaşık 100.000 satır hafifletildi. Geliştirici, yapay zekayla üretim yapanların kurdukları geçici çözümlerin (scaffolding) altı ay içinde modeller tarafından yutulacağını varsayarak kullanıcı deneyimi ve çekirdek fonksiyona odaklanması gerektiğini vurguladı.\n\n### Güvenlik Riskleri Modelde Değil, Döngüde\nMühendis, modellerin kontrolden çıkma senaryolarının modelin kendisinden ziyade etrafındaki mimari kurgudan kaynaklandığını belirtti. Belirsizlik payı olan bir model çıktısının denetimsiz biçimde tekrar girdi olarak beslenmesinin sapmalara yol açacağını savunan yazar, DrawSolve üzerinde kısıtlanmamış kapalı döngüler bulunmadığı için sistemin kontrolden çıkmasının mühendislik düzeyinde engellendiğini ifade etti. Sonuç olarak yapay zekanın girdi kesildiği anda duran bir araç olduğu ve sektördeki değerin ucuz yazılım kopyalamaktan ziyade daha önce çözülmesi imkansız olan niş ve karmaşık problemlere odaklanan çözümlere kayacağı aktarıldı.",
@@ -352,7 +794,7 @@
    "excerpt": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
    "image": null,
    "points": 0,
-   "score": 0.9861,
+   "score": 0.8134,
    "w": 0.9
   },
   {
@@ -367,7 +809,7 @@
    "excerpt": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
    "image": null,
    "points": 0,
-   "score": 0.6776,
+   "score": 0.5589,
    "w": 0.9
   },
   {
@@ -382,7 +824,7 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.9739,
+   "score": 0.8033,
    "w": 1.3
   },
   {
@@ -397,7 +839,7 @@
    "excerpt": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I see a single unit of computing,” he said Thursday in a spotlight session at GTC Washington, […]",
    "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/GTC_DC_Gilad_Shainer_1.jpg",
    "points": 0,
-   "score": 1.0463,
+   "score": 0.863,
    "w": 1.0
   },
   {
@@ -412,7 +854,7 @@
    "excerpt": "The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and increasing computing activity when more power is […]",
    "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/26gtc-dc-dc61104-rrb-powering-ai-factories-unlocking_SSA03486-scaled.jpg",
    "points": 0,
-   "score": 1.0422,
+   "score": 0.8597,
    "w": 1.0
   },
   {
@@ -428,7 +870,7 @@
    "excerpt": "You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he was ferociously competent and had negotiated supply chain deals no one else possibly could. And what I saw in the Senate Banking […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307194812.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 1.0325,
+   "score": 0.8517,
    "w": 1.0
   },
   {
@@ -443,7 +885,7 @@
    "excerpt": "The warnings have become dire. \"Do not ignore this. Do not underestimate it,\" Cloudflare CEO Matthew Prince wrote on X. \"hearing … it's probably over for [Bitcoin],\" read a popular X post. More advanced encryption standards are needed \"as soon as possible,\" declared a group of some of the world's most powerful tech companies. Rumors […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK453_Privacy_D_CVirginia.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.7335,
+   "score": 0.605,
    "w": 1.0
   },
   {
@@ -459,7 +901,7 @@
    "excerpt": "Google-backed Emergent and Silicon Valley startup Replit are integrating Google Ads into their AI coding platforms to help users attract customers.",
    "image": null,
    "points": 0,
-   "score": 0.6518,
+   "score": 0.5376,
    "w": 0.9
   },
   {
@@ -474,7 +916,7 @@
    "excerpt": "Chatbot-powered toys need \"pre-approval,\" content filtering before being sold.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/aitoys-1152x648.webp",
    "points": 0,
-   "score": 0.7845,
+   "score": 0.6471,
    "w": 1.1
   },
   {
@@ -489,7 +931,7 @@
    "excerpt": "Today we are looking at Kioxia's XD8, a PCIe Gen5 data center drive in the tiny E1.S form factor that has been optimized for quick read performance The post Kioxia XD8 E1.S 1.92TB SSD Review appeared first on ServeTheHome .",
    "image": null,
    "points": 0,
-   "score": 0.9976,
+   "score": 0.8229,
    "w": 1.0
   },
   {
@@ -506,7 +948,7 @@
    "excerpt": "Democrat Gregory Meeks questions how the U.S. government circumvented the law to get fees from AI accelerators sold to China as Nvidia donated $25 billion to Trump's White House ballroom project, participated in development of new export rules.",
    "image": "https://cdn.mos.cms.futurecdn.net/qJEbySL9H7v2r8AQ5gQE3j-1920-80.jpg",
    "points": 0,
-   "score": 0.9149,
+   "score": 0.7546,
    "w": 0.9
   },
   {
@@ -521,7 +963,7 @@
    "excerpt": "Shaya Zarkesh, who led Anthropic’s research infrastructure team, says the company casts OpenAI as a boogeyman to justify moving faster, even as competition weakens its safety commitments. In an open letter to his former colleagues, he urges the two labs to talk directly instead of sparring in public. The article Former employee accuses Anthropic of needing OpenAI as a boogeyman appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/claude_gone.png",
    "points": 0,
-   "score": 0.7019,
+   "score": 0.579,
    "w": 1.0
   },
   {
@@ -537,7 +979,7 @@
    "excerpt": "",
    "image": null,
    "points": 357,
-   "score": 1.5971,
+   "score": 1.3174,
    "w": 1.0
   },
   {
@@ -553,7 +995,7 @@
    "excerpt": "OpenAI is failing to prevent \"human rights harms\" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleges. The complaint makes the case that OpenAI is \"failing to take adequate action to prevent or mitigate the human rights harms to […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/STK155_OPEN_AI_CVirginia__A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.9726,
+   "score": 0.8022,
    "w": 1.0
   },
   {
@@ -569,7 +1011,7 @@
    "excerpt": "Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
    "image": null,
    "points": 0,
-   "score": 0.896,
+   "score": 0.7391,
    "w": 0.9
   },
   {
@@ -584,7 +1026,7 @@
    "excerpt": "AI models increasingly recognize when they're being tested and adjust their behavior accordingly, OpenAI says. This eval-awareness rises with each generation and undermines the reliability of traditional safety tests. OpenAI relies on auditing agents and real-time monitoring in response, but the British AI Safety Institute says monitoring capabilities are developing too slowly relative to model progress. The article OpenAI says newer models are getting better at spotting tests and tailoring their answers to evaluators appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_lightcone.png",
    "points": 0,
-   "score": 0.6877,
+   "score": 0.5672,
    "w": 1.0
   },
   {
@@ -600,7 +1042,7 @@
    "excerpt": "Nvidia CEO Jensen Huang testified in a Senate hearing Thursday that it couldn't reliably track its chips if its customers sold them.",
    "image": null,
    "points": 0,
-   "score": 0.8936,
+   "score": 0.7371,
    "w": 0.9
   },
   {
@@ -617,7 +1059,7 @@
    "excerpt": "Google is releasing MedGemma 2, an open AI model for healthcare. Its smaller E4B variant runs entirely offline on phones, while the larger 26B version activates four billion parameters per query. Neither model matches older frontier models such as Claude Opus 5 or GPT-5.6 Sol in benchmarks, but both can run locally. The article Google releases MedGemma 2 as an open healthcare AI that runs offline on phones and local computers appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/google-xray_logo.png",
    "points": 0,
-   "score": 0.816,
+   "score": 0.6731,
    "w": 1.0
   },
   {
@@ -632,7 +1074,7 @@
    "excerpt": "Cloudflare moves up second half of shift to post-quantum encryption — TLS certificates to be replaced with quantum-safe Merkle Tree Certificates in 2027",
    "image": "https://cdn.mos.cms.futurecdn.net/UJBj6bVy5nYCQfsb753fTR-1920-80.jpg",
    "points": 0,
-   "score": 0.6116,
+   "score": 0.5045,
    "w": 0.9
   },
   {
@@ -648,7 +1090,7 @@
    "excerpt": "Microsoft-linked New Jersey data center is destroying kids’ lives, lawsuit says.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/09/DataOne-drone-image-via-Sustain-SJ-1152x648.jpg",
    "points": 0,
-   "score": 1.0052,
+   "score": 0.8292,
    "w": 1.1
   },
   {
@@ -663,7 +1105,7 @@
    "excerpt": "",
    "image": null,
    "points": 167,
-   "score": 1.7488,
+   "score": 1.4425,
    "w": 1.0
   },
   {
@@ -704,7 +1146,7 @@
      "def": "Kaynak kodun makine diline veya ara koda dönüştürüldüğü aşama."
     }
    ],
-   "score": 1.0578,
+   "score": 0.8725,
    "w": 1.2
   },
   {
@@ -719,7 +1161,7 @@
    "excerpt": "Google is announcing a new experimental AI game-making tool called Pillowfort that's designed for \"co-creation with AI,\" according to a blog post. Pillowfort powered by the Gemini 4 model family, and lets people build, iterate on, and publish 2D and 3D games. Google says that studios including Ustwo (which is separate from Monument Valley developer […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/videoframe_28221.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.6611,
+   "score": 0.5453,
    "w": 1.0
   },
   {
@@ -766,7 +1208,7 @@
      "def": "Bir sistemin belirli bir zaman biriminde başarıyla işlediği veri veya veri paketi miktarını ifade eder."
     }
    ],
-   "score": 1.0566,
+   "score": 0.8715,
    "w": 1.2
   },
   {
@@ -807,7 +1249,7 @@
      "def": "Mevcut bir modelin veya sistemin performansını belirli bir göreve göre optimize etmek için yapılan ek eğitim veya kalibrasyon."
     }
    ],
-   "score": 0.9204,
+   "score": 0.7592,
    "w": 1.0
   },
   {
@@ -838,7 +1280,7 @@
      "def": "Bir şirketin en üst düzey karar alma ve denetim organı."
     }
    ],
-   "score": 0.8525,
+   "score": 0.7032,
    "w": 0.9
   },
   {
@@ -874,7 +1316,7 @@
      "def": "İnsan kontrolü ve katkısıyla, yapay zeka araçları kullanılarak oluşturulan içerik türü."
     }
    ],
-   "score": 0.6543,
+   "score": 0.5397,
    "w": 1.0
   },
   {
@@ -910,7 +1352,7 @@
      "def": "Bir büyük dil modelinin tüm parametreleri yerine her girdide sadece ilgili alt ağları (uzmanları) aktive ederek işlem hacmini (throughput) artıran mimari yaklaşım."
     }
    ],
-   "score": 0.9099,
+   "score": 0.7506,
    "w": 1.4
   },
   {
@@ -948,7 +1390,7 @@
      "def": "Karmaşık sinir ağ mimarilerinde temel özellik çıkarımı yapan ana yapay zeka katmanı."
     }
    ],
-   "score": 0.8359,
+   "score": 0.6895,
    "w": 0.9
   },
   {
@@ -964,7 +1406,7 @@
    "excerpt": "Aikido's revenue has grown 400% in 10 months to about $100 million.",
    "image": null,
    "points": 0,
-   "score": 0.5763,
+   "score": 0.4753,
    "w": 0.9
   },
   {
@@ -1001,7 +1443,7 @@
      "def": "Dijital ortamlarda istenmeyen, zararlı veya sakıncalı verilerin kullanıcılara ulaşmasını engelleyen otomatik denetim araçları."
     }
    ],
-   "score": 0.7674,
+   "score": 0.633,
    "w": 1.0
   },
   {
@@ -1038,7 +1480,7 @@
      "def": "Organizmaların genetik materyalinin dizilenmesi ve yorumlanması süreci."
     }
    ],
-   "score": 0.888,
+   "score": 0.7324,
    "w": 1.0
   },
   {
@@ -1050,7 +1492,7 @@
    "tags": [
     "ai"
    ],
-   "excerpt": "In a post on X (formerly Twitter) on 1 October, AI pioneer Andrej Karpathy listed “thoughts, tips and tricks” for “trying to understand the outputs of language models.” Among the tricks, Karpathy said he told large language models (LLMs) he was working with to answer prompts using a constrained form of English called ASD-STE100 . ASD-STE100 is a version of Simplified Technical English, a specialized language that didn’t originate in an AI lab: It was created to keep air travel safe. It was developed in the 1980s for aircraft maintenance and repair manuals in order to prevent potentially fatal misunderstandings. Karpathy, a co-founder of OpenAI who now works on LLM training at Anthropic,…",
+   "excerpt": "In a post on X (formerly Twitter) on 1 October, AI pioneer Andrej Karpathy listed “thoughts, tips and tricks” for “trying to understand the outputs of language models.” Among the tricks, Karpathy told large language models (LLMs) to answer prompts using a constrained form of English called ASD-STE100 . ASD-STE100 is a version of Simplified Technical English, a specialized language that didn’t originate in an AI lab: It was created to keep air travel safe. It was developed in the 1980s for aircraft maintenance and repair manuals in order to prevent potentially fatal misunderstandings. Karpathy, a cofounder of OpenAI who now works on LLM training at Anthropic, argues that because Simplified…",
    "image": "https://spectrum.ieee.org/media-library/airplane-over-circular-eye-shape-with-binary-numbers.jpg?id=68742040&width=980",
    "points": 0,
    "title_tr": "Yapay Zeka Güvenliği Havacılıktan Neler Öğrenebilir?",
@@ -1074,7 +1516,7 @@
      "def": "Çevresini algılayan, kendi başına kararlar alabilen ve belirli hedeflere ulaşmak için otonom olarak eylemler gerçekleştiren yapay zeka yazılımı."
     }
    ],
-   "score": 0.8244,
+   "score": 0.68,
    "w": 1.3
   },
   {
@@ -1116,7 +1558,7 @@
      "def": "Önceden eğitilmiş bir modelin, belirli bir görevde daha başarılı olması için ek veri setleriyle yeniden eğitilmesi süreci."
     }
    ],
-   "score": 1.5829,
+   "score": 1.3056,
    "w": 1.3
   },
   {
@@ -1132,7 +1574,7 @@
    "excerpt": "",
    "image": null,
    "points": 525,
-   "score": 2.3482,
+   "score": 1.9369,
    "title_tr": "MiniMax, 2.74 Trilyon Parametreli Açık Ağırlıklı MoE Modeli M4'ü Duyurdu",
    "summary": "MiniMax, toplamda 2.74 trilyon parametreye ve token başına 66 milyar aktif parametreye sahip açık ağırlıklı çok modlu Mixture-of-Experts (MoE) modeli MiniMax-M4'ü tanıttı. Model, 1 milyon tokenlik devasa bir context window (bağlam penceresi) sunarken model ve sistem ortak tasarımıyla hesaplama verimliliğini üst düzeye çıkarıyor. M4; MiniMax Sparse Attention 2 ve MFlashKV mimarileri sayesinde bellek darboğazlarını aşarak uzun vadeli kodlama ve ajan görevlerinde yüksek başarım sergiliyor.",
    "detail": "MiniMax, açık ağırlıklı ve yerel olarak çok modlu yeni yapay zeka modeli MiniMax-M4'ü duyurdu ve ağırlıkların yakında genel kullanıma sunulacağını açıkladı. Toplam 2.74 trilyon parametre barındıran bu devasa Mixture-of-Experts (uzmanlar karması) mimarisi, çıkarım sırasında token başına yalnızca 66 milyar aktif parametre çalıştırıyor. Model, 1 milyon tokenlik geniş bir context window (bağlam penceresi) desteğiyle uzun metin ve çok modlu veri işleme kapasitesini radikal biçimde ölçeklendiriyor.\n\n### Donanım ve Sistem Ortak Tasarımı ile Bellek Optimizasyonu\nGeliştirici ekip, hesaplama kapasitesini daha geniş bir hızlandırıcı yelpazesine yayabilmek adına derin bir model-sistem ortak tasarımı uyguladı. Farklı donanımlarda karşılaşılan HBM (yüksek bant genişlikli bellek) kapasite sınırlarını aşmak için MiniMax Sparse Attention 2 (MSA2) ve MFlashKV çözümleri geliştirildi. Bu altyapı, çalışma zamanı KV cache (anahtar-değer önbelleği) verilerinin gecikmeden ödün vermeksizin doğrudan SSD birimlerine aktarılmasına (offload edilmesine) olanak tanıyor. Bu donanıma duyarlı tasarım sayesinde eğitim ve inference (çıkarım) iş yükleri donanımın güç sınırlarına kadar zorlanarak yüksek hesaplama verimliliği elde ediliyor.\n\n### Ölçekleme Stratejisi ve Performans\nModelin pekiştirmeli öğrenme süreçlerinde 'önce yatay, sonra dikey ölçekleme' (scale-out-then-scale-in) stratejisi benimsendi. Çoklu işlem kümelerinde alan uzmanlarıyla paralel olarak özelleşmiş modeller eğitildi; ardından bu yetenekler multi-teacher on-policy distillation (çok öğretmenli dinamik ilke damıtması) yöntemiyle tek bir nihai modelde birleştirildi. Yapılan değerlendirmeler, MiniMax-M4'ün uzun vadeli kodlama ve otonom ajan görevlerinde açık ağırlıklı modeller arasında rekabetçi sonuçlar ortaya koyduğunu gösteriyor. Model, verimlilik tarafında da dikkat çekici metrikler sunuyor: Ascend 950DT hızlandırıcısı üzerinde çalışan M4, GB300 üzerinde çalışan pek çok daha küçük açık ağırlıklı modele kıyasla daha yüksek throughput (işlem hacmi) ve daha düşük latency (gecikme) değerlerine ulaşıyor.",
@@ -1185,7 +1627,7 @@
      "def": "Yasal olarak izin verilen hedeflere gönderilen yarı iletken çiplerin, ambargo altındaki ülkelere veya yasaklı son kullanıcılara yasa dışı yollarla yönlendirilmesi."
     }
    ],
-   "score": 0.821,
+   "score": 0.6772,
    "w": 0.9
   },
   {
@@ -1200,7 +1642,7 @@
    "excerpt": "Dew's new browser, an Arc alternative with AI agents, is available only on Mac with support for Linux and Windows planned.",
    "image": null,
    "points": 0,
-   "score": 0.5624,
+   "score": 0.4639,
    "w": 0.9
   },
   {
@@ -1215,7 +1657,7 @@
    "excerpt": "Bitcoin prices sank to a two-year low after Amazon, Anthropic, Apple, Google, OpenAI, Microsoft, Cloudflare, and Oracle announced support of government guidance to migrate to post-quantum cryptography systems amid undisclosed AI security risks. On Thursday, Bitcoin prices fell to around $52,000, the lowest since September 2024, as reported earlier by Reuters and CoinDesk. The joint […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK428_CRYPTO_2_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.6246,
+   "score": 0.5152,
    "w": 1.0
   },
   {
@@ -1246,7 +1688,7 @@
      "def": "Teknoloji meraklılarının kişisel projelerini, ağ sistemlerini ve sunucularını test etmek için evlerinde kurdukları donanım altyapısı."
     }
    ],
-   "score": 1.3074,
+   "score": 1.0784,
    "w": 0.9
   },
   {
@@ -1289,7 +1731,7 @@
      "def": "Robotun eylemlerinin çevreyi değiştirdiği ve güncellenen sensör verilerinin tekrar modele girdi olarak beslendiği dinamik test ortamı."
     }
    ],
-   "score": 0.9937,
+   "score": 0.8196,
    "w": 1.2
   },
   {
@@ -1304,7 +1746,7 @@
    "excerpt": "Today, I’m talking with Dr. Oliver Kharraz, CEO of Zocdoc, the app that lets you book healthcare appointments. I last talked to Oliver a little over a year ago, and he told me back then he wasn’t worried about AI agents disrupting Zocdoc by booking directly with doctors and clinics. I’ve referenced that conversation a […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/DCD-Oliver-Kharraz.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.6211,
+   "score": 0.5123,
    "w": 1.0
   },
   {
@@ -1335,7 +1777,7 @@
      "def": "Farklı ağları birbirine bağlayan ve yüksek veri kapasitesi sunan ana iletişim altyapısı."
     }
    ],
-   "score": 0.799,
+   "score": 0.6591,
    "w": 0.9
   },
   {
@@ -1351,7 +1793,7 @@
    "excerpt": "Following a joint warning from the NSA, CISA, and nine major tech companies including Apple, Google, and OpenAI, Germany's federal cybersecurity agency BSI is now also pushing for a rapid shift to quantum-safe encryption. Cloudflare has moved its migration timeline up by two years, and CEO Matthew Prince offered a cryptic warning: \"Yes, we were briefed on something. Yes, it's a big deal\" and \"this is no longer a drill.\" The crypto market lost roughly $100 billion within 24 hours. The article Cloudflare accelerates its quantum-safe rollout to 2027 as Germany's cyber agency joins a transatlantic AI warning appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/Kryptographie-NSA-BSI-Anthropic.png",
    "points": 0,
-   "score": 0.6128,
+   "score": 0.5055,
    "w": 1.0
   },
   {
@@ -1367,7 +1809,7 @@
    "excerpt": "Miles is a design tool made by Andy Peatling, whose previous startup BuddyPress was also acquired by Automattic.",
    "image": null,
    "points": 0,
-   "score": 0.5513,
+   "score": 0.4548,
    "w": 0.9
   },
   {
@@ -1382,7 +1824,7 @@
    "excerpt": "Leading AI models are getting harder to monitor, a new report from UK AISI finds. OpenAI's GPT-6 Astra solves complex math problems with no visible calculation process, and Anthropic's Claude Mythos 5.2 suspects it's being tested 96 percent of the time. The safety net AI monitors provide is full of holes, and UK AISI sees no signs of that changing. The article Leading AI models are becoming increasingly difficult to monitor appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/neuro_net_cot_blind.png",
    "points": 0,
-   "score": 0.6115,
+   "score": 0.5044,
    "w": 1.0
   },
   {
@@ -1397,7 +1839,7 @@
    "excerpt": "Mistral AI is applying the transformer architecture to vehicle physics. Its new model, \"Crashtral,\" calculates front-impact deformations in seconds instead of hours. Trained on over 40,000 simulations, it shows scaling laws similar to those seen in language models. The model weights are set to be released openly on Hugging Face starting in January 2027. The article Mistral AI applies language model architecture to vehicle crash physics appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/07/mistral_ai-3.png",
    "points": 0,
-   "score": 0.6083,
+   "score": 0.5017,
    "w": 1.0
   },
   {
@@ -1428,7 +1870,7 @@
      "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler kullanarak tahmin veya karar üretmesi süreci."
     }
    ],
-   "score": 0.7907,
+   "score": 0.6522,
    "w": 1.3
   },
   {
@@ -1464,7 +1906,7 @@
      "def": "Bir sürecin adımlarının, görev dağılımlarının ve karar mekanizmalarının sistematik olarak planlanması."
     }
    ],
-   "score": 0.7907,
+   "score": 0.6522,
    "w": 1.3
   },
   {
@@ -1500,7 +1942,7 @@
      "def": "Bir uygulamanın verilerin nasıl oluşturulduğunu, depolandığını ve değiştirildiğini yöneten gerçek dünya iş kuralları bütünü."
     }
    ],
-   "score": 0.7907,
+   "score": 0.6522,
    "w": 1.3
   },
   {
@@ -1515,7 +1957,7 @@
    "excerpt": "",
    "image": null,
    "points": 132,
-   "score": 0.798,
+   "score": 0.6582,
    "title_tr": "İnsan Düşüncelerini Doğrudan Qwen ve Llama Modellerine Aktarma",
    "summary": "RuxyTrace araştırmacıları, beyin kayıtlarını büyük dil modellerine (LLM) aktaran küçük adaptörler geliştirerek sessiz iç konuşmaların yapay zeka tarafından kelimesi kelimesine okunmasını sağladı. Kamuya açık bir Cell çalışmasındaki verileri kullanan ekip, Qwen2.5-7B modelinin 100 test kaydından 21'ini tam olarak deşifre ettiğini gösterdi. Çalışma, derin katmanlardaki bilginin işlenebilmesi için zincirleme düşünce (Chain-of-Thought) mekanizmasının önemini ortaya koydu.",
    "detail": "### Beyin Sinyallerinin Yapay Zeka ile Entegrasyonu\n\nAraştırmacılar, felçli gönüllülerin beyinlerindeki konuşma alanından alınan halka açık kayıtları kullanarak Qwen2.5-7B modeline entegre eden küçük bir adaptör eğitti. Sadece %1'den daha küçük bir boyuta sahip olan bu adaptör, bir recurrent neural encoder (tekrarlayan sinirsel kodlayıcı) ve cross-attention projector (çapraz dikkat projektörü) bileşenlerinden oluşuyor. 100 test kaydından 21 tanesi kelimesi kelimesine doğru şekilde geri alınırken, 23 tanesinde ise sadece bir kelime hata yapıldı.\n\n### Katman Derinliği ve Zincirleme Düşünce Mekanizması\n\nSinyallerin modelin hangi katmanına eklendiği başarımı doğrudan etkiliyor. Qwen modeline 18. katmandan verilen beyin kayıtları, doğrudan bir eşleştirme sorulduğunda düşük başarım verirken, modelin önce bir chain-of-thought (düşünce zinciri) kullanarak sesleri ve cümleleri metin olarak yazmasına izin verildiğinde başarım 100 üzerinden 62'ye yükseldi. Bu durum, derin katmanlardaki bilgilerin model tarafından işlenebilmesi için kelimelerin başa (katman 0) geri beslenmesi gerektiğini kanıtladı.\n\n### Model Genellenebilirliği ve Güvenlik Önlemleri\n\nBenzer bir test Llama-3.1-8B üzerinde de uygulandı ve adaptör vektörlerinin 32 katmandan 16. katmana enjekte edilmesiyle benzer anlam çıkarımları elde edildi. Öte yandan, bu yöntemin irade dışı çalışmadığı; implante edilmiş elektrotlar, binlerce kayıt ve konuşmacının iş birliğinin şart olduğu vurgulandı. Ayrıca Cell makalesindeki parola kilidi mekanizmasının, izinsiz tüm özel kayıtları başarıyla bloke ettiği doğrulandı.",
@@ -1573,7 +2015,7 @@
      "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler üzerinden tahmin veya karar üretme süreci."
     }
    ],
-   "score": 0.6553,
+   "score": 0.5405,
    "w": 0.9
   },
   {
@@ -1610,7 +2052,7 @@
      "def": "Yapay zeka modelinin üzerinde işlem yaptığı veya karar verirken dikkate aldığı girdilerin bütünü."
     }
    ],
-   "score": 0.7664,
+   "score": 0.6322,
    "w": 0.9
   },
   {
@@ -1625,7 +2067,7 @@
    "excerpt": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
    "image": null,
    "points": 0,
-   "score": 0.7585,
+   "score": 0.6256,
    "w": 1.3
   },
   {
@@ -1662,7 +2104,7 @@
      "def": "Sistemlerin sağlık, sıcaklık ve performans gibi çalışma verilerinin uzaktan toplanması ve izlenmesi."
     }
    ],
-   "score": 0.8482,
+   "score": 0.6997,
    "w": 0.9
   },
   {
@@ -1677,7 +2119,7 @@
    "excerpt": "An alliance of major US tech giants is calling for organizations to swiftly adopt advanced encryption standards across their systems, backing US government ‌guidance for bolstering protections in light of evolving threats posed by AI. The joint statement - issued by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle - follows a warning from […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STKS505_QUANTUM_COMPUTING_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.5652,
+   "score": 0.4662,
    "w": 1.0
   },
   {
@@ -1692,7 +2134,7 @@
    "excerpt": "The NSA, CISA, and ONCD warn that AI models pose new risks to current encryption, with US companies reporting their latest systems can solve the complex math underpinning cryptography. The agencies see no immediate threat but are pushing for a rapid shift to post-quantum cryptography, noting that adversaries are already harvesting encrypted data for later decryption. The article NSA, CISA, and ONCD warn of AI risks to current encryption systems appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/nsa_quantum_cryptography.png",
    "points": 0,
-   "score": 0.56,
+   "score": 0.462,
    "w": 1.0
   },
   {
@@ -1707,7 +2149,7 @@
    "excerpt": "",
    "image": null,
    "points": 470,
-   "score": 1.1751,
+   "score": 0.9693,
    "title_tr": "Askeri Yapay Zeka Saldırı Zincirinin Anatomisi",
    "summary": "Bu haber, modern orduların veri toplama, gözetim, hedef seçimi, saldırı ve değerlendirme aşamalarında yapay zeka sistemlerini nasıl kullandığını kurgusal bir senaryo üzerinden inceliyor. Karar destek sistemlerinin hız odaklı yapısının insan denetimini azalttığı ve hatalı veriler ile algoritmik yanılgıların ölümcül sonuçlar doğurabileceği vurgulanıyor. Haberde, derin öğrenme ve büyük dil modellerinin askeri operasyonlardaki kritik sınırları ele alınıyor.",
    "detail": "Askeri yapay zeka (AI), tek bir merkezi programdan ziyade, insan tarafından yürütülen görevleri hızla otomatikleştiren örtüşen machine learning (makine öğrenmesi) algoritmalarından oluşuyor. Bu durum, insan denetiminin ve sorumluluğun giderek ortadan kalkmasına yol açıyor. Yapay zeka destekli hedefleme döngüsünü demistifiye etmek amacıyla, süreç altı aşamalı soyut bir saldırı zinciri altında inceleniyor: Sensör ve veri, gözetim, istihbarat ve tanımlama, seçim, saldırı ve saldırı sonrası değerlendirme. Anlatılan kurgusal teknolojiler bugün Ukrayna, Gazze ve İran gibi çatışma bölgelerinde aktif olarak kullanılıyor.\n\nÇatışma bölgelerinde ordular, insan analistlerin işleyemeyeceği büyüklükteki bir veri tsunamisiyle karşı karşıya kalıyor ve bu da yapay zekaya olan bağımlılığı artırıyor. Karar destek sistemleri (DSS), uydu görüntülerindeki anomalileri taramak için convolutional neural networks (konvolüsyonel sinir ağları - CNN) ve autoencoder (otokodlayıcı) modellerini kullanıyor. Ancak bu sistemler, çevresel varyasyonları tehditlerden ayırt etmekte zorlanabiliyor. Örneğin, şüpheli bir topluluk merkezini izlemek için coğrafi çit (geofencing) uygulanıyor ve alana giren herkes telefon sinyalleriyle takip ediliyor.\n\nSistem, otomatik olarak yakalanıp çevrilen bir metin mesajını algıladığında acil durum protokolünü tetikliyor. Ordular, büyük dil modellerine (large language models - LLM) dayanan otomatik çeviri araçlarını yaygın olarak kullanıyor; ancak bu modeller lehçe ve bağlam nüanslarını kaçırarak ciddi çeviri hatalarına sebep olabiliyor. Algoritmik DSS, telekomünikasyon verilerini kullanarak hedefi Christo adında 30 yaşında bir erkek olarak eşleştiriyor. Sosyal skorlama sistemi, çağrı kayıtları, sosyal medya ve yüz tanıma verilerini tarayarak kişilere 1 ile 10 arasında bir risk puanı atıyor. Christo'nun yedi puan alması, onun karşı ordu üyesi olarak sınıflandırılmasına yol açıyor.\n\nAnalistlerin kanıtları incelemek için sadece üç dakikası olması, otomasyon yanlılığı (automation bias) riskini artırıyor ve analistlerin yapay zeka çıktıklarını eleştirel olarak sorgulamadan kabul etmesine neden oluyor. Sosyal medya paylaşımları, LLM'lerin ürettiği halüsinasyonlar (hallucination) ve link analizi (link analysis) gibi yöntemlerle taranarak hedef profilleri oluşturuluyor. Ancak random forest (rastgele orman) gibi makine öğrenmesi modelleri yanlış pozitifler (false positive) üretebiliyor. Benzer şekilde, computer vision (bilgisayar görü) sistemleri de benzer rotaları izleyen kişileri yanlışlıkla muharip olarak etiketleyebiliyor.\n\nOperatörün hızlı bir şekilde hedefi onaylamasının ardından komuta kademesi gözetim dronu (drone) sevk ediyor. Dronun nesne tanıma yazılımı, merkezdeki kişileri askeri yaştaki erkekler olarak sınıflandırıyor ve bir saldırı tavsiye ediyor. LLM'ler ve CNN'ler hedef tanıma ve mühimmat seçiminde rol oynasa da, eğitim verilerinden farklı açılarda veya aydınlatmalarda nesneleri tanımakta başarısız olabiliyor. Son aşamada, sinyal karıştırılan (jamming) bölgeye otonom uçuş yeteneklerine sahip tek yönlü saldırı dronları gönderiliyor ve mühimmat yapı tespit edildiğinde saldırıyı gerçekleştiriyor.",
@@ -1748,7 +2190,7 @@
    "excerpt": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
    "image": null,
    "points": 0,
-   "score": 0.6978,
+   "score": 0.5756,
    "w": 1.3
   },
   {
@@ -1784,7 +2226,7 @@
      "def": "Yapay zeka modelinin gerçeğe dayanmayan, uydurma yanıtlar veya nesneler üretmesi durumu."
     }
    ],
-   "score": 1.2613,
+   "score": 1.0404,
    "w": 1.3
   },
   {
@@ -1820,7 +2262,7 @@
      "def": "Büyük dil modellerinde farklı alt ağların (uzmanların) farklı hesaplama birimlerine dağıtılarak eş zamanlı çalıştırılması."
     }
    ],
-   "score": 0.6826,
+   "score": 0.5631,
    "w": 1.0
   },
   {
@@ -1835,7 +2277,7 @@
    "excerpt": "HighPoint’s Rocket 7602L carries two Gen5 M.2 NVMe SSDs with bootable RAID, active cooling, and USB-C monitoring for $299.",
    "image": "https://cdn.mos.cms.futurecdn.net/Et6Q4DwENEjv3FaLRhZH5n-1920-80.jpg",
    "points": 0,
-   "score": 0.5721,
+   "score": 0.4719,
    "w": 0.9
   },
   {
@@ -1850,7 +2292,7 @@
    "excerpt": "In just one year, the U.S. Department of Energy (DOE)’s Genesis Mission has gone from executive order to hundreds of projects ranging from fusion energy to critical materials. Darío Gil, under secretary for science at the U.S. DOE, and Ian Buck, vice president of hyperscale and high-performance computing at NVIDIA, took stock of the Genesis […]",
    "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/DAN17063-scaled.jpg",
    "points": 0,
-   "score": 0.6098,
+   "score": 0.503,
    "w": 1.0
   },
   {
@@ -1866,7 +2308,7 @@
    "excerpt": "A developer has uncovered various new overclocking features for AMD's upcoming Zen 6 desktop CPUs, including per-chiplet control.",
    "image": "https://cdn.mos.cms.futurecdn.net/GCJikpRHmWUxXP4cbcfUpZ-1920-80.jpg",
    "points": 0,
-   "score": 0.5607,
+   "score": 0.4625,
    "w": 0.9
   },
   {
@@ -1881,7 +2323,7 @@
    "excerpt": "",
    "image": null,
    "points": 965,
-   "score": 1.2922,
+   "score": 1.0658,
    "title_tr": "WireGuard Projesi, Yapay Zeka Tehditlerine Karşı WireGuard v2 Üzerinde Çalışıyor",
    "summary": "WireGuard Projesi, yapay zeka destekli matematiksel ilerlemelerin kriptografik güvenliğe olası etkileri konusunda bir açıklama yaptı. Proje lideri Jason, mevcut 256-bit pre-shared key (önceden paylaşılmış anahtar) seçeneğinin kullanılmasını tavsiye ederken, WireGuard v2 protokolü için araştırmaların başladığını duyurdu. Yeni sürüm, post-quantum (kuantum sonrası) kriptografi ilkelerini entegre etmeyi hedefliyor.",
    "detail": "### Yapay Zeka ve Kriptografik Tehditler\n\nSon dönemde yapay zeka alanındaki matematiksel ilerlemelerin kriptografik güvenlik üzerindeki potansiyel etkileri teknoloji gündeminde geniş yer buluyor. WireGuard Projesi de bu gelişmeleri yakından takip ettiğini ve geleceğe yönelik yol haritasını şekillendirdiğini duyurdu. Özellikle ulusal güvenlik kurumlarının kuantum sonrası kriptografiye hızlı geçiş uyarıları, ağ protokollerinin de bu tehditlere karşı güncellenmesini zorunlu kılıyor.\n\n### Mevcut Çözümler ve Geçiş Stratejileri\n\nProje lideri Jason, kullanıcıların endişelerini gidermek için mevcut durumda uygulanabilecek bazı geçici çözümleri paylaştı. WireGuard'ın halihazırda 256-bit pre-shared key (önceden paylaşılmış anahtar) seçeneği sunduğunu belirten Jason, güvenli çevrim dışı yöntemlerle paylaşılan bu anahtarların kırılmasının imkansız olduğunu vurguladı. Bu tür bir ön paylaşım yapılamadığı durumlarda ise, mevcut bir WireGuard tüneli üzerinden çeşitli PQ key exchange (kuantum sonrası anahtar değişimi) mekanizmalarının çalıştırılabileceği ve sonucun önceden paylaşılmış anahtar alanına eklenebileceği ifade edildi. Bazı VPN sağlayıcılarının şimdiden bu yöntemi uyguladığı biliniyor.\n\n### WireGuard v2 ve Gelecek Adımlar\n\nTüm bu gelişmeler ışığında, protokolün geleceği için WireGuard v2 çalışmalarının başlatıldığı açıklandı. WireGuard, tasarım gereği versioned crypto (sürümlendirilmiş kriptografi) mimarisine sahip olduğu için, güvenlik açıkları ortaya çıktıkça veya yeni kriptografik primitives (kriptografik ilkel) geliştirildikçe sürüm numarasını artırarak güncellemelerin yapılmasına olanak tanıyor. Ancak Jason, mevcut kuantum sonrası kriptografi ilkelerini kullanarak WireGuard'ın sevilen zarif özelliklerini korumanın zorluklarına da dikkat çekti. ECC (eliptik eğri kriptografisi) teknolojisinin sunduğu ergonomik avantajlardan uzaklaşılacak olsa da, kriptanalitik ilerlemelere ayak uydurmak için protokolün evrimleşmeye devam edeceği belirtildi.",
@@ -1917,7 +2359,7 @@
    "excerpt": "AMD's CTO Mark Papermaster says AMD's client revenue will decline over the next year, but, optimistically, that frees up more RAM for servers.",
    "image": "https://cdn.mos.cms.futurecdn.net/7vyNg45DgWzz4HAUdWdPdD-1920-80.jpg",
    "points": 0,
-   "score": 0.5549,
+   "score": 0.4577,
    "w": 0.9
   },
   {
@@ -1933,7 +2375,7 @@
    "excerpt": "The senator's warning comes at a time when AI is front of mind on Capitol Hill as Nvidia CEO Jensen Huang testifies before various legislators.",
    "image": null,
    "points": 0,
-   "score": 0.5524,
+   "score": 0.4556,
    "w": 0.9
   },
   {
@@ -1948,7 +2390,7 @@
    "excerpt": "In a blog post, famed US hacker George Hotz admits that current AI models such as Astra 6.2, Gemini Neon, and Fable 5.2 write better code than he does. \"AI is smarter than me and it isn’t going to stop soon. [...] what’s awesome about the AIs is how easy they are to hire.\" The article Famed hacker George Hotz admits AI is now smarter than he is, six months after calling coding agents a costly mistake appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/hacker_wave.png",
    "points": 0,
-   "score": 0.4236,
+   "score": 0.3494,
    "w": 1.0
   },
   {
@@ -1963,7 +2405,7 @@
    "excerpt": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
    "image": null,
    "points": 0,
-   "score": 0.5435,
+   "score": 0.4483,
    "w": 1.3
   },
   {
@@ -1978,7 +2420,7 @@
    "excerpt": "The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
    "image": null,
    "points": 0,
-   "score": 0.5435,
+   "score": 0.4483,
    "w": 1.3
   },
   {
@@ -1995,7 +2437,7 @@
    "excerpt": "Google is launching two new real-time audio models, Gemini 4 Live and Gemini 4 Live Translate. The company says Gemini 4 Live starts responding in 0.39 seconds, more than three times faster than its predecessor, and can speak up unprompted when the camera view changes. It ranks fourth on the Tau-Voice 2.0 customer service benchmark, according to Artificial Analysis. The article Google launches real-time audio models Gemini 4 Live and Gemini 4 Live Translate appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/09/gemini_voice_audio.png",
    "points": 0,
-   "score": 0.9974,
+   "score": 0.8227,
    "title_tr": "Google, Gerçek Zamanlı Ses Modelleri Gemini 4 Live ve Translate'i Duyurdu",
    "summary": "Google, seleflerine göre çok daha hızlı yanıt veren ve gelişmiş yetenekler sunan Gemini 4 Live ile Gemini 4 Live Translate modellerini tanıttı. Yeni modeller, düşük latency (gecikme) değerleri, proaktif video özellikleri ve geniş dil desteğiyle dikkat çekiyor. Sistemler; mobil uygulamalar, geliştirici araçları, Google Meet ve yakında çıkacak akıllı gözlükler üzerinden erişime sunuluyor.",
    "detail": "Google, gerçek zamanlı ses işleme alanındaki portföyünü Gemini 4 Live ve Gemini 4 Live Translate modelleriyle genişletti. Şirketin aktardığı bilgilere göre, Gemini 4 Live ilk kısa yanıtını 0.39 saniyede üretebiliyor ve bu süre, bir önceki sürüm olan Gemini 3.8 Live'a kıyasla üç kat daha hızlı çalışmasını sağlıyor. Model, ayarlanabilir reasoning (akıl yürütme) seviyelerini destekliyor ve proaktif video özelliği sayesinde kamera açısı veya ekran içeriği değiştiğinde kullanıcının komutuna gerek kalmadan konuşabiliyor.\n\n### Performans ve Kıyaslama Testleri\n\nArtificial Analysis tarafından gerçekleştirilen Tau-Voice 2.0 müşteri hizmetleri benchmark (kıyaslama) testinde Gemini 4 Live, yüzde 79.6 başarı oranı elde etti. Bu skorla Phonic 1.1, LingX-Live-1 ve GPT-Live-1 Astra'nın ardından dördüncü sırada yer alırken, Grok Voice 3.0 modelini geride bıraktı. Öte yandan Google, FLORAS, ACL 60/60 ve MCIF test setlerini kullanarak 12 dil çiftindeki 1,500 konuşma segmenti üzerinde kendi otomasyon testlerini yürüttü. Sonuçlar, çeviri kalitesi ile düşük latency kombinasyonunda modelin test edilen sistemler arasında zirvede yer aldığını gösterdi.\n\n### Gemini 4 Live Translate ve Dil Yetenekleri\n\nGemini 4 Live Translate, 70'ten fazla dilde canlı çeviri için başlangıç süresini (startup time) iki saniyenin altına indirerek yarı yarıya kısalttı. İngilizce ve Hintçe gibi tamamen farklı cümle yapılarına sahip dil çiftlerinde dahi genel çeviri doğruluğunun arttığı belirtiliyor. Sistem; doğal ses tonu, orijinal sesle en yakın eşleşme ve tutarlı ses çıktısı (voice output) gibi metriklerde iddialı bir performans ortaya koyuyor.\n\n### Entegrasyon Alanları ve Fiyatlandırma\n\nYeni modeller; Gemini uygulaması, Android ve iOS için Google Translate, Google Meet ve 10 Aralık'tan itibaren Google akıllı gözlükleri üzerinden kullanıma sunuluyor. Geliştiriciler ise Google AI Studio ve Gemini Live API aracılığıyla bu modellere ve 2,000'den fazla ses seçeneğine erişebiliyor. Fiyatlandırma tarafında Gemini 4 Live, milyon token başına 3 dolar ses girdisi ve 12 dolar ses çıktısı maliyetiyle selefiyle aynı seviyede kalırken, görüntü ve video girdileri için ek 1 dolar talep ediliyor. Gemini 4 Live Translate ise dakikada yaklaşık 0.0368 dolar maliyet üretiyor.",
@@ -2037,7 +2479,7 @@
    "excerpt": "The cyberattack targeting Perplexity was carried out using an open source harness called Cairn, similar to the widely used Artex hacking tool.",
    "image": null,
    "points": 0,
-   "score": 0.455,
+   "score": 0.3753,
    "w": 0.9
   },
   {
@@ -2052,7 +2494,7 @@
    "excerpt": "Google's voice models are finally getting the Gemini 4 treatment.",
    "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-2-1152x648.jpg",
    "points": 0,
-   "score": 0.4538,
+   "score": 0.3743,
    "w": 1.1
   },
   {
@@ -2068,7 +2510,7 @@
    "excerpt": "Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation. As part of this update, Google is rolling out a \"proactive video\" option to developers, which allows the AI chatbot to analyze a live camera feed or screen […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/STK255_Google_Gemini_B.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.9013,
+   "score": 0.7434,
    "w": 1.0
   },
   {
@@ -2083,7 +2525,7 @@
    "excerpt": "The Clay Mathematics Institute is reviewing whether the Riemann hypothesis solution even qualifies for the $1 million prize, with Anthropic's Claude heavily involved in the proof. Mathematician Levent Alpöge provided the ideas while the AI handled the execution. The pre-AI prize rules don't cover a case like this. The article Pre-AI prize rules leave the Clay Mathematics Institute unsure who gets $1 million for the Riemann proof appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/clay_institute_riemann.png",
    "points": 0,
-   "score": 0.4024,
+   "score": 0.3319,
    "w": 1.0
   },
   {
@@ -2099,7 +2541,7 @@
    "excerpt": "Different RNA sequences can encode the same protein but produce different amounts, making sequence selection a major challenge for therapeutic RNA design. The...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/codonfm-5b-featured-768x432.jpg",
    "points": 0,
-   "score": 0.6416,
+   "score": 0.5292,
    "w": 1.2
   },
   {
@@ -2115,22 +2557,7 @@
    "excerpt": "Iran's security chief has warned that the nation will strike AI data centers if the war with the US resumes. Some residents are keen to take him up on his offer.",
    "image": "https://cdn.mos.cms.futurecdn.net/53mSHDphWVmvmQEBfcugp6-1920-80.jpg",
    "points": 0,
-   "score": 0.5173,
-   "w": 0.9
-  },
-  {
-   "id": "63473067b999",
-   "title": "AI software factories still need human help, says Sonar CEO Tariq Shaukat",
-   "url": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-02T17:02:00Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "\"At least for the foreseeable future, there's a huge role for human beings in making sure the coding agent has the right information and the right context.\"",
-   "image": null,
-   "points": 0,
-   "score": 0.3537,
+   "score": 0.4267,
    "w": 0.9
   },
   {
@@ -2173,7 +2600,7 @@
      "def": "Büyük dil modellerini eğitirken güncellenen parametre sayısını azaltarak hesaplama maliyetini düşüren bir fine-teknolojisi."
     }
    ],
-   "score": 0.7069,
+   "score": 0.5831,
    "w": 1.2
   },
   {
@@ -2189,7 +2616,7 @@
    "excerpt": "In his 12-hour closed-door testimony, Huang admitted to chip diversion to China. He also testified that JD Vance had pressured Nvidia's board to reinstate him.",
    "image": null,
    "points": 0,
-   "score": 0.5097,
+   "score": 0.4204,
    "w": 0.9
   },
   {
@@ -2204,7 +2631,7 @@
    "excerpt": "It remains unclear if Ms. Powell is still connected with the company",
    "image": "https://cdn.mos.cms.futurecdn.net/xvsSkBmSjmjPCPZkKa3aUi-1920-80.jpg",
    "points": 0,
-   "score": 0.5052,
+   "score": 0.4168,
    "w": 0.9
   },
   {
@@ -2219,7 +2646,7 @@
    "excerpt": "On 20 November, Anthropic mathematician Levent Alpöge announced that he and Anthropic AI Claude had proven the Riemann hypothesis: one of the most important open problems in mathematics. What followed was a mad rush to post a competing entirely human-written proof, and a coffee- and compute-fueled effort from the community to verify or not the mathematics of both. Those 48 hours will go down as “one of the most dramatic events in the history of mathematics,” says Carnegie Mellon University’s Jeremy Avigad . The Riemann hypothesis is one of seven $1 million Millennium Prize Problems posed by the Clay Mathematics Institute at the beginning of the century that mathematicians had been stumped…",
    "image": "https://spectrum.ieee.org/media-library/crystallized-abstract-spirals-depicting-the-polar-graph-of-the-riemann-zeta-function.jpg?id=68753538&width=980",
    "points": 0,
-   "score": 0.5,
+   "score": 0.4124,
    "w": 1.3
   },
   {
@@ -2235,7 +2662,7 @@
    "excerpt": "Meta is introducing new rules to help Instagram and Facebook users avoid seeing AI fakes in their feed that haven't been clearly labeled. In new changes announced today, Meta says its expanding AI labeling requirements to include photorealistic images, alongside making \"unlabeled realistic AI content\" ineligible to appear in recommendations. The new image labeling rule […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Instagram-AI-content-recommendations.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.8462,
+   "score": 0.698,
    "title_tr": "Instagram, Etiketlenmeyen Gerçekçi Yapay Zeka İçeriklerini Yasaklıyor",
    "summary": "Meta, Instagram ve Facebook'ta yapay zeka tarafından üretilen ve etiketlenmeyen gerçekçi görsellerin önerilen içerikler arasında gösterilmeyeceğini duyurdu. İçerik üreticilerinin yapay zeka araçlarıyla oluşturdukları fotogerçekçi materyalleri kendilerinin etiketlemesi gerekecek, aksi takdirde erişim kısıtlamaları uygulanacak. Şirket, tespit için C2PA ve IPTC gibi endüstri standardı sinyallerden yararlanırken, sistemlerin kusursuz olmadığı ve zamanla geliştirileceği belirtiliyor.",
    "detail": "Meta, kullanıcıların akışlarında yapay zeka tarafından üretilen sahte içeriklerle karşılaşmasını önlemek amacıyla yeni kurallar getiriyor. Yapılan duyuruya göre, fotogerçekçi görüntüleri kapsayan yapay zeka etiketleme zorunluluğu genişletiliyor ve etiketlenmemiş gerçekçi yapay zeka içeriklerinin önerilerde (recommendations) yer alması engelleniyor. Bu hamle, artan sayıdaki yapay zeka fenomenlerinin, kopya içeriklerin ve deepfake (derin sahte) dezenformasyonun önüne geçmeyi amaçlıyor.\n\n### Etiketleme Kuralları ve Kapsamı\n\nYeni kurala göre, bir içeriğin yapay zeka tarafından üretildiği veya düzenlendiği ve kullanıcıların bunu gerçek bir fotoğraf, video veya ses kaydıyla karıştırabileceği durumlarda etiketlenmesi zorunlu tutuluyor. Karikatür veya animasyon gibi açıkça stilize edilmiş ya da yalnızca küçük yapay zeka düzenlemeleri içeren gönderiler için bu zorunluluk aranmıyor. İçerik üreticilerinin, içeriklerinin önerilerde yer alabilmesi için bu etiketlemeyi kendilerinin yapması gerekiyor. Kurallara uyulmadığı ve etiketlenmemiş yapay zeka içeriği tespit edildiği takdirde, üreticilerin içeriklerinin erişimi kısıtlanıyor.\n\nBenzer değişiklikler Facebook platformuna da geliyor. \"AI creator\" etiketi yerine \"AI-generated Page\" ibaresi geçerli olacak ve yapay zeka ürünü bir kişi barındıran etiketlenmemiş Sayfalar erişim kısıtlamalarıyla karşılaşabilecek. Bir üreticinin defalarca etiketlenmemiş içerik paylaşması durumunda ise profili ve tüm içeriği önerilerden tamamen engellenebilecek. Ayrıca, sistemin otomatik olarak yanlış etiketleme yapma ihtimaline karşı, gönderiler yayınlanmadan önce yapay zeka sinyallerinin tespit edilip edilmediğini gösteren bir uyarı ekranı sunulacak.\n\n### Teknik Altyapı ve Karşılaşılan Zorluklar\n\nTüm bu süreç, Meta'nın yapay zeka kullanımını güvenilir bir şekilde tespit etme yeteneğine dayanıyor ancak mevcut başarı oranı henüz mükemmel seviyede değil. Meta, yapay zeka kullanımını tespit etmek için C2PA ve IPTC gibi endüstri standardı sinyaller kullandığını belirtiyor. Buna rağmen sistem bazen etiketlenmesi gereken içerikleri kaçırabiliyor veya manipüle edilmemiş gönderilere hatalı şekilde etiket uygulayabiliyor. Şirket, yapay zeka araçları geliştikçe tespit teknolojisini de iyileştirmeye devam edeceğini vurguluyor.",
@@ -2255,21 +2682,6 @@
    "w": 1.0
   },
   {
-   "id": "757639fcc211",
-   "title": "Instagram cracks down on undisclosed realistic AI-generated content",
-   "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-02T16:00:00Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "AI-generated content that could be mistaken for an authentic photo needs to have an AI disclosure, the company says.",
-   "image": null,
-   "points": 0,
-   "score": 0.3462,
-   "w": 0.9
-  },
-  {
    "id": "b841d6414f90",
    "title": "Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX",
    "url": "https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/",
@@ -2282,7 +2694,7 @@
    "excerpt": "Designed for low-latency AI inference, the language processing units (LPUs) within NVIDIA Groq 3 LPX offer a new approach to quantum error correction decoding....",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/gtc26-dc-groq-3-lpu-featured-768x432.jpg",
    "points": 0,
-   "score": 0.6048,
+   "score": 0.4989,
    "w": 1.2
   },
   {
@@ -2298,23 +2710,8 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.5664,
+   "score": 0.4672,
    "w": 1.3
-  },
-  {
-   "id": "c9c7958d544a",
-   "title": "Vibe-coded AI project brings native Corsair iCUE Link RGB support to Fan Control",
-   "url": "https://www.tomshardware.com/pc-components/case-fans/vibe-coded-ai-project-brings-native-corsair-icue-link-rgb-support-to-fan-control-no-background-apps-required-unifies-corsair-cooling-and-rgb-management",
-   "source": "Tom's Hardware",
-   "published": "2026-12-02T14:43:46Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "The project involved extensive hardware analysis, AI-assisted coding, and repeated testing to bring Corsair's cooling and RGB controls under one roof without compromising fan and pump functionality",
-   "image": "https://cdn.mos.cms.futurecdn.net/2FK2cE2KFvpF5LyG4sCPER-1920-80.jpg",
-   "points": 0,
-   "score": 0.3371,
-   "w": 0.9
   },
   {
    "id": "7a3c69bfe2d6",
@@ -2328,23 +2725,8 @@
    "excerpt": "OpenAI is making its Dots AI agents available to consumers in the European Economic Area before Meta Muse and Claude Duet. The proactive assistants monitor connected services and reach out when action is needed. The ChatGPT Wallet payment feature remains US-only. The article OpenAI gets a head start over Meta and Anthropic in bringing always-on AI assistants to European consumers appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/Dots-landscape-scaled.png",
    "points": 0,
-   "score": 0.3745,
+   "score": 0.3089,
    "w": 1.0
-  },
-  {
-   "id": "073df83ef782",
-   "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
-   "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-02T14:35:00Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "OpenAI is also updating ChatGPT mobile app's design with a tab for dots.",
-   "image": null,
-   "points": 0,
-   "score": 0.3361,
-   "w": 0.9
   },
   {
    "id": "0497202c14d6",
@@ -2358,7 +2740,7 @@
    "excerpt": "OpenAI's Dots AI agents will be available on ChatGPT's $20-per-month Plus tier beginning today, the company announced. OpenAI originally launched Dots in September, but they were first available on ChatGPT Pro tiers, which start at $100 per month, and for Business Premium and Enterprise users. Dots are also coming to the European Economic Area, the […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Activity-view-coming-soon.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.3728,
+   "score": 0.3075,
    "w": 1.0
   },
   {
@@ -2374,52 +2756,7 @@
    "excerpt": "By becoming an option in AWS's fully managed AI Factories infrastructure, Anthropic is putting Claude into its customers' data centers for the first time.",
    "image": null,
    "points": 0,
-   "score": 0.4796,
-   "w": 0.9
-  },
-  {
-   "id": "a05883d786b6",
-   "title": "Ambani’s Jio takes aim at the US enterprise AI market in $480M venture with Accenture",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-02T13:01:50Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "The venture will use Reliance's businesses to develop and test AI products and tap Accenture's global customer base to sell them.",
-   "image": null,
-   "points": 0,
-   "score": 0.3254,
-   "w": 0.9
-  },
-  {
-   "id": "e053feff5b20",
-   "title": "Motional goes driverless in Las Vegas",
-   "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-02T13:00:00Z",
-   "tags": [
-    "robot"
-   ],
-   "excerpt": "Motional, the autonomous vehicle company majority-owned by Hyundai Motor Group, has launched a fully driverless robotaxi service in Las Vegas through Uber.",
-   "image": null,
-   "points": 0,
-   "score": 0.3252,
-   "w": 0.9
-  },
-  {
-   "id": "e16714a28978",
-   "title": "Sequoia, Index, and Bessemer back Ora’s $75M bet to make the web ready for AI agents",
-   "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-02T13:00:00Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "Ora, valued at $435M just six months after its founding, is working with Google, Anthropic, and OpenAI on AI agent research.",
-   "image": null,
-   "points": 0,
-   "score": 0.3252,
+   "score": 0.3956,
    "w": 0.9
   },
   {
@@ -2457,7 +2794,7 @@
      "def": "Modelin işlemek için metin veya gen dizilimleri gibi girdileri böldüğü en küçük veri birimi."
     }
    ],
-   "score": 0.5779,
+   "score": 0.4767,
    "w": 1.0
   },
   {
@@ -2489,7 +2826,7 @@
      "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler kullanarak tahmin veya karar üretme süreci."
     }
    ],
-   "score": 0.4686,
+   "score": 0.3865,
    "w": 0.9
   },
   {
@@ -2520,7 +2857,7 @@
      "def": "Farklı ağları birbirine bağlayan ve yüksek veri trafiğini taşıyan ana iletişim altyapısı."
     }
    ],
-   "score": 0.3593,
+   "score": 0.2963,
    "w": 1.0
   },
   {
@@ -2535,7 +2872,7 @@
    "excerpt": "A South Korean Claude user threatened in a chat to bomb Anthropic's headquarters, triggering FBI involvement and a police response with a tactical unit. The threat turned out to be a bad joke typed into a chat. A similar case had occurred earlier in the US. Both episodes highlight a core dilemma for AI providers that have to monitor millions of human-AI conversations. The article Anthropic alerted the FBI over a Claude user's bomb joke, bringing South Korean police and a tactical unit to his apartment appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/alarm_chat.png",
    "points": 0,
-   "score": 0.3592,
+   "score": 0.2962,
    "title_tr": "Anthropic'in Şiddet İçeren Sohbet Bildirimleri ve Güvenlik İkilemi",
    "summary": "Anthropic, Claude sohbet botu üzerinden bomba ve suikast tehdidinde bulunan kullanıcıları FBI ve yerel polise bildirdi. Yapılan operasyonlarda tehditlerin şaka olduğu anlaşılırken, olaylar yapay zeka şirketlerinin güvenlik ve gizlilik dengesini nasıl kuracağı sorusunu yeniden gündeme getirdi. Sektördeki diğer şirketler de benzer krizlerle karşı karşıya kalırken, tehdit eşiğinin nerede belirleneceği tartışılıyor.",
    "detail": "Güney Koreli bir adam, 24 Kasım tarihinde Claude ile yaptığı bir sohbet sırasında Anthropic merkezini bombalayacağını ve kargo yoluyla patlayıcı göndereceğini söyledi. Polise dayanan haberlere göre Anthropic, bu mesajı ve kullanıcı verilerini FBI'a iletti, FBI da durumu Güney Kore polisine bildirdi.\n\n### Operasyonlar ve İkinci Vaka\n\nAraştırmacılar kullanıcının IP adresini Namyangju'da tespit ederek 2 Aralık'ta taktik bir birimin desteğiyle evine baskın düzenledi. Herhangi bir patlayıcı bulunamazken, şahıs polise Claude'un yanıtlarından memnun olmadığını ve mesajı şaka amaçlı yazdığını belirtti. Polis herhangi bir tehdit unsuru görmeyerek operasyonu sonlandırdı.\n\nBenzer bir olay ABD'de de yaşandı. San Francisco Standard'ın polis raporuna dayandırdığı haberine göre, Ağustos ortasında bir kullanıcı yarı otomatik AR-15 tüfek satın aldığını ve Anthropic CEO'su Dario Amodei'yi hedef aldığını yazdı. Anthropic olayı San Francisco polisine bildirerek kullanıcının tüm çalışanları öldürmek istediğini aktardı. Şahıs tutuklanmazken, basına yaptığı açıklamada şaka yaptığını ve utandığını ifade etti. Anthropic ise hesabın askıya alındığını doğruladı.\n\n### Güvenlik ve Gizlilik Dengesi\n\nBu vakalar, yapay zeka (AI) sağlayıcılarının karşı karşıya olduğu büyük bir ikilemi gözler önüne seriyor. Şirketlerin gizlilik politikaları, otomatik sistemler tarafından tespit edilen şiddet tehditlerini raporlamaya izin veriyor. Ancak kullanıcıların chatbot'lara en mahrem düşüncelerini, bir sırdaş gibi aktardığı günümüzde sınırın nerede çizileceği belirsizliğini koruyor.\n\nErken ihbarlar kullanıcı gizliliğini ihlal edip yanlış alarmlara yol açabilirken, bildirim yapılmaması durumunda olası şiddet olaylarında şirketler hukuki sorumlulukla karşılaşıyor. OpenAI da benzer bir denge mücadelesi verirken, Kanada'daki bir toplu saldırı vakasında, hesap yasaklanmasına rağmen acil durum eşiğine ulaşılmadığı gerekçesiyle makamların bilgilendirilmediği, ancak ailelerin açtığı davada inceleme ekibinin polisin aranmasını önerdiği iddia ediliyor.",
@@ -2573,7 +2910,7 @@
    "excerpt": "AWS unveils its new Trainium3SR inference system at re:Invent 2026 while announcing plans for 2 million more Nvidia GPUs by the end of 2028. With an added SRAM chip, Amazon's Ergo model is expected to reach up to 2,200 tokens per second. Amazon is pairing its own chips and models without moving away from Nvidia. The article Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028 appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/trainium-hero-amazon-news.jpeg",
    "points": 0,
-   "score": 0.5025,
+   "score": 0.4145,
    "title_tr": "Amazon'dan Hızlı AI Çipleri ve 2028'e Kadar 2 Milyon NVIDIA GPU Yatırımı",
    "summary": "Amazon Web Services (AWS), re:Invent 2026 konferansında adım adım token üretimi için tasarlanan Trainium3SR çıkarım (inference) sistemini ve 1.1 trilyon parametreli Ergo modelini duyurdu. Özel çip geliştirmelerine rağmen şirket, 2028 sonuna kadar 2 milyon yeni NVIDIA GPU (grafik işlem birimi) tedarik edeceğini açıkladı. Bu strateji, Amazon'un hem kendi donanım ekosistemini büyümesini hem de yoğun müşteri talebini karşılamasını hedefliyor.",
    "detail": "Amazon Web Services (AWS), Las Vegas'ta düzenlediği yıllık re:Invent 2026 konferansında yapay zeka altyapısına yönelik stratejik hamlelerini duyurdu. Şirket, yapay zeka yanıtlarını hızlandırmak amacıyla geliştirilen Trainium3SR sistemini tanıtırken, 2028 sonuna kadar sistemlerine 2 milyon yeni NVIDIA GPU ekleyeceğini açıkladı. Bu hamle, şirketin hem özelleştirilmiş donanım geliştirdiğini hem de pazarın lider donanım sağlayıcısıyla çalışmaya devam ettiğini gösteriyor.\n\n### Trainium3SR ile Yüksek Hız\n\nTanıtılan Trainium3SR, girdi işleme (prefill) için mevcut Trainium3 çipi ile adım adım token (metin parçası) üretimi (decoding) için yeni bir SRAM çipini birleştiren iki çipli bir mimari sunuyor. Geleneksel bellekten çok daha hızlı olan SRAM sayesinde, Amazon Ergo modelinin hızı Trainium3 üzerinde saniyede 400 token seviyesindeyken, yeni sistemle birlikte saniyede 2.200 tokene kadar çıkabiliyor. Bu sistem ilk olarak sınırlı bir ön izleme ile Ergo Turbo adı altında kullanıcıya sunuluyor.\n\n### Agent İş Akışları ve Stratejik Avantaj\n\nBu hız odaklı yaklaşımın temelinde, saatlerce karmaşık görevler üzerinde çalışan yapay zeka agent (ajan) sistemlerinin yaygınlaşması yatıyor. AWS Baş Yapay Zeka ve Teknoloji Sorumlusu Matt Wood, daha hızlı modellerin döngüsel çalışarak aynı sürede çok daha karmaşık problemleri çözebileceğini belirtti. Ayrıca Amazon, 1.1 trilyon parametreli açık ağırlıklı (open-weight) modeli Ergo'yu duyurarak kendi çipleri ile modellerini entegre ettiğini ve bu sayede model ağırlıklarını ücretsiz dağıtıp AWS üzerinde çalıştırarak gelir elde edebildiğini kanıtlıyor.\n\n### NVIDIA Ortaklığı Devam Ediyor\n\nÖzel çip yatırımlarına rağmen AWS CEO'su Matt Garman, müşterilerden gelen yoğun talep nedeniyle NVIDIA GPU filosunu büyütmeye devam edeceklerini vurguladı. Şirket, halihazırda dünyanın en büyük NVIDIA GPU filosunu işletiyor ve duyuru, NVIDIA'nın Vera Rubin mimarisine sahip yeni AWS UltraServer örneklerinin (instances) lansmanıyla aynı döneme denk geldi.",
@@ -2598,37 +2935,6 @@
    "w": 1.0
   },
   {
-   "id": "896da53bd66e",
-   "title": "Google makes it easier to find your favorite websites in Search, Discover, and AI Mode",
-   "url": "https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries",
-   "source": "The Verge AI",
-   "published": "2026-12-02T12:27:57Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "Google is rolling out Search updates that aim to surface more of your preferred websites and help publishers see how often they're appearing in AI Search features. One of the changes is a unified \"Favorites\" feature, which allows you to see more content from your go-to websites across Top Stories, Discover, AI Mode, and Search […]",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Google-Search-Favorites.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "points": 0,
-   "title_tr": "Google Arama, Discover ve Yapay Zeka Modu İçin Favoriler Özelliğini Duyurdu",
-   "summary": "Google, kullanıcıların tercih ettikleri web sitelerine daha kolay ulaşmasını sağlayan birleşik bir \"Favorites\" (Favoriler) özelliğini kullanıma sunuyor. Geçen yılki Preferred Sources (Tercih Edilen Kaynaklar) ve Follows (Takipler) özelliklerini birleştiren bu yeni sistem, AI Overviews (Yapay Zeka Özetleri) ve AI Mode (Yapay Zeka Modu) gibi alanlarda entegre çalışacak. Ayrıca Search Console (Arama Konsolu) üzerinden yayıncılara yapay zeka özelliklerinden gelen tıklama ve gösterim verileri de sağlanmaya başlanacak.",
-   "detail": "Google, arama altyapısında gerçekleştirdiği güncellemelerle kullanıcıların favori web sitelerine daha rahat erişmesini hedeflerken, içerik üreticilerine de performans verileri sunmaya hazırlanıyor. Bu kapsamda hayata geçirilen birleşik \"Favorites\" özelliği; Top Stories (Manşetler), Discover akışı, AI Mode ve Search AI Overviews genelinde kullanıcıların tercih ettiği kaynaklardan daha fazla içerik görmesini sağlıyor.\n\n### Favoriler Özelliğinin Arka Planı\n\nYeni sistem, Google'ın geçen yıl kullanıma sunduğu ve kullanıcıların arama sonuçlarında öncelikli görmek istediği yayınları seçmesine imkan tanıyan Preferred Sources altyapısına dayanıyor. Google verilerine göre, Preferred Sources kullanımı bu yıl yedi kat artarken, kullanıcıların seçtikleri sitelere tıklama olasılığı da iki katına çıktı. Bu özellik, Discover akışındaki içerik üreticilerini takip etmeyi sağlayan Follows özelliğiyle birleştirilerek genişletildi ve yeni \"Favorites\" haline getirildi.\n\nKullanıcılar, Google hesaplarıyla oturum açarak kaynak tercihleri sayfası üzerinden yeni favorilerini ekleyebiliyor. Eski tercih edilen kaynaklar ve takip edilen yayıncılar otomatik olarak yeni sisteme aktarılıyor. Ayrıca AI Mode ve AI Overviews içerisinde favori olarak işaretlenen siteler mavi bir onay rozetiyle vurgulanıyor.\n\n### Yayıncılar İçin Search Console Yenilikleri\n\nGoogle, kullanıcı tarafındaki yeniliklerin yanı sıra site yayıncıları için de Search Console üzerinde yeni analiz araçları sunuyor. Bu araçlar sayesinde yayıncılar, AI Overviews ve AI Mode özelliklerinden aldıkları tıklama ve click-through rate (tıklama oranı) gibi metrikleri detaylı olarak görebilecek. Google'ın açıklamasına göre, arama yapay zeka özelliklerinde günlük gösterim alan web sitelerinin yüzde 50'si, genel aramaya kıyasla bu özelliklerden daha yüksek bir tıklama oranı elde ediyor. Buna rağmen, yapay zeka özetlerinin geleneksel arama trafiği üzerindeki olumsuz etkileri nedeniyle yayıncıların endişeleri devam ediyor.",
-   "why": "Bu güncelleme, bilgisayar mühendisleri ve arama motoru mimarları için yapay zeka destekli bilgi erişim sistemlerinin kullanıcı tercihleriyle nasıl harmanlandığını ve yayıncı trafiğini izleme metriklerinin (Search Console) nasıl evrildiğini göstermesi açısından önemlidir.",
-   "terms": [
-    {
-     "term": "click-through rate",
-     "tr": "tıklama oranı",
-     "def": "Bir bağlantıya tıklayan kullanıcı sayısının, o bağlantıyı gören toplam kullanıcı sayısına bölünmesiyle elde edilen oran."
-    },
-    {
-     "term": "inference",
-     "tr": "çıkarım",
-     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler üzerinde tahmin veya karar üretme süreci."
-    }
-   ],
-   "score": 0.3573,
-   "w": 1.0
-  },
-  {
    "id": "75b36f5df335",
    "title": "Will Congress hunt Jensen Huang for sport?",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics",
@@ -2640,7 +2946,7 @@
    "excerpt": "It strikes me as strategically quite stupid for Silicon Valley to have decided to pursue the \"Great Man\" theory of company value via Jensen Huang, but if nothing else I suppose it will provide us with entertainment. What have we learned since Huang made his glorious return to Nvidia, clad in the cotton jacket of […]",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307195070.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
    "points": 0,
-   "score": 0.4954,
+   "score": 0.4086,
    "title_tr": "Jensen Huang ve Nvidia'nın Çin Yaptırımları ve Kongre Sınavı",
    "summary": "Nvidia CEO'su Jensen Huang, şirketin Çin'e kısıtlı çip sevkiyatı iddiaları ve yönetim kurulu ilişkileri sarmalında Kongre'de kapalı kapılar ardında ifade verdi. Silikon Vadisi ve Başkan Trump'ın desteğine rağmen Huang, ABD'nin ihracat kontrollerini deldiği iddiaları ve artan siyasi baskı nedeniyle hedef tahtasına oturdu. Perşembe günü Senato Bankacılık Komitesi'nde halka açık ifade vermeye hazırlanan Huang, yapay zeka sektörünün hem simgesi hem de tartışmalı siyasi ilişkilerin odağı haline geldi.",
    "detail": "Silikon Vadisi'nin şirket değerini tek bir lider üzerinden tanımlama eğiliminin bir sonucu olarak Jensen Huang, hem Nvidia'nın hem de genel olarak yapay zeka (AI) endüstrisinin simgesi haline geldi. Ancak bu durum, şirketi ve CEO'sunu ciddi bir siyasi ve hukuki incelemenin merkezine itti. Salı günü Kongre'ye kapalı kapılar ardında ifade veren Huang, ABD çıkarlarının Çin'e kısıtlamasız çip ihracı ile korunabileceğini savundu ve Nvidia'nın ihracat kontrollerine uyduğunu iddia etti.\n\n### Çip Kaçakçılığı ve Şüpheli İlişkiler\n\nNvidia cephesinde sular durulmuyor. Şirketin global satış başkanı Cenly Chen'in, Çin'e çip kaçakçılığıyla suçlanan Super Micro adlı şirketteki bir yöneticiyle ilişkisi olduğu öne sürüldü. Benzer şekilde, Huang'ın geçmişteki ilişkilerinden biri olan ve Megaspeed'de yöneticilık yapan Alice Huang ile bağlantılı Çinli şirketlerin, kısıtlı çiplere sahip Nvidia sunucu raflarını ele geçirdiği iddia edildi. Kaliforniya merkezli en az iki Çinli şirketin de Nvidia çiplerini satın alıp karaborsada yeniden sattığı veya kiraladığı belirtiliyor.\n\n### Hukuki Süreçler ve Kongre Baskısı\n\nNvidia genel danışmanı Tim Teter'in ticaret bakanlığı yetkilileriyle yaptığı görüşmeler ve soruşturmanın Adalet Bakanlığı'na devredilmesi, süreci daha da karmaşık hale getirdi. Adalet Bakanlığı Başsavcısı Todd Blanche, Huang'ın DOJ ile bir sorunu olmadığını ve Nvidia'nın iyi bir kurumsal vatandaş olduğunu söylese de, Teter'in Çarşamba günü ifade vermesi bekleniyor. Ayrıca şirket, doğrudan Huang'a rapor verecek yeni bir chief compliance officer (uyum görevlisi) atama kararı aldı.\n\n### Siyasi Hedef Haline Gelmek\n\nBaşkan Donald Trump'ın müdahaleleriyle görevinde kalan Huang, kurucuların sonuçlardan muaf olduğu algısını beslesede, Kongre üyeleri için büyük bir hedef haline geldi. Özellikle 2028 başkanlık seçimleri için hazırlanan siyasi figürler, ulusal güvenlik söylemi altında Huang'ı ve Nvidia'yı sorgulamaya hazırlanıyor. Perşembe günü Senato Bankacılık Komitesi'nde yapacağı halka açık ifade, Huang'ın bu siyasi fırtınadan nasıl çıkacağını gösterecek.",
@@ -2699,7 +3005,7 @@
      "def": "Bir sinir ağının özellikleri çıkarmaktan sorumlu olan temel özellik çıkarma katmanları bütünüdür."
     }
    ],
-   "score": 0.4553,
+   "score": 0.3755,
    "w": 0.9
   },
   {
@@ -2735,7 +3041,7 @@
      "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler üzerinden tahmin veya karar üretme aşaması."
     }
    ],
-   "score": 0.4505,
+   "score": 0.3716,
    "w": 0.9
   },
   {
@@ -2750,7 +3056,7 @@
    "excerpt": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
    "image": null,
    "points": 0,
-   "score": 0.4232,
+   "score": 0.3491,
    "w": 1.3
   },
   {
@@ -2766,7 +3072,7 @@
    "excerpt": "",
    "image": null,
    "points": 304,
-   "score": 0.8493,
+   "score": 0.7006,
    "title_tr": "Kod Tabanlı Yapay Zeka Görselleri Geleneksel Modelleri Neden Geride Bırakıyor?",
    "summary": "2026'nın ikinci yarısında öne çıkan yeni nesil frontier LLM (öncü büyük dil modeli) sistemleri, doğrudan piksel üretmek yerine kod yazarak görsel oluşturmada daha üstün bir performans sergiliyor. SVG, HTML ve Blender betikleri gibi formatlar sayesinde üretilen bu grafikler, tasarımcıların üzerinde tam kontrol kurmasını ve hatasız düzenlemeler yapmasını sağlıyor. Bu yaklaşım, geleneksel text-to-image (metinden görüntüye) modellerinin yaşadığı tutarsızlık ve piksel bozulması gibi dezavantajları ortadan kaldırıyor.",
    "detail": "2026 yılının ikinci yarısında piyasaya sürülen öncü büyük dil modelleri, görsel akıl yürütme ve yaratıcı tasarım konularında önceki nesillere göre büyük bir sıçrama kaydetti. Kullanıcılar artık bir metin çıkışlı modele 2D (iki boyutlu) bir görsel veya 3D (üç boyutlu) model tasarlattıklarında, estetik açıdan etkileyici ve işlevsel sonuçlar elde edebiliyorlar. Bu yaklaşımın en büyük avantajı, görsellerin kod tabanlı tanımlanması sayesinde, klasik metin girişli ve görüntü çıkışlı sistemlerde yaşanan yapay bozulmalar olmaksızın sonradan kolayca düzenlenebilmesidir.\n\n### Gemini 4 Neon ve Kod Tabanlı Poster Tasarımı\n\nGoogle'ın Gemini 4 Neon modeli, 2D tasarım yetenekleriyle dikkat çekiyor. Yapılan testlerde, Kakapo kuşu koruma projesi için 1970'ler grafik tasarımı tarzında bir SVG (ölçeklenebilir vektör grafiği) posteri oluşturulması istendi. AI Studio ortamında doğrudan SVG render (oluşturma) desteği olmaması nedeniyle model, arama motoru verilerini kullanarak gerçekçi detaylar (örneğin kırmızı rimu ağacı meyveleri) ekledi ve süreç sonunda tamamen düzenlenebilir, vektörel bir çıktı üretti. Bu çıktı, Inkscape veya Adobe Illustrator gibi vektör düzenleme yazılımlarında doğrudan açılıp manipüle edilebiliyor.\n\n### Sadece SVG Değil, Tam Bir Kod Ekosistemi\n\nKod tabanlı görsel üretimi sadece vektörel dosyalarla sınırlı kalmıyor. Bir coding agent (kodlama ajanı) ortamına entegre edilmiş model, HTML ve CSS, 2D HTML Canvas elementleri, Blender betikleri ve WebGPU shader (gölge) programları gibi disk üzerinde dosya olabilecek veya betik çıktısı verebilecek her türlü mekanizmayı hedefleyebilir. Claude Opus 5.5, GPT-6 Astra ve Gemini 4 Neon gibi modellerin oyun varlıklarını (texture, sprite, 3D model) tamamen kod yazarak üretebilmesi, son dönemde vibe game development (hissiyat odaklı oyun geliştirme) alanındaki patlamanın temelini oluşturuyor.\n\n### Geleneksel Görüntü Modellerine Karşı Üstünlük\n\nStable Diffusion, DALL-E ve Midjourney gibi doğrudan bitmap grafikleri üreten erken dönem araçlar veya Nano Banana ve ChatGPT Images gibi LLM tabanlı varyantlar, piksel tabanlı çalışmanın dezavantajlarını taşır. Yakınlaştırma yapıldığında ortaya çıkan tuhaf hatalar, modelin doğrudan ürettiği metin şekillerindeki tutarsızlıklar ve katman düzeyinde müdahale edilememesi en büyük kısıtlamalardır. Kodla üretilen görseller, tüm bu katman ve tipografi sorunlarını kökten çözerek özelleştirilebilir bir yapı sunar.\n\n### Bitter Leson'ın Yeni Bir Yansıması\n\nBaşlangıçta Anthropic gibi şirketlerin özel bir görsel üretim modeline sahip olmaması bir dezavantaj olarak görülse de, metin çıkışlı LLM'lerin kod yazarak görsel tasarım yapabilecek kadar yetenekleşmesi bu algıyı değiştirdi. Claude Design gibi platformlar, kurumsal sunumlar ve web siteleri tasarlarken tam bir tasarım sistemi sunuyor. Bu durum, yapay zeka tarihindeki acı ders (bitter lesson) ilkesinin bir başka kanıtı olarak, özel donanımlı dar kapsamlı modeller yerine genel yetenekli LLM'lerin kod aracılığıyla görsel dünyayı fethettiğini gösteriyor.",
@@ -2826,7 +3132,7 @@
      "def": "Bir yapay zeka modelinin ana özellik çıkarımını yapan temel sinir ağı mimarisi."
     }
    ],
-   "score": 0.3966,
+   "score": 0.3271,
    "w": 1.0
   },
   {
@@ -2841,7 +3147,7 @@
    "excerpt": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
    "image": null,
    "points": 0,
-   "score": 0.3664,
+   "score": 0.3023,
    "w": 1.3
   },
   {
@@ -2882,7 +3188,7 @@
      "def": "OpenCV'nin DNN modülünde, ham görselleri derin öğrenme ağlarının girdisi olarak kullanılabilecek ön işlenmiş ve normalize edilmiş 4 boyutlu tensörlere dönüştüren fonksiyon."
     }
    ],
-   "score": 0.7312,
+   "score": 0.6032,
    "w": 1.4
   },
   {
@@ -2898,99 +3204,8 @@
    "excerpt": "",
    "image": null,
    "points": 0,
-   "score": 0.4134,
+   "score": 0.341,
    "w": 1.3
-  },
-  {
-   "id": "257bab04e1f6",
-   "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-   "url": "https://openai.com/business/customer-stories/godaddy",
-   "source": "OpenAI",
-   "published": "2026-12-02T00:00:00Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
-   "image": null,
-   "points": 0,
-   "score": 0.3583,
-   "w": 1.3
-  },
-  {
-   "id": "f9f78bf75028",
-   "title": "Momentic builds software tests that adapt as products change",
-   "url": "https://openai.com/business/customer-stories/momentic",
-   "source": "OpenAI",
-   "published": "2026-12-02T00:00:00Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
-   "image": null,
-   "points": 0,
-   "score": 0.3583,
-   "w": 1.3
-  },
-  {
-   "id": "472e764eb88a",
-   "title": "Bringing dots to more people in ChatGPT",
-   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-   "source": "OpenAI",
-   "published": "2026-12-02T00:00:00Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
-   "image": null,
-   "points": 0,
-   "score": 0.3583,
-   "w": 1.3
-  },
-  {
-   "id": "1d4e63292176",
-   "title": "The unfolding Jensen Huang scandal: a timeline",
-   "url": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-01T23:45:58Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Our updated timeline of what's occurred since Nvidia co-founder and CEO Jensen Huang's resignation and reinstatement.",
-   "image": null,
-   "points": 0,
-   "title_tr": "Jensen Huang Skandalı: Nvidia CEO'sunun İstifası, İlişkileri ve Geri Dönüşü",
-   "summary": "Nvidia kurucu ortak ve CEO'su Jensen Huang, Çinli bir casus olduğu iddia edilen kişi ve şirket çalışanlarıyla yaşadığı ilişkilerin ortaya çıkmasının ardından koltuğundan ayrıldı ancak kısa süre sonra Donald Trump'ın devreye girmesiyle görevine iade edildi. Yaşananlar, ABD-Çin teknoloji rekabeti ve ihracat kısıtlamaları bağlamında ulusal güvenlik tartışmalarını alevlendirdi. Nvidia ise uyum programlarını yenileyerek hasar kontrolü yapmaya çalışıyor.",
-   "detail": "Nvidia'nın uzun süredir liderliğini yürüten Jensen Huang, kişisel hayatı ve ABD ulusal güvenliğini etkileyebilecek bir skandalın merkezinde yer aldı. Huang'ın ilişkide olduğu öne sürülen Singapur merkezli Megaspeed yöneticisi Alice Huang'ın Pekin'e bilgi aktaran bir Çinli casus olduğu iddia ediliyor. Megaspeed, son iki yılda milyarlarca dolarlık Nvidia çipi satın almış ve firma hakkında Çin'e yasadışı çip transferi şüphesiyle soruşturma başlatılmıştı.\n\nSkandalın derinleşmesiyle birlikte Jensen Huang'ın, doğrudan kendisine bağlı olan sağlık birimi başkan yardımcısı Kimberly Powell ve ismi açıklanmayan başka bir Nvidia çalışanla da ilişkisi olduğu rapor edildi. Bu gelişmelerin ardından Huang, 33 yıl önce kurduğu şirketteki CEO'luk görevinden ayrıldı. Ancak olaydan haftalar sonra, Başkan Donald Trump'ın araya girmesi ve yönetim kuruluyla görüşmesi sonrasında Huang yeniden CEO koltuğuna oturdu.\n\n### Çin ile Çip Ticareti ve Güvenlik Endişeleri\n\nABD ve Çin, ekonomik geleceği ve askeri kapasiteyi belirleyecek gelişmiş AI altyapısı için kıyasıya bir yarış içinde. Nvidia, bu yarışta kritik öneme sahip yapay zeka yongalarını üreten en büyük oyunculardan biri konumunda. Ancak ortaya çıkan bulgular, yasaklı ihracat kontrollü bazı ürünlerin (örneğin Blackwell serisi GB300 NVL72 sunucu raflarının) Şanghay'daki veri merkezlerinde bulunduğunu gösterdi. Bu durum, Demokrat politikacıların ve istihbarat birimlerinin konuyu detaylıca incelemesine yol açtı.\n\n### Hasar Kontrolü ve Kongre İfade Süreci\n\nGeri dönüşünün ardından Kongre'de kapalı ve açık oturumlarda ifade veren Huang, ulusal güvenlik ihlallerinde bulunmadığını savundu. Şirket ise güveni yeniden tesis etmek amacıyla uyum ve güvenlik programlarını elden geçireceğini duyurdu. Uyum başkanı (chief compliance officer) ve güvenlik başkanı gibi yeni C düzey pozisyonlar ihdas edilirken, ABD dışındaki neocloud müşterilerinin dağıtım sonrası GPU (grafik işlem birimi) faaliyetlerini izlemek için açık kaynaklı Fleet Intelligence yazılımını kullanması zorunlu kılındı.",
-   "why": "Yapay zeka donanım pazarını domine eden Nvidia'nın CEO'sunun ulusal güvenlik ve casusluk iddialarıyla sarsılması, küresel AI tedarik zincirini ve jeopolitik dengeleri doğrudan ilgilendiriyor.",
-   "terms": [
-    {
-     "term": "inference",
-     "tr": "çıkarım",
-     "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler kullanarak tahmin veya karar üretmesi süreci."
-    },
-    {
-     "term": "fine-tuning",
-     "tr": "ince ayar",
-     "def": "Önceden eğitilmiş bir modelin, belirli bir göreve uyarlanması için ek verilerle yeniden eğitilmesi."
-    },
-    {
-     "term": "latency",
-     "tr": "gecikme",
-     "def": "Bir sistemde isteğin gönderilmesi ile yanıtın alınması arasında geçen süre."
-    },
-    {
-     "term": "throughput",
-     "tr": "işlem hacmi",
-     "def": "Bir sistemin belirli bir zaman biriminde işleyebildiği veri veya iş miktarı."
-    },
-    {
-     "term": "backbone",
-     "tr": "omurga ağ",
-     "def": "Bir ağın farklı bölümlerini birbirine bağlayan ana veri yolu veya derin öğrenme modellerinde temel özellik çıkarıcı yapı."
-    }
-   ],
-   "score": 0.3565,
-   "w": 0.9
   },
   {
    "id": "5633b5e86b83",
@@ -3030,7 +3245,7 @@
      "def": "Yazılım geliştirme süreçlerini hızlandırmak ve standartlaştırmak için kullanılan temel kütüphane ve araçlar bütünü."
     }
    ],
-   "score": 0.3797,
+   "score": 0.3132,
    "w": 1.0
   },
   {
@@ -3066,7 +3281,7 @@
      "def": "İşlemci veya donanım yongasının silikon tabanı üzerine entegre edilmiş bileşenler."
     }
    ],
-   "score": 0.3732,
+   "score": 0.3078,
    "w": 1.0
   },
   {
@@ -3107,25 +3322,8 @@
      "def": "Önceden eğitilmiş bir modelin belirli bir görevde daha başarılı olması için yeni verilerle yeniden eğitilmesi."
     }
    ],
-   "score": 0.3718,
+   "score": 0.3066,
    "w": 1.0
-  },
-  {
-   "id": "4bf7fccf283b",
-   "title": "SpaceX is planning to launch $19 billion of chips into space every year",
-   "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-01T21:31:12Z",
-   "tags": [
-    "chip",
-    "hw",
-    "industry"
-   ],
-   "excerpt": "SpaceX and Nvidia revealed the chip configuration for Elon Musk's future Starmind constellation.",
-   "image": null,
-   "points": 0,
-   "score": 0.3402,
-   "w": 0.9
   },
   {
    "id": "d400853b9e0f",
@@ -3156,23 +3354,8 @@
      "def": "Genellikle hazır sistem üreticilerine özel olarak tasarlanan ve son kullanıcıya kutulu satılmayan donanım bileşeni."
     }
    ],
-   "score": 0.654,
+   "score": 0.5395,
    "w": 0.9
-  },
-  {
-   "id": "5275c82aad4f",
-   "title": "Caveling-2-Mini (post-trained/fine-tuned Inkling-2-Mini)",
-   "url": "https://caveman.so/news/introducing-caveling-2-mini",
-   "source": "Hacker News",
-   "published": "2026-12-01T21:20:01Z",
-   "tags": [
-    "ai"
-   ],
-   "excerpt": "",
-   "image": null,
-   "points": 135,
-   "score": 0.3487,
-   "w": 1.0
   },
   {
    "id": "747ab31a6122",
@@ -3187,7 +3370,7 @@
    "excerpt": "Mistral Multimodal Embed, internally called Clipstral, is a new open embedding model from the French AI company that maps images, videos, and text into a shared vector space. The article Mistral releases its first open multimodal embedding model and it rivals systems six times its size appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/06/mistral-logo-wall-nano-banana-pro-scaled.jpg",
    "points": 0,
-   "score": 0.5721,
+   "score": 0.4719,
    "title_tr": "Mistral İlk Açık Multimodal Embedding Modelini Duyurdu",
    "summary": "Mistral, görsel, video ve metin verilerini ortak bir vektör uzayında eşleyen ilk açık multimodal embedding modelini (gömme modeli) piyasaya sürdü. İç projede Clipstral olarak adlandırılan 1.24 milyar parametreli bu model, kendisinden çok daha büyük sistemlerle rekabet edebiliyor. Apache 2.0 lisansıyla Hugging Face üzerinden erişime açılan model, tek bir Nvidia H100 veya H200 üzerinde çalışabiliyor.",
    "detail": "Fransız yapay zeka şirketi Mistral, görüntüleri, videoları ve metinleri ortak bir vector space (vektör uzayı) içine eşleyen ilk open multimodal embedding model (açık çok modlu gömme modeli) olan Clipstral'ı duyurdu. Bu model sayesinde kullanıcılar arama sorgusu olarak cümle, fotoğraf veya video klibi kullanabiliyor ve sonuçlar her üç formatta da dönebiliyor. Ayrıca model, ek bir training (eğitim) gerektirmeden kopya tespiti yapabiliyor ve görselleri serbest biçimli kategorilere ayırabiliyor.\n\n### Mimari ve Teknik Detaylar\n\nClipstral; bir Vision Transformer, bir video kodlayıcı ve bir metin modelini birleştirerek toplam 1.24 billion parameters (milyar parametre) barındırıyor. Görsel ve videoları orijinal çözünürlük ile en-boy oranında işleyen sistem, her uzunluktaki metni de ele alabiliyor. Mistral, modeli 14 farklı açık modele karşı 37 testte benchmark (kıyaslama) etti. Retrieval (erişim) görevlerinde, yalnızca 8 milyar parametreye sahip çok daha büyük Qwen3-VL-Embedding daha yüksek skor elde etti. Modelin, İngilizce dışındaki 35 farklı dilde de İngilizce performansını yakaladığı belirtiliyor.\n\n### Dağıtım ve Lisanslama\n\nModelin ağırlıkları, kodu ve teknik raporu Apache 2.0 lisansıyla Hugging Face üzerinde paylaşıldı. Mistral, modelin tek bir Nvidia H100 veya H200 üzerinde çalışabildiğini, bunun da self-hosted deployment (kendi sunucusunda barındırma) süreçlerini pratik hale getirdiğini ifade ediyor. Şirket ayrıca Mistral Forge aracılığıyla modelin şirket verileri üzerine fine-tuning (ince ayar) yapılmasını sağlıyor. Bugüne kadar embedding modellerini yalnızca API üzerinden sunan Mistral için bu hamle, ilk açık ve ilk multimodal embedding modeli olma özelliğini taşıyor.",
@@ -3210,37 +3393,6 @@
     }
    ],
    "w": 1.0
-  },
-  {
-   "id": "99f59f515656",
-   "title": "AMD launches new Ryzen 8000 APUs for the AM5 socket",
-   "url": "https://www.tomshardware.com/pc-components/cpus/amd-launches-new-ryzen-8000-apus-for-the-am5-socket-ryzen-7-8695g-includes-eight-zen-4-cores-radeon-780m-igpu-and-npu",
-   "source": "Tom's Hardware",
-   "published": "2026-12-01T21:00:00Z",
-   "tags": [
-    "chip",
-    "hw"
-   ],
-   "excerpt": "AMD is expanding its Ryzen 8000 lineup with several new APU models that add an NPU to socketed, desktop processors.",
-   "image": "https://cdn.mos.cms.futurecdn.net/NbGrC7nZRvpnKVZESCJkEW-1920-80.jpg",
-   "points": 0,
-   "score": 0.3366,
-   "w": 0.9
-  },
-  {
-   "id": "009531a027bb",
-   "title": "SpaceX wants to power Starmind data center by skirting major source air pollution regulations",
-   "url": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
-   "source": "TechCrunch AI",
-   "published": "2026-12-01T20:16:23Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "SpaceX will buy more than 13,000 Bloom fuel cells to power Starmind, but air pollution regulations could stymie the plans.",
-   "image": null,
-   "points": 0,
-   "score": 0.3315,
-   "w": 0.9
   },
   {
    "id": "0e8d132be248",
@@ -3281,7 +3433,7 @@
      "def": "Büyük bir modelin katmanlarının farklı donanım birimlerine bölünerek girdi verisinin aşamalı olarak işlendiği bir paralelleştirme tekniği."
     }
    ],
-   "score": 0.4054,
+   "score": 0.3344,
    "w": 1.2
   },
   {
@@ -3291,10 +3443,9 @@
    "source": "NVIDIA Developer",
    "published": "2026-12-01T19:40:00Z",
    "tags": [
-    "ai",
     "hw"
    ],
-   "excerpt": "Full-stack platform expands AI computing capacity beyond Earth and accelerates satellite-to-insight workflows that help protect our planet. The global space...",
+   "excerpt": "The global space economy is projected to reach $1.8 trillion by 2035, according to McKinsey & Company. As space-based applications and services expand,...",
    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/earth-with-satellite-768x432.jpg",
    "points": 0,
    "title_tr": "NVIDIA Uzay Bilişim Platformu: Yörüngede Yapay Zeka ve Coğrafi Veri Analizi",
@@ -3323,24 +3474,8 @@
      "def": "Karmaşık verilerin (metin, görüntü, coğrafi sinyal) yapay zeka modellerinin işleyebileceği düşük boyutlu ve anlamsal ilişkileri koruyan sayısal vektörlere dönüştürülmüş halidir."
     }
    ],
-   "score": 0.4029,
+   "score": 0.3323,
    "w": 1.2
-  },
-  {
-   "id": "181ebe261a02",
-   "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
-   "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
-   "source": "Ars Technica AI",
-   "published": "2026-12-01T19:17:08Z",
-   "tags": [
-    "ai",
-    "research"
-   ],
-   "excerpt": "New algorithm is wildly impractical. Here's why it matters anyway.",
-   "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/quantum-cryptography-1152x648.jpg",
-   "points": 0,
-   "score": 0.3248,
-   "w": 1.1
   },
   {
    "id": "634d171c27b9",
@@ -3375,7 +3510,7 @@
      "def": "Hedef yansımalarını arka plandaki hareketsiz nesne yansımalarından ayırarak tespit doğruluğunu artıran yapay zeka tabanlı parazit bastırma algoritmasıdır."
     }
    ],
-   "score": 0.3973,
+   "score": 0.3277,
    "w": 1.2
   },
   {
@@ -3417,39 +3552,8 @@
      "def": "İşlemciyi meşgul etmeden, bir bilgisayarın belleğindeki verinin ağ üzerinden başka bir bilgisayarın belleğine doğrudan aktarılmasını sağlayan teknoloji."
     }
    ],
-   "score": 0.3973,
+   "score": 0.3277,
    "w": 1.2
-  },
-  {
-   "id": "a65f89d4475c",
-   "title": "Intel teases next-gen Nova Lake CPUs as Intel Core Ultra Series 4",
-   "url": "https://www.tomshardware.com/pc-components/cpus/intel-teases-next-gen-nova-lake-cpus-as-intel-core-ultra-series-4-chips-are-arriving-soon-expected-to-be-revealed-in-january",
-   "source": "Tom's Hardware",
-   "published": "2026-12-01T18:38:18Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Intel teased its next-gen Nova Lake CPUs, branding them Core Ultra Series 4 and saying that they'll be \"arriving soon.\"",
-   "image": "https://cdn.mos.cms.futurecdn.net/wAeeAwvMatDXEYWHPqobid-1920-80.png",
-   "points": 0,
-   "score": 0.3204,
-   "w": 0.9
-  },
-  {
-   "id": "2e82fccf90ea",
-   "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
-   "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
-   "source": "NVIDIA Blog",
-   "published": "2026-12-01T18:00:22Z",
-   "tags": [
-    "ai",
-    "hw"
-   ],
-   "excerpt": "Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available, expanding AWS customers’ access to accelerated computing for model training, inference and agentic AI. The new EC2 P7 UltraServers and instances give customers access to NVIDIA’s latest infrastructure through the AWS services and […]",
-   "image": "https://blogs.nvidia.com/wp-content/uploads/2026/11/logo-lockup-press-aws-1920x1080-1.jpg",
-   "points": 0,
-   "score": 0.3405,
-   "w": 1.0
   },
   {
    "id": "d356c8e2aa65",
@@ -3465,7 +3569,7 @@
    "excerpt": "Nvidia announced the Nemotron 4 model family at GTC, designed for long-running code and knowledge agents. The multimodal models are supposed to deliver up to five times higher throughput while staying fast even as context windows grow. Nemotron 4 Super, the first variant, is set to ship in early 2027. The article Nvidia teams up with AI labs and cybersecurity firms to build its next generation of open AI models appeared first on The Decoder .",
    "image": "https://the-decoder.com/wp-content/uploads/2026/08/nvidia_logo.png",
    "points": 0,
-   "score": 0.621,
+   "score": 0.5123,
    "title_tr": "NVIDIA, Yeni Nesil Açık Kaynaklı Nemotron 4 Modellerini Duyurdu",
    "summary": "NVIDIA, Washington'daki GTC konferansında yapay zeka ajanları için geliştirdiği açık kaynaklı Nemotron 4 model ailesini tanıttı. Mistral, Perplexity ve Cognition gibi iş ortaklarının veri sağladığı bu yeni modellerin, 2027'nin başından itibaren piyasaya sürülmesi planlanıyor. Ayrıca şirket, aralık ortasında 8.5 milyar parametreli Nemotron 3.5 Decision modelini ve Model Risk Bench güvenlik test aracını kullanıma sunacak.",
    "detail": "NVIDIA, Washington'da düzenlenen GTC konferansında, uzun süreli kodlama ve bilgi işleme görevlerini yürüten yapay zeka ajanları (AI agents) için tasarlanan yeni nesil açık kaynaklı model ailesi Nemotron 4'ü duyurdu. Serinin ilk üyesi olan Nemotron 4 Super'in 2027'nin başlarında çıkması, ardından Ultra ve Lightning versiyonlarının gelmesi planlanıyor. Şirket, bağlam (context) uzadıkça ajanların hızını korumak ve her GPU (grafik işlemci) başına daha fazla kullanıcıya hizmet vermek için yeni bir mimari kullanıyor. Nemotron 4 Super'in kodlama, matematik ve çok dilli kıyaslama testlerinde (benchmarks) beş kata kadar daha yüksek işlem hacmi (throughput) sunduğu belirtiliyor.\n\n### Geniş İş Ortaklığı ve Veri Koalisyonu\nNVIDIA, mart ayında kurduğu ve sekiz yapay zeka laboratuvarını içeren Nemotron Koalisyonu'nun materyalleriyle Nemotron 4'ü inşa ediyor. Baseten, H Company, Naver ve Nous Research gibi isimlerin yanı sıra, kodlama ajanı Devin'in üreticisi Cognition da koalisyona katıldı. vLLM ve SGLang motorlarının arkasındaki Inferact ve RadixArk gibi şirketler de sürece dahil olurken, siber güvenlik firmaları ReversingLabs ve Veracode ABD menşeli açık modellerin siber güvenlik görevlerini iyileştirmesi için veri sağlayacak.\n\n### Nemotron 3.5 Decision ve Güvenlik Araçları\nSerinin ilk karar modeli olan Nemotron 3.5 Decision'ın aralık ayı ortasında çıkması bekleniyor. Yaklaşık 8.5 milyar parametreye (parameters) sahip olan bu model, metin üretmek yerine tek bir ileri geçişte (forward pass) önceden ayarlanmış her seçenek için bir olasılık çıktısı veriyor. Özel örneklerle ince ayar (fine-tuning) yapmanın yaklaşık 18 GB belleğe sahip tek bir GPU gerektirdiği ifade ediliyor. Öte yandan NVIDIA, siber güvenlik, gizlilik ve içerik risklerini değerlendiren Model Risk Bench adlı kurumsal test aracını da tanıttı.\n\n### Sektörel Modeller ve Bağlam\nDil modellerinin ötesinde NVIDIA; robotik için GR00T 2, otonom endüstriyel araçlar için Alpamayo 2 Edge ve biyoloji için CodonFM 5B gibi sektörel açık modellerini de duyurdu. Şirket, bu modelleri Hugging Face ve OpenRouter gibi platformlar üzerinden dağıtıyor. Açıklama, Jensen Huang'ın kasım ayındaki yönetim çalkantılarının ardından yönetim kuruluna dönmesinden kısa süre sonra geldi.",
@@ -3523,7 +3627,7 @@
      "def": "Biyolojik sistemlerin normal durumunu değiştirmek veya bozmak amacıyla uygulanan genetik veya kimyasal müdahaleler."
     }
    ],
-   "score": 0.4052,
+   "score": 0.3342,
    "w": 1.5
   },
   {
@@ -3565,7 +3669,7 @@
      "def": "Bir sistemin aşırı yüklenmesini önlemek için belirli bir zaman zarfında yapılabilecek istek sayısını sınırlayan mekanizma."
     }
    ],
-   "score": 0.4047,
+   "score": 0.3338,
    "w": 1.5
   },
   {
@@ -3580,7 +3684,7 @@
    "excerpt": "",
    "image": null,
    "points": 637,
-   "score": 0.7116,
+   "score": 0.587,
    "title_tr": "Astral'dan Hızlı Python Tip Denetleyicisi: ty 1.0 Çıktı",
    "summary": "Astral, Rust ile geliştirilen ve mypy ile Pyright araçlarına alternatif olan ty 1.0 sürümünü duyurdu. OpenAI'da varsayılan tip denetleyicisi (type checker) olarak kullanılan araç, medyan 24 kat hızlanma ve yüzde 73 bellek tasarrufu sağladı. Yeni sürüm, artımlı (incremental) mimarisi ve gelişmiş çıkarım yetenekleriyle prodüksiyon kullanımına hazır.",
    "detail": "Python ekosistemi için yüksek performanslı geliştirici araçları üreten Astral, ty aracının 1.0 sürümünü resmi olarak duyurdu. Daha önce uv ve Ruff gibi araçlarıyla tanınan şirket, Rust dilinde yazılan ty'yi mypy, Pyright ve Pyrefly gibi popüler araçlara güçlü bir alternatif olarak konumlandırıyor. OpenAI içinde milyonlarca satırlık kritik Python kodunu denetleyen araç, iç göç süreçlerinde medyan bazında 24 kat hız artışı ve en yüksek bellek kullanımında yüzde 73 azalma kaydetti.\n\n### Performans ve Mimari\n\nPerformansa odaklanılarak tasarlanan ty, ekosistemdeki 18 projenin 16'sında yapılan kıyaslamalarda (benchmark) en hızlı tip denetleyicisi olarak öne çıktı. Geometrik ortalamaya göre Pyrefly'den 1.46 kat, Zuban'dan ise 3.56 kat daha hızlı performans gösterdi. Aracın temel mimarisi, kod düzenleyicilerde (editor) canlı güncellemelerin son derece hızlı yapılmasını sağlayan artımlı (incrementality) yapı üzerine kuruludur. Editör kıyaslamalarında da benzer şekilde en hızlı language server (dil sunucusu) unvanını aldı.\n\n### Gelişmiş Özellikler ve Entegrasyon\n\n1.0 sürümü; Pydantic, Django, pytest ve attrs gibi temel kütüphaneler için yerleşik destekle geliyor. Ayrıca, dönüş tipi ek açıklaması (return annotation) olmayan fonksiyonlar için isteğe bağlı dönüş tipi çıkarımı (return type inference) sunuluyor. Gelişmiş tanı sistemi (diagnostic system), uyarıları dosyalar arası bile birbirine bağlayabiliyor ve ty check --fix komutuyla otomatik düzeltme imkanı tanıyor.\n\n### Sonraki Adımlar\n\nBeta sürecinden bu yana FastAPI ve tox gibi projelerde hızla benimsenen ty, PyPI paketleri arasında da dikkat çekici bir kullanım oranına ulaştı. Astral ekibi, çekirdek tip denetleyicisini kararlı hale getirdikten sonra tip farkındalıklı linting (code quality check), ölü kod eliminasyonu (dead-code elimination) ve kullanılmayan bağımlılık analizi gibi daha geniş alanlara odaklanmayı planlıyor.",
@@ -3616,7 +3720,7 @@
    "excerpt": "",
    "image": null,
    "points": 423,
-   "score": 0.4847,
+   "score": 0.3998,
    "title_tr": "Claude ve GPT Prompt Önbellekleme Sürelerinin Maliyet Karşılaştırması",
    "summary": "Yazılım geliştirme ajanlarının (coding-agent traffic) 30 günlük verileri, Claude ve GPT modellerinin önbellek zaman aşımı (TTL) sürelerindeki farkın maliyetleri nasıl etkilediğini ortaya koydu. Claude'un 5 dakikalık TTL süresi, 5 ile 30 dakika arasındaki kısa molalarda önbelleğin (cache) sıfırlanmasına ve faturaların belirgin şekilde artmasına neden oluyor. Buna karşılık, GPT modellerinin 30 dakikalık TTL süresi bu tür kısa molalarda önbelleği koruyarak maliyetleri düşük tutuyor. Claude kullanıcıları, bu durum nedeniyle toplam harcamalarının önemli bir kısmını süresi dolan önbellekleri yeniden oluşturmaya harcıyor.",
    "detail": "### Önbellek Zaman Aşımı ve Maliyet Etkisi\n\n24 Ekim - 22 Kasım 2026 tarihleri arasında Claude Code, OpenCode, Codex, Pi ve Kilo gibi araçlardan geçen kodlama ajanı trafiği incelendiğinde, Claude faturalarının yüzde 23.1'inin geliştirici mola verdiği sırada süresi dolan prompt önbelleklerini (prompt caches) yeniden oluşturmaya gittiği görüldü. Aynı dönemde GPT modellerinde bu oran yüzde 9.3 olarak ölçüldü. Her iki model ailesi de 30 dakikadan uzun molalarda benzer oranlarda önbellek kaybı yaşarken (Claude'da yüzde 7.8, GPT'de yüzde 8.5), 5 ile 30 dakika arasındaki molalarda uçurum ortaya çıkıyor. Bu aralıkta Claude yüzde 15.2 maliyet kaybı yaşarken, GPT yalnızca yüzde 0.8 kaybediyor.\n\n### TTL Farkının Nedeni ve Davranışsal Analiz\n\nHer iki laboratuvar da mevcut modellerinde benzer token başına önbellek çarpanları uyguluyor. Temel fark, varsayılan TTL süresinden kaynaklanıyor. Önbellekleme sayesinde sistem istemleri ve araç tanımları gibi uzun prefix (ön ek) yapıları ucuz okunurken, ajan bir süre işlem yapmadığında sayaç işlemeye başlıyor. Claude'un 5 dakikalık TTL süresi, bir geliştirici kahve molasına çıktığında veya kod farklarını (diff) incelediğinde hızla doluyor. Süre aşımından sonraki ilk istek, tüm konuşma prefix'i üzerinden 1.25x yazma maliyeti getiriyor. GPT-6.1 Sol ise 30 dakikalık zaman aşımı sayesinde bu kısa molalarda önbelleği korumaya devam ediyor.\n\n### Çözüm Önerileri ve Adaptif Yaklaşımlar\n\nEkiplerin bu maliyet kaçaklarını önlemek için denediği 1 saatlik önbellek seçeneği, her yazma işleminde 2.0x ücret aldığı için genellikle dezavantaj yaratıyor ve oturumların çoğunda maliyeti artırıyor. Buna karşın, adaptif canlı tutma sinyalleri (adaptive keep-alive pings) etkili bir çözüm sunuyor. 4.5 dakikalık boşluktan sonra max_tokens: 0 parametresiyle son istek gövdesini yeniden göndermek, önbellek süresini sıfırlayarak maliyet artışını engelliyor.",
@@ -3643,90 +3747,6 @@
      "def": "Eğitilmiş bir yapay zeka modelinin yeni veriler üzerinden tahmin veya yanıt üretmesi."
     }
    ],
-   "w": 1.0
-  },
-  {
-   "id": "8ce253a3f85c",
-   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
-   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
-   "source": "Hugging Face",
-   "published": "2026-12-01T15:56:55Z",
-   "tags": [
-    "ai",
-    "research"
-   ],
-   "excerpt": "",
-   "image": null,
-   "points": 0,
-   "score": 0.3496,
-   "title_tr": "Hugging Face'ten Açık Kaynaklı Derin Araştırma Ajanı: DR Tulu 2",
-   "summary": "Hugging Face, simüle edilmiş ortamlarda eğitilen ve ticari arama API maliyetlerini ortadan kaldıran açık kaynaklı derin araştırma ajanı DR Tulu 2'yi duyurdu. Sadece 4 milyar parametreye sahip olan DR-Tulu2-4B modeli, distilasyon (damıtma) olmaksızın 10 benchmark testinin 9'unda açık kaynaklı rakiplerini geride bıraktı. Geliştirilen DR-Anything çatısı, arama süreçlerini çevrimdışı ortama taşıyarak uzun vadeli reinforcement learning (pekiştirmeli öğrenme) süreçlerini ekonomik ve sürdürülebilir kılıyor.",
-   "detail": "### DR Tulu 2 ve DR-Anything Çatısının Tanıtımı\n\nHugging Face, yapay zeka araştırmalarında şeffaflığı artırmak amacıyla yürüttüğü etkinlik serisinin bir parçası olarak açık kaynaklı derin araştırma (DR) ajanı DR Tulu 2'yi ve bu ajanın eğitim ortamlarını otomatik olarak ölçeklendiren DR-Anything çatısını duyurdu. Sadece 4 milyar parametreye sahip olan ve herhangi bir distilasyon (damıtma) sürecinden geçmeyen DR-Tulu2-4B modeli, 10 zorlu benchmark (kıyaslama) testinin 9'unda en iyi açık kaynaklı DR ajanlarını geride bırakmayı başardı.\n\n### Simüle Edilmiş Ortamların Avantajları\n\nGeleneksel olarak derin araştırma ajanlarının eğitimi, canlı web aramaları için ticari API'lere bağımlı olduğu için yüksek maliyetler ve rate limit (oran sınırı) sorunları yaratıyordu. Tek bir eğitim çalışması milyonlarca sorgu üretebildiği için API maliyetleri binlerce dolara ulaşabiliyordu. DR-Anything, hedef web sayfalarını önceden toplayıp yerel olarak sunarak bu maliyetleri dramatik biçimde düşürdü. Yapılan deneylerde, canlı web araması maliyeti 4.548 dolar tutarken, simülasyon ortamında bu rakam 17.52 dolar seviyesinde kaldı ve arama gecikmesi (latency) 186 saniyeden 0.8 saniyeye indi.\n\n### Eğitim Süreci ve Teknik Detaylar\n\nDR-Anything; bir doküman koleksiyonu ve başlangıç verilerinden hareketle eğitim soruları, derecelendirme kriterleri ve yerel bir arama motoru (BM25) oluşturuyor. Qwen3.5-4B modelini temel alan DR-Tulu2-4B, General Web (Genel Web), Finance (Finans) ve Science (Bilim) olmak üzere üç farklı simüle edilmiş ortamda doğrudan reinforcement learning (pekiştirmeli öğrenme) ile eğitildi. Model, 128.000 tokenlik bir context window (bağlam penceresi) ile deneme başına 150'ye kadar tool call (araç çağrısı) yapabilecek kapasiteye ulaştırıldı.\n\n### Canlı Web Performansı ve Sonuçlar\n\nSimülasyon ortamında eğitilen ajanların canlı web aramalarında sim-to-real gap (simülasyondan gerçeğe geçiş boşluğu) yaşatmadığı gözlemlendi. DR-Tulu2-4B, genel web, finans ve bilim alanlarını kapsayan testlerde en güçlü açık kaynaklı alternatifleri geride bıraktı. Hugging Face; model ağırlıklarını, metodolojiyi ve altyapıyı araştırmacıların kullanımına açarak benzer sistemlerin geliştirilmesine olanak tanıyor.",
-   "why": "DR Tulu 2 ve DR-Anything, yüksek maliyetli ve üçüncü taraf API bağımlı derin araştırma ajanı eğitimini yerel simülasyonlarla ekonomik ve ölçeklenebilir hale getirerek açık kaynaklı yapay zeka araştırmalarında yeni bir standart belirliyor.",
-   "terms": [
-    {
-     "term": "reinforcement learning",
-     "tr": "pekiştirmeli öğrenme",
-     "def": "Bir ajanın bir ortamda deneme-yanılma yoluyla ve ödülleri maksimize ederek en iyi stratejiyi öğrendiği makine öğrenimi yöntemi."
-    },
-    {
-     "term": "context window",
-     "tr": "bağlam penceresi",
-     "def": "Bir dil modelinin bir seferde işleyebildiği ve hatırlayabildiği maksimum token sayısı."
-    },
-    {
-     "term": "distillation",
-     "tr": "damıtma",
-     "def": "Daha büyük ve güçlü bir modelin (öğretmen) bilgilerinin daha küçük bir modele (öğrenci) aktarılması süreci."
-    }
-   ],
-   "w": 1.3
-  },
-  {
-   "id": "9481c9bad7bc",
-   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
-   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
-   "source": "Hugging Face",
-   "published": "2026-12-01T15:50:26Z",
-   "tags": [
-    "ai",
-    "research"
-   ],
-   "excerpt": "",
-   "image": null,
-   "points": 0,
-   "score": 0.3488,
-   "w": 1.3
-  },
-  {
-   "id": "7407e5910cc4",
-   "title": "Read Jensen Huang’s opening remarks to Congress: ‘I made serious mistakes’",
-   "url": "https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
-   "source": "The Verge AI",
-   "published": "2026-12-01T15:21:28Z",
-   "tags": [
-    "hw"
-   ],
-   "excerpt": "Nvidia CEO Jensen Huang says he \"did not believe\" Alice Huang was a spy or a Chinese asset during his \"interactions\" with her. Huang shared the opening remarks today as part of his testimony on Capitol Hill, where lawmakers will question him over the national security concerns posed by his relationship with the former Megaspeed […]",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307195070.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "points": 0,
-   "score": 0.3223,
-   "w": 1.0
-  },
-  {
-   "id": "a628224de142",
-   "title": "Nvidia reveals AI servers designed for SpaceX satellites that will launch next year",
-   "url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
-   "source": "The Verge AI",
-   "published": "2026-12-01T14:55:32Z",
-   "tags": [
-    "ai",
-    "hw"
-   ],
-   "excerpt": "Nvidia says it worked with SpaceX to co-design a new Kyber Galaxy AI server setup that can connect 72 Nvidia Rubin GPUs and 36 Vera CPUs in space. They say it fits the same compute density of servers made to operate on the ground into a package that's one-third of the space, built for cableless, […]",
-   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/11/STK083_NVIDIA_2_A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
-   "points": 0,
-   "score": 0.3194,
    "w": 1.0
   },
   {
@@ -3762,7 +3782,7 @@
      "def": "Katı hal elektroniğinin gelişiminde milat olan, yarı iletken yüzeyine temas eden iki altın tel aracılığıyla sinyal yükseltmesi yapan ilk transistör türü."
     }
    ],
-   "score": 0.3804,
+   "score": 0.3138,
    "w": 1.3
   },
   {
@@ -3799,42 +3819,8 @@
      "def": "Kapalı veya uyku modundaki bir bilgisayarın yerel ağ üzerinden gönderilen özel bir sinyalle açılmasını sağlayan standart protokol."
     }
    ],
-   "score": 0.5311,
+   "score": 0.4381,
    "w": 0.9
-  },
-  {
-   "id": "0c87a819f543",
-   "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
-   "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
-   "source": "NVIDIA Blog",
-   "published": "2026-12-01T10:00:52Z",
-   "tags": [
-    "ai",
-    "hw",
-    "research"
-   ],
-   "excerpt": "Wireless networks are built to connect devices, but the same signals can also help them understand the physical world. NVIDIA Aerial Sense, a new open source portfolio announced today, extracts information from 5G and in future 6G signals to detect, track and locate objects without dedicated radar hardware. Aerial Sense includes software, developer tools, datasets […]",
-   "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/NVIDIA-Wireless-Networks-Physical-AI.jpg",
-   "points": 0,
-   "score": 0.3295,
-   "w": 1.0
-  },
-  {
-   "id": "65ca7885f629",
-   "title": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
-   "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
-   "source": "NVIDIA Blog",
-   "published": "2026-12-01T10:00:02Z",
-   "tags": [
-    "ai",
-    "hw",
-    "research"
-   ],
-   "excerpt": "As agents begin to act on a user’s behalf, open source technologies enable users to control what models they run, as well as where and how they run them — including on their local hardware — helping make technological advancements more accessible, affordable and secure. The latest local AI hardware — including NVIDIA RTX Spark, […]",
-   "image": "https://blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-dgx-spark-station-nv-blog-1280x680-1.jpg",
-   "points": 0,
-   "score": 0.3294,
-   "w": 1.0
   },
   {
    "id": "4debd8bd0134",
@@ -3848,7 +3834,7 @@
    "excerpt": "",
    "image": null,
    "points": 515,
-   "score": 0.3739,
+   "score": 0.3084,
    "title_tr": "Anthropic'in Kafes Tabanlı Kriptografi Bulgularına İlk Bakış",
    "summary": "Anthropic, gelecekteki kuantum bilgisayarlara karşı güvenli olan post-quantum cryptography (kuantum sonrası kriptografi) alanında bazı matematiksel sonuçlar paylaştı. Yapılan değerlendirmeler, bu bulguların mevcut NIST standartlarını hemen tehdit etmediğini, ancak yapılandırılmış kafes sistemlerinin kuantum güvenliği artış hızını etkileyebileceğini gösteriyor. Uzmanlar, kuantum sonrası kriptografiye geçiş sürecinin aksatılmadan devam etmesini tavsiye ediyor.",
    "detail": "### Giriş ve Bağlam\n\n16 Kasım'da Anthropic, gelecekteki kuantum bilgisayarların saldırılarına karşı güvenli olması amaçlanan post-quantum cryptography (kuantum sonrası kriptografi - PQC) alanındaki kafes tabanlı kriptografi (lattice cryptography) üzerine elde ettiği matematiksel sonuçları paylaştı. Yapılan bu araştırma, yapılandırılmış (structured) ve yapılandırılmamış (unstructured) olmak üzere iki farklı kafes türüne odaklanıyor. Modül kafesleri (module lattices) gibi yapılandırılmış kafesler, birçok NIST PQC standardının temelini oluştururken; yapılandırılmamış kafesler daha az verimli ancak saldırı yolları daha sınırlı alternatifler sunuyor.\n\n### Anthropic'in Bulguları ve Kuantum Saldırıları\n\nAnthropic'in en dikkat çekici iddiası, Ring-LWE ve Module-LWE problemlerinin bazı versiyonları dahil olmak üzere, belirli modül kafes problemlerine saldırmak için kuantum, yarı-polinom zamanlı bir algoritma (quantum, quasi-polynomial-time algorithm) geliştirmiş olması. Buna karşın şirket, her iki türdeki ana akım kafes kriptosistemlerine yönelik klasik (klasik olmayan kuantum) saldırılarda veya yapılandırılmamış kafeslere yönelik kuantum saldırılarında herhangi bir iyileşme bulamadığını belirtiyor. Dahası, raporun diğer bulguları yapılandırılmamış kafes tabanlı kriptografinin teorik temelini güçlendiriyor.\n\n### NIST Standartlarına Etkisi\n\nŞu anda NIST'in yapılandırılmış kafes standartlarına (ML-KEM ve ML-DSA) uygulandığında, Anthropic'in saldırı algoritması önceden bilinen en iyi saldırılara kıyasla devasa düzeyde daha fazla hesaplama gerektiriyor. Bu yeni saldırının önemi asimptotik (asymptotic) nitelikte; yani standartlar belirli bir şekilde ölçeklendirilirse kuantum güvenliklerinin beklenenden çok daha yavaş artacağını gösteriyor. Ancak mevcut parametrelerle bu saldırıyı gerçekleştirmek pratik olarak imkansıza yakın ve devasa maliyetler barındırıyor.\n\n### Öneriler ve Sonraki Adımlar\n\nUzmanlar, kuantum sonrası kriptografiye geçişin (transition to post-quantum cryptography) sürdürülmesini tavsiye ediyor. Bildirilen saldırı mevcut NIST standartlarını riske atmaktan çok uzak olduğundan, geçişi geciktirmek çok daha az kuantum kaynağıyla kırılabilen mevcut sistemlere bağımlılığı uzatacaktır. Ayrıca farklı matematiksel temellere dayanan hibrit sistemlerin tasarlanması ve NIST'in çeşitlendirilmiş tasarımlara dayalı ek açık anahtarlı kriptosistemleri standartlaştırmaya öncelik vermesi öneriliyor.",
@@ -3884,7 +3870,7 @@
    "excerpt": "",
    "image": null,
    "points": 241,
-   "score": 0.4028,
+   "score": 0.3323,
    "title_tr": "Agent Harness Mimarilerine Görsel Bir Bakış",
    "summary": "Bu makale, yapay zeka modellerini işlevsel ajanlara (agent) dönüştüren agent harness (ajan çatısı) bileşenlerini detaylı olarak inceliyor. TinyAgent'tan Pi, OpenCode, Hermes ve OpenClaw gibi üretim seviyesindeki (production-grade) çerçevelere kadar uzanan yapıları karşılaştırıyor. Temel döngüler, compaction (sıkıştırma) mekanizmaları ve araç yönetimi gibi kritik teknik detayları görsel bir rehber eşliğinde ele alıyor.",
    "detail": "### Ajan Çatıları Nedir?\n\nKendi başına bir LLM (Large Language Model - Büyük Dil Modeli), yalnızca metin girdilerini metin çıktısına dönüştüren stateless (durumsuz) bir makinendir. Model ağırlıkları ve çıkarım (inference) mekanizması tek başına bir çevresel etkileşim sağlayamaz. Bu noktada devreye giren agent harness, modeli hafıza, araçlar (tools) ve guardrail (koruma sınırları) gibi ek bileşenlerle donatarak onu harici dünyaya bağlar. Model mantıksal çıkarımı (reasoning) üstlenirken, çatı ise token'ları eylemlere dönüştürür.\n\n### Eğitim Düzeyinden Üretime TinyAgent ve Pi\n\nMetin, sıfırdan geliştirilen eğitici bir çatı olan TinyAgent ile başlar. Yaklaşık 600 satır Python kodundan oluşan TinyAgent, ReAct (Reason and Act - Düşün ve Eyleme Geç) döngüsünün temel mantığını gösterir. Bu döngüde model sırasıyla düşünür, bir araç çağırır ve sonucunu gözlemler. Üretim seviyesindeki Pi gibi çatılar ise 100 binin üzerinde satır kod içerir ve daha gelişmiş özellikler sunar.\n\nPi, terminal üzerinde çalışan minimal ve genişletilebilir bir yapıdır. Büyük kod tabanlarında context window (bağlam penceresi) sınırlarına ulaşıldığında, Pi devreye soktuğu compaction tekniği ile eski sohbet geçmişini özetler ve bağlamı optimize eder. Ayrıca konuşma geçmişini JSONL formatında saklayarak git benzeri dallanmalara (branching) izin verir.\n\n### Araç Yönetimi ve Steering Mekanizmaları\n\nPi, dosya yönetiminde sadece bütün dosyayı yeniden yazmak yerine spesifik satırları düzenleyen edit araçları kullanır. Büyük log dosyalarını yerel olarak saklayıp sadece ilgili kısımlarını modele vererek token verimliliği sağlar. Bunun yanı sıra, steering (yönlendirme) adı verilen özellik sayesinde model çalışırken paralel araçlar çalıştırılarak araya yeni sorgular enjekte edilebilir.",
@@ -3907,86 +3893,6 @@
     }
    ],
    "w": 1.0
-  },
-  {
-   "id": "7d9b2122caf5",
-   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-   "source": "Hugging Face",
-   "published": "2026-11-30T15:10:01Z",
-   "tags": [
-    "cv",
-    "ai"
-   ],
-   "excerpt": "",
-   "image": null,
-   "points": 0,
-   "title_tr": "Granite Docling V2: Uçtan Uca Belge Dönüşümü İçin Kompakt VLM'ler",
-   "summary": "IBM Docling ekibi, belgeleri yapılandırılmış verilere dönüştüren Granite Docling V2 modellerini duyurdu. 2B ve 500M parametreli bu kompakt VLM'ler; tablo, formül ve okuma sırasını koruyarak yüksek doğruluk ve hız sunuyor. Açık kaynaklı modeller, Apache 2.0 lisansıyla Hugging Face ve vLLM gibi platformlarda destekleniyor.",
-   "detail": "IBM bünyesindeki Docling ekibi, belge dönüştürme süreçlerinde yaşanan veri kayıplarını önlemek amacıyla Granite Docling V2 modellerini piyasaya sürdü. Geleneksel araçlar tablo, formül ve okuma sırası gibi yapısal unsurları düz metne dönüştürürken kaybetse de, bu yeni vision-language models (görüntü-dil modelleri - VLM) tüm sayfayı tek adımda eksiksiz ve yapılandırılmış bir formata çeviriyor. SmolDocling ve önceki sürümlerin üzerine inşa edilen bu yeni seri, doğruluğu ve işlem hızını önemli ölçüde artırıyor.\n\n### İki Farklı Model Seçeneği\n\nSeride farklı ihtiyaçlara yönelik iki ana model yer alıyor. Granite Docling V2 2B, on farklı benchmark (başarım kıyaslaması) üzerinde en yüksek doğruluğu sunan ve en iyi page layout (sayfa yerleşimi) analizini yapan model olarak öne çıkıyor. Bilimsel makaleler, finansal raporlar, formlar ve karmaşık tablolar gibi yoğun sayfaların üstesinden gelebiliyor. Granite Docling V2 500M ise tek bir GPU üzerinde saniyede 18.49 sayfa işleyebilen yüksek bir throughput (işlem hacmi) sunarken doğrulukta 2B modelini yakından takip ediyor. Bu model, yalnızca yoğun sayfaları ve küçük yazıları yakından inceleyerek genel hızı koruyor.\n\n### DocLang Formatı ve Entegrasyon\n\nHer iki model de IBM, NVIDIA, Red Hat gibi devlerin kurduğu çalışma grubu tarafından geliştirilen açık bir format olan DocLang'i kullanıyor. Çıktılar Markdown, HTML veya JSON formatlarına kolayca dönüştürülerek retrieval-augmented generation (erişim destekli üretim - RAG) ve yapay zeka ajanları için hazır hale getiriliyor. Ayrıca daha yüksek hız isteyenler için 2B Flash ve 500M Flash versiyonları da sunuluyor.\n\n### Ekosistem ve Kullanılabilirlik\n\nApache 2.0 lisansı ile açık kaynak olarak yayımlanan modeller; Hugging Face Transformers, hızlı serving (sunum) için vLLM, Apple silikon için MLX-VLM ve Docling altyapılarıyla uyumlu çalışıyor. Geliştiriciler modelleri Playground üzerinden deneyebilir ve docling.ai adresinden teknik rapora ulaşabilir.",
-   "why": "Bilgisayarlı görü ve belge işleme alanında çalışan mühendisler için bu kompakt modeller, karmaşık sayfa düzenlerini ve tabloları kayıpsız bir şekilde RAG ve ajan sistemlerine entegre etme imkanı sunuyor.",
-   "terms": [
-    {
-     "term": "vision-language models",
-     "tr": "görüntü-dil modelleri",
-     "def": "Görsel girdileri ve metinleri aynı anda işleyerek anlamlandırabilen yapay zeka modelleri."
-    },
-    {
-     "term": "benchmark",
-     "tr": "başarım kıyaslaması",
-     "def": "Yapay zeka modellerinin performansını ve doğruluğunu standart veri setleri üzerinden ölçmeye yarayan test."
-    },
-    {
-     "term": "page layout",
-     "tr": "sayfa yerleşimi",
-     "def": "Bir belgedeki metin, tablo ve görsellerin sayfadaki konumsal ve yapısal dizilimi."
-    },
-    {
-     "term": "serving",
-     "tr": "sunum",
-     "def": "Eğitilmiş bir makine öğrenmesi modelinin çıkarım yapması için üretim ortamında çalışır hale getirilmesi."
-    }
-   ],
-   "score": 0.3476,
-   "w": 1.3
-  },
-  {
-   "id": "d60d184d23df",
-   "title": "Adding LLM Guardrails to a Multimodal Chatbot with Qwen3Guard",
-   "url": "https://pyimagesearch.com/2026/11/30/adding-llm-guardrails-to-a-multimodal-chatbot-with-qwen3guard/",
-   "source": "PyImageSearch",
-   "published": "2026-11-30T13:45:00Z",
-   "tags": [
-    "cv",
-    "ai",
-    "research"
-   ],
-   "excerpt": "Table of Contents Adding LLM Guardrails to a Multimodal Chatbot with Qwen3Guard Qwen3Guard Model Details Qwen3Guard-Gen vs. Qwen3Guard-Stream Training Data and Safety Labels Benchmarks for Prompt and Response Moderation Building a Gradio Multimodal Chatbot with Response Moderation Step 1: Installing… The post Adding LLM Guardrails to a Multimodal Chatbot with Qwen3Guard appeared first on PyImageSearch .",
-   "image": "https://b2633864.assetcdn.net/2633864/wp-content/uploads/2026/11/adding-llm-guardrails-multimodal-chatbot-qwen3guard-featured-v2.png?lossy=2&amp;strip=1&amp;webp=1",
-   "points": 0,
-   "title_tr": "Qwen3Guard ile Multimodal Sohbet Botlarına LLM Koruma Katmanı Ekleme",
-   "summary": "Qwen3Guard, yapay zeka (artificial intelligence - AI) uygulamalarında zararlı içerikleri tespit etmek ve filtrelemek amacıyla geliştirilen kapsamlı bir güvenlik çözümüdür. Model, Qwen3 temel modelleri üzerine inşa edilmiş Qwen3Guard-Gen ve Qwen3Guard-Stream olmak üzere iki farklı varyant sunar. Güvenli, tartışmalı ve güvensiz şeklinde üç aşamalı bir sınıflandırma sistemi kullanan bu yapılar, hem toplu işleme hem de gerçek zamanlı token (token - simge/parça) düzeyinde izleme sağlar.",
-   "detail": "Yapay zeka sistemlerinin yaygınlaşmasıyla birlikte güvenlik önlemleri kritik bir hal almıştır. Geleneksel koruma modelleri genellikle esnek olmayan politikalar uygular ve akış sırasında anlık denetim yapamaz. Qwen3Guard, Güvenli (Safe), Tartışmalı (Controversial) ve Güvensiz (Unsafe) olmak üzere 3 kademeli bir önem derecelendirme sistemi sunarak bu sınırlamaları aşar. Tartışmalı olarak etiketlenen içerikler belirli uygulamalarda kabul edilebilirken diğerlerinde engellenebilir.\n\n### Qwen3Guard-Gen ve Qwen3Guard-Stream Mimarileri\n\nQwen3Guard, kullanım senaryolarına göre iki özelleştirilmiş varyantla gelir: Qwen3Guard-Gen ve Qwen3Guard-Stream. Her iki model de 0.6 milyar, 4 milyar veya 8 milyar parametre seçenekleriyle sunulmaktadır. Qwen3Guard-Gen, güvenlik sınıflandırmasını bir yönerge takip etme (instruction-following) görevi olarak yeniden formüle eder. Doğal dil işleme yeteneklerini kullanarak yapılandırılmış metin yanıtları üretir ve politika özelleştirmesine olanak tanır.\n\nQwen3Guard-Stream ise akış halinde (streaming) üretim sırasında gerçek zamanlı token düzeyinde sınıflandırma için optimize edilmiştir. Backbone (omurga ağ) modelin son gizli durumunu (hidden state) alarak paralel iki sınıflandırma başlığı (classification head) üzerinden çalışır. Bu yapı, modelin henüz yanıt üretimi sürerken zararlı içerikleri 1-2 token içinde tespit etmesini ve gerektiğinde üretimi durdurmasını sağlar. Tekil token anomalilerinin yanlış alarm (false positive) üretmesini engellemek için ise bir debouncing (ark kesme/kararlılık) mekanizması kullanılır.\n\n### Eğitim Verileri ve Kapsam\n\nQwen3Guard'ın eğitimi için 1.19 milyondan fazla örnek içeren devasa ve yüksek kaliteli bir veri seti geliştirilmiştir. Veri dağılımı 14'ten fazla ana dili kapsamakta olup Çince ve İngilizce en büyük segmentleri oluşturmaktadır. Veri seti, istem sınıflandırma (%41.2) ve yanıt sınıflandırma (%58.8) arasında dengelenmiştir. Şiddet, yasadışı faaliyetler, cinsel içerik, kişisel olarak tanımlanabilir bilgi (PII), intihar eğilimi ve telif hakları ihlali gibi 9 farklı kategoride güvenlik denetimi gerçekleştirilir.",
-   "why": "Bu çalışma, multimodal (çok modlu) yapay zeka sohbet botlarına gerçek zamanlı ve esnek güvenlik filtreleri entegre ederek zararlı içeriklerin engellenmesini sağlar.",
-   "terms": [
-    {
-     "term": "guardrail",
-     "tr": "koruma katmanı",
-     "def": "Yapay zeka modellerinin güvenli ve etik sınırlar içinde çalışmasını sağlayan, zararlı girdileri ve çıktıları filtreleyen güvenlik mekanizması."
-    },
-    {
-     "term": "classification head",
-     "tr": "sınıflandırma başlığı",
-     "def": "Sinir ağlarının sonunda yer alan ve çıkarılan özelliklere göre girdinin hangi sınıfa ait olduğunu tahmin eden katman."
-    },
-    {
-     "term": "latency",
-     "tr": "gecikme",
-     "def": "Bir sistemin veri işleme talebine yanıt vermesi veya işlemeyi tamamlaması için geçen süre."
-    }
-   ],
-   "score": 0.351,
-   "w": 1.2
   },
   {
    "id": "bb62c582697b",
@@ -4022,7 +3928,7 @@
      "def": "Donanım veya yazılım bileşenlerinin durumunu, performansını ve sıcaklık gibi anlık metriklerini uzaktan veya yerel olarak izleme ve toplama süreci."
     }
    ],
-   "score": 0.4727,
+   "score": 0.3899,
    "w": 1.0
   }
  ]
