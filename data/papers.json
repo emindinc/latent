@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T13:10:52Z",
+ "generated_at": "2026-12-05T22:39:50Z",
  "items": [
   {
    "id": "2612.05086",
@@ -16,21 +16,11 @@
    ],
    "abstract": "Simulating a hypothetical scenario in a real city requires more than rendering it: one must determine what the scenario implies at that location, and where and from what height to observe it. A flood spreading across a district is best seen from above; a tree falling onto a street, from the ground. A recent real-city world model, Seoul World Model (SWM1), renders long-range videos across Seoul from retrieved street-view images, but it leaves these decisions to user-specified text prompts and camera paths, and it observes the city only from street level. To mitigate these limitations, we present Seoul World Model 2 (SWM2), an agentic world simulator that makes these decisions from a natural-language query and observes the city from street level to aerial views. Its agentic workflow derives scenario constraints from terrain, building, and other geospatial records, and plans a camera route at the altitude the scenario calls for. It then edits the retrieved references into a simulation draft that shows the scenario's extent and progression while preserving the surrounding cityscape, and the world model synthesizes the dynamics between these states. To observe the city from above, we synthesize flight videos from sparse aerial panoramas. The world model is trained jointly on aerial and street-level videos, with camera motion normalized to a shared scale so that the same camera control applies at both altitudes. SWM2 reduces street-level FVD by 27.3% and aerial camera error by 65.9% relative to SWM1. It also achieves the best simulation performance among the evaluated video world models and video editing models.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 93,
+   "upvotes": 96,
    "github": "https://github.com/naver-ai/seoul-world-model-2",
    "source": "hf",
    "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.05086",
-   "pdf": "https://arxiv.org/pdf/2612.05086",
-   "hf": "https://huggingface.co/papers/2612.05086",
-   "score": 3.2065,
-   "tldr": "Bu çalışma, metin tabanlı yönlendirmelerle gerçek bir metropolün sokak ve hava seviyelerinde simülasyonunu yapabilen Seoul World Model 2 (SWM2) modelini tanıtmaktadır. SWM2; çok modlu coğrafi verilerle fiziksel kısıtlar türeten, kamera rotası planlayan ve referans görüntüleri simülasyon taslaklarına dönüştüren bir agentic (etmen tabanlı) iş akışını ölçek normalizasyonlu çok ölçekli bir video dünya modeliyle birleştirir. Model, SWM1'e kıyasla sokak düzeyinde FVD'yi %27,3 düşürmüş, havadan kamera hatasını %65,9 azaltmış ve kentsel senaryo başarı oranını %31,8'den %83,3'e çıkarmıştır.",
    "detail": "### Problem\nGerçek bir şehre dayalı video world model (dünya modeli) sistemleri, acil durum ve kentsel planlama gibi varsayımsal senaryoları simüle ederken çeşitli yetersizliklerle karşılaşmaktadır. İlk nesil Seoul World Model (SWM1), kullanıcı tarafından tanımlanan metin prompt'larına ve kamera yollarına bağımlıdır; ayrıca kenti yalnızca sokak seviyesinden gözlemleyebilir. Sel baskını gibi geniş alana yayılan afetlerin havadan, ağaç devrilmesi gibi yerel olayların ise sokaktan izlenmesi gerekir. Mevcut modellerde coğrafi dayanak (arazi eğimi, bina geometrisi gibi kısıtlar) eksiktir; bu da modellerin gerçekçi olaylar yerine halüsinasyon üretmesine yol açar. Ayrıca sadece metin ile yönlendirme yapıldığında, değişimi talep eden metin ile normal hava/durumu gösteren referans sokak görüntüleri çatışmakta ve hedeflenen olaylar sentezlenememektedir.\n\n### Yöntem\nSWM2, bu sorunları iki ana eksende çözer: agentic simülasyon iş akışı ve çok ölçekli video dünya modeli.\n\nAgentic iş akışı beş modülden oluşur ve modüller 'SceneState' adlı yapılandırılmış bir bellek üzerinden haberleşir. Sistem, multimodal RAG (çok modlu geri getirme ile zenginleştirilmiş üretim) kullanarak arazi yükseklik modelleri, bina kayıtları ve yol ağlarını sorgular. Etmen, olayın fiziksel yayılımını (örneğin su basma maskeleri) hesaplar ve olayı en iyi açıdan gösterecek sokak veya hava kamera yörüngesini planlar. Kritik bir yenilik olan 'simulation draft (simülasyon taslağı)' aşamasında, geri getirilen referans görüntüler bir görüntü düzenleme modeliyle modifiye edilir; böylece referans görüntü ile metin arasındaki çelişki ortadan kalkar. Etmen ayrıca olay dinamiklerini belirten yapılandırılmış JSON simülasyon metinleri hazırlar.\n\nVideo dünya modeli, Cosmos omurgası üzerine inşa edilmiş bir DiT (Diffusion Transformer) mimarisidir. Seyrek hava panoramalarından geometri koşullu bir enterpolatör ile sentetik uçuş videoları üretilmiş ve model sokak ile hava verileriyle ortak eğitilmiştir. İki irtifa arasındaki metrik ölçek farkını gidermek amacıyla kamera hareketleri ortak bir ölçeğe normalize edilmiştir; bu sayede tek bir kamera kontrol kanalı her iki irtifada da çalışır.\n\n### Sonuçlar\nSWM2, SWM1'e kıyasla sokak seviyesi FVD (Fréchet Video Distance) değerini 511,80'den 372,15'e düşürerek %27,3'lük bir iyileşme sağlamıştır. Model, hava görünümü kamera hatasını %65,9 oranında azaltmış; kıyaslanan video dünya modelleri ve video düzenleme yöntemleri arasında en iyi FID ve FVD skorlarına ulaşmıştır. Değerlendirilen 66 farklı kentsel senaryoda SWM2, sahne bağlamını korurken senaryo başarı oranını SWM1'in %31,8'lik (yalnızca metin koşullu) seviyesinden %83,3'e yükseltmiştir.\n\n### Sınırlamalar ve Notlar\nDünya modelinin kendisi dinamik simülasyon videoları üzerinde doğrudan eğitilmemiştir; hareket ve etkileşimleri temel modelin dinamik öncülleri (dynamic priors) ve simülasyon taslakları arasındaki zamansal tamamlama kabiliyeti ile üretir. Bu durum, eğitim verisinde bulunmayan çok ekstrem veya kaotik fiziksel olaylarda görsel tutarsızlıklara yol açma potansiyeli barındırır. Ayrıca sistemin başarısı, kullanılan kentsel coğrafi bilgi sistemi kayıtlarının doğruluğuna ve görüntü düzenleme temel modelinin kalitesine sıkı sıkıya bağlıdır.",
-   "abstract_tr": "Gerçek bir şehirde varsayımsal bir senaryoyu simüle etmek, onu salt render etmekten (görselleştirmekten) fazlasını gerektirir: senaryonun o konumda ne anlama geldiği, olayın nereden ve hangi yükseklikten gözlemleneceği belirlenmelidir. Bir ilçeye yayılan sel en iyi yukarıdan, sokağa devrilen bir ağaç ise zemin seviyesinden görülür. Yakın tarihli bir gerçek şehir dünya modeli olan Seoul World Model (SWM1), geri getirilen sokak görünümü görüntülerinden Seul genelinde uzun erimli videolar üretmektedir; ancak bu kararları kullanıcı tarafından belirlenen metin istemlerine ve kamera rotalarına bırakmakta ve şehri yalnızca sokak seviyesinden gözlemlemektedir. Bu sınırlamaları hafifletmek için, doğal dil sorgusundan bu kararları alan ve şehri sokak seviyesinden hava görünümlerine kadar gözlemleyen etmen tabanlı bir dünya simülatörü olan Seoul World Model 2'yi (SWM2) sunuyoruz. Modelin agentic (etmen tabanlı) iş akışı; arazi, bina ve diğer jeo-uzamsal kayıtlardan senaryo kısıtlamaları türetir ve senaryonun gerektirdiği irtifada bir kamera rotası planlar. Ardından, çevredeki şehir manzarasını korurken senaryonun kapsamını ve ilerleyişini gösteren bir simülasyon taslağı oluşturmak için geri getirilen referansları düzenler ve dünya modeli bu durumlar arasındaki dinamikleri sentezler. Şehri yukarıdan gözlemlemek için seyrek hava panoramalarından uçuş videoları sentezliyoruz. Dünya modeli, kamera hareketinin ortak bir ölçeğe normalize edilmesiyle hava ve sokak seviyesi videoları üzerinde ortaklaşa eğitilir; böylece aynı kamera kontrolü her iki irtifada da geçerli olur. SWM2, SWM1'e kıyasla sokak seviyesinde FVD'yi %27,3 ve hava kamerası hatasını %65,9 oranında azaltır. Ayrıca değerlendirilen video dünya modelleri ve video düzenleme modelleri arasında en iyi simülasyon performansını elde eder.",
    "why": "Gerçek dünya GIS verilerini difüzyon tabanlı video üretim süreçlerine 'simulation draft' mantığıyla entegre ederek hem sokak hem de hava irtifasında ölçek-tutarlı kamera kontrolü sağlaması açısından çığır açıcıdır.",
    "terms": [
     {
@@ -53,7 +43,17 @@
      "tr": "Fréchet video mesafesi",
      "def": "Üretilen videoların zamansal tutarlılığını ve görsel kalitesini gerçek video dağılımıyla karşılaştırarak ölçen bir değerlendirme metriği."
     }
-   ]
+   ],
+   "tldr": "Bu çalışma, metin tabanlı yönlendirmelerle gerçek bir metropolün sokak ve hava seviyelerinde simülasyonunu yapabilen Seoul World Model 2 (SWM2) modelini tanıtmaktadır. SWM2; çok modlu coğrafi verilerle fiziksel kısıtlar türeten, kamera rotası planlayan ve referans görüntüleri simülasyon taslaklarına dönüştüren bir agentic (etmen tabanlı) iş akışını ölçek normalizasyonlu çok ölçekli bir video dünya modeliyle birleştirir. Model, SWM1'e kıyasla sokak düzeyinde FVD'yi %27,3 düşürmüş, havadan kamera hatasını %65,9 azaltmış ve kentsel senaryo başarı oranını %31,8'den %83,3'e çıkarmıştır.",
+   "abstract_tr": "Gerçek bir şehirde varsayımsal bir senaryoyu simüle etmek, onu salt render etmekten (görselleştirmekten) fazlasını gerektirir: senaryonun o konumda ne anlama geldiği, olayın nereden ve hangi yükseklikten gözlemleneceği belirlenmelidir. Bir ilçeye yayılan sel en iyi yukarıdan, sokağa devrilen bir ağaç ise zemin seviyesinden görülür. Yakın tarihli bir gerçek şehir dünya modeli olan Seoul World Model (SWM1), geri getirilen sokak görünümü görüntülerinden Seul genelinde uzun erimli videolar üretmektedir; ancak bu kararları kullanıcı tarafından belirlenen metin istemlerine ve kamera rotalarına bırakmakta ve şehri yalnızca sokak seviyesinden gözlemlemektedir. Bu sınırlamaları hafifletmek için, doğal dil sorgusundan bu kararları alan ve şehri sokak seviyesinden hava görünümlerine kadar gözlemleyen etmen tabanlı bir dünya simülatörü olan Seoul World Model 2'yi (SWM2) sunuyoruz. Modelin agentic (etmen tabanlı) iş akışı; arazi, bina ve diğer jeo-uzamsal kayıtlardan senaryo kısıtlamaları türetir ve senaryonun gerektirdiği irtifada bir kamera rotası planlar. Ardından, çevredeki şehir manzarasını korurken senaryonun kapsamını ve ilerleyişini gösteren bir simülasyon taslağı oluşturmak için geri getirilen referansları düzenler ve dünya modeli bu durumlar arasındaki dinamikleri sentezler. Şehri yukarıdan gözlemlemek için seyrek hava panoramalarından uçuş videoları sentezliyoruz. Dünya modeli, kamera hareketinin ortak bir ölçeğe normalize edilmesiyle hava ve sokak seviyesi videoları üzerinde ortaklaşa eğitilir; böylece aynı kamera kontrolü her iki irtifada da geçerli olur. SWM2, SWM1'e kıyasla sokak seviyesinde FVD'yi %27,3 ve hava kamerası hatasını %65,9 oranında azaltır. Ayrıca değerlendirilen video dünya modelleri ve video düzenleme modelleri arasında en iyi simülasyon performansını elde eder.",
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.05086",
+   "pdf": "https://arxiv.org/pdf/2612.05086",
+   "hf": "https://huggingface.co/papers/2612.05086",
+   "score": 2.9178
   },
   {
    "id": "2612.06322",
@@ -70,24 +70,14 @@
    ],
    "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 75,
+   "upvotes": 77,
    "github": null,
    "source": "hf",
    "categories": [
     "cs.CV",
     "cs.AI"
    ],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06322",
-   "pdf": "https://arxiv.org/pdf/2612.06322",
-   "hf": "https://huggingface.co/papers/2612.06322",
-   "score": 2.9599,
-   "tldr": "Bu çalışma, geometrik algılamadaki sabit çıkarım boru hatlarının gerçek dünya verilerinde ve örtüşmeyen açılarda yetersiz kalması problemine odaklanmaktadır. Yazarlar, mevcut ileri beslemeli ve optimizasyon tabanlı yöntemleri araç olarak kullanan ve her girdi için özel çıkarım programı yazıp çalıştıran Agentic Geometric Perception yaklaşımını önermektedir. Test zamanı hesaplamasıyla program arayan bu yaklaşım, 12 farklı görevdeki 16 kıyaslama senaryosunun 15'inde en güçlü mevcut yöntemleri geride bırakarak 5.8 kata varan doğruluk artışı sağlamıştır.",
    "detail": "### Problem\nGeometrik algılama (geometric perception; görsel verilerden 3B yapı ve hareketin çıkarılması), otonom sürüş ve robotik gibi alanların temelini oluşturur. Mevcut yaklaşımlar iki ana sınıfa ayrılır: Tek geçişte geometrik kestirim yapan feed-forward (ileri beslemeli) modeller ve fotometrik veya reprojection error (yeniden izdüşüm hatası) gibi önceden tanımlanmış bir amaç fonksiyonunu en aza indiren test-time optimization (test zamanı optimizasyonu) yöntemleri. Ancak her iki paradigmada da çıkarım süreci (kullanılacak modeller, birleştirme mantığı ve optimize edilecek hedef) önceden sabit olarak tasarlanır. Bu katı yapı; kamera açılarının neredeyse hiç örtüşmediği senaryolarda veya ani kamera hareketlerinde çöker. Feed-forward modeller kendi hatalarını fark edemezken, optimizasyon yöntemleri yerel minimumlara takılır veya yanlış varsayımlara saplanıp kalır.\n\n### Yöntem\nÖnerilen Agentic Geometric Perception formülasyonu, sabit parametreler yerine her girdi örneği için çıkarım sürecinin kendisini (yani bir programı) test zamanı hesaplaması (test-time computation) ile arar. Sistem, genel amaçlı kodlama ajanları (off-the-shelf coding agent; örneğin Claude Code veya Codex türevleri) ve araç olarak tanımlanmış mevcut algılama algoritmalarıyla kurulur. Görev bazlı özel bir eğitim (fine-tuning) uygulanmaz.\n\nSüreç şu adımlarla işler: Ajan; girdi verisini (görüntü, video, kamera kalibrasyonları), girdi-çıktı formatını belirten doğal dil açıklamasını ve kullanabileceği araç havuzunu alır. İzole ve internet erişimi olmayan bir konteyner ortamında ajan adım adım kod blokları üretir, bunları çalıştırır ve çalışma ortamından gelen çıktıları gözlemler. Ajan; farklı araçların çıktılarını çapraz doğrulamaya tabi tutabilir, girdiyi dönüştürerek ek ipuçları üretebilir veya üretilen 3B hipotezi yeniden render ederek gözlemlenen görüntüyle kıyaslayabilir. Bir yaklaşım başarısız olduğunda önceden tanımlı bir hedefe sıkışıp kalmak yerine stratejisini dinamik olarak değiştirip farklı bir geometrik ipucuna yönelebilir.\n\n### Sonuçlar\nYaklaşım; kamera ve nesne pose estimation (poz kestirimi), 3D point tracking (nokta takibi), yoğun kestirim ve view synthesis (görünüm sentezi) dahil olmak üzere 12 farklı görevde test edilmiştir. Minimal prompting ile kullanılan GPT-6 Astra tabanlı ajan, 16 kıyaslama senaryosunun 15'inde mevcut en güçlü yöntemleri geride bırakmış ve 5.8 kata varan doğruluk artışı yakalamıştır. Analizler, bu başarımın sadece bir model seçici olmaktan kaynaklanmadığını; yöntemin örnek bazlı oracle (en iyi tekil modeli her örnekte seçen sistem) yaklaşımını 15 ayarın 12'sinde, ajan tarafından yazılmış sabit tek bir genel programı ise 15 ayarın 13'ünde geride bıraktığını göstermiştir.\n\n### Sınırlamalar ve Notlar\nYöntemin en belirgin sınırlaması, her örnek için test zamanında ajan döngüsü ve kod çalıştırma süreçlerinin işletilmesinden kaynaklanan hesaplama maliyeti ve latency (gecikme) artışıdır; bu durum gerçek zamanlı sistemler için doğrudan uygulamayı zorlaştırır. Bununla birlikte çalışma, otonom ajanın oluşturduğu dinamik çıkarım stratejilerinin, gelecekte tasarlanacak hibrit ve dayanıklı geometrik algılama mimarileri için yol gösterici kurallar ve yeni tasarım ilkeleri sunduğunu vurgulamaktadır.",
-   "abstract_tr": "Yapay zeka ajanları, sabit bir prosedürü takip etmek yerine araçları dinamik olarak birleştirdikleri, ara sonuçları denetledikleri ve stratejilerini uyarladıkları yeni bir problem çözme paradigması sunmaktadır. Bu yeteneği, vahşi ortamda yakalanan görüntü ve videoların farklı kanıt kaynakları ve akıl yürütme stratejileri gerektirebildiği geometrik algılamada (görsel gözlemlerden 3B yapı ve hareketin elde edilmesi) inceliyoruz. İster feed-forward (ileri beslemeli), ister optimizasyon tabanlı, isterse bunların bir kombinasyonu olsun, mevcut yöntemler önceden tasarlanmış çıkarım prosedürlerini takip eder; bu da beklenmedik girdileri ele alma ve hataları düzeltme yeteneklerini sınırlar. Bir ajanın çıkarım prosedürünün kendisini aramak için test-time computation (test zamanı hesaplaması) kullandığı Agentic Geometric Perception formülasyonunu sunuyoruz. Bu formülasyonu; görüntüler veya video, doğal dilde bir görev tanımı ve araç olarak mevcut yöntemler verildiğinde, göreve özel bir eğitim olmaksızın her bir örneğe özel bir program yazıp yürüten genel amaçlı bir kodlama ajanı ile somutlaştırıyoruz. Kamera ve nesne pose estimation (poz kestirimi), point tracking (nokta takibi) ve view synthesis (görünüm sentezi) alanlarını kapsayan 12 görevde bu minimal yapı, 16 kıyaslama senaryosunun 15'inde mevcut en güçlü yöntemi geride bırakarak 5.8 kata varan doğruluk iyileştirmeleri sağlamaktadır. Ajan tarafından inşa edilen programlar doğruluğu artırmanın ötesinde, faydalı bilgi kombinasyonlarını ve geometrik akıl yürütmeleri açığa çıkararak gelecekteki geometrik algılama yöntemleri için yön gösterici ipuçları sunmaktadır.",
    "why": "Sabit boru hatları ve katı optimizasyon döngüleri yerine, kodlama ajanlarının her veri örneğine özel dinamik çıkarım algoritmaları yazmasını sağlayarak geometrik algılamada yeni bir test zamanı arama paradigması sunmaktadır.",
    "terms": [
     {
@@ -115,7 +105,17 @@
      "tr": "demet dengeleme",
      "def": "3B nokta koordinatları ile kamera poz parametrelerini eş zamanlı olarak yeniden izdüşüm hatasını en aza indirecek biçimde optimize eden klasik geometrik kestirim yöntemi."
     }
-   ]
+   ],
+   "tldr": "Bu çalışma, geometrik algılamadaki sabit çıkarım boru hatlarının gerçek dünya verilerinde ve örtüşmeyen açılarda yetersiz kalması problemine odaklanmaktadır. Yazarlar, mevcut ileri beslemeli ve optimizasyon tabanlı yöntemleri araç olarak kullanan ve her girdi için özel çıkarım programı yazıp çalıştıran Agentic Geometric Perception yaklaşımını önermektedir. Test zamanı hesaplamasıyla program arayan bu yaklaşım, 12 farklı görevdeki 16 kıyaslama senaryosunun 15'inde en güçlü mevcut yöntemleri geride bırakarak 5.8 kata varan doğruluk artışı sağlamıştır.",
+   "abstract_tr": "Yapay zeka ajanları, sabit bir prosedürü takip etmek yerine araçları dinamik olarak birleştirdikleri, ara sonuçları denetledikleri ve stratejilerini uyarladıkları yeni bir problem çözme paradigması sunmaktadır. Bu yeteneği, vahşi ortamda yakalanan görüntü ve videoların farklı kanıt kaynakları ve akıl yürütme stratejileri gerektirebildiği geometrik algılamada (görsel gözlemlerden 3B yapı ve hareketin elde edilmesi) inceliyoruz. İster feed-forward (ileri beslemeli), ister optimizasyon tabanlı, isterse bunların bir kombinasyonu olsun, mevcut yöntemler önceden tasarlanmış çıkarım prosedürlerini takip eder; bu da beklenmedik girdileri ele alma ve hataları düzeltme yeteneklerini sınırlar. Bir ajanın çıkarım prosedürünün kendisini aramak için test-time computation (test zamanı hesaplaması) kullandığı Agentic Geometric Perception formülasyonunu sunuyoruz. Bu formülasyonu; görüntüler veya video, doğal dilde bir görev tanımı ve araç olarak mevcut yöntemler verildiğinde, göreve özel bir eğitim olmaksızın her bir örneğe özel bir program yazıp yürüten genel amaçlı bir kodlama ajanı ile somutlaştırıyoruz. Kamera ve nesne pose estimation (poz kestirimi), point tracking (nokta takibi) ve view synthesis (görünüm sentezi) alanlarını kapsayan 12 görevde bu minimal yapı, 16 kıyaslama senaryosunun 15'inde mevcut en güçlü yöntemi geride bırakarak 5.8 kata varan doğruluk iyileştirmeleri sağlamaktadır. Ajan tarafından inşa edilen programlar doğruluğu artırmanın ötesinde, faydalı bilgi kombinasyonlarını ve geometrik akıl yürütmeleri açığa çıkararak gelecekteki geometrik algılama yöntemleri için yön gösterici ipuçları sunmaktadır.",
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06322",
+   "pdf": "https://arxiv.org/pdf/2612.06322",
+   "hf": "https://huggingface.co/papers/2612.06322",
+   "score": 2.6922
   },
   {
    "id": "2612.05524",
@@ -132,7 +132,7 @@
    ],
    "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student's output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 48,
+   "upvotes": 49,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -146,7 +146,7 @@
    "url": "https://arxiv.org/abs/2612.05524",
    "pdf": "https://arxiv.org/pdf/2612.05524",
    "hf": "https://huggingface.co/papers/2612.05524",
-   "score": 2.7617
+   "score": 2.5102
   },
   {
    "id": "2612.05396",
@@ -172,7 +172,7 @@
    "url": "https://arxiv.org/abs/2612.05396",
    "pdf": "https://arxiv.org/pdf/2612.05396",
    "hf": "https://huggingface.co/papers/2612.05396",
-   "score": 2.7337
+   "score": 2.4766
   },
   {
    "id": "2612.05163",
@@ -203,7 +203,7 @@
    "url": "https://arxiv.org/abs/2612.05163",
    "pdf": "https://arxiv.org/pdf/2612.05163",
    "hf": "https://huggingface.co/papers/2612.05163",
-   "score": 2.67
+   "score": 2.4189
   },
   {
    "id": "2612.06310",
@@ -216,7 +216,7 @@
    ],
    "abstract": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source video. This creates a paradoxical compute regime: editing requires additional computation to process the source video, even though source tokens encode content that is given and need not be synthesized from scratch. In this work, we uncover a consistent computational asymmetry between the source and target tokens, finding that source features are more redundant than target features across both denoising steps and neighboring frames. Motivated by this observation, we introduce DnA, a training-free, role-aware acceleration framework that independently optimizes feature caching and temporal token reduction for source and target tokens under a given compute budget. Across diverse video editors, editing tasks, and acceleration methods, our approach consistently improves the quality-compute trade-off, preserving visual fidelity even at aggressive acceleration rates of up to 10x in FLOPs.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 30,
+   "upvotes": 34,
    "github": null,
    "source": "hf",
    "categories": [
@@ -229,7 +229,7 @@
    "url": "https://arxiv.org/abs/2612.06310",
    "pdf": "https://arxiv.org/pdf/2612.06310",
    "hf": "https://huggingface.co/papers/2612.06310",
-   "score": 2.5549
+   "score": 2.3642
   },
   {
    "id": "2612.03216",
@@ -260,7 +260,7 @@
    "url": "https://arxiv.org/abs/2612.03216",
    "pdf": "https://arxiv.org/pdf/2612.03216",
    "hf": "https://huggingface.co/papers/2612.03216",
-   "score": 2.5525
+   "score": 2.3124
   },
   {
    "id": "2612.05233",
@@ -274,7 +274,7 @@
    ],
    "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without original task data. We introduce a new Continual Learning (CL) setting in which the base model is replaced mid-stream without past task data, and learning resumes. A successful upgrade achieves a compatible replacement: retaining acquired skills, improving general abilities over the old system, and outperforming the unadapted new model on prior tasks. Transferring knowledge at replacement time risks propagating the forgetting accumulated by the old model. To address this, we propose CoBe, which captures behavior when each task is learned, before it can be forgotten. After every task, CoBe writes a task bequest of web-retrieved images, generated questions, and model answers, storing no original examples. At replacement, training on bequests requires neither the retired model nor architectural correspondence. Across 72 configurations (three benchmarks, eight model upgrades, three CL methods), CoBe achieves 38 compatible replacements (vs. at most 10 for baselines) and outperforms the old system in 61 cases.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 17,
+   "upvotes": 18,
    "github": "https://github.com/marco-garosi/CoBe",
    "source": "hf",
    "categories": [],
@@ -285,7 +285,7 @@
    "url": "https://arxiv.org/abs/2612.05233",
    "pdf": "https://arxiv.org/pdf/2612.05233",
    "hf": "https://huggingface.co/papers/2612.05233",
-   "score": 2.4599
+   "score": 2.2506
   },
   {
    "id": "2612.05439",
@@ -301,7 +301,7 @@
    ],
    "abstract": "Fine-grained vehicle recognition has largely been studied from ground-level views, while vision systems for future three-dimensional traffic will need to recognize vehicles from a wider range of viewpoints. From the air, the visible parts, projected shape, and scale of fine details change, so cues that distinguish models on the ground may no longer be reliable. To study this shift, we introduce \\datasetname, a multi-view dataset of parked ground vehicles photographed by a drone at varying elevation angles and flight altitudes. It provides vehicle crops with brand and model labels and links views of the same car to vehicle-relative camera positions. Spatial maps of recognition accuracy show that informative viewing regions can differ even between models of the same brand. This motivates a reinforcement learning framework for active recognition on recorded views. In replay, a shared recognizer combines the acquired images, and a policy uses its predictions and the supplied camera positions to select a viewpoint before its image is revealed. We evaluate accuracy as a function of view count and estimated acquisition time, including travel and capture. Learned selection improves accuracy over random acquisition, especially when only a few views are available. Brand-specific adaptation further improves recognition as observations accumulate. The dataset, analysis, and framework provide a basis for studying how drones can gather discriminative aerial evidence within a limited observation budget.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 24,
+   "upvotes": 25,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -315,7 +315,7 @@
    "url": "https://arxiv.org/abs/2612.05439",
    "pdf": "https://arxiv.org/pdf/2612.05439",
    "hf": "https://huggingface.co/papers/2612.05439",
-   "score": 2.4577
+   "score": 2.2426
   },
   {
    "id": "2612.04362",
@@ -369,7 +369,7 @@
    "url": "https://arxiv.org/abs/2612.04362",
    "pdf": "https://arxiv.org/pdf/2612.04362",
    "hf": "https://huggingface.co/papers/2612.04362",
-   "score": 2.4405
+   "score": 2.2109
   },
   {
    "id": "2612.05986",
@@ -402,7 +402,33 @@
    "url": "https://arxiv.org/abs/2612.05986",
    "pdf": "https://arxiv.org/pdf/2612.05986",
    "hf": "https://huggingface.co/papers/2612.05986",
-   "score": 2.4393
+   "score": 2.2098
+  },
+  {
+   "id": "2612.05501",
+   "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
+   "authors": [
+    "Merav Keidar",
+    "Tzofi Klinghoffer",
+    "Tomer Borreda",
+    "Or Litany"
+   ],
+   "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar generators derive radar from camera or LiDAR data, so a radar scenario can be specified only through that sensor. In poor visibility, the camera carries too little of the scene to specify a safety-critical event such as a truck braking 50 m ahead, and so does the radar derived from it. We present RadGB, to our knowledge the first generative model of joint camera and radar sequences. The user describes a scene with any combination of 3D object boxes over time, ego trajectory, text, and camera frames, and RadGB generates both sensors from it, keeping the radar tied to the scene even when the camera sees little. Building on a pretrained video diffusion model, we find, strikingly, that video pretraining transfers to radar, which the model never saw, halving the Doppler error compared with random initialization. On MAN TruckScenes, a camera-radar detector trained on real data keeps 70% of its real-data mAP on our scenes in poor visibility, versus 29% on scenes from a cascade of existing video and camera-to-radar generators retrained with the same inputs. On nuScenes, with a different vehicle and radar, a camera-radar detector keeps 84% on our scenes, versus 52%. Added to limited real data, our scenes improve fusion detection by 3.6 mAP, and editing the scene description changes both sensors. Together, these results make it practical to train and test radar perception across scenarios and visibilities, specified directly rather than through a camera.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 15,
+   "github": "https://github.com/RadGB/RadGB",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "diffusion"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.05501",
+   "pdf": "https://arxiv.org/pdf/2612.05501",
+   "hf": "https://huggingface.co/papers/2612.05501",
+   "score": 2.1803
   },
   {
    "id": "2612.04349",
@@ -455,33 +481,7 @@
    "url": "https://arxiv.org/abs/2612.04349",
    "pdf": "https://arxiv.org/pdf/2612.04349",
    "hf": "https://huggingface.co/papers/2612.04349",
-   "score": 2.3985
-  },
-  {
-   "id": "2612.05501",
-   "title": "RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",
-   "authors": [
-    "Merav Keidar",
-    "Tzofi Klinghoffer",
-    "Tomer Borreda",
-    "Or Litany"
-   ],
-   "abstract": "Generative simulators for driving produce mostly camera video, leaving out radar, which measures range and radial velocity directly, even in darkness and glare, where cameras degrade. Existing radar generators derive radar from camera or LiDAR data, so a radar scenario can be specified only through that sensor. In poor visibility, the camera carries too little of the scene to specify a safety-critical event such as a truck braking 50 m ahead, and so does the radar derived from it. We present RadGB, to our knowledge the first generative model of joint camera and radar sequences. The user describes a scene with any combination of 3D object boxes over time, ego trajectory, text, and camera frames, and RadGB generates both sensors from it, keeping the radar tied to the scene even when the camera sees little. Building on a pretrained video diffusion model, we find, strikingly, that video pretraining transfers to radar, which the model never saw, halving the Doppler error compared with random initialization. On MAN TruckScenes, a camera-radar detector trained on real data keeps 70% of its real-data mAP on our scenes in poor visibility, versus 29% on scenes from a cascade of existing video and camera-to-radar generators retrained with the same inputs. On nuScenes, with a different vehicle and radar, a camera-radar detector keeps 84% on our scenes, versus 52%. Added to limited real data, our scenes improve fusion detection by 3.6 mAP, and editing the scene description changes both sensors. Together, these results make it practical to train and test radar perception across scenarios and visibilities, specified directly rather than through a camera.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 14,
-   "github": "https://github.com/RadGB/RadGB",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "diffusion"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.05501",
-   "pdf": "https://arxiv.org/pdf/2612.05501",
-   "hf": "https://huggingface.co/papers/2612.05501",
-   "score": 2.3775
+   "score": 2.1729
   },
   {
    "id": "2612.03900",
@@ -543,7 +543,7 @@
    "url": "https://arxiv.org/abs/2612.03900",
    "pdf": "https://arxiv.org/pdf/2612.03900",
    "hf": "https://huggingface.co/papers/2612.03900",
-   "score": 2.3675
+   "score": 2.1448
   },
   {
    "id": "2612.05210",
@@ -573,7 +573,7 @@
    "url": "https://arxiv.org/abs/2612.05210",
    "pdf": "https://arxiv.org/pdf/2612.05210",
    "hf": "https://huggingface.co/papers/2612.05210",
-   "score": 2.3569
+   "score": 2.1352
   },
   {
    "id": "2612.05810",
@@ -601,7 +601,7 @@
    "url": "https://arxiv.org/abs/2612.05810",
    "pdf": "https://arxiv.org/pdf/2612.05810",
    "hf": "https://huggingface.co/papers/2612.05810",
-   "score": 2.3464
+   "score": 2.1257
   },
   {
    "id": "2612.06318",
@@ -616,7 +616,7 @@
    ],
    "abstract": "Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank for different memory budgets. We further introduce Test-Time Correction to improve generation quality without changing the original forecasting method. Experiments on recent DiT models show that LiteCa reduces feature-cache memory by 90-99% compared with module-level caching, while improving both inference speed and generation quality and achieving state-of-the-art performance. Project page: https://samynhn.github.io/LiteCa/",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 11,
+   "upvotes": 12,
    "github": "https://github.com/samynhn/LiteCa",
    "source": "hf",
    "categories": [
@@ -633,7 +633,7 @@
    "url": "https://arxiv.org/abs/2612.06318",
    "pdf": "https://arxiv.org/pdf/2612.06318",
    "hf": "https://huggingface.co/papers/2612.06318",
-   "score": 2.2767
+   "score": 2.0954
   },
   {
    "id": "2612.04169",
@@ -688,7 +688,7 @@
    "url": "https://arxiv.org/abs/2612.04169",
    "pdf": "https://arxiv.org/pdf/2612.04169",
    "hf": "https://huggingface.co/papers/2612.04169",
-   "score": 2.2458
+   "score": 2.0346
   },
   {
    "id": "2612.04359",
@@ -745,7 +745,7 @@
    "url": "https://arxiv.org/abs/2612.04359",
    "pdf": "https://arxiv.org/pdf/2612.04359",
    "hf": "https://huggingface.co/papers/2612.04359",
-   "score": 2.2381
+   "score": 2.0276
   },
   {
    "id": "2612.03907",
@@ -773,7 +773,7 @@
    "url": "https://arxiv.org/abs/2612.03907",
    "pdf": "https://arxiv.org/pdf/2612.03907",
    "hf": "https://huggingface.co/papers/2612.03907",
-   "score": 2.215
+   "score": 2.0066
   },
   {
    "id": "2612.00725",
@@ -797,7 +797,7 @@
    "url": "https://arxiv.org/abs/2612.00725",
    "pdf": "https://arxiv.org/pdf/2612.00725",
    "hf": "https://huggingface.co/papers/2612.00725",
-   "score": 2.1959
+   "score": 1.9893
   },
   {
    "id": "2612.06137",
@@ -814,7 +814,7 @@
    ],
    "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false alarms, while slow autoregressive decoding hardcodes one blocking policy. We present PrismGuard, a runtime protection framework built around structured risk signals rather than monolithic verdicts. A State Tracker incrementally summarizes confirmed history into two isolated, verdict-free fields: Task Intent (user goals and restrictions) and Execution Environment (action progress and source-tagged observations), keeping pending tool arguments literal. A question-conditioned Signal Guard reads this state, the pending call, and typed safety questions in one forward pass, scoring all legal answer options in parallel with zero decoded tokens. Deterministic rules combine these signals, letting operators tune blocking strictness or append questions for unseen domains without retraining. Across four offline action-safety benchmarks, PrismGuard reaches up to 91.02% F1 and outperforms baselines by up to 10.60 F1 points on multi-step STAC attacks, while generative state compression cuts false-positive rates (FPR) on every benchmark by up to 22.95 percentage points over fixed truncation. On unseen contextual privacy risks (PrivacyLens), appending three questions to the frozen TS-Bench Guard yields 75.13% F1 at 10.73% FPR, outperforming prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory. In closed-loop deployments with host replanning, the same frozen Guard cuts Qwen3.6 attack success from 36.58% to 8.26% on AgentDojo and 36.36% to 15.19% on AgentDyn, retaining 89.41% AgentDojo benign utility at 138.7 ms mean Guard wait time, 5.2x to 115x faster than baselines.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 36,
+   "upvotes": 37,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -823,7 +823,7 @@
    "url": "https://arxiv.org/abs/2612.06137",
    "pdf": "https://arxiv.org/pdf/2612.06137",
    "hf": "https://huggingface.co/papers/2612.06137",
-   "score": 2.1329
+   "score": 1.9432
   },
   {
    "id": "2612.04334",
@@ -854,7 +854,7 @@
    "url": "https://arxiv.org/abs/2612.04334",
    "pdf": "https://arxiv.org/pdf/2612.04334",
    "hf": "https://huggingface.co/papers/2612.04334",
-   "score": 2.1182
+   "score": 1.9189
   },
   {
    "id": "2612.05675",
@@ -880,7 +880,7 @@
    "url": "https://arxiv.org/abs/2612.05675",
    "pdf": "https://arxiv.org/pdf/2612.05675",
    "hf": "https://huggingface.co/papers/2612.05675",
-   "score": 2.1064
+   "score": 1.9083
   },
   {
    "id": "2612.03306",
@@ -903,7 +903,43 @@
    "url": "https://arxiv.org/abs/2612.03306",
    "pdf": "https://arxiv.org/pdf/2612.03306",
    "hf": "https://huggingface.co/papers/2612.03306",
-   "score": 2.0955
+   "score": 1.8984
+  },
+  {
+   "id": "2612.06207",
+   "title": "Diffusion-Based View Synthesis Revisited",
+   "authors": [
+    "Jian Zhang",
+    "Bangya Liu",
+    "Nuo Chen",
+    "Hao Wang",
+    "Sisong Bei",
+    "Xinyu Gong",
+    "Gordon Wetzstein",
+    "Yipeng Wang"
+   ],
+   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 7,
+   "github": "https://github.com/phai-lab/ViewNext",
+   "source": "hf",
+   "categories": [
+    "cs.CV",
+    "cs.GR",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "methods": [
+    "diffusion"
+   ],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.06207",
+   "pdf": "https://arxiv.org/pdf/2612.06207",
+   "hf": "https://huggingface.co/papers/2612.06207",
+   "score": 1.8967
   },
   {
    "id": "2612.02428",
@@ -957,7 +993,7 @@
    "url": "https://arxiv.org/abs/2612.02428",
    "pdf": "https://arxiv.org/pdf/2612.02428",
    "hf": "https://huggingface.co/papers/2612.02428",
-   "score": 2.0358
+   "score": 1.8443
   },
   {
    "id": "2612.06090",
@@ -986,7 +1022,7 @@
    "url": "https://arxiv.org/abs/2612.06090",
    "pdf": "https://arxiv.org/pdf/2612.06090",
    "hf": "https://huggingface.co/papers/2612.06090",
-   "score": 2.0333
+   "score": 1.842
   },
   {
    "id": "2612.04177",
@@ -1040,43 +1076,7 @@
    "url": "https://arxiv.org/abs/2612.04177",
    "pdf": "https://arxiv.org/pdf/2612.04177",
    "hf": "https://huggingface.co/papers/2612.04177",
-   "score": 2.0313
-  },
-  {
-   "id": "2612.06207",
-   "title": "Diffusion-Based View Synthesis Revisited",
-   "authors": [
-    "Jian Zhang",
-    "Bangya Liu",
-    "Nuo Chen",
-    "Hao Wang",
-    "Sisong Bei",
-    "Xinyu Gong",
-    "Gordon Wetzstein",
-    "Yipeng Wang"
-   ],
-   "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 5,
-   "github": "https://github.com/phai-lab/ViewNext",
-   "source": "hf",
-   "categories": [
-    "cs.CV",
-    "cs.GR",
-    "cs.LG",
-    "cs.RO"
-   ],
-   "methods": [
-    "diffusion"
-   ],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.06207",
-   "pdf": "https://arxiv.org/pdf/2612.06207",
-   "hf": "https://huggingface.co/papers/2612.06207",
-   "score": 1.9637
+   "score": 1.8403
   },
   {
    "id": "2612.06312",
@@ -1106,7 +1106,7 @@
    "url": "https://arxiv.org/abs/2612.06312",
    "pdf": "https://arxiv.org/pdf/2612.06312",
    "hf": "https://huggingface.co/papers/2612.06312",
-   "score": 1.9637
+   "score": 1.779
   },
   {
    "id": "2612.04946",
@@ -1133,7 +1133,36 @@
    "url": "https://arxiv.org/abs/2612.04946",
    "pdf": "https://arxiv.org/pdf/2612.04946",
    "hf": "https://huggingface.co/papers/2612.04946",
-   "score": 1.9637
+   "score": 1.779
+  },
+  {
+   "id": "2612.06003",
+   "title": "Towards Training Your Language Flow Model from Scratch",
+   "authors": [
+    "Adnen Abdessaied",
+    "Ravichandra Addanki",
+    "Axel Sauer",
+    "Dustin Podell",
+    "Robin Rombach"
+   ],
+   "abstract": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 7,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "diffusion",
+    "flow-matching",
+    "distillation"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06003",
+   "pdf": "https://arxiv.org/pdf/2612.06003",
+   "hf": "https://huggingface.co/papers/2612.06003",
+   "score": 1.7603
   },
   {
    "id": "2612.04347",
@@ -1164,7 +1193,7 @@
    "url": "https://arxiv.org/abs/2612.04347",
    "pdf": "https://arxiv.org/pdf/2612.04347",
    "hf": "https://huggingface.co/papers/2612.04347",
-   "score": 1.9348
+   "score": 1.7528
   },
   {
    "id": "2612.01618",
@@ -1194,7 +1223,7 @@
    "url": "https://arxiv.org/abs/2612.01618",
    "pdf": "https://arxiv.org/pdf/2612.01618",
    "hf": "https://huggingface.co/papers/2612.01618",
-   "score": 1.9268
+   "score": 1.7455
   },
   {
    "id": "2612.04209",
@@ -1249,36 +1278,32 @@
    "url": "https://arxiv.org/abs/2612.04209",
    "pdf": "https://arxiv.org/pdf/2612.04209",
    "hf": "https://huggingface.co/papers/2612.04209",
-   "score": 1.8957
+   "score": 1.7174
   },
   {
-   "id": "2612.06003",
-   "title": "Towards Training Your Language Flow Model from Scratch",
+   "id": "2612.06161",
+   "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
    "authors": [
-    "Adnen Abdessaied",
-    "Ravichandra Addanki",
-    "Axel Sauer",
-    "Dustin Podell",
-    "Robin Rombach"
+    "Jonathan Liu",
+    "Alex L. Zhang",
+    "Seth Karten"
    ],
-   "abstract": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
+   "abstract": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL_{min} to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL_{min}, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL_{min} and 34.7% BAL_{max}, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL_{min} and 30.9% BAL_{max}, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
    "published": "2026-12-02T19:00:00Z",
    "upvotes": 6,
    "github": null,
    "source": "hf",
    "categories": [],
    "methods": [
-    "diffusion",
-    "flow-matching",
-    "distillation"
+    "rl"
    ],
    "tags": [
     "cv"
    ],
-   "url": "https://arxiv.org/abs/2612.06003",
-   "pdf": "https://arxiv.org/pdf/2612.06003",
-   "hf": "https://huggingface.co/papers/2612.06003",
-   "score": 1.8827
+   "url": "https://arxiv.org/abs/2612.06161",
+   "pdf": "https://arxiv.org/pdf/2612.06161",
+   "hf": "https://huggingface.co/papers/2612.06161",
+   "score": 1.7056
   },
   {
    "id": "2612.03411",
@@ -1294,7 +1319,7 @@
    ],
    "abstract": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts. Existing generators cannot give every part of an object its own physical model. Even with the right physical models, an asset often fails to simulate stably, and prior methods repair it by simulating each object separately, so a fix found for one object does not help the next. To address these limitations, we introduce USDCraft v2, which formulates everyday-object generation as self-improving physics-typed programmatic modeling with a coding agent. We build a self-improving loop that keeps every fix for a simulation failure in the harness system, where it improves the generation of all later objects. The loop improves three modules of this system, namely stability rules that set the solver parameters of each part from its material and geometry, simulation-free validation that statically checks the physical validity of each edit, and in-simulation validation, which the loop runs on development assets under a library of everyday actions. To represent everyday objects, the agent writes an executable part program in which every part is typed as a rigid body, rod, shell or volume, and the parts are joined by couplings. We further build DailyAct, a benchmark that tests the stability and function of generated assets under everyday actions. Experiments show that USDCraft v2 generates more stable and functional objects than prior generators, and that policies trained in simulation on our generated deformable objects transfer successfully to a real robot. We also test the self-improving loop on deformable objects and liquids, and show that the improvements the agent makes by itself carry over to objects it has not seen.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 44,
+   "upvotes": 45,
    "github": "https://github.com/NVlabs/USDCraft",
    "source": "hf",
    "categories": [],
@@ -1307,7 +1332,7 @@
    "url": "https://arxiv.org/abs/2612.03411",
    "pdf": "https://arxiv.org/pdf/2612.03411",
    "hf": "https://huggingface.co/papers/2612.03411",
-   "score": 1.8472
+   "score": 1.6805
   },
   {
    "id": "2612.04657",
@@ -1334,7 +1359,7 @@
    "url": "https://arxiv.org/abs/2612.04657",
    "pdf": "https://arxiv.org/pdf/2612.04657",
    "hf": "https://huggingface.co/papers/2612.04657",
-   "score": 1.8274
+   "score": 1.6555
   },
   {
    "id": "2612.02084",
@@ -1388,7 +1413,7 @@
    "url": "https://arxiv.org/abs/2612.02084",
    "pdf": "https://arxiv.org/pdf/2612.02084",
    "hf": "https://huggingface.co/papers/2612.02084",
-   "score": 1.8218
+   "score": 1.6505
   },
   {
    "id": "2612.01413",
@@ -1447,7 +1472,7 @@
    "url": "https://arxiv.org/abs/2612.01413",
    "pdf": "https://arxiv.org/pdf/2612.01413",
    "hf": "https://huggingface.co/papers/2612.01413",
-   "score": 1.8172
+   "score": 1.6463
   },
   {
    "id": "2612.02442",
@@ -1499,32 +1524,55 @@
    "url": "https://arxiv.org/abs/2612.02442",
    "pdf": "https://arxiv.org/pdf/2612.02442",
    "hf": "https://huggingface.co/papers/2612.02442",
-   "score": 1.8138
+   "score": 1.6432
   },
   {
-   "id": "2612.06161",
-   "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+   "id": "2612.05654",
+   "title": "TensorLean: Formal Verification of Production GPU Kernels",
    "authors": [
-    "Jonathan Liu",
-    "Alex L. Zhang",
-    "Seth Karten"
+    "Wei Qiang",
+    "Ganxiang Yang",
+    "Yi Rong",
+    "Ronghui Gu"
    ],
-   "abstract": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL_{min} to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL_{min}, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL_{min} and 34.7% BAL_{max}, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL_{min} and 30.9% BAL_{max}, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
+   "abstract": "GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but it has never reached production GPU kernels. We present TensorLean, the first framework to formally verify production GPU kernels. To reduce manual effort, TensorLean verifies the kernel's compiled PTX against tensor-level specifications that can be shared across kernels and their thousands of instances. Given the kernel's PTX, TensorLean builds a symbolic happens-before graph over formalized PTX semantics to capture all valid inputs, launch configurations, and concurrent schedules in a single run. On this graph, it first verifies data-race freedom and termination, thereby reducing concurrent executions to finite, sequential ones. It then uses a push/pull model to compute PTX memory updates and proves their functional correctness against the specification over reals with SMT solvers. Finally, TensorLean extends the correctness guarantee to the kernel's actual floating-point PTX via inductive round-off bound inference. For scalability, TensorLean further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints. We mechanize the PTX semantics and soundness proofs in Lean 4 and evaluate TensorLean on 2,078 kernel instances covering all 143 kernels in FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. It proves 1,180 instances correct and uncovers 66 unique, previously unknown correctness bugs in 888 of the remaining instances, all reported to developers.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 5,
-   "github": null,
+   "upvotes": 12,
+   "github": "https://github.com/TensorLean/TensorLean",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.05654",
+   "pdf": "https://arxiv.org/pdf/2612.05654",
+   "hf": "https://huggingface.co/papers/2612.05654",
+   "score": 1.6407
+  },
+  {
+   "id": "2612.04357",
+   "title": "Grounded Policy Learning for Computer Use Agents",
+   "authors": [
+    "Hyunseo Yang",
+    "Byungwoo Jeon",
+    "Jinheon Baek",
+    "Jinwoo Shin"
+   ],
+   "abstract": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when only the current screenshot is edited. With only 1K AgentNet demonstrations, GPL improves the OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B and from 63.6% to 68.3% on UI-Venus-2-9B, while increasing screen sensitivity index from 54.7 to 63.0 on Qwen3.5-9B.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 39,
+   "github": "https://github.com/yanghyeonseo/GPL",
    "source": "hf",
    "categories": [],
    "methods": [
     "rl"
    ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06161",
-   "pdf": "https://arxiv.org/pdf/2612.06161",
-   "hf": "https://huggingface.co/papers/2612.06161",
-   "score": 1.8131
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.04357",
+   "pdf": "https://arxiv.org/pdf/2612.04357",
+   "hf": "https://huggingface.co/papers/2612.04357",
+   "score": 1.636
   },
   {
    "id": "2612.04354",
@@ -1587,31 +1635,38 @@
    "url": "https://arxiv.org/abs/2612.04354",
    "pdf": "https://arxiv.org/pdf/2612.04354",
    "hf": "https://huggingface.co/papers/2612.04354",
-   "score": 1.8013
+   "score": 1.6319
   },
   {
-   "id": "2612.04357",
-   "title": "Grounded Policy Learning for Computer Use Agents",
+   "id": "2611.40308",
+   "title": "Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning",
    "authors": [
-    "Hyunseo Yang",
-    "Byungwoo Jeon",
-    "Jinheon Baek",
-    "Jinwoo Shin"
+    "Zhen Zhang",
+    "Wenfang Sun",
+    "Cheng Li",
+    "Le Wu",
+    "Hefei Xu",
+    "Yingjun Du",
+    "Min Hou",
+    "Cees G. M. Snoek"
    ],
-   "abstract": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when only the current screenshot is edited. With only 1K AgentNet demonstrations, GPL improves the OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B and from 63.6% to 68.3% on UI-Venus-2-9B, while increasing screen sensitivity index from 54.7 to 63.0 on Qwen3.5-9B.",
-   "published": "2026-12-01T19:00:00Z",
-   "upvotes": 37,
-   "github": "https://github.com/yanghyeonseo/GPL",
+   "abstract": "Consensus-based test-time reinforcement learning adapts vision-language models on unlabeled test data by rewarding agreement among sampled answers. Yet responses with the same final answer can differ in their reliance on visual evidence: some draw on the image, while others arrive at that answer primarily through language priors. Answer-consensus rewards do not distinguish between them. Our key insight is that visual dependence should be tested on the evidence each response actually uses rather than on the image as a whole: attention indicates where a response's reasoning looks, and occluding only those regions while keeping the rest of the image reveals whether that reasoning needs them. We propose Visual-Dependence Reward (ViDeR), which augments answer consensus with a response-specific measure of sensitivity to visual evidence. Rather than perturbing the entire image, ViDeR uses each response's reasoning-token attention to identify candidate evidence and selectively occludes the corresponding regions. It then scores the same response under the original and occluded images, measuring the attention-weighted decrease in token likelihood. This score estimates how strongly the response depends on the selected visual evidence and modulates its answer-frequency reward. Consequently, responses with identical final answers can receive different learning signals, without requiring answer labels or region annotations. Across eight benchmarks and six backbones, ViDeR achieves the highest average benchmark score on each backbone among the evaluated methods.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 3,
+   "github": "https://github.com/Zhangzhen258/ViDeR",
    "source": "hf",
    "categories": [],
    "methods": [
+    "attention",
     "rl"
    ],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.04357",
-   "pdf": "https://arxiv.org/pdf/2612.04357",
-   "hf": "https://huggingface.co/papers/2612.04357",
-   "score": 1.7878
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2611.40308",
+   "pdf": "https://arxiv.org/pdf/2611.40308",
+   "hf": "https://huggingface.co/papers/2611.40308",
+   "score": 1.613
   },
   {
    "id": "2612.06298",
@@ -1645,7 +1700,7 @@
    "url": "https://arxiv.org/abs/2612.06298",
    "pdf": "https://arxiv.org/pdf/2612.06298",
    "hf": "https://huggingface.co/papers/2612.06298",
-   "score": 1.7805
+   "score": 1.613
   },
   {
    "id": "2612.06293",
@@ -1674,7 +1729,7 @@
    "url": "https://arxiv.org/abs/2612.06293",
    "pdf": "https://arxiv.org/pdf/2612.06293",
    "hf": "https://huggingface.co/papers/2612.06293",
-   "score": 1.7805
+   "score": 1.613
   },
   {
    "id": "2612.04814",
@@ -1704,31 +1759,7 @@
    "url": "https://arxiv.org/abs/2612.04814",
    "pdf": "https://arxiv.org/pdf/2612.04814",
    "hf": "https://huggingface.co/papers/2612.04814",
-   "score": 1.7805
-  },
-  {
-   "id": "2612.05654",
-   "title": "TensorLean: Formal Verification of Production GPU Kernels",
-   "authors": [
-    "Wei Qiang",
-    "Ganxiang Yang",
-    "Yi Rong",
-    "Ronghui Gu"
-   ],
-   "abstract": "GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but it has never reached production GPU kernels. We present TensorLean, the first framework to formally verify production GPU kernels. To reduce manual effort, TensorLean verifies the kernel's compiled PTX against tensor-level specifications that can be shared across kernels and their thousands of instances. Given the kernel's PTX, TensorLean builds a symbolic happens-before graph over formalized PTX semantics to capture all valid inputs, launch configurations, and concurrent schedules in a single run. On this graph, it first verifies data-race freedom and termination, thereby reducing concurrent executions to finite, sequential ones. It then uses a push/pull model to compute PTX memory updates and proves their functional correctness against the specification over reals with SMT solvers. Finally, TensorLean extends the correctness guarantee to the kernel's actual floating-point PTX via inductive round-off bound inference. For scalability, TensorLean further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints. We mechanize the PTX semantics and soundness proofs in Lean 4 and evaluate TensorLean on 2,078 kernel instances covering all 143 kernels in FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. It proves 1,180 instances correct and uncovers 66 unique, previously unknown correctness bugs in 888 of the remaining instances, all reported to developers.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 11,
-   "github": "https://github.com/TensorLean/TensorLean",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.05654",
-   "pdf": "https://arxiv.org/pdf/2612.05654",
-   "hf": "https://huggingface.co/papers/2612.05654",
-   "score": 1.7749
+   "score": 1.613
   },
   {
    "id": "2612.02557",
@@ -1791,7 +1822,7 @@
    "url": "https://arxiv.org/abs/2612.02557",
    "pdf": "https://arxiv.org/pdf/2612.02557",
    "hf": "https://huggingface.co/papers/2612.02557",
-   "score": 1.7664
+   "score": 1.6002
   },
   {
    "id": "2611.41659",
@@ -1808,7 +1839,7 @@
    ],
    "abstract": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet this trade-off lacks systematic human-referenced evaluation. We introduce ScreenSpot-Efficiency (SS-E), the most comprehensive GUI grounding efficiency benchmark to date. Its 9,160 tasks from real screen recordings span 36 scenario types across diverse devices, covering the vast majority of everyday work and life scenarios. These tasks cover routine grounding for fast localization in common operations and time-sensitive grounding for timely responses to interface changes and other participants' actions. We annotate every task in SS-E and 4 influential grounding benchmarks with human expert completion times. We propose Human-referenced Grounding Accuracy-Time Efficiency (H-GATE), a metric jointly evaluating accuracy and latency against per-task references. Our evaluation spans 5 benchmarks, 7 GPU types, 14 model families, 38 models, and 87 inference configurations. State-of-the-art agents approach human expert efficiency on simple tasks, yet all evaluated agents lag substantially behind on tasks involving small targets, complex interfaces, and stringent response-time requirements, as in SS-E. Extended reasoning and zooming generally reduce efficiency. Moderate reductions in visual-token budgets improve efficiency for some models. Some reduced budgets increase latency relative to the default setting, while aggressive reductions sharply lower grounding accuracy. The most efficient model varies across hardware, and mixture-of-experts models show strong efficiency potential. SS-E and H-GATE support human-referenced efficiency evaluation and guide the development of accurate, responsive GUI agents.",
    "published": "2026-11-29T19:00:00Z",
-   "upvotes": 278,
+   "upvotes": 281,
    "github": "https://github.com/DANG-ai/ScreenSpot-Efficiency-Code",
    "source": "hf",
    "categories": [],
@@ -1822,7 +1853,7 @@
    "url": "https://arxiv.org/abs/2611.41659",
    "pdf": "https://arxiv.org/pdf/2611.41659",
    "hf": "https://huggingface.co/papers/2611.41659",
-   "score": 1.7468
+   "score": 1.5845
   },
   {
    "id": "2612.03230",
@@ -1850,7 +1881,7 @@
    "url": "https://arxiv.org/abs/2612.03230",
    "pdf": "https://arxiv.org/pdf/2612.03230",
    "hf": "https://huggingface.co/papers/2612.03230",
-   "score": 1.7425
+   "score": 1.5786
   },
   {
    "id": "2612.02018",
@@ -1878,7 +1909,37 @@
    "url": "https://arxiv.org/abs/2612.02018",
    "pdf": "https://arxiv.org/pdf/2612.02018",
    "hf": "https://huggingface.co/papers/2612.02018",
-   "score": 1.7369
+   "score": 1.5735
+  },
+  {
+   "id": "2612.04874",
+   "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+   "authors": [
+    "Zaid Khan",
+    "Joykirat Singh",
+    "Runchu Tian",
+    "Justin Chih-Yao Chen",
+    "Akshay Nambi",
+    "Hyunji Lee",
+    "Elias Stengel-Eskin",
+    "Mohit Bansal"
+   ],
+   "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model's level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 10,
+   "github": "https://github.com/joykirat18/Tmin",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.04874",
+   "pdf": "https://arxiv.org/pdf/2612.04874",
+   "hf": "https://huggingface.co/papers/2612.04874",
+   "score": 1.5723
   },
   {
    "id": "2612.06302",
@@ -1910,7 +1971,7 @@
    "url": "https://arxiv.org/abs/2612.06302",
    "pdf": "https://arxiv.org/pdf/2612.06302",
    "hf": "https://huggingface.co/papers/2612.06302",
-   "score": 1.7307
+   "score": 1.568
   },
   {
    "id": "2612.03329",
@@ -1936,7 +1997,7 @@
    "url": "https://arxiv.org/abs/2612.03329",
    "pdf": "https://arxiv.org/pdf/2612.03329",
    "hf": "https://huggingface.co/papers/2612.03329",
-   "score": 1.7161
+   "score": 1.5547
   },
   {
    "id": "2612.04228",
@@ -1967,7 +2028,29 @@
    "url": "https://arxiv.org/abs/2612.04228",
    "pdf": "https://arxiv.org/pdf/2612.04228",
    "hf": "https://huggingface.co/papers/2612.04228",
-   "score": 1.7101
+   "score": 1.5493
+  },
+  {
+   "id": "2612.04123",
+   "title": "Variable-size Discovery and Representation of Atomic Propositions",
+   "authors": [
+    "Francesco Ortame",
+    "Roberto Navigli"
+   ],
+   "abstract": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 9,
+   "github": "https://github.com/SapienzaNLP/APE",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.04123",
+   "pdf": "https://arxiv.org/pdf/2612.04123",
+   "hf": "https://huggingface.co/papers/2612.04123",
+   "score": 1.5483
   },
   {
    "id": "2611.40556",
@@ -2026,59 +2109,7 @@
    "url": "https://arxiv.org/abs/2611.40556",
    "pdf": "https://arxiv.org/pdf/2611.40556",
    "hf": "https://huggingface.co/papers/2611.40556",
-   "score": 1.709
-  },
-  {
-   "id": "2612.04874",
-   "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
-   "authors": [
-    "Zaid Khan",
-    "Joykirat Singh",
-    "Runchu Tian",
-    "Justin Chih-Yao Chen",
-    "Akshay Nambi",
-    "Hyunji Lee",
-    "Elias Stengel-Eskin",
-    "Mohit Bansal"
-   ],
-   "abstract": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model's level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 9,
-   "github": "https://github.com/joykirat18/Tmin",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "rl"
-   ],
-   "tags": [
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.04874",
-   "pdf": "https://arxiv.org/pdf/2612.04874",
-   "hf": "https://huggingface.co/papers/2612.04874",
-   "score": 1.6925
-  },
-  {
-   "id": "2612.04123",
-   "title": "Variable-size Discovery and Representation of Atomic Propositions",
-   "authors": [
-    "Francesco Ortame",
-    "Roberto Navigli"
-   ],
-   "abstract": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
-   "published": "2026-12-01T19:00:00Z",
-   "upvotes": 8,
-   "github": "https://github.com/SapienzaNLP/APE",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.04123",
-   "pdf": "https://arxiv.org/pdf/2612.04123",
-   "hf": "https://huggingface.co/papers/2612.04123",
-   "score": 1.6719
+   "score": 1.5483
   },
   {
    "id": "2612.02942",
@@ -2105,7 +2136,33 @@
    "url": "https://arxiv.org/abs/2612.02942",
    "pdf": "https://arxiv.org/pdf/2612.02942",
    "hf": "https://huggingface.co/papers/2612.02942",
-   "score": 1.6719
+   "score": 1.5147
+  },
+  {
+   "id": "2612.03471",
+   "title": "Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics",
+   "authors": [
+    "Xin Li",
+    "Yuchen Xie",
+    "Hao Jiang",
+    "Wei Chow",
+    "Jia-Wang Bian",
+    "Chau Yuen"
+   ],
+   "abstract": "Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt. Recent agents simulate the motion first and have a generator render it, but none checks the delivered video against its simulation, and the generator can drift from it. We introduce PhysVideo, an agent that also measures acceleration, period and rebound ratio in each generated video and reconciles them with its own simulation. Where the two disagree, it repairs a wrong program by simulating again, at no generator cost, and a drifted render with one more generator call. Every delivered video comes with a physics bill that lists the requested, simulated and measured values. To test it, we build PhysSpec, 600 rigid-body tasks with simulated reference outcomes. On a sealed split of 300 tasks, PhysVideo passes 86.3% (55.7% under a verified check), while text-to-video generation reaches 1.6% when a vision-language model picks the best of eight samples. The verified check requires a correct program and a video whose tracked motion follows the simulation recorded in its bill. With each of five planners, PhysVideo passes 11.6 to 17.9 points more single-event tasks under an independent measurer than an agent that checks only the simulation. It uses 1.3 to 2.7 generator calls instead of eight. Verifiable outcomes also pick better renders than learned judges and train a better open planner than a judge's filter.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 8,
+   "github": "https://github.com/LiXin97/PhysVideo",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.03471",
+   "pdf": "https://arxiv.org/pdf/2612.03471",
+   "hf": "https://huggingface.co/papers/2612.03471",
+   "score": 1.5147
   },
   {
    "id": "2612.02077",
@@ -2167,7 +2224,7 @@
    "url": "https://arxiv.org/abs/2612.02077",
    "pdf": "https://arxiv.org/pdf/2612.02077",
    "hf": "https://huggingface.co/papers/2612.02077",
-   "score": 1.6581
+   "score": 1.5021
   },
   {
    "id": "2612.06280",
@@ -2197,7 +2254,7 @@
    "url": "https://arxiv.org/abs/2612.06280",
    "pdf": "https://arxiv.org/pdf/2612.06280",
    "hf": "https://huggingface.co/papers/2612.06280",
-   "score": 1.6506
+   "score": 1.4953
   },
   {
    "id": "2612.04759",
@@ -2221,38 +2278,7 @@
    "url": "https://arxiv.org/abs/2612.04759",
    "pdf": "https://arxiv.org/pdf/2612.04759",
    "hf": "https://huggingface.co/papers/2612.04759",
-   "score": 1.6506
-  },
-  {
-   "id": "2611.40308",
-   "title": "Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning",
-   "authors": [
-    "Zhen Zhang",
-    "Wenfang Sun",
-    "Cheng Li",
-    "Le Wu",
-    "Hefei Xu",
-    "Yingjun Du",
-    "Min Hou",
-    "Cees G. M. Snoek"
-   ],
-   "abstract": "Consensus-based test-time reinforcement learning adapts vision-language models on unlabeled test data by rewarding agreement among sampled answers. Yet responses with the same final answer can differ in their reliance on visual evidence: some draw on the image, while others arrive at that answer primarily through language priors. Answer-consensus rewards do not distinguish between them. Our key insight is that visual dependence should be tested on the evidence each response actually uses rather than on the image as a whole: attention indicates where a response's reasoning looks, and occluding only those regions while keeping the rest of the image reveals whether that reasoning needs them. We propose Visual-Dependence Reward (ViDeR), which augments answer consensus with a response-specific measure of sensitivity to visual evidence. Rather than perturbing the entire image, ViDeR uses each response's reasoning-token attention to identify candidate evidence and selectively occludes the corresponding regions. It then scores the same response under the original and occluded images, measuring the attention-weighted decrease in token likelihood. This score estimates how strongly the response depends on the selected visual evidence and modulates its answer-frequency reward. Consequently, responses with identical final answers can receive different learning signals, without requiring answer labels or region annotations. Across eight benchmarks and six backbones, ViDeR achieves the highest average benchmark score on each backbone among the evaluated methods.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 2,
-   "github": "https://github.com/Zhangzhen258/ViDeR",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "attention",
-    "rl"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2611.40308",
-   "pdf": "https://arxiv.org/pdf/2611.40308",
-   "hf": "https://huggingface.co/papers/2611.40308",
-   "score": 1.6506
+   "score": 1.4953
   },
   {
    "id": "2612.05164",
@@ -2280,7 +2306,7 @@
    "url": "https://arxiv.org/abs/2612.05164",
    "pdf": "https://arxiv.org/pdf/2612.05164",
    "hf": "https://huggingface.co/papers/2612.05164",
-   "score": 1.6506
+   "score": 1.4953
   },
   {
    "id": "2612.02632",
@@ -2307,33 +2333,7 @@
    "url": "https://arxiv.org/abs/2612.02632",
    "pdf": "https://arxiv.org/pdf/2612.02632",
    "hf": "https://huggingface.co/papers/2612.02632",
-   "score": 1.6409
-  },
-  {
-   "id": "2612.03471",
-   "title": "Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics",
-   "authors": [
-    "Xin Li",
-    "Yuchen Xie",
-    "Hao Jiang",
-    "Wei Chow",
-    "Jia-Wang Bian",
-    "Chau Yuen"
-   ],
-   "abstract": "Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt. Recent agents simulate the motion first and have a generator render it, but none checks the delivered video against its simulation, and the generator can drift from it. We introduce PhysVideo, an agent that also measures acceleration, period and rebound ratio in each generated video and reconciles them with its own simulation. Where the two disagree, it repairs a wrong program by simulating again, at no generator cost, and a drifted render with one more generator call. Every delivered video comes with a physics bill that lists the requested, simulated and measured values. To test it, we build PhysSpec, 600 rigid-body tasks with simulated reference outcomes. On a sealed split of 300 tasks, PhysVideo passes 86.3% (55.7% under a verified check), while text-to-video generation reaches 1.6% when a vision-language model picks the best of eight samples. The verified check requires a correct program and a video whose tracked motion follows the simulation recorded in its bill. With each of five planners, PhysVideo passes 11.6 to 17.9 points more single-event tasks under an independent measurer than an agent that checks only the simulation. It uses 1.3 to 2.7 generator calls instead of eight. Verifiable outcomes also pick better renders than learned judges and train a better open planner than a judge's filter.",
-   "published": "2026-12-01T19:00:00Z",
-   "upvotes": 7,
-   "github": "https://github.com/LiXin97/PhysVideo",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.03471",
-   "pdf": "https://arxiv.org/pdf/2612.03471",
-   "hf": "https://huggingface.co/papers/2612.03471",
-   "score": 1.6305
+   "score": 1.4866
   },
   {
    "id": "2612.06314",
@@ -2364,7 +2364,7 @@
    "url": "https://arxiv.org/abs/2612.06314",
    "pdf": "https://arxiv.org/pdf/2612.06314",
    "hf": "https://huggingface.co/papers/2612.06314",
-   "score": 1.6299
+   "score": 1.4766
   },
   {
    "id": "2612.02452",
@@ -2420,7 +2420,7 @@
    "url": "https://arxiv.org/abs/2612.02452",
    "pdf": "https://arxiv.org/pdf/2612.02452",
    "hf": "https://huggingface.co/papers/2612.02452",
-   "score": 1.6194
+   "score": 1.4671
   },
   {
    "id": "2612.02403",
@@ -2476,7 +2476,7 @@
    "url": "https://arxiv.org/abs/2612.02403",
    "pdf": "https://arxiv.org/pdf/2612.02403",
    "hf": "https://huggingface.co/papers/2612.02403",
-   "score": 1.6031
+   "score": 1.4523
   },
   {
    "id": "2612.00589",
@@ -2502,7 +2502,7 @@
    "url": "https://arxiv.org/abs/2612.00589",
    "pdf": "https://arxiv.org/pdf/2612.00589",
    "hf": "https://huggingface.co/papers/2612.00589",
-   "score": 1.5927
+   "score": 1.4429
   },
   {
    "id": "2612.03790",
@@ -2532,7 +2532,7 @@
    "url": "https://arxiv.org/abs/2612.03790",
    "pdf": "https://arxiv.org/pdf/2612.03790",
    "hf": "https://huggingface.co/papers/2612.03790",
-   "score": 1.5835
+   "score": 1.4346
   },
   {
    "id": "2612.02431",
@@ -2589,7 +2589,7 @@
    "url": "https://arxiv.org/abs/2612.02431",
    "pdf": "https://arxiv.org/pdf/2612.02431",
    "hf": "https://huggingface.co/papers/2612.02431",
-   "score": 1.5636
+   "score": 1.4165
   },
   {
    "id": "2612.06254",
@@ -2610,7 +2610,7 @@
    "url": "https://arxiv.org/abs/2612.06254",
    "pdf": "https://arxiv.org/pdf/2612.06254",
    "hf": "https://huggingface.co/papers/2612.06254",
-   "score": 1.5314
+   "score": 1.3874
   },
   {
    "id": "2612.02356",
@@ -2657,7 +2657,7 @@
    "url": "https://arxiv.org/abs/2612.02356",
    "pdf": "https://arxiv.org/pdf/2612.02356",
    "hf": "https://huggingface.co/papers/2612.02356",
-   "score": 1.5264
+   "score": 1.3829
   },
   {
    "id": "2612.04174",
@@ -2687,7 +2687,7 @@
    "url": "https://arxiv.org/abs/2612.04174",
    "pdf": "https://arxiv.org/pdf/2612.04174",
    "hf": "https://huggingface.co/papers/2612.04174",
-   "score": 1.5132
+   "score": 1.3709
   },
   {
    "id": "2612.01153",
@@ -2742,7 +2742,7 @@
    "url": "https://arxiv.org/abs/2612.01153",
    "pdf": "https://arxiv.org/pdf/2612.01153",
    "hf": "https://huggingface.co/papers/2612.01153",
-   "score": 1.492
+   "score": 1.3517
   },
   {
    "id": "2612.03426",
@@ -2771,7 +2771,7 @@
    "url": "https://arxiv.org/abs/2612.03426",
    "pdf": "https://arxiv.org/pdf/2612.03426",
    "hf": "https://huggingface.co/papers/2612.03426",
-   "score": 1.4663
+   "score": 1.3284
   },
   {
    "id": "2612.01964",
@@ -2797,7 +2797,7 @@
    "url": "https://arxiv.org/abs/2612.01964",
    "pdf": "https://arxiv.org/pdf/2612.01964",
    "hf": "https://huggingface.co/papers/2612.01964",
-   "score": 1.4421
+   "score": 1.3064
   },
   {
    "id": "2612.02432",
@@ -2827,7 +2827,7 @@
    "url": "https://arxiv.org/abs/2612.02432",
    "pdf": "https://arxiv.org/pdf/2612.02432",
    "hf": "https://huggingface.co/papers/2612.02432",
-   "score": 1.4231
+   "score": 1.2893
   },
   {
    "id": "2611.40972",
@@ -2886,7 +2886,7 @@
    "url": "https://arxiv.org/abs/2611.40972",
    "pdf": "https://arxiv.org/pdf/2611.40972",
    "hf": "https://huggingface.co/papers/2611.40972",
-   "score": 1.4116
+   "score": 1.2789
   },
   {
    "id": "2612.01681",
@@ -2912,7 +2912,7 @@
    "url": "https://arxiv.org/abs/2612.01681",
    "pdf": "https://arxiv.org/pdf/2612.01681",
    "hf": "https://huggingface.co/papers/2612.01681",
-   "score": 1.4064
+   "score": 1.2741
   },
   {
    "id": "2611.41909",
@@ -2963,7 +2963,7 @@
    "url": "https://arxiv.org/abs/2611.41909",
    "pdf": "https://arxiv.org/pdf/2611.41909",
    "hf": "https://huggingface.co/papers/2611.41909",
-   "score": 1.4041
+   "score": 1.2721
   },
   {
    "id": "2612.02332",
@@ -2992,7 +2992,7 @@
    "url": "https://arxiv.org/abs/2612.02332",
    "pdf": "https://arxiv.org/pdf/2612.02332",
    "hf": "https://huggingface.co/papers/2612.02332",
-   "score": 1.4028
+   "score": 1.2709
   },
   {
    "id": "2603.26738",
@@ -3022,7 +3022,7 @@
    "url": "https://arxiv.org/abs/2603.26738",
    "pdf": "https://arxiv.org/pdf/2603.26738",
    "hf": "https://huggingface.co/papers/2603.26738",
-   "score": 1.3867
+   "score": 1.2562
   },
   {
    "id": "2612.03578",
@@ -3049,7 +3049,7 @@
    "url": "https://arxiv.org/abs/2612.03578",
    "pdf": "https://arxiv.org/pdf/2612.03578",
    "hf": "https://huggingface.co/papers/2612.03578",
-   "score": 1.3867
+   "score": 1.2562
   },
   {
    "id": "2612.01173",
@@ -3072,7 +3072,7 @@
    "url": "https://arxiv.org/abs/2612.01173",
    "pdf": "https://arxiv.org/pdf/2612.01173",
    "hf": "https://huggingface.co/papers/2612.01173",
-   "score": 1.3809
+   "score": 1.251
   },
   {
    "id": "2612.02439",
@@ -3121,7 +3121,7 @@
    "url": "https://arxiv.org/abs/2612.02439",
    "pdf": "https://arxiv.org/pdf/2612.02439",
    "hf": "https://huggingface.co/papers/2612.02439",
-   "score": 1.3809
+   "score": 1.251
   },
   {
    "id": "2612.04204",
@@ -3149,7 +3149,7 @@
    "url": "https://arxiv.org/abs/2612.04204",
    "pdf": "https://arxiv.org/pdf/2612.04204",
    "hf": "https://huggingface.co/papers/2612.04204",
-   "score": 1.3479
+   "score": 1.2211
   },
   {
    "id": "2612.02243",
@@ -3179,7 +3179,7 @@
    "url": "https://arxiv.org/abs/2612.02243",
    "pdf": "https://arxiv.org/pdf/2612.02243",
    "hf": "https://huggingface.co/papers/2612.02243",
-   "score": 1.331
+   "score": 1.2058
   },
   {
    "id": "2612.02329",
@@ -3207,7 +3207,7 @@
    "url": "https://arxiv.org/abs/2612.02329",
    "pdf": "https://arxiv.org/pdf/2612.02329",
    "hf": "https://huggingface.co/papers/2612.02329",
-   "score": 1.3169
+   "score": 1.193
   },
   {
    "id": "2612.03383",
@@ -3237,7 +3237,7 @@
    "url": "https://arxiv.org/abs/2612.03383",
    "pdf": "https://arxiv.org/pdf/2612.03383",
    "hf": "https://huggingface.co/papers/2612.03383",
-   "score": 1.3169
+   "score": 1.193
   },
   {
    "id": "2611.40699",
@@ -3268,7 +3268,7 @@
    "url": "https://arxiv.org/abs/2611.40699",
    "pdf": "https://arxiv.org/pdf/2611.40699",
    "hf": "https://huggingface.co/papers/2611.40699",
-   "score": 1.3039
+   "score": 1.1812
   },
   {
    "id": "2612.02438",
@@ -3293,7 +3293,7 @@
    "url": "https://arxiv.org/abs/2612.02438",
    "pdf": "https://arxiv.org/pdf/2612.02438",
    "hf": "https://huggingface.co/papers/2612.02438",
-   "score": 1.3021
+   "score": 1.1796
   },
   {
    "id": "2612.00853",
@@ -3321,7 +3321,7 @@
    "url": "https://arxiv.org/abs/2612.00853",
    "pdf": "https://arxiv.org/pdf/2612.00853",
    "hf": "https://huggingface.co/papers/2612.00853",
-   "score": 1.3021
+   "score": 1.1796
   },
   {
    "id": "2612.02821",
@@ -3349,7 +3349,7 @@
    "url": "https://arxiv.org/abs/2612.02821",
    "pdf": "https://arxiv.org/pdf/2612.02821",
    "hf": "https://huggingface.co/papers/2612.02821",
-   "score": 1.2987
+   "score": 1.1765
   },
   {
    "id": "2611.41879",
@@ -3378,7 +3378,7 @@
    "url": "https://arxiv.org/abs/2611.41879",
    "pdf": "https://arxiv.org/pdf/2611.41879",
    "hf": "https://huggingface.co/papers/2611.41879",
-   "score": 1.2913
+   "score": 1.1698
   },
   {
    "id": "2612.06320",
@@ -3406,7 +3406,7 @@
    "url": "https://arxiv.org/abs/2612.06320",
    "pdf": "https://arxiv.org/pdf/2612.06320",
    "hf": "https://huggingface.co/papers/2612.06320",
-   "score": 1.2888
+   "score": 1.1676
   },
   {
    "id": "2612.06316",
@@ -3442,7 +3442,7 @@
    "url": "https://arxiv.org/abs/2612.06316",
    "pdf": "https://arxiv.org/pdf/2612.06316",
    "hf": "https://huggingface.co/papers/2612.06316",
-   "score": 1.2888
+   "score": 1.1676
   },
   {
    "id": "2612.06315",
@@ -3474,7 +3474,7 @@
    "url": "https://arxiv.org/abs/2612.06315",
    "pdf": "https://arxiv.org/pdf/2612.06315",
    "hf": "https://huggingface.co/papers/2612.06315",
-   "score": 1.2888
+   "score": 1.1676
   },
   {
    "id": "2612.06311",
@@ -3504,7 +3504,7 @@
    "url": "https://arxiv.org/abs/2612.06311",
    "pdf": "https://arxiv.org/pdf/2612.06311",
    "hf": "https://huggingface.co/papers/2612.06311",
-   "score": 1.2887
+   "score": 1.1675
   },
   {
    "id": "2612.06306",
@@ -3531,7 +3531,7 @@
    "url": "https://arxiv.org/abs/2612.06306",
    "pdf": "https://arxiv.org/pdf/2612.06306",
    "hf": "https://huggingface.co/papers/2612.06306",
-   "score": 1.2887
+   "score": 1.1674
   },
   {
    "id": "2612.06304",
@@ -3559,7 +3559,7 @@
    "url": "https://arxiv.org/abs/2612.06304",
    "pdf": "https://arxiv.org/pdf/2612.06304",
    "hf": "https://huggingface.co/papers/2612.06304",
-   "score": 1.2886
+   "score": 1.1674
   },
   {
    "id": "2612.06297",
@@ -3596,7 +3596,7 @@
    "url": "https://arxiv.org/abs/2612.06297",
    "pdf": "https://arxiv.org/pdf/2612.06297",
    "hf": "https://huggingface.co/papers/2612.06297",
-   "score": 1.2882
+   "score": 1.167
   },
   {
    "id": "2612.06292",
@@ -3623,7 +3623,7 @@
    "url": "https://arxiv.org/abs/2612.06292",
    "pdf": "https://arxiv.org/pdf/2612.06292",
    "hf": "https://huggingface.co/papers/2612.06292",
-   "score": 1.2881
+   "score": 1.167
   },
   {
    "id": "2612.06279",
@@ -3653,7 +3653,7 @@
    "url": "https://arxiv.org/abs/2612.06279",
    "pdf": "https://arxiv.org/pdf/2612.06279",
    "hf": "https://huggingface.co/papers/2612.06279",
-   "score": 1.2874
+   "score": 1.1664
   },
   {
    "id": "2612.06274",
@@ -3682,7 +3682,7 @@
    "url": "https://arxiv.org/abs/2612.06274",
    "pdf": "https://arxiv.org/pdf/2612.06274",
    "hf": "https://huggingface.co/papers/2612.06274",
-   "score": 1.2869
+   "score": 1.1659
   },
   {
    "id": "2612.06273",
@@ -3711,7 +3711,7 @@
    "url": "https://arxiv.org/abs/2612.06273",
    "pdf": "https://arxiv.org/pdf/2612.06273",
    "hf": "https://huggingface.co/papers/2612.06273",
-   "score": 1.2869
+   "score": 1.1659
   },
   {
    "id": "2611.40933",
@@ -3770,7 +3770,7 @@
    "url": "https://arxiv.org/abs/2611.40933",
    "pdf": "https://arxiv.org/pdf/2611.40933",
    "hf": "https://huggingface.co/papers/2611.40933",
-   "score": 1.2864
+   "score": 1.1654
   },
   {
    "id": "2612.03699",
@@ -3796,7 +3796,7 @@
    "url": "https://arxiv.org/abs/2612.03699",
    "pdf": "https://arxiv.org/pdf/2612.03699",
    "hf": "https://huggingface.co/papers/2612.03699",
-   "score": 1.2855
+   "score": 1.1646
   },
   {
    "id": "2612.03722",
@@ -3827,7 +3827,7 @@
    "url": "https://arxiv.org/abs/2612.03722",
    "pdf": "https://arxiv.org/pdf/2612.03722",
    "hf": "https://huggingface.co/papers/2612.03722",
-   "score": 1.2855
+   "score": 1.1646
   },
   {
    "id": "2612.03464",
@@ -3850,7 +3850,7 @@
    "url": "https://arxiv.org/abs/2612.03464",
    "pdf": "https://arxiv.org/pdf/2612.03464",
    "hf": "https://huggingface.co/papers/2612.03464",
-   "score": 1.2855
+   "score": 1.1646
   },
   {
    "id": "2612.06255",
@@ -3879,7 +3879,7 @@
    "url": "https://arxiv.org/abs/2612.06255",
    "pdf": "https://arxiv.org/pdf/2612.06255",
    "hf": "https://huggingface.co/papers/2612.06255",
-   "score": 1.2855
+   "score": 1.1646
   },
   {
    "id": "2612.06251",
@@ -3904,7 +3904,7 @@
    "url": "https://arxiv.org/abs/2612.06251",
    "pdf": "https://arxiv.org/pdf/2612.06251",
    "hf": "https://huggingface.co/papers/2612.06251",
-   "score": 1.2852
+   "score": 1.1643
   },
   {
    "id": "2612.06248",
@@ -3934,7 +3934,7 @@
    "url": "https://arxiv.org/abs/2612.06248",
    "pdf": "https://arxiv.org/pdf/2612.06248",
    "hf": "https://huggingface.co/papers/2612.06248",
-   "score": 1.2849
+   "score": 1.164
   },
   {
    "id": "2612.06237",
@@ -3961,7 +3961,7 @@
    "url": "https://arxiv.org/abs/2612.06237",
    "pdf": "https://arxiv.org/pdf/2612.06237",
    "hf": "https://huggingface.co/papers/2612.06237",
-   "score": 1.2836
+   "score": 1.1629
   },
   {
    "id": "2612.06233",
@@ -3989,7 +3989,7 @@
    "url": "https://arxiv.org/abs/2612.06233",
    "pdf": "https://arxiv.org/pdf/2612.06233",
    "hf": "https://huggingface.co/papers/2612.06233",
-   "score": 1.2832
+   "score": 1.1625
   },
   {
    "id": "2612.06223",
@@ -4023,7 +4023,7 @@
    "url": "https://arxiv.org/abs/2612.06223",
    "pdf": "https://arxiv.org/pdf/2612.06223",
    "hf": "https://huggingface.co/papers/2612.06223",
-   "score": 1.2821
+   "score": 1.1615
   },
   {
    "id": "2611.41901",
@@ -4049,7 +4049,7 @@
    "url": "https://arxiv.org/abs/2611.41901",
    "pdf": "https://arxiv.org/pdf/2611.41901",
    "hf": "https://huggingface.co/papers/2611.41901",
-   "score": 1.2821
+   "score": 1.1615
   },
   {
    "id": "2612.06201",
@@ -4074,7 +4074,7 @@
    "url": "https://arxiv.org/abs/2612.06201",
    "pdf": "https://arxiv.org/pdf/2612.06201",
    "hf": "https://huggingface.co/papers/2612.06201",
-   "score": 1.2794
+   "score": 1.1591
   },
   {
    "id": "2612.06185",
@@ -4108,7 +4108,7 @@
    "url": "https://arxiv.org/abs/2612.06185",
    "pdf": "https://arxiv.org/pdf/2612.06185",
    "hf": "https://huggingface.co/papers/2612.06185",
-   "score": 1.2778
+   "score": 1.1576
   },
   {
    "id": "2612.06177",
@@ -4134,7 +4134,7 @@
    "url": "https://arxiv.org/abs/2612.06177",
    "pdf": "https://arxiv.org/pdf/2612.06177",
    "hf": "https://huggingface.co/papers/2612.06177",
-   "score": 1.2764
+   "score": 1.1563
   }
  ]
 }
