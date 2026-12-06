@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T22:39:50Z",
+ "generated_at": "2026-12-06T13:11:20Z",
  "items": [
   {
    "id": "2612.05086",
@@ -16,7 +16,7 @@
    ],
    "abstract": "Simulating a hypothetical scenario in a real city requires more than rendering it: one must determine what the scenario implies at that location, and where and from what height to observe it. A flood spreading across a district is best seen from above; a tree falling onto a street, from the ground. A recent real-city world model, Seoul World Model (SWM1), renders long-range videos across Seoul from retrieved street-view images, but it leaves these decisions to user-specified text prompts and camera paths, and it observes the city only from street level. To mitigate these limitations, we present Seoul World Model 2 (SWM2), an agentic world simulator that makes these decisions from a natural-language query and observes the city from street level to aerial views. Its agentic workflow derives scenario constraints from terrain, building, and other geospatial records, and plans a camera route at the altitude the scenario calls for. It then edits the retrieved references into a simulation draft that shows the scenario's extent and progression while preserving the surrounding cityscape, and the world model synthesizes the dynamics between these states. To observe the city from above, we synthesize flight videos from sparse aerial panoramas. The world model is trained jointly on aerial and street-level videos, with camera motion normalized to a shared scale so that the same camera control applies at both altitudes. SWM2 reduces street-level FVD by 27.3% and aerial camera error by 65.9% relative to SWM1. It also achieves the best simulation performance among the evaluated video world models and video editing models.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 96,
+   "upvotes": 100,
    "github": "https://github.com/naver-ai/seoul-world-model-2",
    "source": "hf",
    "categories": [],
@@ -53,7 +53,7 @@
    "url": "https://arxiv.org/abs/2612.05086",
    "pdf": "https://arxiv.org/pdf/2612.05086",
    "hf": "https://huggingface.co/papers/2612.05086",
-   "score": 2.9178
+   "score": 2.5223
   },
   {
    "id": "2612.06322",
@@ -70,7 +70,7 @@
    ],
    "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 77,
+   "upvotes": 78,
    "github": null,
    "source": "hf",
    "categories": [
@@ -115,7 +115,7 @@
    "url": "https://arxiv.org/abs/2612.06322",
    "pdf": "https://arxiv.org/pdf/2612.06322",
    "hf": "https://huggingface.co/papers/2612.06322",
-   "score": 2.6922
+   "score": 2.3186
   },
   {
    "id": "2612.05524",
@@ -146,7 +146,7 @@
    "url": "https://arxiv.org/abs/2612.05524",
    "pdf": "https://arxiv.org/pdf/2612.05524",
    "hf": "https://huggingface.co/papers/2612.05524",
-   "score": 2.5102
+   "score": 2.1577
   },
   {
    "id": "2612.05396",
@@ -161,7 +161,7 @@
    ],
    "abstract": "Interactive world models must follow navigation commands and preserve spatial memory over long interactions. Existing benchmarks rarely evaluate interactions beyond several minutes. We introduce WBench-Long, a benchmark of 840 first-person navigation sessions across 120 environments, with durations from one minute to one hour. Our evaluation uses shared equal-duration inverse-action scripts, local motion estimation to limit accumulated pose estimation drift, and gated revisit verification to exclude stationary or collapsed rollouts. We validate the metrics through controlled failure tests and human studies. Evaluation of 17 open-weight models reveals three failure modes missed by short-session benchmarks. Nearly half reach their native generation limits within minutes and rarely recover earlier places after restarts. Of the 9 models that generate continuously for an hour, 6 show a statistically significant rise in rotation error on identical commands. Optical flow confirms a loss of turn direction in 3 of these models. Revisit success also declines with the interval between visits across all architectures. Even the strongest model passes 82.52% of revisits within 2 minutes but only 19.39% beyond 10 minutes. Sustained control and spatial memory remain open challenges for hour-long interactive world modeling.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 32,
+   "upvotes": 33,
    "github": "https://github.com/meituan-longcat/WBench-Long",
    "source": "hf",
    "categories": [],
@@ -172,7 +172,7 @@
    "url": "https://arxiv.org/abs/2612.05396",
    "pdf": "https://arxiv.org/pdf/2612.05396",
    "hf": "https://huggingface.co/papers/2612.05396",
-   "score": 2.4766
+   "score": 2.1393
   },
   {
    "id": "2612.05163",
@@ -189,7 +189,7 @@
    ],
    "abstract": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback. We introduce EviPilot, a VLM trained through a unified code-based harness that connects visual reasoning and environment interaction. A persistent Python workspace enables the model to compose tools, compute over their outputs, and reuse intermediate results. Training combines cold-start supervised fine-tuning with agentic reinforcement learning guided by verifiable answer rewards. Visual inputs remain fixed during training, but reasoning is interactive: the model executes code, inspects feedback, and revises its computations. The resulting policy transfers to VIGIL and EmbodiedBench without simulator rollouts during post-training. Across 12 visual benchmarks and closed-loop embodied evaluations, EviPilot improves results over the base VLM using the same harness. Trajectory analyses reveal task-dependent tool use, feedback-guided revision, and evidence acquisition from updated observations. Additional RL on VIGIL training tasks further improves performance. These results establish visual-question training as a practical route to learning evidence-use capabilities for embodied execution.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 39,
+   "upvotes": 40,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -203,7 +203,7 @@
    "url": "https://arxiv.org/abs/2612.05163",
    "pdf": "https://arxiv.org/pdf/2612.05163",
    "hf": "https://huggingface.co/papers/2612.05163",
-   "score": 2.4189
+   "score": 2.0879
   },
   {
    "id": "2612.06310",
@@ -229,7 +229,7 @@
    "url": "https://arxiv.org/abs/2612.06310",
    "pdf": "https://arxiv.org/pdf/2612.06310",
    "hf": "https://huggingface.co/papers/2612.06310",
-   "score": 2.3642
+   "score": 2.0323
   },
   {
    "id": "2612.03216",
@@ -260,32 +260,7 @@
    "url": "https://arxiv.org/abs/2612.03216",
    "pdf": "https://arxiv.org/pdf/2612.03216",
    "hf": "https://huggingface.co/papers/2612.03216",
-   "score": 2.3124
-  },
-  {
-   "id": "2612.05233",
-   "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
-   "authors": [
-    "Marco Garosi",
-    "Niccolò Biondi",
-    "Tatiana Tommasi",
-    "Massimiliano Mancini",
-    "Elisa Ricci"
-   ],
-   "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without original task data. We introduce a new Continual Learning (CL) setting in which the base model is replaced mid-stream without past task data, and learning resumes. A successful upgrade achieves a compatible replacement: retaining acquired skills, improving general abilities over the old system, and outperforming the unadapted new model on prior tasks. Transferring knowledge at replacement time risks propagating the forgetting accumulated by the old model. To address this, we propose CoBe, which captures behavior when each task is learned, before it can be forgotten. After every task, CoBe writes a task bequest of web-retrieved images, generated questions, and model answers, storing no original examples. At replacement, training on bequests requires neither the retired model nor architectural correspondence. Across 72 configurations (three benchmarks, eight model upgrades, three CL methods), CoBe achieves 38 compatible replacements (vs. at most 10 for baselines) and outperforms the old system in 61 cases.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 18,
-   "github": "https://github.com/marco-garosi/CoBe",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.05233",
-   "pdf": "https://arxiv.org/pdf/2612.05233",
-   "hf": "https://huggingface.co/papers/2612.05233",
-   "score": 2.2506
+   "score": 1.9878
   },
   {
    "id": "2612.05439",
@@ -301,7 +276,7 @@
    ],
    "abstract": "Fine-grained vehicle recognition has largely been studied from ground-level views, while vision systems for future three-dimensional traffic will need to recognize vehicles from a wider range of viewpoints. From the air, the visible parts, projected shape, and scale of fine details change, so cues that distinguish models on the ground may no longer be reliable. To study this shift, we introduce \\datasetname, a multi-view dataset of parked ground vehicles photographed by a drone at varying elevation angles and flight altitudes. It provides vehicle crops with brand and model labels and links views of the same car to vehicle-relative camera positions. Spatial maps of recognition accuracy show that informative viewing regions can differ even between models of the same brand. This motivates a reinforcement learning framework for active recognition on recorded views. In replay, a shared recognizer combines the acquired images, and a policy uses its predictions and the supplied camera positions to select a viewpoint before its image is revealed. We evaluate accuracy as a function of view count and estimated acquisition time, including travel and capture. Learned selection improves accuracy over random acquisition, especially when only a few views are available. Brand-specific adaptation further improves recognition as observations accumulate. The dataset, analysis, and framework provide a basis for studying how drones can gather discriminative aerial evidence within a limited observation budget.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 25,
+   "upvotes": 27,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -315,7 +290,32 @@
    "url": "https://arxiv.org/abs/2612.05439",
    "pdf": "https://arxiv.org/pdf/2612.05439",
    "hf": "https://huggingface.co/papers/2612.05439",
-   "score": 2.2426
+   "score": 1.9538
+  },
+  {
+   "id": "2612.05233",
+   "title": "Compatible Multimodal Continual Learning Across Model Upgrades",
+   "authors": [
+    "Marco Garosi",
+    "Niccolò Biondi",
+    "Tatiana Tommasi",
+    "Massimiliano Mancini",
+    "Elisa Ricci"
+   ],
+   "abstract": "Continual learning systems are built to last, but their base models are not. As Multimodal Large Language Models improve, deployed systems must transfer acquired capabilities to new models without original task data. We introduce a new Continual Learning (CL) setting in which the base model is replaced mid-stream without past task data, and learning resumes. A successful upgrade achieves a compatible replacement: retaining acquired skills, improving general abilities over the old system, and outperforming the unadapted new model on prior tasks. Transferring knowledge at replacement time risks propagating the forgetting accumulated by the old model. To address this, we propose CoBe, which captures behavior when each task is learned, before it can be forgotten. After every task, CoBe writes a task bequest of web-retrieved images, generated questions, and model answers, storing no original examples. At replacement, training on bequests requires neither the retired model nor architectural correspondence. Across 72 configurations (three benchmarks, eight model upgrades, three CL methods), CoBe achieves 38 compatible replacements (vs. at most 10 for baselines) and outperforms the old system in 61 cases.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 19,
+   "github": "https://github.com/marco-garosi/CoBe",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.05233",
+   "pdf": "https://arxiv.org/pdf/2612.05233",
+   "hf": "https://huggingface.co/papers/2612.05233",
+   "score": 1.9527
   },
   {
    "id": "2612.04362",
@@ -369,7 +369,7 @@
    "url": "https://arxiv.org/abs/2612.04362",
    "pdf": "https://arxiv.org/pdf/2612.04362",
    "hf": "https://huggingface.co/papers/2612.04362",
-   "score": 2.2109
+   "score": 1.9005
   },
   {
    "id": "2612.05986",
@@ -402,7 +402,7 @@
    "url": "https://arxiv.org/abs/2612.05986",
    "pdf": "https://arxiv.org/pdf/2612.05986",
    "hf": "https://huggingface.co/papers/2612.05986",
-   "score": 2.2098
+   "score": 1.8996
   },
   {
    "id": "2612.05501",
@@ -428,7 +428,7 @@
    "url": "https://arxiv.org/abs/2612.05501",
    "pdf": "https://arxiv.org/pdf/2612.05501",
    "hf": "https://huggingface.co/papers/2612.05501",
-   "score": 2.1803
+   "score": 1.8742
   },
   {
    "id": "2612.04349",
@@ -481,7 +481,35 @@
    "url": "https://arxiv.org/abs/2612.04349",
    "pdf": "https://arxiv.org/pdf/2612.04349",
    "hf": "https://huggingface.co/papers/2612.04349",
-   "score": 2.1729
+   "score": 1.8678
+  },
+  {
+   "id": "2612.05810",
+   "title": "Probabilistic Transformers for Generative Models",
+   "authors": [
+    "Hyunsoo Lee",
+    "Jihwan Kim",
+    "Sanghyeok Chu",
+    "Jin Young Choi",
+    "Sungsu Hur",
+    "Bohyung Han"
+   ],
+   "abstract": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each probabilistic token is modeled as a Gaussian centered at its original deterministic representation, with variance characterizing its uncertainty. We then analytically propagate this uncertainty through pretrained Transformer blocks as an auxiliary state while preserving the original deterministic operations. In visual generation, this propagated uncertainty enables fine-grained control across three tasks: image refinement, video refinement, and image diversification. Empirically, we observe that high-uncertainty regions closely align with visible artifacts, suggesting that token-level uncertainty faithfully captures localized instability. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that its propagated uncertainty provides informative signals beyond deterministic features.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 14,
+   "github": "https://github.com/Hleephilip/ProbFormer_public",
+   "source": "hf",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.05810",
+   "pdf": "https://arxiv.org/pdf/2612.05810",
+   "hf": "https://huggingface.co/papers/2612.05810",
+   "score": 1.8515
   },
   {
    "id": "2612.03900",
@@ -543,7 +571,7 @@
    "url": "https://arxiv.org/abs/2612.03900",
    "pdf": "https://arxiv.org/pdf/2612.03900",
    "hf": "https://huggingface.co/papers/2612.03900",
-   "score": 2.1448
+   "score": 1.8436
   },
   {
    "id": "2612.05210",
@@ -573,35 +601,7 @@
    "url": "https://arxiv.org/abs/2612.05210",
    "pdf": "https://arxiv.org/pdf/2612.05210",
    "hf": "https://huggingface.co/papers/2612.05210",
-   "score": 2.1352
-  },
-  {
-   "id": "2612.05810",
-   "title": "Probabilistic Transformers for Generative Models",
-   "authors": [
-    "Hyunsoo Lee",
-    "Jihwan Kim",
-    "Sanghyeok Chu",
-    "Jin Young Choi",
-    "Sungsu Hur",
-    "Bohyung Han"
-   ],
-   "abstract": "Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each probabilistic token is modeled as a Gaussian centered at its original deterministic representation, with variance characterizing its uncertainty. We then analytically propagate this uncertainty through pretrained Transformer blocks as an auxiliary state while preserving the original deterministic operations. In visual generation, this propagated uncertainty enables fine-grained control across three tasks: image refinement, video refinement, and image diversification. Empirically, we observe that high-uncertainty regions closely align with visible artifacts, suggesting that token-level uncertainty faithfully captures localized instability. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that its propagated uncertainty provides informative signals beyond deterministic features.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 13,
-   "github": "https://github.com/Hleephilip/ProbFormer_public",
-   "source": "hf",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.05810",
-   "pdf": "https://arxiv.org/pdf/2612.05810",
-   "hf": "https://huggingface.co/papers/2612.05810",
-   "score": 2.1257
+   "score": 1.8354
   },
   {
    "id": "2612.06318",
@@ -633,7 +633,7 @@
    "url": "https://arxiv.org/abs/2612.06318",
    "pdf": "https://arxiv.org/pdf/2612.06318",
    "hf": "https://huggingface.co/papers/2612.06318",
-   "score": 2.0954
+   "score": 1.8011
   },
   {
    "id": "2612.04169",
@@ -688,7 +688,7 @@
    "url": "https://arxiv.org/abs/2612.04169",
    "pdf": "https://arxiv.org/pdf/2612.04169",
    "hf": "https://huggingface.co/papers/2612.04169",
-   "score": 2.0346
+   "score": 1.7489
   },
   {
    "id": "2612.04359",
@@ -745,7 +745,7 @@
    "url": "https://arxiv.org/abs/2612.04359",
    "pdf": "https://arxiv.org/pdf/2612.04359",
    "hf": "https://huggingface.co/papers/2612.04359",
-   "score": 2.0276
+   "score": 1.7429
   },
   {
    "id": "2612.03907",
@@ -762,7 +762,7 @@
    ],
    "abstract": "Scaling large language models has relied on growing parameters, data, and compute together, leaving open how far efficiency can be pushed at fixed parameter count, in both finite-data and fresh-data regimes. A natural route is superposition, reusing shared weights for multiple computation steps along the two orthogonal dimensions of autoregressive modeling. Vertical depth loops iterate shared layers within each token, while horizontal cross-token loops pass each position's final state to the next token. Unifying both promises compounding gains, yet naive single-stream composition creates a representational conflict between token identity and carried history, trailing a plain Looped baseline at matched compute. Guided by ablations and mechanistic analysis, we introduce the Recurloop Transformer, combining gated RMS-rescaled feedback, asymmetric two-stream multiplexing, and a periodic multi-pass schedule, where preserving an unperturbed token pathway enables cleaner information fusion between current tokens and carried history. Across 113M-1.3B parameters, Recurloop outperforms standard and looped baselines at every scale under matched tokens and FLOPs, delivering up to 2.39x FLOP efficiency (2.0x without data repetition), higher effective dense capacity, and 1.64x-1.85x H100 wall-clock training speedups. At 1.3B, Recurloop also achieves substantially stronger entity tracking and scratchpad-free code execution while surpassing Qwen3.5-2B-Base on the ten-task mean and all four math and coding benchmarks. Full-prefix decoding with Parallel KV caching aligns inference with training, adding +7.6 points at 1.3B while retaining 87%-93% of single-pass decode speed. We release all models, data, and code.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 127,
+   "upvotes": 129,
    "github": "https://github.com/zgcagi/Recurloop",
    "source": "hf",
    "categories": [],
@@ -773,7 +773,7 @@
    "url": "https://arxiv.org/abs/2612.03907",
    "pdf": "https://arxiv.org/pdf/2612.03907",
    "hf": "https://huggingface.co/papers/2612.03907",
-   "score": 2.0066
+   "score": 1.7291
   },
   {
    "id": "2612.00725",
@@ -797,7 +797,7 @@
    "url": "https://arxiv.org/abs/2612.00725",
    "pdf": "https://arxiv.org/pdf/2612.00725",
    "hf": "https://huggingface.co/papers/2612.00725",
-   "score": 1.9893
+   "score": 1.71
   },
   {
    "id": "2612.06137",
@@ -814,7 +814,7 @@
    ],
    "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false alarms, while slow autoregressive decoding hardcodes one blocking policy. We present PrismGuard, a runtime protection framework built around structured risk signals rather than monolithic verdicts. A State Tracker incrementally summarizes confirmed history into two isolated, verdict-free fields: Task Intent (user goals and restrictions) and Execution Environment (action progress and source-tagged observations), keeping pending tool arguments literal. A question-conditioned Signal Guard reads this state, the pending call, and typed safety questions in one forward pass, scoring all legal answer options in parallel with zero decoded tokens. Deterministic rules combine these signals, letting operators tune blocking strictness or append questions for unseen domains without retraining. Across four offline action-safety benchmarks, PrismGuard reaches up to 91.02% F1 and outperforms baselines by up to 10.60 F1 points on multi-step STAC attacks, while generative state compression cuts false-positive rates (FPR) on every benchmark by up to 22.95 percentage points over fixed truncation. On unseen contextual privacy risks (PrivacyLens), appending three questions to the frozen TS-Bench Guard yields 75.13% F1 at 10.73% FPR, outperforming prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory. In closed-loop deployments with host replanning, the same frozen Guard cuts Qwen3.6 attack success from 36.58% to 8.26% on AgentDojo and 36.36% to 15.19% on AgentDyn, retaining 89.41% AgentDojo benign utility at 138.7 ms mean Guard wait time, 5.2x to 115x faster than baselines.",
    "published": "2026-12-02T19:00:00Z",
-   "upvotes": 37,
+   "upvotes": 38,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -823,7 +823,33 @@
    "url": "https://arxiv.org/abs/2612.06137",
    "pdf": "https://arxiv.org/pdf/2612.06137",
    "hf": "https://huggingface.co/papers/2612.06137",
-   "score": 1.9432
+   "score": 1.6795
+  },
+  {
+   "id": "2612.05675",
+   "title": "Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?",
+   "authors": [
+    "Tong Zheng",
+    "Yanshuo Chen",
+    "Xidong Wu",
+    "Zheng Zhang",
+    "Ruoqiao Wei",
+    "Meiqi Guo",
+    "Huiwen Bao",
+    "Rui Liu"
+   ],
+   "abstract": "Over the past week, frontier AI labs and independent researchers have reported a series of results suggesting that general-purpose AI agents can draw on knowledge of proteins to perform tasks ranging from sequence understanding to protein design. These demonstrations leave a basic question open: how reliably can coding agents predict three-dimensional protein structures from amino acid sequences across a standardized set of targets? To answer this question, we introduce Dream-Folding-Bench, a benchmark that asks coding agents to predict all-atom structures under fixed time budgets without using auxiliary neural networks. We evaluate 12 frontier coding agents from Google, OpenAI, and Anthropic on CASP16 targets, with access to sequence and structure databases in the open-book setting and without access to those databases in the closed-book setting. The best agents, Fable 5.2, achieve a mean GDT\\_TS of 56.9 in the open-book setting and 24.1 in the closed-book setting. With database access, agents approach AlphaFold~3 on targets with close structural templates, while their mean GDT\\_TS falls below half of AlphaFold~3's on targets for which template search finds no match. We also find that the feedback from Rosetta and the traditional force field barely outperforms random guessing when selecting the better of two attempts by the same agent during a session. Together, these results show that we have totally underestimated the power of coding agents on protein folding.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 25,
+   "github": "https://github.com/google-research/dream-folding-bench",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.05675",
+   "pdf": "https://arxiv.org/pdf/2612.05675",
+   "hf": "https://huggingface.co/papers/2612.05675",
+   "score": 1.6541
   },
   {
    "id": "2612.04334",
@@ -854,33 +880,7 @@
    "url": "https://arxiv.org/abs/2612.04334",
    "pdf": "https://arxiv.org/pdf/2612.04334",
    "hf": "https://huggingface.co/papers/2612.04334",
-   "score": 1.9189
-  },
-  {
-   "id": "2612.05675",
-   "title": "Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?",
-   "authors": [
-    "Tong Zheng",
-    "Yanshuo Chen",
-    "Xidong Wu",
-    "Zheng Zhang",
-    "Ruoqiao Wei",
-    "Meiqi Guo",
-    "Huiwen Bao",
-    "Rui Liu"
-   ],
-   "abstract": "Over the past week, frontier AI labs and independent researchers have reported a series of results suggesting that general-purpose AI agents can draw on knowledge of proteins to perform tasks ranging from sequence understanding to protein design. These demonstrations leave a basic question open: how reliably can coding agents predict three-dimensional protein structures from amino acid sequences across a standardized set of targets? To answer this question, we introduce Dream-Folding-Bench, a benchmark that asks coding agents to predict all-atom structures under fixed time budgets without using auxiliary neural networks. We evaluate 12 frontier coding agents from Google, OpenAI, and Anthropic on CASP16 targets, with access to sequence and structure databases in the open-book setting and without access to those databases in the closed-book setting. The best agents, Fable 5.2, achieve a mean GDT\\_TS of 56.9 in the open-book setting and 24.1 in the closed-book setting. With database access, agents approach AlphaFold~3 on targets with close structural templates, while their mean GDT\\_TS falls below half of AlphaFold~3's on targets for which template search finds no match. We also find that the feedback from Rosetta and the traditional force field barely outperforms random guessing when selecting the better of two attempts by the same agent during a session. Together, these results show that we have totally underestimated the power of coding agents on protein folding.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 24,
-   "github": "https://github.com/google-research/dream-folding-bench",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.05675",
-   "pdf": "https://arxiv.org/pdf/2612.05675",
-   "hf": "https://huggingface.co/papers/2612.05675",
-   "score": 1.9083
+   "score": 1.6495
   },
   {
    "id": "2612.03306",
@@ -892,7 +892,7 @@
    ],
    "abstract": "Vision-language models (VLMs) excel at interpreting what they see, but the evidence a question needs is often out of view, e.g., inside a closed container or behind an occluding object. Active perception acquires such missing evidence, yet choosing an informative action requires anticipating a view not yet seen. This choice often comes from an exploration strategy developed separately from the model that interprets observations. We show that pretrained VLMs already know how to explore, and identify the conditions under which this capability approaches oracle-view accuracy. One frozen VLM selects camera and interaction commands and decides when to answer, without additional active perception training or an external exploration strategy. We elicit this capability by having the model state the evidence it needs, predict what an action will reveal, and review the resulting observation before choosing its next action. Across 17 tasks and 2,420 ESI-Bench questions, Qwen3.8-27B and Muse Glimmer-30B reach 72.8% and 68.3% average task accuracy, within 0.7 and 2.5 points of their oracle-view accuracies, and on held-out scenes Qwen exceeds the strongest of five exploration baselines by 11.2 points with fewer actions. This elicitation helps when the model reasons over it, raising Qwen's accuracy over the benchmark's original setup by 5.9 points with reasoning but only 0.5 points without it. Most remaining errors come from answering incorrectly despite sufficient evidence or stopping before acquiring it, not from running out of actions. On a physical mobile manipulator, Qwen answers 66.9% of 160 questions across eight tasks, against 24.4% from the initial view and 71.9% from oracle views captured by a human operator.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 29,
+   "upvotes": 30,
    "github": "https://github.com/Leesangoh/rethinking-active-perception-code",
    "source": "hf",
    "categories": [],
@@ -903,7 +903,7 @@
    "url": "https://arxiv.org/abs/2612.03306",
    "pdf": "https://arxiv.org/pdf/2612.03306",
    "hf": "https://huggingface.co/papers/2612.03306",
-   "score": 1.8984
+   "score": 1.6408
   },
   {
    "id": "2612.06207",
@@ -939,7 +939,7 @@
    "url": "https://arxiv.org/abs/2612.06207",
    "pdf": "https://arxiv.org/pdf/2612.06207",
    "hf": "https://huggingface.co/papers/2612.06207",
-   "score": 1.8967
+   "score": 1.6304
   },
   {
    "id": "2612.02428",
@@ -993,7 +993,7 @@
    "url": "https://arxiv.org/abs/2612.02428",
    "pdf": "https://arxiv.org/pdf/2612.02428",
    "hf": "https://huggingface.co/papers/2612.02428",
-   "score": 1.8443
+   "score": 1.5853
   },
   {
    "id": "2612.06090",
@@ -1022,7 +1022,7 @@
    "url": "https://arxiv.org/abs/2612.06090",
    "pdf": "https://arxiv.org/pdf/2612.06090",
    "hf": "https://huggingface.co/papers/2612.06090",
-   "score": 1.842
+   "score": 1.5834
   },
   {
    "id": "2612.04177",
@@ -1076,7 +1076,7 @@
    "url": "https://arxiv.org/abs/2612.04177",
    "pdf": "https://arxiv.org/pdf/2612.04177",
    "hf": "https://huggingface.co/papers/2612.04177",
-   "score": 1.8403
+   "score": 1.5819
   },
   {
    "id": "2612.06312",
@@ -1106,7 +1106,7 @@
    "url": "https://arxiv.org/abs/2612.06312",
    "pdf": "https://arxiv.org/pdf/2612.06312",
    "hf": "https://huggingface.co/papers/2612.06312",
-   "score": 1.779
+   "score": 1.5292
   },
   {
    "id": "2612.04946",
@@ -1133,7 +1133,7 @@
    "url": "https://arxiv.org/abs/2612.04946",
    "pdf": "https://arxiv.org/pdf/2612.04946",
    "hf": "https://huggingface.co/papers/2612.04946",
-   "score": 1.779
+   "score": 1.5292
   },
   {
    "id": "2612.06003",
@@ -1162,7 +1162,7 @@
    "url": "https://arxiv.org/abs/2612.06003",
    "pdf": "https://arxiv.org/pdf/2612.06003",
    "hf": "https://huggingface.co/papers/2612.06003",
-   "score": 1.7603
+   "score": 1.5131
   },
   {
    "id": "2612.04347",
@@ -1193,7 +1193,7 @@
    "url": "https://arxiv.org/abs/2612.04347",
    "pdf": "https://arxiv.org/pdf/2612.04347",
    "hf": "https://huggingface.co/papers/2612.04347",
-   "score": 1.7528
+   "score": 1.5067
   },
   {
    "id": "2612.01618",
@@ -1223,7 +1223,7 @@
    "url": "https://arxiv.org/abs/2612.01618",
    "pdf": "https://arxiv.org/pdf/2612.01618",
    "hf": "https://huggingface.co/papers/2612.01618",
-   "score": 1.7455
+   "score": 1.5005
   },
   {
    "id": "2612.04209",
@@ -1278,7 +1278,7 @@
    "url": "https://arxiv.org/abs/2612.04209",
    "pdf": "https://arxiv.org/pdf/2612.04209",
    "hf": "https://huggingface.co/papers/2612.04209",
-   "score": 1.7174
+   "score": 1.4762
   },
   {
    "id": "2612.06161",
@@ -1303,7 +1303,7 @@
    "url": "https://arxiv.org/abs/2612.06161",
    "pdf": "https://arxiv.org/pdf/2612.06161",
    "hf": "https://huggingface.co/papers/2612.06161",
-   "score": 1.7056
+   "score": 1.4661
   },
   {
    "id": "2612.03411",
@@ -1319,7 +1319,7 @@
    ],
    "abstract": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts. Existing generators cannot give every part of an object its own physical model. Even with the right physical models, an asset often fails to simulate stably, and prior methods repair it by simulating each object separately, so a fix found for one object does not help the next. To address these limitations, we introduce USDCraft v2, which formulates everyday-object generation as self-improving physics-typed programmatic modeling with a coding agent. We build a self-improving loop that keeps every fix for a simulation failure in the harness system, where it improves the generation of all later objects. The loop improves three modules of this system, namely stability rules that set the solver parameters of each part from its material and geometry, simulation-free validation that statically checks the physical validity of each edit, and in-simulation validation, which the loop runs on development assets under a library of everyday actions. To represent everyday objects, the agent writes an executable part program in which every part is typed as a rigid body, rod, shell or volume, and the parts are joined by couplings. We further build DailyAct, a benchmark that tests the stability and function of generated assets under everyday actions. Experiments show that USDCraft v2 generates more stable and functional objects than prior generators, and that policies trained in simulation on our generated deformable objects transfer successfully to a real robot. We also test the self-improving loop on deformable objects and liquids, and show that the improvements the agent makes by itself carry over to objects it has not seen.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 45,
+   "upvotes": 47,
    "github": "https://github.com/NVlabs/USDCraft",
    "source": "hf",
    "categories": [],
@@ -1332,7 +1332,7 @@
    "url": "https://arxiv.org/abs/2612.03411",
    "pdf": "https://arxiv.org/pdf/2612.03411",
    "hf": "https://huggingface.co/papers/2612.03411",
-   "score": 1.6805
+   "score": 1.4562
   },
   {
    "id": "2612.04657",
@@ -1346,7 +1346,7 @@
    ],
    "abstract": "From pre-training on human-written tokens to reinforcement learning on verifiable rewards (RLVR), obtaining cheaply verifiable data is the fuel for current large language models. RLVR often works in mathematics and similar domains because the labels are verifiable by construction and establish a strong self-supervision loop that bootstraps model capabilities. Constructing this loop outside math domains, especially in vision, is an interesting open challenge. We introduce PixelProof, a method that takes human-input prompts and automatically synthesizes novel visual-question images via Python where labels are verifiable by the generation loop itself (without human supervision). That is, PixelProof parameterizes a set of questions by 3 Python programs: (1) a Forward program that translates scene specifications into an expected answer; (2) a Renderer that renders an image from a specification; and (3) an Inverse program that progressively transforms the input image using image processing tools to derive its own verification answer independently. Comparing the answers between the Forward (what is designed) vs. Inverse programs (what is observed) self-supervises the generation. Generation can be steered toward (a) a human-defined topic, e.g., music; (b) where in the image the answer's evidence lies; and (c) harder questions. As an initial demonstration of PixelProof, five coding agents working across nine visual reasoning directions produced over 2,400 verified question worlds (over 850,000 image--question pairs). Fine-tuning three open-weight models on the newly generated questions improves their performance on held-out questions by an average of +10.7 points, and by +1.3 points on average across 15 external benchmarks. PixelProof is a promising paradigm for automatically synthesizing visual questions for evaluating and training vision--language models.",
    "published": "2026-12-01T19:00:00Z",
-   "upvotes": 13,
+   "upvotes": 14,
    "github": "https://github.com/ProjectPixelProof/PixelProof",
    "source": "hf",
    "categories": [],
@@ -1359,7 +1359,7 @@
    "url": "https://arxiv.org/abs/2612.04657",
    "pdf": "https://arxiv.org/pdf/2612.04657",
    "hf": "https://huggingface.co/papers/2612.04657",
-   "score": 1.6555
+   "score": 1.4419
   },
   {
    "id": "2612.02084",
@@ -1413,7 +1413,7 @@
    "url": "https://arxiv.org/abs/2612.02084",
    "pdf": "https://arxiv.org/pdf/2612.02084",
    "hf": "https://huggingface.co/papers/2612.02084",
-   "score": 1.6505
+   "score": 1.4187
   },
   {
    "id": "2612.01413",
@@ -1472,7 +1472,31 @@
    "url": "https://arxiv.org/abs/2612.01413",
    "pdf": "https://arxiv.org/pdf/2612.01413",
    "hf": "https://huggingface.co/papers/2612.01413",
-   "score": 1.6463
+   "score": 1.4152
+  },
+  {
+   "id": "2612.04357",
+   "title": "Grounded Policy Learning for Computer Use Agents",
+   "authors": [
+    "Hyunseo Yang",
+    "Byungwoo Jeon",
+    "Jinheon Baek",
+    "Jinwoo Shin"
+   ],
+   "abstract": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when only the current screenshot is edited. With only 1K AgentNet demonstrations, GPL improves the OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B and from 63.6% to 68.3% on UI-Venus-2-9B, while increasing screen sensitivity index from 54.7 to 63.0 on Qwen3.5-9B.",
+   "published": "2026-12-01T19:00:00Z",
+   "upvotes": 40,
+   "github": "https://github.com/yanghyeonseo/GPL",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.04357",
+   "pdf": "https://arxiv.org/pdf/2612.04357",
+   "hf": "https://huggingface.co/papers/2612.04357",
+   "score": 1.413
   },
   {
    "id": "2612.02442",
@@ -1524,7 +1548,39 @@
    "url": "https://arxiv.org/abs/2612.02442",
    "pdf": "https://arxiv.org/pdf/2612.02442",
    "hf": "https://huggingface.co/papers/2612.02442",
-   "score": 1.6432
+   "score": 1.4125
+  },
+  {
+   "id": "2612.06302",
+   "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+   "authors": [
+    "Maya Vishnevsky",
+    "Shelly Golan",
+    "Guy Ohayon",
+    "Daniel Cohen-Or",
+    "Or Patashnik"
+   ],
+   "abstract": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.",
+   "published": "2026-12-02T19:00:00Z",
+   "upvotes": 5,
+   "github": null,
+   "source": "hf",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.GR",
+    "cs.LG"
+   ],
+   "methods": [
+    "diffusion"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.06302",
+   "pdf": "https://arxiv.org/pdf/2612.06302",
+   "hf": "https://huggingface.co/papers/2612.06302",
+   "score": 1.4119
   },
   {
    "id": "2612.05654",
@@ -1548,31 +1604,7 @@
    "url": "https://arxiv.org/abs/2612.05654",
    "pdf": "https://arxiv.org/pdf/2612.05654",
    "hf": "https://huggingface.co/papers/2612.05654",
-   "score": 1.6407
-  },
-  {
-   "id": "2612.04357",
-   "title": "Grounded Policy Learning for Computer Use Agents",
-   "authors": [
-    "Hyunseo Yang",
-    "Byungwoo Jeon",
-    "Jinheon Baek",
-    "Jinwoo Shin"
-   ],
-   "abstract": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when only the current screenshot is edited. With only 1K AgentNet demonstrations, GPL improves the OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B and from 63.6% to 68.3% on UI-Venus-2-9B, while increasing screen sensitivity index from 54.7 to 63.0 on Qwen3.5-9B.",
-   "published": "2026-12-01T19:00:00Z",
-   "upvotes": 39,
-   "github": "https://github.com/yanghyeonseo/GPL",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "rl"
-   ],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.04357",
-   "pdf": "https://arxiv.org/pdf/2612.04357",
-   "hf": "https://huggingface.co/papers/2612.04357",
-   "score": 1.636
+   "score": 1.4103
   },
   {
    "id": "2612.04354",
@@ -1635,7 +1667,7 @@
    "url": "https://arxiv.org/abs/2612.04354",
    "pdf": "https://arxiv.org/pdf/2612.04354",
    "hf": "https://huggingface.co/papers/2612.04354",
-   "score": 1.6319
+   "score": 1.4027
   },
   {
    "id": "2611.40308",
@@ -1666,7 +1698,7 @@
    "url": "https://arxiv.org/abs/2611.40308",
    "pdf": "https://arxiv.org/pdf/2611.40308",
    "hf": "https://huggingface.co/papers/2611.40308",
-   "score": 1.613
+   "score": 1.3866
   },
   {
    "id": "2612.06298",
@@ -1700,7 +1732,7 @@
    "url": "https://arxiv.org/abs/2612.06298",
    "pdf": "https://arxiv.org/pdf/2612.06298",
    "hf": "https://huggingface.co/papers/2612.06298",
-   "score": 1.613
+   "score": 1.3866
   },
   {
    "id": "2612.06293",
@@ -1729,7 +1761,7 @@
    "url": "https://arxiv.org/abs/2612.06293",
    "pdf": "https://arxiv.org/pdf/2612.06293",
    "hf": "https://huggingface.co/papers/2612.06293",
-   "score": 1.613
+   "score": 1.3866
   },
   {
    "id": "2612.04814",
@@ -1759,7 +1791,7 @@
    "url": "https://arxiv.org/abs/2612.04814",
    "pdf": "https://arxiv.org/pdf/2612.04814",
    "hf": "https://huggingface.co/papers/2612.04814",
-   "score": 1.613
+   "score": 1.3866
   },
   {
    "id": "2612.02557",
@@ -1822,7 +1854,7 @@
    "url": "https://arxiv.org/abs/2612.02557",
    "pdf": "https://arxiv.org/pdf/2612.02557",
    "hf": "https://huggingface.co/papers/2612.02557",
-   "score": 1.6002
+   "score": 1.3755
   },
   {
    "id": "2611.41659",
@@ -1839,7 +1871,7 @@
    ],
    "abstract": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet this trade-off lacks systematic human-referenced evaluation. We introduce ScreenSpot-Efficiency (SS-E), the most comprehensive GUI grounding efficiency benchmark to date. Its 9,160 tasks from real screen recordings span 36 scenario types across diverse devices, covering the vast majority of everyday work and life scenarios. These tasks cover routine grounding for fast localization in common operations and time-sensitive grounding for timely responses to interface changes and other participants' actions. We annotate every task in SS-E and 4 influential grounding benchmarks with human expert completion times. We propose Human-referenced Grounding Accuracy-Time Efficiency (H-GATE), a metric jointly evaluating accuracy and latency against per-task references. Our evaluation spans 5 benchmarks, 7 GPU types, 14 model families, 38 models, and 87 inference configurations. State-of-the-art agents approach human expert efficiency on simple tasks, yet all evaluated agents lag substantially behind on tasks involving small targets, complex interfaces, and stringent response-time requirements, as in SS-E. Extended reasoning and zooming generally reduce efficiency. Moderate reductions in visual-token budgets improve efficiency for some models. Some reduced budgets increase latency relative to the default setting, while aggressive reductions sharply lower grounding accuracy. The most efficient model varies across hardware, and mixture-of-experts models show strong efficiency potential. SS-E and H-GATE support human-referenced efficiency evaluation and guide the development of accurate, responsive GUI agents.",
    "published": "2026-11-29T19:00:00Z",
-   "upvotes": 281,
+   "upvotes": 283,
    "github": "https://github.com/DANG-ai/ScreenSpot-Efficiency-Code",
    "source": "hf",
    "categories": [],
@@ -1853,7 +1885,7 @@
    "url": "https://arxiv.org/abs/2611.41659",
    "pdf": "https://arxiv.org/pdf/2611.41659",
    "hf": "https://huggingface.co/papers/2611.41659",
-   "score": 1.5845
+   "score": 1.3632
   },
   {
    "id": "2612.03230",
@@ -1881,7 +1913,7 @@
    "url": "https://arxiv.org/abs/2612.03230",
    "pdf": "https://arxiv.org/pdf/2612.03230",
    "hf": "https://huggingface.co/papers/2612.03230",
-   "score": 1.5786
+   "score": 1.357
   },
   {
    "id": "2612.02018",
@@ -1909,7 +1941,7 @@
    "url": "https://arxiv.org/abs/2612.02018",
    "pdf": "https://arxiv.org/pdf/2612.02018",
    "hf": "https://huggingface.co/papers/2612.02018",
-   "score": 1.5735
+   "score": 1.3526
   },
   {
    "id": "2612.04874",
@@ -1939,39 +1971,7 @@
    "url": "https://arxiv.org/abs/2612.04874",
    "pdf": "https://arxiv.org/pdf/2612.04874",
    "hf": "https://huggingface.co/papers/2612.04874",
-   "score": 1.5723
-  },
-  {
-   "id": "2612.06302",
-   "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
-   "authors": [
-    "Maya Vishnevsky",
-    "Shelly Golan",
-    "Guy Ohayon",
-    "Daniel Cohen-Or",
-    "Or Patashnik"
-   ],
-   "abstract": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.",
-   "published": "2026-12-02T19:00:00Z",
-   "upvotes": 4,
-   "github": null,
-   "source": "hf",
-   "categories": [
-    "cs.CV",
-    "cs.AI",
-    "cs.GR",
-    "cs.LG"
-   ],
-   "methods": [
-    "diffusion"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.06302",
-   "pdf": "https://arxiv.org/pdf/2612.06302",
-   "hf": "https://huggingface.co/papers/2612.06302",
-   "score": 1.568
+   "score": 1.3516
   },
   {
    "id": "2612.03329",
@@ -1997,7 +1997,7 @@
    "url": "https://arxiv.org/abs/2612.03329",
    "pdf": "https://arxiv.org/pdf/2612.03329",
    "hf": "https://huggingface.co/papers/2612.03329",
-   "score": 1.5547
+   "score": 1.3364
   },
   {
    "id": "2612.04228",
@@ -2028,7 +2028,7 @@
    "url": "https://arxiv.org/abs/2612.04228",
    "pdf": "https://arxiv.org/pdf/2612.04228",
    "hf": "https://huggingface.co/papers/2612.04228",
-   "score": 1.5493
+   "score": 1.3317
   },
   {
    "id": "2612.04123",
@@ -2050,7 +2050,7 @@
    "url": "https://arxiv.org/abs/2612.04123",
    "pdf": "https://arxiv.org/pdf/2612.04123",
    "hf": "https://huggingface.co/papers/2612.04123",
-   "score": 1.5483
+   "score": 1.3309
   },
   {
    "id": "2611.40556",
@@ -2109,7 +2109,7 @@
    "url": "https://arxiv.org/abs/2611.40556",
    "pdf": "https://arxiv.org/pdf/2611.40556",
    "hf": "https://huggingface.co/papers/2611.40556",
-   "score": 1.5483
+   "score": 1.3309
   },
   {
    "id": "2612.02942",
@@ -2136,7 +2136,7 @@
    "url": "https://arxiv.org/abs/2612.02942",
    "pdf": "https://arxiv.org/pdf/2612.02942",
    "hf": "https://huggingface.co/papers/2612.02942",
-   "score": 1.5147
+   "score": 1.302
   },
   {
    "id": "2612.03471",
@@ -2162,7 +2162,7 @@
    "url": "https://arxiv.org/abs/2612.03471",
    "pdf": "https://arxiv.org/pdf/2612.03471",
    "hf": "https://huggingface.co/papers/2612.03471",
-   "score": 1.5147
+   "score": 1.302
   },
   {
    "id": "2612.02077",
@@ -2224,7 +2224,7 @@
    "url": "https://arxiv.org/abs/2612.02077",
    "pdf": "https://arxiv.org/pdf/2612.02077",
    "hf": "https://huggingface.co/papers/2612.02077",
-   "score": 1.5021
+   "score": 1.2912
   },
   {
    "id": "2612.06280",
@@ -2254,7 +2254,7 @@
    "url": "https://arxiv.org/abs/2612.06280",
    "pdf": "https://arxiv.org/pdf/2612.06280",
    "hf": "https://huggingface.co/papers/2612.06280",
-   "score": 1.4953
+   "score": 1.2854
   },
   {
    "id": "2612.04759",
@@ -2278,7 +2278,7 @@
    "url": "https://arxiv.org/abs/2612.04759",
    "pdf": "https://arxiv.org/pdf/2612.04759",
    "hf": "https://huggingface.co/papers/2612.04759",
-   "score": 1.4953
+   "score": 1.2854
   },
   {
    "id": "2612.05164",
@@ -2306,7 +2306,7 @@
    "url": "https://arxiv.org/abs/2612.05164",
    "pdf": "https://arxiv.org/pdf/2612.05164",
    "hf": "https://huggingface.co/papers/2612.05164",
-   "score": 1.4953
+   "score": 1.2854
   },
   {
    "id": "2612.02632",
@@ -2333,7 +2333,7 @@
    "url": "https://arxiv.org/abs/2612.02632",
    "pdf": "https://arxiv.org/pdf/2612.02632",
    "hf": "https://huggingface.co/papers/2612.02632",
-   "score": 1.4866
+   "score": 1.2779
   },
   {
    "id": "2612.06314",
@@ -2364,7 +2364,7 @@
    "url": "https://arxiv.org/abs/2612.06314",
    "pdf": "https://arxiv.org/pdf/2612.06314",
    "hf": "https://huggingface.co/papers/2612.06314",
-   "score": 1.4766
+   "score": 1.2693
   },
   {
    "id": "2612.02452",
@@ -2420,7 +2420,7 @@
    "url": "https://arxiv.org/abs/2612.02452",
    "pdf": "https://arxiv.org/pdf/2612.02452",
    "hf": "https://huggingface.co/papers/2612.02452",
-   "score": 1.4671
+   "score": 1.2611
   },
   {
    "id": "2612.02403",
@@ -2476,7 +2476,7 @@
    "url": "https://arxiv.org/abs/2612.02403",
    "pdf": "https://arxiv.org/pdf/2612.02403",
    "hf": "https://huggingface.co/papers/2612.02403",
-   "score": 1.4523
+   "score": 1.2484
   },
   {
    "id": "2612.00589",
@@ -2502,7 +2502,7 @@
    "url": "https://arxiv.org/abs/2612.00589",
    "pdf": "https://arxiv.org/pdf/2612.00589",
    "hf": "https://huggingface.co/papers/2612.00589",
-   "score": 1.4429
+   "score": 1.2403
   },
   {
    "id": "2612.03790",
@@ -2532,7 +2532,7 @@
    "url": "https://arxiv.org/abs/2612.03790",
    "pdf": "https://arxiv.org/pdf/2612.03790",
    "hf": "https://huggingface.co/papers/2612.03790",
-   "score": 1.4346
+   "score": 1.2332
   },
   {
    "id": "2612.02431",
@@ -2589,7 +2589,7 @@
    "url": "https://arxiv.org/abs/2612.02431",
    "pdf": "https://arxiv.org/pdf/2612.02431",
    "hf": "https://huggingface.co/papers/2612.02431",
-   "score": 1.4165
+   "score": 1.2176
   },
   {
    "id": "2612.06254",
@@ -2610,7 +2610,7 @@
    "url": "https://arxiv.org/abs/2612.06254",
    "pdf": "https://arxiv.org/pdf/2612.06254",
    "hf": "https://huggingface.co/papers/2612.06254",
-   "score": 1.3874
+   "score": 1.1926
   },
   {
    "id": "2612.02356",
@@ -2657,7 +2657,7 @@
    "url": "https://arxiv.org/abs/2612.02356",
    "pdf": "https://arxiv.org/pdf/2612.02356",
    "hf": "https://huggingface.co/papers/2612.02356",
-   "score": 1.3829
+   "score": 1.1887
   },
   {
    "id": "2612.04174",
@@ -2687,7 +2687,7 @@
    "url": "https://arxiv.org/abs/2612.04174",
    "pdf": "https://arxiv.org/pdf/2612.04174",
    "hf": "https://huggingface.co/papers/2612.04174",
-   "score": 1.3709
+   "score": 1.1784
   },
   {
    "id": "2612.01153",
@@ -2742,7 +2742,7 @@
    "url": "https://arxiv.org/abs/2612.01153",
    "pdf": "https://arxiv.org/pdf/2612.01153",
    "hf": "https://huggingface.co/papers/2612.01153",
-   "score": 1.3517
+   "score": 1.1619
   },
   {
    "id": "2612.03426",
@@ -2771,7 +2771,7 @@
    "url": "https://arxiv.org/abs/2612.03426",
    "pdf": "https://arxiv.org/pdf/2612.03426",
    "hf": "https://huggingface.co/papers/2612.03426",
-   "score": 1.3284
+   "score": 1.1418
   },
   {
    "id": "2612.01964",
@@ -2797,7 +2797,7 @@
    "url": "https://arxiv.org/abs/2612.01964",
    "pdf": "https://arxiv.org/pdf/2612.01964",
    "hf": "https://huggingface.co/papers/2612.01964",
-   "score": 1.3064
+   "score": 1.123
   },
   {
    "id": "2612.02432",
@@ -2827,7 +2827,7 @@
    "url": "https://arxiv.org/abs/2612.02432",
    "pdf": "https://arxiv.org/pdf/2612.02432",
    "hf": "https://huggingface.co/papers/2612.02432",
-   "score": 1.2893
+   "score": 1.1083
   },
   {
    "id": "2611.40972",
@@ -2886,7 +2886,7 @@
    "url": "https://arxiv.org/abs/2611.40972",
    "pdf": "https://arxiv.org/pdf/2611.40972",
    "hf": "https://huggingface.co/papers/2611.40972",
-   "score": 1.2789
+   "score": 1.0993
   },
   {
    "id": "2612.01681",
@@ -2912,7 +2912,7 @@
    "url": "https://arxiv.org/abs/2612.01681",
    "pdf": "https://arxiv.org/pdf/2612.01681",
    "hf": "https://huggingface.co/papers/2612.01681",
-   "score": 1.2741
+   "score": 1.0952
   },
   {
    "id": "2611.41909",
@@ -2963,7 +2963,7 @@
    "url": "https://arxiv.org/abs/2611.41909",
    "pdf": "https://arxiv.org/pdf/2611.41909",
    "hf": "https://huggingface.co/papers/2611.41909",
-   "score": 1.2721
+   "score": 1.0935
   },
   {
    "id": "2612.02332",
@@ -2992,7 +2992,7 @@
    "url": "https://arxiv.org/abs/2612.02332",
    "pdf": "https://arxiv.org/pdf/2612.02332",
    "hf": "https://huggingface.co/papers/2612.02332",
-   "score": 1.2709
+   "score": 1.0925
   },
   {
    "id": "2603.26738",
@@ -3022,7 +3022,7 @@
    "url": "https://arxiv.org/abs/2603.26738",
    "pdf": "https://arxiv.org/pdf/2603.26738",
    "hf": "https://huggingface.co/papers/2603.26738",
-   "score": 1.2562
+   "score": 1.0798
   },
   {
    "id": "2612.03578",
@@ -3049,7 +3049,7 @@
    "url": "https://arxiv.org/abs/2612.03578",
    "pdf": "https://arxiv.org/pdf/2612.03578",
    "hf": "https://huggingface.co/papers/2612.03578",
-   "score": 1.2562
+   "score": 1.0798
   },
   {
    "id": "2612.01173",
@@ -3072,7 +3072,7 @@
    "url": "https://arxiv.org/abs/2612.01173",
    "pdf": "https://arxiv.org/pdf/2612.01173",
    "hf": "https://huggingface.co/papers/2612.01173",
-   "score": 1.251
+   "score": 1.0754
   },
   {
    "id": "2612.02439",
@@ -3121,7 +3121,7 @@
    "url": "https://arxiv.org/abs/2612.02439",
    "pdf": "https://arxiv.org/pdf/2612.02439",
    "hf": "https://huggingface.co/papers/2612.02439",
-   "score": 1.251
+   "score": 1.0754
   },
   {
    "id": "2612.04204",
@@ -3149,7 +3149,7 @@
    "url": "https://arxiv.org/abs/2612.04204",
    "pdf": "https://arxiv.org/pdf/2612.04204",
    "hf": "https://huggingface.co/papers/2612.04204",
-   "score": 1.2211
+   "score": 1.0497
   },
   {
    "id": "2612.02243",
@@ -3179,7 +3179,35 @@
    "url": "https://arxiv.org/abs/2612.02243",
    "pdf": "https://arxiv.org/pdf/2612.02243",
    "hf": "https://huggingface.co/papers/2612.02243",
-   "score": 1.2058
+   "score": 1.0365
+  },
+  {
+   "id": "2612.02821",
+   "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+   "authors": [
+    "Zijian Chen",
+    "Gonçalo Faria",
+    "Jingming Zhuo",
+    "Rulin Shao",
+    "Shashank Gupta",
+    "Dongfu Jiang",
+    "Luke Zettlemoyer",
+    "Pang Wei Koh"
+   ],
+   "abstract": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction for coding agents, we introduce DR-Anything, a framework that co-designs research tasks and simulated search environments for long-horizon RL. Given a document collection and a small set of seeds, DR-Anything uses a Deep Research agent to synthesize questions and verifiers grounded in the collection, and expands the local search corpus with web pages an agent is likely to issue queries for. We use DR-Anything to construct training environments for general web search, finance, and science. Local retrieval reduces search wait time per rollout 233-fold, enabling substantially higher training throughput without per-query API fees. We observe no sim-to-real gap across the three domains, with agents trained in simulation matching the performance of those trained using live search. Trained entirely in these simulated environments, our model, DR-Tulu2-4B, sets a new state of the art among open Deep Research agents on 9 of 10 diverse benchmarks, outperforming specialized agents nearly 10 times its size and on par with general models nearly 100 times its size.",
+   "published": "2026-11-30T19:00:00Z",
+   "upvotes": 29,
+   "github": "https://github.com/allenai/dr-tulu2",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.02821",
+   "pdf": "https://arxiv.org/pdf/2612.02821",
+   "hf": "https://huggingface.co/papers/2612.02821",
+   "score": 1.0338
   },
   {
    "id": "2612.02329",
@@ -3207,7 +3235,7 @@
    "url": "https://arxiv.org/abs/2612.02329",
    "pdf": "https://arxiv.org/pdf/2612.02329",
    "hf": "https://huggingface.co/papers/2612.02329",
-   "score": 1.193
+   "score": 1.0255
   },
   {
    "id": "2612.03383",
@@ -3237,7 +3265,7 @@
    "url": "https://arxiv.org/abs/2612.03383",
    "pdf": "https://arxiv.org/pdf/2612.03383",
    "hf": "https://huggingface.co/papers/2612.03383",
-   "score": 1.193
+   "score": 1.0255
   },
   {
    "id": "2611.40699",
@@ -3268,7 +3296,7 @@
    "url": "https://arxiv.org/abs/2611.40699",
    "pdf": "https://arxiv.org/pdf/2611.40699",
    "hf": "https://huggingface.co/papers/2611.40699",
-   "score": 1.1812
+   "score": 1.0154
   },
   {
    "id": "2612.02438",
@@ -3293,7 +3321,7 @@
    "url": "https://arxiv.org/abs/2612.02438",
    "pdf": "https://arxiv.org/pdf/2612.02438",
    "hf": "https://huggingface.co/papers/2612.02438",
-   "score": 1.1796
+   "score": 1.014
   },
   {
    "id": "2612.00853",
@@ -3321,35 +3349,7 @@
    "url": "https://arxiv.org/abs/2612.00853",
    "pdf": "https://arxiv.org/pdf/2612.00853",
    "hf": "https://huggingface.co/papers/2612.00853",
-   "score": 1.1796
-  },
-  {
-   "id": "2612.02821",
-   "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
-   "authors": [
-    "Zijian Chen",
-    "Gonçalo Faria",
-    "Jingming Zhuo",
-    "Rulin Shao",
-    "Shashank Gupta",
-    "Dongfu Jiang",
-    "Luke Zettlemoyer",
-    "Pang Wei Koh"
-   ],
-   "abstract": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction for coding agents, we introduce DR-Anything, a framework that co-designs research tasks and simulated search environments for long-horizon RL. Given a document collection and a small set of seeds, DR-Anything uses a Deep Research agent to synthesize questions and verifiers grounded in the collection, and expands the local search corpus with web pages an agent is likely to issue queries for. We use DR-Anything to construct training environments for general web search, finance, and science. Local retrieval reduces search wait time per rollout 233-fold, enabling substantially higher training throughput without per-query API fees. We observe no sim-to-real gap across the three domains, with agents trained in simulation matching the performance of those trained using live search. Trained entirely in these simulated environments, our model, DR-Tulu2-4B, sets a new state of the art among open Deep Research agents on 9 of 10 diverse benchmarks, outperforming specialized agents nearly 10 times its size and on par with general models nearly 100 times its size.",
-   "published": "2026-11-30T19:00:00Z",
-   "upvotes": 26,
-   "github": "https://github.com/allenai/dr-tulu2",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "rl"
-   ],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.02821",
-   "pdf": "https://arxiv.org/pdf/2612.02821",
-   "hf": "https://huggingface.co/papers/2612.02821",
-   "score": 1.1765
+   "score": 1.014
   },
   {
    "id": "2611.41879",
@@ -3378,7 +3378,7 @@
    "url": "https://arxiv.org/abs/2611.41879",
    "pdf": "https://arxiv.org/pdf/2611.41879",
    "hf": "https://huggingface.co/papers/2611.41879",
-   "score": 1.1698
+   "score": 1.0056
   },
   {
    "id": "2612.06320",
@@ -3406,7 +3406,7 @@
    "url": "https://arxiv.org/abs/2612.06320",
    "pdf": "https://arxiv.org/pdf/2612.06320",
    "hf": "https://huggingface.co/papers/2612.06320",
-   "score": 1.1676
+   "score": 1.0037
   },
   {
    "id": "2612.06316",
@@ -3442,7 +3442,7 @@
    "url": "https://arxiv.org/abs/2612.06316",
    "pdf": "https://arxiv.org/pdf/2612.06316",
    "hf": "https://huggingface.co/papers/2612.06316",
-   "score": 1.1676
+   "score": 1.0036
   },
   {
    "id": "2612.06315",
@@ -3474,7 +3474,7 @@
    "url": "https://arxiv.org/abs/2612.06315",
    "pdf": "https://arxiv.org/pdf/2612.06315",
    "hf": "https://huggingface.co/papers/2612.06315",
-   "score": 1.1676
+   "score": 1.0036
   },
   {
    "id": "2612.06311",
@@ -3504,7 +3504,7 @@
    "url": "https://arxiv.org/abs/2612.06311",
    "pdf": "https://arxiv.org/pdf/2612.06311",
    "hf": "https://huggingface.co/papers/2612.06311",
-   "score": 1.1675
+   "score": 1.0036
   },
   {
    "id": "2612.06306",
@@ -3531,7 +3531,7 @@
    "url": "https://arxiv.org/abs/2612.06306",
    "pdf": "https://arxiv.org/pdf/2612.06306",
    "hf": "https://huggingface.co/papers/2612.06306",
-   "score": 1.1674
+   "score": 1.0035
   },
   {
    "id": "2612.06304",
@@ -3559,7 +3559,7 @@
    "url": "https://arxiv.org/abs/2612.06304",
    "pdf": "https://arxiv.org/pdf/2612.06304",
    "hf": "https://huggingface.co/papers/2612.06304",
-   "score": 1.1674
+   "score": 1.0035
   },
   {
    "id": "2612.06297",
@@ -3596,7 +3596,7 @@
    "url": "https://arxiv.org/abs/2612.06297",
    "pdf": "https://arxiv.org/pdf/2612.06297",
    "hf": "https://huggingface.co/papers/2612.06297",
-   "score": 1.167
+   "score": 1.0032
   },
   {
    "id": "2612.06292",
@@ -3623,7 +3623,7 @@
    "url": "https://arxiv.org/abs/2612.06292",
    "pdf": "https://arxiv.org/pdf/2612.06292",
    "hf": "https://huggingface.co/papers/2612.06292",
-   "score": 1.167
+   "score": 1.0031
   },
   {
    "id": "2612.06279",
@@ -3653,7 +3653,7 @@
    "url": "https://arxiv.org/abs/2612.06279",
    "pdf": "https://arxiv.org/pdf/2612.06279",
    "hf": "https://huggingface.co/papers/2612.06279",
-   "score": 1.1664
+   "score": 1.0026
   },
   {
    "id": "2612.06274",
@@ -3682,7 +3682,7 @@
    "url": "https://arxiv.org/abs/2612.06274",
    "pdf": "https://arxiv.org/pdf/2612.06274",
    "hf": "https://huggingface.co/papers/2612.06274",
-   "score": 1.1659
+   "score": 1.0022
   },
   {
    "id": "2612.06273",
@@ -3711,7 +3711,7 @@
    "url": "https://arxiv.org/abs/2612.06273",
    "pdf": "https://arxiv.org/pdf/2612.06273",
    "hf": "https://huggingface.co/papers/2612.06273",
-   "score": 1.1659
+   "score": 1.0022
   },
   {
    "id": "2611.40933",
@@ -3770,7 +3770,36 @@
    "url": "https://arxiv.org/abs/2611.40933",
    "pdf": "https://arxiv.org/pdf/2611.40933",
    "hf": "https://huggingface.co/papers/2611.40933",
-   "score": 1.1654
+   "score": 1.0017
+  },
+  {
+   "id": "2612.06255",
+   "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
+   "authors": [
+    "Gaia Borghi",
+    "João Carlos Virgolino Soares",
+    "Claudio Semini"
+   ],
+   "abstract": "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident when residuals share common errors. We propose CR-GS SLAM, a joint tracker that estimates the camera pose through a Gauss-Newton optimization over robust G-ICP residuals, a map-to-frame photometric term, and a constant-velocity motion prior. Instead of trusting each term's Hessian, we correct its information using a cluster-robust sandwich estimator over image tiles, reducing confidence along directions affected by correlated residuals. Errors shared by the whole frame, which may escape tile statistics, are addressed through innovation tests between the registration estimates and the motion prior. As a result, each source of information contributes constraints according to its estimated directional reliability. Experiments on TUM RGB-D and OpenLORIS datasets show lower ATE RMSE in structureless and self-similar environments compared with several state-of-the-art methods. On OpenLORIS corridors, our method achieves the lowest error among the evaluated methods, with up to 69% reduction compared with GS-ICP SLAM, and 21% compared with Spectral GS-SLAM. The corrected information also reduces the average normalized estimation error squared (ANEES) by approximately a factor of 2.3, while running at 27 FPS on a laptop GPU.",
+   "published": "2026-12-03T18:44:55Z",
+   "upvotes": 0,
+   "github": null,
+   "source": "arxiv",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "methods": [
+    "gaussian-splatting"
+   ],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.06255",
+   "pdf": "https://arxiv.org/pdf/2612.06255",
+   "hf": "https://huggingface.co/papers/2612.06255",
+   "score": 1.0011
   },
   {
    "id": "2612.03699",
@@ -3796,7 +3825,7 @@
    "url": "https://arxiv.org/abs/2612.03699",
    "pdf": "https://arxiv.org/pdf/2612.03699",
    "hf": "https://huggingface.co/papers/2612.03699",
-   "score": 1.1646
+   "score": 1.001
   },
   {
    "id": "2612.03722",
@@ -3827,7 +3856,7 @@
    "url": "https://arxiv.org/abs/2612.03722",
    "pdf": "https://arxiv.org/pdf/2612.03722",
    "hf": "https://huggingface.co/papers/2612.03722",
-   "score": 1.1646
+   "score": 1.001
   },
   {
    "id": "2612.03464",
@@ -3850,36 +3879,7 @@
    "url": "https://arxiv.org/abs/2612.03464",
    "pdf": "https://arxiv.org/pdf/2612.03464",
    "hf": "https://huggingface.co/papers/2612.03464",
-   "score": 1.1646
-  },
-  {
-   "id": "2612.06255",
-   "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
-   "authors": [
-    "Gaia Borghi",
-    "João Carlos Virgolino Soares",
-    "Claudio Semini"
-   ],
-   "abstract": "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident when residuals share common errors. We propose CR-GS SLAM, a joint tracker that estimates the camera pose through a Gauss-Newton optimization over robust G-ICP residuals, a map-to-frame photometric term, and a constant-velocity motion prior. Instead of trusting each term's Hessian, we correct its information using a cluster-robust sandwich estimator over image tiles, reducing confidence along directions affected by correlated residuals. Errors shared by the whole frame, which may escape tile statistics, are addressed through innovation tests between the registration estimates and the motion prior. As a result, each source of information contributes constraints according to its estimated directional reliability. Experiments on TUM RGB-D and OpenLORIS datasets show lower ATE RMSE in structureless and self-similar environments compared with several state-of-the-art methods. On OpenLORIS corridors, our method achieves the lowest error among the evaluated methods, with up to 69% reduction compared with GS-ICP SLAM, and 21% compared with Spectral GS-SLAM. The corrected information also reduces the average normalized estimation error squared (ANEES) by approximately a factor of 2.3, while running at 27 FPS on a laptop GPU.",
-   "published": "2026-12-03T18:44:55Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "methods": [
-    "gaussian-splatting"
-   ],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.06255",
-   "pdf": "https://arxiv.org/pdf/2612.06255",
-   "hf": "https://huggingface.co/papers/2612.06255",
-   "score": 1.1646
+   "score": 1.001
   },
   {
    "id": "2612.06251",
@@ -3904,7 +3904,7 @@
    "url": "https://arxiv.org/abs/2612.06251",
    "pdf": "https://arxiv.org/pdf/2612.06251",
    "hf": "https://huggingface.co/papers/2612.06251",
-   "score": 1.1643
+   "score": 1.0008
   },
   {
    "id": "2612.06248",
@@ -3934,7 +3934,7 @@
    "url": "https://arxiv.org/abs/2612.06248",
    "pdf": "https://arxiv.org/pdf/2612.06248",
    "hf": "https://huggingface.co/papers/2612.06248",
-   "score": 1.164
+   "score": 1.0006
   },
   {
    "id": "2612.06237",
@@ -3961,7 +3961,7 @@
    "url": "https://arxiv.org/abs/2612.06237",
    "pdf": "https://arxiv.org/pdf/2612.06237",
    "hf": "https://huggingface.co/papers/2612.06237",
-   "score": 1.1629
+   "score": 0.9996
   },
   {
    "id": "2612.06233",
@@ -3989,7 +3989,7 @@
    "url": "https://arxiv.org/abs/2612.06233",
    "pdf": "https://arxiv.org/pdf/2612.06233",
    "hf": "https://huggingface.co/papers/2612.06233",
-   "score": 1.1625
+   "score": 0.9993
   },
   {
    "id": "2612.06223",
@@ -4023,7 +4023,7 @@
    "url": "https://arxiv.org/abs/2612.06223",
    "pdf": "https://arxiv.org/pdf/2612.06223",
    "hf": "https://huggingface.co/papers/2612.06223",
-   "score": 1.1615
+   "score": 0.9984
   },
   {
    "id": "2611.41901",
@@ -4049,7 +4049,7 @@
    "url": "https://arxiv.org/abs/2611.41901",
    "pdf": "https://arxiv.org/pdf/2611.41901",
    "hf": "https://huggingface.co/papers/2611.41901",
-   "score": 1.1615
+   "score": 0.9984
   },
   {
    "id": "2612.06201",
@@ -4074,7 +4074,7 @@
    "url": "https://arxiv.org/abs/2612.06201",
    "pdf": "https://arxiv.org/pdf/2612.06201",
    "hf": "https://huggingface.co/papers/2612.06201",
-   "score": 1.1591
+   "score": 0.9963
   },
   {
    "id": "2612.06185",
@@ -4108,7 +4108,7 @@
    "url": "https://arxiv.org/abs/2612.06185",
    "pdf": "https://arxiv.org/pdf/2612.06185",
    "hf": "https://huggingface.co/papers/2612.06185",
-   "score": 1.1576
+   "score": 0.9951
   },
   {
    "id": "2612.06177",
@@ -4134,7 +4134,7 @@
    "url": "https://arxiv.org/abs/2612.06177",
    "pdf": "https://arxiv.org/pdf/2612.06177",
    "hf": "https://huggingface.co/papers/2612.06177",
-   "score": 1.1563
+   "score": 0.994
   }
  ]
 }
