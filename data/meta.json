@@ -1,20 +1,22 @@
 {
- "generated_at": "2026-12-08T04:55:19Z",
- "llm_used": [],
- "llm_calls": 0,
+ "generated_at": "2026-12-09T01:45:52Z",
+ "llm_used": [
+  "gemini"
+ ],
+ "llm_calls": 21,
  "llm_failures": 0,
  "news": 160,
  "papers": 120,
- "news_detailed": 70,
- "papers_detailed": 8,
+ "news_detailed": 78,
+ "papers_detailed": 3,
  "fulltext_lib": true,
  "llm_log": [
-  "04:55:19 zincir: gemini, github",
-  "04:55:28 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "04:55:34 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "04:55:40 gemini-flash-latest: 429 retry-after=None [{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To ",
-  "04:55:40 gemini devre dışı: kota doldu",
-  "04:55:45 openai/gpt-4.1-mini: JSON olmayan yanıt 'OK\\r\\n'",
-  "04:55:45 github devre dışı: geçersiz yanıt (servis kapalı olabilir)"
+  "01:45:52 zincir: gemini, github",
+  "01:50:37 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "01:54:30 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "01:58:04 gemini-flash-latest: 429 retry-after=None [{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To ",
+  "01:58:04 gemini devre dışı: kota doldu",
+  "01:58:09 openai/gpt-4.1-mini: JSON olmayan yanıt 'OK\\r\\n'",
+  "01:58:09 github devre dışı: geçersiz yanıt (servis kapalı olabilir)"
  ]
 }
