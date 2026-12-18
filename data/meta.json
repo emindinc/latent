@@ -1,28 +1,22 @@
 {
- "generated_at": "2026-12-18T10:27:24Z",
+ "generated_at": "2026-12-18T20:26:49Z",
  "llm_used": [
   "gemini"
  ],
- "llm_calls": 11,
+ "llm_calls": 4,
  "llm_failures": 0,
  "news": 160,
  "papers": 120,
- "news_detailed": 58,
+ "news_detailed": 48,
  "papers_detailed": 1,
  "fulltext_lib": true,
  "llm_log": [
-  "10:27:24 zincir: gemini, github",
-  "10:31:09 gemini-flash-latest: ağ hatası ReadTimeout",
-  "10:31:15 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "10:33:12 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "10:34:32 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "10:34:40 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "10:37:22 gemini-3.8-flash: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
-  "10:42:36 gemini-3.8-flash: ağ hatası ReadTimeout",
-  "10:45:40 gemini-3.8-flash: ağ hatası ReadTimeout",
-  "10:45:44 gemini-3.8-flash: 429 retry-after=None [{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To ",
-  "10:45:44 gemini devre dışı: kota doldu",
-  "10:45:49 openai/gpt-4.1-mini: JSON olmayan yanıt 'OK\\r\\n'",
-  "10:45:49 github devre dışı: geçersiz yanıt (servis kapalı olabilir)"
+  "20:26:49 zincir: gemini, github",
+  "20:28:50 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "20:28:57 gemini-flash-latest: 503 [{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",     \"status\": \"UNAVAILABLE\"   } } ]",
+  "20:33:14 gemini-flash-latest: 429 retry-after=None [{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To ",
+  "20:33:14 gemini devre dışı: kota doldu",
+  "20:33:19 openai/gpt-4.1-mini: JSON olmayan yanıt 'OK\\r\\n'",
+  "20:33:19 github devre dışı: geçersiz yanıt (servis kapalı olabilir)"
  ]
 }
