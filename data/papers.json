@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T10:00:07Z",
+ "generated_at": "2026-12-20T19:54:18Z",
  "items": [
   {
    "id": "2612.28817",
@@ -16,7 +16,7 @@
    ],
    "abstract": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
    "published": "2026-12-17T09:40:56Z",
-   "upvotes": 83,
+   "upvotes": 87,
    "github": "https://github.com/Tulirous/ARC-AGI-3D",
    "source": "hf",
    "categories": [],
@@ -30,7 +30,7 @@
    "url": "https://arxiv.org/abs/2612.28817",
    "pdf": "https://arxiv.org/pdf/2612.28817",
    "hf": "https://huggingface.co/papers/2612.28817",
-   "score": 2.9602
+   "score": 2.6879
   },
   {
    "id": "2612.29238",
@@ -47,7 +47,7 @@
    ],
    "abstract": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants and 113 leaderboard runs, we find a recurring tension between perceptual fidelity and world consistency: strong visual quality often accompanies weak camera control or implausible dynamics. Interactive rollouts can remain locally smooth while losing action fidelity and scene recoverability. Among 19 models evaluated at both 30 and 60 seconds, strict action accuracy decreases for 18 and rendering recovery for 17. WorldAtlas reframes progress toward world intelligence as reconciling open-ended generation with the physical and causal constraints of a persistent world.",
    "published": "2026-12-17T12:43:42Z",
-   "upvotes": 58,
+   "upvotes": 59,
    "github": "https://github.com/OpenEnvision/WorldAtlas",
    "source": "hf",
    "categories": [
@@ -60,7 +60,7 @@
    "url": "https://arxiv.org/abs/2612.29238",
    "pdf": "https://arxiv.org/pdf/2612.29238",
    "hf": "https://huggingface.co/papers/2612.29238",
-   "score": 2.9012
+   "score": 2.6234
   },
   {
    "id": "2612.29408",
@@ -77,7 +77,7 @@
    ],
    "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
    "published": "2026-12-17T13:54:49Z",
-   "upvotes": 47,
+   "upvotes": 48,
    "github": "https://github.com/mbzuai-oryx/autocv-bench",
    "source": "hf",
    "categories": [
@@ -90,7 +90,7 @@
    "url": "https://arxiv.org/abs/2612.29408",
    "pdf": "https://arxiv.org/pdf/2612.29408",
    "hf": "https://huggingface.co/papers/2612.29408",
-   "score": 2.8458
+   "score": 2.5751
   },
   {
    "id": "2612.29072",
@@ -103,7 +103,7 @@
    ],
    "abstract": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.",
    "published": "2026-12-17T11:26:37Z",
-   "upvotes": 47,
+   "upvotes": 49,
    "github": "https://github.com/czg1225/PEAR-Go",
    "source": "hf",
    "categories": [],
@@ -117,7 +117,7 @@
    "url": "https://arxiv.org/abs/2612.29072",
    "pdf": "https://arxiv.org/pdf/2612.29072",
    "hf": "https://huggingface.co/papers/2612.29072",
-   "score": 2.7735
+   "score": 2.5176
   },
   {
    "id": "2612.29005",
@@ -130,7 +130,7 @@
    ],
    "abstract": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms treat behavior as fixed-label clip classification or generic video QA, missing dyadic interaction. We introduce Agentic Behavioral Perception, framing behavioral observation as active, context-grounded investigation over full dyadic streams. We build DyadKit, a multimodal extraction and query engine for dyadic video, and SubtleLens, a controlled testbed for harness evolution. Across cost-efficient frontier LLMs on held-out dialogues, our study reveals consistent patterns. Unguided agents agree far more with peers than with humans, missing most human shifts. Exposing all multimodal signals without guidance fails to lift attribution over video alone, while motion cues alone still keep most video timing recall. Under controlled evolution, an editor co-evolves concise guidelines and Python tools lifting both discovery and attribution. Frozen harnesses evolved on a single base model transfer zero-shot across held-out families, lifting third-person shifts and hidden private self-reports alike. Evolved workflows unify detector use and visual batching, while broad shift discovery and tight-budget salience ranking remain unresolved open challenges.",
    "published": "2026-12-17T10:58:28Z",
-   "upvotes": 42,
+   "upvotes": 43,
    "github": "https://github.com/CoderChen01/agentic-behavioral-perception",
    "source": "hf",
    "categories": [
@@ -144,7 +144,7 @@
    "url": "https://arxiv.org/abs/2612.29005",
    "pdf": "https://arxiv.org/pdf/2612.29005",
    "hf": "https://huggingface.co/papers/2612.29005",
-   "score": 2.7128
+   "score": 2.4558
   },
   {
    "id": "2612.29130",
@@ -157,7 +157,7 @@
    ],
    "abstract": "Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible to only one eye. We present StereoGraft, a training-free method that turns frozen text-to-video models into controllable stereo video generators. Our key observation is that depth estimated from intermediate video predictions stabilizes early in sampling, before fine appearance details emerge. This enables us to branch a right view from the left view's ongoing sampling trajectory through depth-guided latent warping, leaving most sampling steps available to synthesize newly visible regions. To maintain agreement as both views develop, we introduce a donor chain: periodic refreshes align shared surfaces with the evolving left view while preserving the right branch's own predictions in disoccluded regions. This mechanism supports concurrent sampling without modifying the generator's weights or architecture. The same approach converts existing videos to stereo through inversion, with direct control over stereo separation in both tasks. Experiments on Wan 2.1 and LTX-2.3 demonstrate the method's applicability across video backbones. On Wan 2.1, StereoGraft achieves the best stereo-quality and right-view image-quality scores among the evaluated methods at all four tested disparity settings in both tasks. Compared with the closest training-free baseline, it reduces multi-view inconsistency by 18-22% in real-video conversion, and generates stereo videos from text in less than half the time.",
    "published": "2026-12-17T11:53:57Z",
-   "upvotes": 23,
+   "upvotes": 24,
    "github": "https://github.com/IsraelBenDavid/StereoGraft",
    "source": "hf",
    "categories": [
@@ -170,7 +170,7 @@
    "url": "https://arxiv.org/abs/2612.29130",
    "pdf": "https://arxiv.org/pdf/2612.29130",
    "hf": "https://huggingface.co/papers/2612.29130",
-   "score": 2.4862
+   "score": 2.2585
   },
   {
    "id": "2612.29160",
@@ -187,7 +187,7 @@
    ],
    "abstract": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging. Our key insight is that the effective inference capacity of local devices can be substantially enhanced by chunking input tokens and distributing model weights across the entire memory hierarchy, rather than relying solely on memory resources conventionally allocated for large-model inference. With systematic co-optimization of computation and memory access, inference throughput can be further improved by overlapping data movement with computation and proactively predicting cache reuse patterns. Building on this insight, we introduce ESPA, an efficient and secure on-device personal assistant that minimizes redundant data movement across the entire agent stack while enforcing user-authorized access to sensitive personal data through sandboxed execution. ESPA integrates three complementary innovations: LUMI, a hierarchical expert caching engine that enables bit-exact inference for models exceeding native device memory capacity; Log-Structured Context, which eliminates redundant context processing through incremental cache reuse; and FusedSearch, which consolidates multi-round information retrieval into a single bounded operation, reducing both context overhead and data movement. Notably, ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory, supporting models 2.1times and 16times larger than prior local systems, respectively. It achieves up to 15times faster decoding than oMLX, reduces follow-up time-to-first-token from 3 s to below 0.1 s, and reduces the volume of retrieved text returned to the model by 6.3times. These results show that large-scale personal AI can run locally while users retain control of their data.",
    "published": "2026-12-17T12:08:15Z",
-   "upvotes": 67,
+   "upvotes": 68,
    "github": "https://github.com/DAGroup-PKU/ESPA",
    "source": "hf",
    "categories": [],
@@ -198,7 +198,7 @@
    "url": "https://arxiv.org/abs/2612.29160",
    "pdf": "https://arxiv.org/pdf/2612.29160",
    "hf": "https://huggingface.co/papers/2612.29160",
-   "score": 2.4621
+   "score": 2.2265
   },
   {
    "id": "2612.29037",
@@ -230,7 +230,7 @@
    "url": "https://arxiv.org/abs/2612.29037",
    "pdf": "https://arxiv.org/pdf/2612.29037",
    "hf": "https://huggingface.co/papers/2612.29037",
-   "score": 2.3895
+   "score": 2.1553
   },
   {
    "id": "2612.28590",
@@ -263,7 +263,7 @@
    "url": "https://arxiv.org/abs/2612.28590",
    "pdf": "https://arxiv.org/pdf/2612.28590",
    "hf": "https://huggingface.co/papers/2612.28590",
-   "score": 2.3697
+   "score": 2.1375
   },
   {
    "id": "2612.29132",
@@ -289,7 +289,7 @@
    "url": "https://arxiv.org/abs/2612.29132",
    "pdf": "https://arxiv.org/pdf/2612.29132",
    "hf": "https://huggingface.co/papers/2612.29132",
-   "score": 2.3407
+   "score": 2.1113
   },
   {
    "id": "2612.29360",
@@ -311,7 +311,7 @@
    "url": "https://arxiv.org/abs/2612.29360",
    "pdf": "https://arxiv.org/pdf/2612.29360",
    "hf": "https://huggingface.co/papers/2612.29360",
-   "score": 2.2622
+   "score": 2.0405
   },
   {
    "id": "2612.28983",
@@ -345,7 +345,7 @@
    "url": "https://arxiv.org/abs/2612.28983",
    "pdf": "https://arxiv.org/pdf/2612.28983",
    "hf": "https://huggingface.co/papers/2612.28983",
-   "score": 2.2582
+   "score": 2.0369
   },
   {
    "id": "2612.27404",
@@ -374,7 +374,7 @@
    "url": "https://arxiv.org/abs/2612.27404",
    "pdf": "https://arxiv.org/pdf/2612.27404",
    "hf": "https://huggingface.co/papers/2612.27404",
-   "score": 2.2412
+   "score": 2.0215
   },
   {
    "id": "2612.29393",
@@ -391,7 +391,7 @@
    ],
    "abstract": "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 2026) -- a 39x reduction in failure rate in six months. In comparison, human testers solved 92.9% of Flint environments on average. We perform extensive analyses that shed light on this transformation and highlight opportunities for further advancing embodied fluid intelligence.",
    "published": "2026-12-17T13:51:00Z",
-   "upvotes": 9,
+   "upvotes": 11,
    "github": "https://github.com/apple-aiml-research/ml-flint",
    "source": "hf",
    "categories": [
@@ -406,7 +406,7 @@
    "url": "https://arxiv.org/abs/2612.29393",
    "pdf": "https://arxiv.org/pdf/2612.29393",
    "hf": "https://huggingface.co/papers/2612.29393",
-   "score": 2.1498
+   "score": 2.0119
   },
   {
    "id": "2612.29446",
@@ -435,7 +435,7 @@
    "url": "https://arxiv.org/abs/2612.29446",
    "pdf": "https://arxiv.org/pdf/2612.29446",
    "hf": "https://huggingface.co/papers/2612.29446",
-   "score": 2.0543
+   "score": 1.8529
   },
   {
    "id": "2612.29142",
@@ -465,7 +465,7 @@
    "url": "https://arxiv.org/abs/2612.29142",
    "pdf": "https://arxiv.org/pdf/2612.29142",
    "hf": "https://huggingface.co/papers/2612.29142",
-   "score": 1.9803
+   "score": 1.7862
   },
   {
    "id": "2612.29437",
@@ -489,7 +489,7 @@
    "url": "https://arxiv.org/abs/2612.29437",
    "pdf": "https://arxiv.org/pdf/2612.29437",
    "hf": "https://huggingface.co/papers/2612.29437",
-   "score": 1.9266
+   "score": 1.7378
   },
   {
    "id": "2612.25958",
@@ -546,7 +546,7 @@
    "url": "https://arxiv.org/abs/2612.25958",
    "pdf": "https://arxiv.org/pdf/2612.25958",
    "hf": "https://huggingface.co/papers/2612.25958",
-   "score": 1.8832
+   "score": 1.6986
   },
   {
    "id": "2612.26075",
@@ -573,7 +573,7 @@
    "url": "https://arxiv.org/abs/2612.26075",
    "pdf": "https://arxiv.org/pdf/2612.26075",
    "hf": "https://huggingface.co/papers/2612.26075",
-   "score": 1.7954
+   "score": 1.6194
   },
   {
    "id": "2612.28528",
@@ -601,7 +601,7 @@
    "url": "https://arxiv.org/abs/2612.28528",
    "pdf": "https://arxiv.org/pdf/2612.28528",
    "hf": "https://huggingface.co/papers/2612.28528",
-   "score": 1.7799
+   "score": 1.6054
   },
   {
    "id": "2612.26709",
@@ -631,7 +631,7 @@
    "url": "https://arxiv.org/abs/2612.26709",
    "pdf": "https://arxiv.org/pdf/2612.26709",
    "hf": "https://huggingface.co/papers/2612.26709",
-   "score": 1.7684
+   "score": 1.595
   },
   {
    "id": "2612.26210",
@@ -659,7 +659,7 @@
    "url": "https://arxiv.org/abs/2612.26210",
    "pdf": "https://arxiv.org/pdf/2612.26210",
    "hf": "https://huggingface.co/papers/2612.26210",
-   "score": 1.764
+   "score": 1.5911
   },
   {
    "id": "2612.29445",
@@ -687,7 +687,7 @@
    "url": "https://arxiv.org/abs/2612.29445",
    "pdf": "https://arxiv.org/pdf/2612.29445",
    "hf": "https://huggingface.co/papers/2612.29445",
-   "score": 1.7116
+   "score": 1.5439
   },
   {
    "id": "2612.26249",
@@ -715,7 +715,7 @@
    "url": "https://arxiv.org/abs/2612.26249",
    "pdf": "https://arxiv.org/pdf/2612.26249",
    "hf": "https://huggingface.co/papers/2612.26249",
-   "score": 1.6913
+   "score": 1.5255
   },
   {
    "id": "2612.29253",
@@ -743,7 +743,7 @@
    "url": "https://arxiv.org/abs/2612.29253",
    "pdf": "https://arxiv.org/pdf/2612.29253",
    "hf": "https://huggingface.co/papers/2612.29253",
-   "score": 1.683
+   "score": 1.5181
   },
   {
    "id": "2612.25928",
@@ -771,7 +771,7 @@
    "url": "https://arxiv.org/abs/2612.25928",
    "pdf": "https://arxiv.org/pdf/2612.25928",
    "hf": "https://huggingface.co/papers/2612.25928",
-   "score": 1.6632
+   "score": 1.5001
   },
   {
    "id": "2612.29449",
@@ -802,7 +802,7 @@
    "url": "https://arxiv.org/abs/2612.29449",
    "pdf": "https://arxiv.org/pdf/2612.29449",
    "hf": "https://huggingface.co/papers/2612.29449",
-   "score": 1.6196
+   "score": 1.4608
   },
   {
    "id": "2612.28290",
@@ -826,7 +826,7 @@
    "url": "https://arxiv.org/abs/2612.28290",
    "pdf": "https://arxiv.org/pdf/2612.28290",
    "hf": "https://huggingface.co/papers/2612.28290",
-   "score": 1.616
+   "score": 1.4576
   },
   {
    "id": "2612.26190",
@@ -855,7 +855,7 @@
    "url": "https://arxiv.org/abs/2612.26190",
    "pdf": "https://arxiv.org/pdf/2612.26190",
    "hf": "https://huggingface.co/papers/2612.26190",
-   "score": 1.5991
+   "score": 1.4423
   },
   {
    "id": "2612.27215",
@@ -888,7 +888,7 @@
    "url": "https://arxiv.org/abs/2612.27215",
    "pdf": "https://arxiv.org/pdf/2612.27215",
    "hf": "https://huggingface.co/papers/2612.27215",
-   "score": 1.5859
+   "score": 1.4305
   },
   {
    "id": "2612.26079",
@@ -917,7 +917,7 @@
    "url": "https://arxiv.org/abs/2612.26079",
    "pdf": "https://arxiv.org/pdf/2612.26079",
    "hf": "https://huggingface.co/papers/2612.26079",
-   "score": 1.5576
+   "score": 1.4049
   },
   {
    "id": "2612.28870",
@@ -948,7 +948,7 @@
    "url": "https://arxiv.org/abs/2612.28870",
    "pdf": "https://arxiv.org/pdf/2612.28870",
    "hf": "https://huggingface.co/papers/2612.28870",
-   "score": 1.5544
+   "score": 1.402
   },
   {
    "id": "2612.29367",
@@ -982,7 +982,7 @@
    "url": "https://arxiv.org/abs/2612.29367",
    "pdf": "https://arxiv.org/pdf/2612.29367",
    "hf": "https://huggingface.co/papers/2612.29367",
-   "score": 1.4596
+   "score": 1.3165
   },
   {
    "id": "2612.25719",
@@ -1007,7 +1007,7 @@
    "url": "https://arxiv.org/abs/2612.25719",
    "pdf": "https://arxiv.org/pdf/2612.25719",
    "hf": "https://huggingface.co/papers/2612.25719",
-   "score": 1.4538
+   "score": 1.3113
   },
   {
    "id": "2612.27478",
@@ -1037,7 +1037,7 @@
    "url": "https://arxiv.org/abs/2612.27478",
    "pdf": "https://arxiv.org/pdf/2612.27478",
    "hf": "https://huggingface.co/papers/2612.27478",
-   "score": 1.4531
+   "score": 1.3107
   },
   {
    "id": "2612.23279",
@@ -1065,7 +1065,7 @@
    "url": "https://arxiv.org/abs/2612.23279",
    "pdf": "https://arxiv.org/pdf/2612.23279",
    "hf": "https://huggingface.co/papers/2612.23279",
-   "score": 1.4417
+   "score": 1.3004
   },
   {
    "id": "2612.28044",
@@ -1091,7 +1091,7 @@
    "url": "https://arxiv.org/abs/2612.28044",
    "pdf": "https://arxiv.org/pdf/2612.28044",
    "hf": "https://huggingface.co/papers/2612.28044",
-   "score": 1.4231
+   "score": 1.2837
   },
   {
    "id": "2612.22573",
@@ -1123,7 +1123,35 @@
    "url": "https://arxiv.org/abs/2612.22573",
    "pdf": "https://arxiv.org/pdf/2612.22573",
    "hf": "https://huggingface.co/papers/2612.22573",
-   "score": 1.4111
+   "score": 1.2727
+  },
+  {
+   "id": "2612.26425",
+   "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
+   "authors": [
+    "Qin Zhao",
+    "Haobo Li",
+    "Yanhong Zeng",
+    "Xinyang Wang",
+    "Zeyu Lou",
+    "Yujun Shen",
+    "Bo Dai"
+   ],
+   "abstract": "Action-conditioned world models are increasingly used to evaluate robot policies without real rollouts, and recent systems report near-perfect correlation between imagined and real success rates. Yet prior work scores open-loop replay by video fidelity and closed-loop rollouts by aggregate correlation, leaving unclear whether individual verdicts agree with the real robot and which imagined rollouts can be trusted. We introduce TwinTrial, a paired protocol on a Franka DROID setup in which open-loop replay and closed-loop rollouts start from the initial frames of the same 419 real trials of three policies and are scored by one judge calibrated on real video (97.1% agreement with human labels). To study what makes such an evaluator reliable, we design Ego-100k, a world model pretrained on egocentric human video that needs no camera calibration. With its controlled variants and Ctrl-World as an external reference, it separates the effects of human-video pretraining, post-training length, and real policy rollouts. We find that correlation is not agreement: a world model can rank policies in the exact real order (τ=1) while getting 46% of its verdicts wrong and underestimating success rates by 43 points. Even on measured motion, world models reproduce only 39-61% of real verdicts, and almost all errors are real successes rendered as clean failures, contrary to the optimism reported in prior work. In closed loop, agreement is only 48-52%, well below the 71% between repeated real trials. Human-video pretraining and longer post-training reduce these false failures, and real policy rollouts improve agreement in the setting they come from. Finally, single-rollout trust signals catch degraded videos and hesitant verdicts but miss the clean false failures on which the judge is most confident, so they must be validated against real outcomes for each world model.",
+   "published": "2026-12-15T19:00:00Z",
+   "upvotes": 14,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv",
+    "robot"
+   ],
+   "url": "https://arxiv.org/abs/2612.26425",
+   "pdf": "https://arxiv.org/pdf/2612.26425",
+   "hf": "https://huggingface.co/papers/2612.26425",
+   "score": 1.2594
   },
   {
    "id": "2612.11004",
@@ -1151,7 +1179,7 @@
    "url": "https://arxiv.org/abs/2612.11004",
    "pdf": "https://arxiv.org/pdf/2612.11004",
    "hf": "https://huggingface.co/papers/2612.11004",
-   "score": 1.3932
+   "score": 1.2566
   },
   {
    "id": "2612.27713",
@@ -1180,35 +1208,7 @@
    "url": "https://arxiv.org/abs/2612.27713",
    "pdf": "https://arxiv.org/pdf/2612.27713",
    "hf": "https://huggingface.co/papers/2612.27713",
-   "score": 1.3802
-  },
-  {
-   "id": "2612.26425",
-   "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
-   "authors": [
-    "Qin Zhao",
-    "Haobo Li",
-    "Yanhong Zeng",
-    "Xinyang Wang",
-    "Zeyu Lou",
-    "Yujun Shen",
-    "Bo Dai"
-   ],
-   "abstract": "Action-conditioned world models are increasingly used to evaluate robot policies without real rollouts, and recent systems report near-perfect correlation between imagined and real success rates. Yet prior work scores open-loop replay by video fidelity and closed-loop rollouts by aggregate correlation, leaving unclear whether individual verdicts agree with the real robot and which imagined rollouts can be trusted. We introduce TwinTrial, a paired protocol on a Franka DROID setup in which open-loop replay and closed-loop rollouts start from the initial frames of the same 419 real trials of three policies and are scored by one judge calibrated on real video (97.1% agreement with human labels). To study what makes such an evaluator reliable, we design Ego-100k, a world model pretrained on egocentric human video that needs no camera calibration. With its controlled variants and Ctrl-World as an external reference, it separates the effects of human-video pretraining, post-training length, and real policy rollouts. We find that correlation is not agreement: a world model can rank policies in the exact real order (τ=1) while getting 46% of its verdicts wrong and underestimating success rates by 43 points. Even on measured motion, world models reproduce only 39-61% of real verdicts, and almost all errors are real successes rendered as clean failures, contrary to the optimism reported in prior work. In closed loop, agreement is only 48-52%, well below the 71% between repeated real trials. Human-video pretraining and longer post-training reduce these false failures, and real policy rollouts improve agreement in the setting they come from. Finally, single-rollout trust signals catch degraded videos and hesitant verdicts but miss the clean false failures on which the judge is most confident, so they must be validated against real outcomes for each world model.",
-   "published": "2026-12-15T19:00:00Z",
-   "upvotes": 13,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv",
-    "robot"
-   ],
-   "url": "https://arxiv.org/abs/2612.26425",
-   "pdf": "https://arxiv.org/pdf/2612.26425",
-   "hf": "https://huggingface.co/papers/2612.26425",
-   "score": 1.3767
+   "score": 1.2449
   },
   {
    "id": "2612.28028",
@@ -1233,7 +1233,7 @@
    "url": "https://arxiv.org/abs/2612.28028",
    "pdf": "https://arxiv.org/pdf/2612.28028",
    "hf": "https://huggingface.co/papers/2612.28028",
-   "score": 1.3686
+   "score": 1.2344
   },
   {
    "id": "2612.25628",
@@ -1261,7 +1261,7 @@
    "url": "https://arxiv.org/abs/2612.25628",
    "pdf": "https://arxiv.org/pdf/2612.25628",
    "hf": "https://huggingface.co/papers/2612.25628",
-   "score": 1.3658
+   "score": 1.2319
   },
   {
    "id": "2612.22396",
@@ -1292,7 +1292,7 @@
    "url": "https://arxiv.org/abs/2612.22396",
    "pdf": "https://arxiv.org/pdf/2612.22396",
    "hf": "https://huggingface.co/papers/2612.22396",
-   "score": 1.349
+   "score": 1.2168
   },
   {
    "id": "2612.27258",
@@ -1318,7 +1318,7 @@
    "url": "https://arxiv.org/abs/2612.27258",
    "pdf": "https://arxiv.org/pdf/2612.27258",
    "hf": "https://huggingface.co/papers/2612.27258",
-   "score": 1.3473
+   "score": 1.2153
   },
   {
    "id": "2612.26601",
@@ -1343,7 +1343,7 @@
    "url": "https://arxiv.org/abs/2612.26601",
    "pdf": "https://arxiv.org/pdf/2612.26601",
    "hf": "https://huggingface.co/papers/2612.26601",
-   "score": 1.3366
+   "score": 1.2056
   },
   {
    "id": "2612.21769",
@@ -1370,7 +1370,7 @@
    "url": "https://arxiv.org/abs/2612.21769",
    "pdf": "https://arxiv.org/pdf/2612.21769",
    "hf": "https://huggingface.co/papers/2612.21769",
-   "score": 1.3247
+   "score": 1.1949
   },
   {
    "id": "2612.26255",
@@ -1400,7 +1400,7 @@
    "url": "https://arxiv.org/abs/2612.26255",
    "pdf": "https://arxiv.org/pdf/2612.26255",
    "hf": "https://huggingface.co/papers/2612.26255",
-   "score": 1.3126
+   "score": 1.1839
   },
   {
    "id": "2612.28814",
@@ -1424,7 +1424,7 @@
    "url": "https://arxiv.org/abs/2612.28814",
    "pdf": "https://arxiv.org/pdf/2612.28814",
    "hf": "https://huggingface.co/papers/2612.28814",
-   "score": 1.2938
+   "score": 1.167
   },
   {
    "id": "2612.23913",
@@ -1454,7 +1454,7 @@
    "url": "https://arxiv.org/abs/2612.23913",
    "pdf": "https://arxiv.org/pdf/2612.23913",
    "hf": "https://huggingface.co/papers/2612.23913",
-   "score": 1.2924
+   "score": 1.1657
   },
   {
    "id": "2612.24235",
@@ -1482,7 +1482,7 @@
    "url": "https://arxiv.org/abs/2612.24235",
    "pdf": "https://arxiv.org/pdf/2612.24235",
    "hf": "https://huggingface.co/papers/2612.24235",
-   "score": 1.2859
+   "score": 1.1598
   },
   {
    "id": "2612.27231",
@@ -1513,7 +1513,7 @@
    "url": "https://arxiv.org/abs/2612.27231",
    "pdf": "https://arxiv.org/pdf/2612.27231",
    "hf": "https://huggingface.co/papers/2612.27231",
-   "score": 1.2814
+   "score": 1.1558
   },
   {
    "id": "2612.29327",
@@ -1541,7 +1541,7 @@
    "url": "https://arxiv.org/abs/2612.29327",
    "pdf": "https://arxiv.org/pdf/2612.29327",
    "hf": "https://huggingface.co/papers/2612.29327",
-   "score": 1.2475
+   "score": 1.1253
   },
   {
    "id": "2612.27220",
@@ -1561,7 +1561,7 @@
    "url": "https://arxiv.org/abs/2612.27220",
    "pdf": "https://arxiv.org/pdf/2612.27220",
    "hf": "https://huggingface.co/papers/2612.27220",
-   "score": 1.2276
+   "score": 1.1073
   },
   {
    "id": "2612.28238",
@@ -1588,7 +1588,7 @@
    "url": "https://arxiv.org/abs/2612.28238",
    "pdf": "https://arxiv.org/pdf/2612.28238",
    "hf": "https://huggingface.co/papers/2612.28238",
-   "score": 1.2232
+   "score": 1.1033
   },
   {
    "id": "2612.26213",
@@ -1615,7 +1615,7 @@
    "url": "https://arxiv.org/abs/2612.26213",
    "pdf": "https://arxiv.org/pdf/2612.26213",
    "hf": "https://huggingface.co/papers/2612.26213",
-   "score": 1.2182
+   "score": 1.0988
   },
   {
    "id": "2612.28106",
@@ -1638,7 +1638,7 @@
    "url": "https://arxiv.org/abs/2612.28106",
    "pdf": "https://arxiv.org/pdf/2612.28106",
    "hf": "https://huggingface.co/papers/2612.28106",
-   "score": 1.2029
+   "score": 1.085
   },
   {
    "id": "2612.28819",
@@ -1662,7 +1662,7 @@
    "url": "https://arxiv.org/abs/2612.28819",
    "pdf": "https://arxiv.org/pdf/2612.28819",
    "hf": "https://huggingface.co/papers/2612.28819",
-   "score": 1.1995
+   "score": 1.0819
   },
   {
    "id": "2612.29300",
@@ -1681,7 +1681,7 @@
    "url": "https://arxiv.org/abs/2612.29300",
    "pdf": "https://arxiv.org/pdf/2612.29300",
    "hf": "https://huggingface.co/papers/2612.29300",
-   "score": 1.196
+   "score": 1.0788
   },
   {
    "id": "2612.22951",
@@ -1709,7 +1709,33 @@
    "url": "https://arxiv.org/abs/2612.22951",
    "pdf": "https://arxiv.org/pdf/2612.22951",
    "hf": "https://huggingface.co/papers/2612.22951",
-   "score": 1.1873
+   "score": 1.0709
+  },
+  {
+   "id": "2612.27224",
+   "title": "NanoRelive: Interactive Video Replay in Real Time",
+   "authors": [
+    "Yue Chen",
+    "Xingyu Chen",
+    "Kaicheng Yu",
+    "Gerard Pons-Moll",
+    "Yuliang Xiu"
+   ],
+   "abstract": "Interacting with a captured video requires faithful visual feedback as users change the camera, revisit moments, and edit objects. We present NanoRelive, a framework for real-time video replay across diverse real-world scenes. Our key insight is to store the world in an editable scene proxy and compact scene tokens, making high-fidelity replay a lightweight refinement task after each interaction. A shared scene builder predicts geometry, constructs a Gaussian proxy analytically, and aggregates source observations into compact scene tokens. These tokens provide global context in fewer tokens, while the rendered proxy guides one-step synthesis. Joint image and geometry supervision adapts the shared representation for generation while preserving geometric capabilities. Editing the Gaussian proxy provides object control through the same refinement interface. Across static and dynamic tasks, NanoRelive synthesizes novel views at 43 FPS, with 20.9x the rendering throughput and 43% less peak GPU memory than InSpatio 1.5.",
+   "published": "2026-12-15T19:00:00Z",
+   "upvotes": 4,
+   "github": "https://github.com/fanegg/NanoRelive",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.27224",
+   "pdf": "https://arxiv.org/pdf/2612.27224",
+   "hf": "https://huggingface.co/papers/2612.27224",
+   "score": 1.0639
   },
   {
    "id": "2612.24800",
@@ -1738,33 +1764,7 @@
    "url": "https://arxiv.org/abs/2612.24800",
    "pdf": "https://arxiv.org/pdf/2612.24800",
    "hf": "https://huggingface.co/papers/2612.24800",
-   "score": 1.1266
-  },
-  {
-   "id": "2612.27224",
-   "title": "NanoRelive: Interactive Video Replay in Real Time",
-   "authors": [
-    "Yue Chen",
-    "Xingyu Chen",
-    "Kaicheng Yu",
-    "Gerard Pons-Moll",
-    "Yuliang Xiu"
-   ],
-   "abstract": "Interacting with a captured video requires faithful visual feedback as users change the camera, revisit moments, and edit objects. We present NanoRelive, a framework for real-time video replay across diverse real-world scenes. Our key insight is to store the world in an editable scene proxy and compact scene tokens, making high-fidelity replay a lightweight refinement task after each interaction. A shared scene builder predicts geometry, constructs a Gaussian proxy analytically, and aggregates source observations into compact scene tokens. These tokens provide global context in fewer tokens, while the rendered proxy guides one-step synthesis. Joint image and geometry supervision adapts the shared representation for generation while preserving geometric capabilities. Editing the Gaussian proxy provides object control through the same refinement interface. Across static and dynamic tasks, NanoRelive synthesizes novel views at 43 FPS, with 20.9x the rendering throughput and 43% less peak GPU memory than InSpatio 1.5.",
-   "published": "2026-12-15T19:00:00Z",
-   "upvotes": 3,
-   "github": "https://github.com/fanegg/NanoRelive",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.27224",
-   "pdf": "https://arxiv.org/pdf/2612.27224",
-   "hf": "https://huggingface.co/papers/2612.27224",
-   "score": 1.1163
+   "score": 1.0161
   },
   {
    "id": "2612.24999",
@@ -1795,7 +1795,7 @@
    "url": "https://arxiv.org/abs/2612.24999",
    "pdf": "https://arxiv.org/pdf/2612.24999",
    "hf": "https://huggingface.co/papers/2612.24999",
-   "score": 1.115
+   "score": 1.0057
   },
   {
    "id": "2612.24998",
@@ -1824,7 +1824,7 @@
    "url": "https://arxiv.org/abs/2612.24998",
    "pdf": "https://arxiv.org/pdf/2612.24998",
    "hf": "https://huggingface.co/papers/2612.24998",
-   "score": 1.1117
+   "score": 1.0027
   },
   {
    "id": "2612.21936",
@@ -1852,7 +1852,7 @@
    "url": "https://arxiv.org/abs/2612.21936",
    "pdf": "https://arxiv.org/pdf/2612.21936",
    "hf": "https://huggingface.co/papers/2612.21936",
-   "score": 1.0966
+   "score": 0.9891
   },
   {
    "id": "2612.25388",
@@ -1880,7 +1880,7 @@
    "url": "https://arxiv.org/abs/2612.25388",
    "pdf": "https://arxiv.org/pdf/2612.25388",
    "hf": "https://huggingface.co/papers/2612.25388",
-   "score": 1.0925
+   "score": 0.9854
   },
   {
    "id": "2612.24502",
@@ -1907,7 +1907,7 @@
    "url": "https://arxiv.org/abs/2612.24502",
    "pdf": "https://arxiv.org/pdf/2612.24502",
    "hf": "https://huggingface.co/papers/2612.24502",
-   "score": 1.0925
+   "score": 0.9854
   },
   {
    "id": "2612.24835",
@@ -1935,7 +1935,7 @@
    "url": "https://arxiv.org/abs/2612.24835",
    "pdf": "https://arxiv.org/pdf/2612.24835",
    "hf": "https://huggingface.co/papers/2612.24835",
-   "score": 1.0874
+   "score": 0.9808
   },
   {
    "id": "2612.25282",
@@ -1961,7 +1961,7 @@
    "url": "https://arxiv.org/abs/2612.25282",
    "pdf": "https://arxiv.org/pdf/2612.25282",
    "hf": "https://huggingface.co/papers/2612.25282",
-   "score": 1.0848
+   "score": 0.9785
   },
   {
    "id": "2612.25854",
@@ -1984,7 +1984,7 @@
    "url": "https://arxiv.org/abs/2612.25854",
    "pdf": "https://arxiv.org/pdf/2612.25854",
    "hf": "https://huggingface.co/papers/2612.25854",
-   "score": 1.0806
+   "score": 0.9747
   },
   {
    "id": "2612.21257",
@@ -2014,7 +2014,7 @@
    "url": "https://arxiv.org/abs/2612.21257",
    "pdf": "https://arxiv.org/pdf/2612.21257",
    "hf": "https://huggingface.co/papers/2612.21257",
-   "score": 1.0768
+   "score": 0.9713
   },
   {
    "id": "2612.22942",
@@ -2041,7 +2041,7 @@
    "url": "https://arxiv.org/abs/2612.22942",
    "pdf": "https://arxiv.org/pdf/2612.22942",
    "hf": "https://huggingface.co/papers/2612.22942",
-   "score": 1.0592
+   "score": 0.9554
   },
   {
    "id": "2612.21728",
@@ -2073,7 +2073,7 @@
    "url": "https://arxiv.org/abs/2612.21728",
    "pdf": "https://arxiv.org/pdf/2612.21728",
    "hf": "https://huggingface.co/papers/2612.21728",
-   "score": 1.0536
+   "score": 0.9504
   },
   {
    "id": "2612.24780",
@@ -2104,7 +2104,7 @@
    "url": "https://arxiv.org/abs/2612.24780",
    "pdf": "https://arxiv.org/pdf/2612.24780",
    "hf": "https://huggingface.co/papers/2612.24780",
-   "score": 1.0482
+   "score": 0.9455
   },
   {
    "id": "2612.29448",
@@ -2132,7 +2132,7 @@
    "url": "https://arxiv.org/abs/2612.29448",
    "pdf": "https://arxiv.org/pdf/2612.29448",
    "hf": "https://huggingface.co/papers/2612.29448",
-   "score": 1.0376
+   "score": 0.9359
   },
   {
    "id": "2612.29447",
@@ -2164,7 +2164,7 @@
    "url": "https://arxiv.org/abs/2612.29447",
    "pdf": "https://arxiv.org/pdf/2612.29447",
    "hf": "https://huggingface.co/papers/2612.29447",
-   "score": 1.0376
+   "score": 0.9359
   },
   {
    "id": "2612.29444",
@@ -2194,7 +2194,7 @@
    "url": "https://arxiv.org/abs/2612.29444",
    "pdf": "https://arxiv.org/pdf/2612.29444",
    "hf": "https://huggingface.co/papers/2612.29444",
-   "score": 1.0376
+   "score": 0.9359
   },
   {
    "id": "2612.29443",
@@ -2218,7 +2218,7 @@
    "url": "https://arxiv.org/abs/2612.29443",
    "pdf": "https://arxiv.org/pdf/2612.29443",
    "hf": "https://huggingface.co/papers/2612.29443",
-   "score": 1.0375
+   "score": 0.9358
   },
   {
    "id": "2612.29442",
@@ -2246,7 +2246,7 @@
    "url": "https://arxiv.org/abs/2612.29442",
    "pdf": "https://arxiv.org/pdf/2612.29442",
    "hf": "https://huggingface.co/papers/2612.29442",
-   "score": 1.0375
+   "score": 0.9358
   },
   {
    "id": "2612.29441",
@@ -2278,7 +2278,7 @@
    "url": "https://arxiv.org/abs/2612.29441",
    "pdf": "https://arxiv.org/pdf/2612.29441",
    "hf": "https://huggingface.co/papers/2612.29441",
-   "score": 1.0375
+   "score": 0.9358
   },
   {
    "id": "2612.29435",
@@ -2306,7 +2306,7 @@
    "url": "https://arxiv.org/abs/2612.29435",
    "pdf": "https://arxiv.org/pdf/2612.29435",
    "hf": "https://huggingface.co/papers/2612.29435",
-   "score": 1.0374
+   "score": 0.9358
   },
   {
    "id": "2612.29421",
@@ -2335,7 +2335,7 @@
    "url": "https://arxiv.org/abs/2612.29421",
    "pdf": "https://arxiv.org/pdf/2612.29421",
    "hf": "https://huggingface.co/papers/2612.29421",
-   "score": 1.0371
+   "score": 0.9355
   },
   {
    "id": "2612.29418",
@@ -2362,7 +2362,7 @@
    "url": "https://arxiv.org/abs/2612.29418",
    "pdf": "https://arxiv.org/pdf/2612.29418",
    "hf": "https://huggingface.co/papers/2612.29418",
-   "score": 1.037
+   "score": 0.9354
   },
   {
    "id": "2612.29413",
@@ -2394,7 +2394,7 @@
    "url": "https://arxiv.org/abs/2612.29413",
    "pdf": "https://arxiv.org/pdf/2612.29413",
    "hf": "https://huggingface.co/papers/2612.29413",
-   "score": 1.037
+   "score": 0.9353
   },
   {
    "id": "2612.29397",
@@ -2428,7 +2428,7 @@
    "url": "https://arxiv.org/abs/2612.29397",
    "pdf": "https://arxiv.org/pdf/2612.29397",
    "hf": "https://huggingface.co/papers/2612.29397",
-   "score": 1.0361
+   "score": 0.9346
   },
   {
    "id": "2612.29386",
@@ -2454,7 +2454,7 @@
    "url": "https://arxiv.org/abs/2612.29386",
    "pdf": "https://arxiv.org/pdf/2612.29386",
    "hf": "https://huggingface.co/papers/2612.29386",
-   "score": 1.0358
+   "score": 0.9343
   },
   {
    "id": "2612.29375",
@@ -2486,7 +2486,7 @@
    "url": "https://arxiv.org/abs/2612.29375",
    "pdf": "https://arxiv.org/pdf/2612.29375",
    "hf": "https://huggingface.co/papers/2612.29375",
-   "score": 1.0353
+   "score": 0.9338
   },
   {
    "id": "2612.29373",
@@ -2518,7 +2518,7 @@
    "url": "https://arxiv.org/abs/2612.29373",
    "pdf": "https://arxiv.org/pdf/2612.29373",
    "hf": "https://huggingface.co/papers/2612.29373",
-   "score": 1.0353
+   "score": 0.9338
   },
   {
    "id": "2612.27229",
@@ -2547,7 +2547,7 @@
    "url": "https://arxiv.org/abs/2612.27229",
    "pdf": "https://arxiv.org/pdf/2612.27229",
    "hf": "https://huggingface.co/papers/2612.27229",
-   "score": 1.0348
+   "score": 0.9334
   },
   {
    "id": "2612.29356",
@@ -2579,7 +2579,7 @@
    "url": "https://arxiv.org/abs/2612.29356",
    "pdf": "https://arxiv.org/pdf/2612.29356",
    "hf": "https://huggingface.co/papers/2612.29356",
-   "score": 1.0341
+   "score": 0.9327
   },
   {
    "id": "2612.29343",
@@ -2604,7 +2604,7 @@
    "url": "https://arxiv.org/abs/2612.29343",
    "pdf": "https://arxiv.org/pdf/2612.29343",
    "hf": "https://huggingface.co/papers/2612.29343",
-   "score": 1.0331
+   "score": 0.9318
   },
   {
    "id": "2612.29328",
@@ -2632,7 +2632,7 @@
    "url": "https://arxiv.org/abs/2612.29328",
    "pdf": "https://arxiv.org/pdf/2612.29328",
    "hf": "https://huggingface.co/papers/2612.29328",
-   "score": 1.0317
+   "score": 0.9306
   },
   {
    "id": "2612.29285",
@@ -2660,7 +2660,7 @@
    "url": "https://arxiv.org/abs/2612.29285",
    "pdf": "https://arxiv.org/pdf/2612.29285",
    "hf": "https://huggingface.co/papers/2612.29285",
-   "score": 1.0277
+   "score": 0.927
   },
   {
    "id": "2612.29278",
@@ -2686,7 +2686,7 @@
    "url": "https://arxiv.org/abs/2612.29278",
    "pdf": "https://arxiv.org/pdf/2612.29278",
    "hf": "https://huggingface.co/papers/2612.29278",
-   "score": 1.0272
+   "score": 0.9265
   },
   {
    "id": "2612.29261",
@@ -2715,7 +2715,7 @@
    "url": "https://arxiv.org/abs/2612.29261",
    "pdf": "https://arxiv.org/pdf/2612.29261",
    "hf": "https://huggingface.co/papers/2612.29261",
-   "score": 1.026
+   "score": 0.9254
   },
   {
    "id": "2612.29242",
@@ -2743,7 +2743,7 @@
    "url": "https://arxiv.org/abs/2612.29242",
    "pdf": "https://arxiv.org/pdf/2612.29242",
    "hf": "https://huggingface.co/papers/2612.29242",
-   "score": 1.0244
+   "score": 0.924
   },
   {
    "id": "2612.29218",
@@ -2777,7 +2777,7 @@
    "url": "https://arxiv.org/abs/2612.29218",
    "pdf": "https://arxiv.org/pdf/2612.29218",
    "hf": "https://huggingface.co/papers/2612.29218",
-   "score": 1.0221
+   "score": 0.9219
   },
   {
    "id": "2612.29213",
@@ -2800,7 +2800,7 @@
    "url": "https://arxiv.org/abs/2612.29213",
    "pdf": "https://arxiv.org/pdf/2612.29213",
    "hf": "https://huggingface.co/papers/2612.29213",
-   "score": 1.0218
+   "score": 0.9216
   },
   {
    "id": "2612.29210",
@@ -2833,7 +2833,7 @@
    "url": "https://arxiv.org/abs/2612.29210",
    "pdf": "https://arxiv.org/pdf/2612.29210",
    "hf": "https://huggingface.co/papers/2612.29210",
-   "score": 1.0213
+   "score": 0.9212
   },
   {
    "id": "2612.29206",
@@ -2864,7 +2864,7 @@
    "url": "https://arxiv.org/abs/2612.29206",
    "pdf": "https://arxiv.org/pdf/2612.29206",
    "hf": "https://huggingface.co/papers/2612.29206",
-   "score": 1.0211
+   "score": 0.921
   },
   {
    "id": "2612.29191",
@@ -2896,7 +2896,7 @@
    "url": "https://arxiv.org/abs/2612.29191",
    "pdf": "https://arxiv.org/pdf/2612.29191",
    "hf": "https://huggingface.co/papers/2612.29191",
-   "score": 1.0199
+   "score": 0.92
   },
   {
    "id": "2612.29190",
@@ -2923,7 +2923,7 @@
    "url": "https://arxiv.org/abs/2612.29190",
    "pdf": "https://arxiv.org/pdf/2612.29190",
    "hf": "https://huggingface.co/papers/2612.29190",
-   "score": 1.0199
+   "score": 0.92
   },
   {
    "id": "2612.23625",
@@ -2949,7 +2949,7 @@
    "url": "https://arxiv.org/abs/2612.23625",
    "pdf": "https://arxiv.org/pdf/2612.23625",
    "hf": "https://huggingface.co/papers/2612.23625",
-   "score": 1.0195
+   "score": 0.9196
   },
   {
    "id": "2612.29183",
@@ -2980,7 +2980,7 @@
    "url": "https://arxiv.org/abs/2612.29183",
    "pdf": "https://arxiv.org/pdf/2612.29183",
    "hf": "https://huggingface.co/papers/2612.29183",
-   "score": 1.0194
+   "score": 0.9195
   },
   {
    "id": "2612.29152",
@@ -3012,7 +3012,7 @@
    "url": "https://arxiv.org/abs/2612.29152",
    "pdf": "https://arxiv.org/pdf/2612.29152",
    "hf": "https://huggingface.co/papers/2612.29152",
-   "score": 1.0171
+   "score": 0.9174
   },
   {
    "id": "2612.29147",
@@ -3037,7 +3037,7 @@
    "url": "https://arxiv.org/abs/2612.29147",
    "pdf": "https://arxiv.org/pdf/2612.29147",
    "hf": "https://huggingface.co/papers/2612.29147",
-   "score": 1.0169
+   "score": 0.9172
   },
   {
    "id": "2612.29145",
@@ -3066,7 +3066,7 @@
    "url": "https://arxiv.org/abs/2612.29145",
    "pdf": "https://arxiv.org/pdf/2612.29145",
    "hf": "https://huggingface.co/papers/2612.29145",
-   "score": 1.0166
+   "score": 0.917
   },
   {
    "id": "2612.29129",
@@ -3093,7 +3093,7 @@
    "url": "https://arxiv.org/abs/2612.29129",
    "pdf": "https://arxiv.org/pdf/2612.29129",
    "hf": "https://huggingface.co/papers/2612.29129",
-   "score": 1.015
+   "score": 0.9155
   },
   {
    "id": "2612.29123",
@@ -3125,7 +3125,7 @@
    "url": "https://arxiv.org/abs/2612.29123",
    "pdf": "https://arxiv.org/pdf/2612.29123",
    "hf": "https://huggingface.co/papers/2612.29123",
-   "score": 1.0145
+   "score": 0.9151
   },
   {
    "id": "2612.29120",
@@ -3153,7 +3153,7 @@
    "url": "https://arxiv.org/abs/2612.29120",
    "pdf": "https://arxiv.org/pdf/2612.29120",
    "hf": "https://huggingface.co/papers/2612.29120",
-   "score": 1.0141
+   "score": 0.9147
   },
   {
    "id": "2612.29117",
@@ -3187,7 +3187,7 @@
    "url": "https://arxiv.org/abs/2612.29117",
    "pdf": "https://arxiv.org/pdf/2612.29117",
    "hf": "https://huggingface.co/papers/2612.29117",
-   "score": 1.0141
+   "score": 0.9147
   },
   {
    "id": "2612.29107",
@@ -3217,7 +3217,7 @@
    "url": "https://arxiv.org/abs/2612.29107",
    "pdf": "https://arxiv.org/pdf/2612.29107",
    "hf": "https://huggingface.co/papers/2612.29107",
-   "score": 1.0134
+   "score": 0.9141
   },
   {
    "id": "2612.29092",
@@ -3246,7 +3246,7 @@
    "url": "https://arxiv.org/abs/2612.29092",
    "pdf": "https://arxiv.org/pdf/2612.29092",
    "hf": "https://huggingface.co/papers/2612.29092",
-   "score": 1.0124
+   "score": 0.9132
   },
   {
    "id": "2612.29075",
@@ -3277,7 +3277,7 @@
    "url": "https://arxiv.org/abs/2612.29075",
    "pdf": "https://arxiv.org/pdf/2612.29075",
    "hf": "https://huggingface.co/papers/2612.29075",
-   "score": 1.0104
+   "score": 0.9114
   },
   {
    "id": "2612.29057",
@@ -3309,7 +3309,7 @@
    "url": "https://arxiv.org/abs/2612.29057",
    "pdf": "https://arxiv.org/pdf/2612.29057",
    "hf": "https://huggingface.co/papers/2612.29057",
-   "score": 1.0089
+   "score": 0.91
   },
   {
    "id": "2612.29054",
@@ -3337,7 +3337,7 @@
    "url": "https://arxiv.org/abs/2612.29054",
    "pdf": "https://arxiv.org/pdf/2612.29054",
    "hf": "https://huggingface.co/papers/2612.29054",
-   "score": 1.0088
+   "score": 0.9099
   },
   {
    "id": "2612.29015",
@@ -3369,7 +3369,7 @@
    "url": "https://arxiv.org/abs/2612.29015",
    "pdf": "https://arxiv.org/pdf/2612.29015",
    "hf": "https://huggingface.co/papers/2612.29015",
-   "score": 1.0059
+   "score": 0.9073
   },
   {
    "id": "2612.29012",
@@ -3395,7 +3395,7 @@
    "url": "https://arxiv.org/abs/2612.29012",
    "pdf": "https://arxiv.org/pdf/2612.29012",
    "hf": "https://huggingface.co/papers/2612.29012",
-   "score": 1.0059
+   "score": 0.9073
   },
   {
    "id": "2612.29009",
@@ -3423,7 +3423,7 @@
    "url": "https://arxiv.org/abs/2612.29009",
    "pdf": "https://arxiv.org/pdf/2612.29009",
    "hf": "https://huggingface.co/papers/2612.29009",
-   "score": 1.0056
+   "score": 0.907
   },
   {
    "id": "2612.28992",
@@ -3455,7 +3455,7 @@
    "url": "https://arxiv.org/abs/2612.28992",
    "pdf": "https://arxiv.org/pdf/2612.28992",
    "hf": "https://huggingface.co/papers/2612.28992",
-   "score": 1.0048
+   "score": 0.9063
   }
  ]
 }
