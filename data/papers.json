@@ -1,6 +1,84 @@
 {
- "generated_at": "2026-12-25T21:14:44Z",
+ "generated_at": "2026-12-26T10:54:22Z",
  "items": [
+  {
+   "id": "2612.41450",
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "authors": [
+    "Yuxuan Zhang",
+    "Haoxiang Cao",
+    "Weicheng Gu",
+    "Weichu Xie",
+    "Hao Zhang",
+    "Yiwen Xie",
+    "Zhishang Xiang",
+    "Junwen Miao"
+   ],
+   "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 176,
+   "github": "https://github.com/AgentExams/RSIBench",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.41450",
+   "pdf": "https://arxiv.org/pdf/2612.41450",
+   "hf": "https://huggingface.co/papers/2612.41450",
+   "score": 3.0622,
+   "tldr": "Bu çalışma, yapay zeka ajanlarının model ağırlıkları sabitken kendi yazılım iskeletlerini yinelemeli olarak iyileştirip iyileştiremeyeceğini test etmek amacıyla RSIBench kıyaslama platformunu sunmaktadır. Ajanlar eğitim görevlerinden elde ettikleri izlerle harness kodlarını günceller ve kabul edilen revizyonlar bir sonraki adımı üretmek üzere döngüye dahil edilir. Claude Opus 5 ayrılmış test görevlerinde +8,33 yüzdelik puanlık bir başarı artışı sağlarken, GPT-5,5 gibi modellerde kazanımların sınırlı kaldığı ve görevler arası genellemenin modele oldukça bağımlı olduğu görülmüştür.",
+   "detail": "### Problem\nYapay genel zekaya ulaşmada uzun süredir öne sürülen recursive self-improvement (özyinelemeli kendi kendini geliştirme - RSI) döngüsünün günümüz yapay zeka ajanları tarafından ne ölçüde gerçekleştirilebildiği belirsizdir. Mevcut yaklaşımlar çoğunlukla model ağırlıklarını güncellemeye, veri kümesi düzenlemeye veya sabit bir dış iskelet kullanarak ajan kodlarını optimize etmeye odaklanmaktadır. Ancak bir ajanın; bağlam yönetimini, araç çağrılarını, yönlendirmeleri ve çalışma zamanını kontrol eden harness (yazılım iskeleti) mimarisini bizzat kendisinin recursive (özyinelemeli) olarak geliştirip geliştiremeyeceği, bu kazanımların daha önce hiç görülmemiş görevlere genelleyip genellemediği ve hangi modüler değişikliklerin fayda sağladığı açık bir soru olarak durmaktadır.\n\n### Yöntem\nRSIBench, model weights (model ağırlıkları) dondurulmuş 7 farklı modelin açık kaynaklı Pi harness üzerindeki 18 modülü revize etmesini sağlayan bir değerlendirme çerçevesi kurar. Sistem Terminal, Environment Learning, Software Engineering (SWE) ve Science olmak üzere 4 alanda toplam 100 doğrulayıcı destekli görevden oluşur (50 eğitim, 50 ayrılmış test görevi). Her döngüde ajan, eğitim görevlerini çalıştırarak elde ettiği trajectory (görev yürütme izi) verilerini inceler ve iskelet üzerinde bir kod revizyonu önerir. Önerilen revizyon; izin verilen dosya sınırlarında kalması, hatasız başlaması, ortalama eğitim skorunu artırması, en az iki görevi iyileştirmesi ve önceden çözülmüş görevlerde ciddi bir regresyona yol açmaması durumunda kabul edilir. Kabul edilen yeni iskelet, bir sonraki döngüde hem görevleri çözmek hem de bir sonraki revizyonu önermek için miras alınır. 5 döngünün sonunda nihai iskelet, optimizasyon sürecinde asla gösterilmeyen held-out (ayrılmış/görülmemiş) test görevleri üzerinde değerlendirilir ve performans farkı 'RSI lift' olarak hesaplanır.\n\n### Sonuçlar\nYürütülen 28 tekil arama testinin tamamında modeller pozitif genel ayrılmış RSI lift elde etmiştir (artışlar +0,55 ile +8,33 yüzdelik puan [pp] arasındadır). Claude Opus 5, dört alanın tamamında başarı sağlayarak toplamda +8,33 pp lift elde etmiş, SWE alanında tamamlanma kontrolleri ekleyerek held-out skorunu 66,67'den 79,17'ye çıkarmıştır. Ancak GPT-5,5 genelinde kazanç +0,55 pp ile sınırlı kalmış; Science eğitim görevlerinde iyileşmesine rağmen ayrılmış test görevlerinde 8,33 pp kayıp yaşamıştır. Başlangıç görev skorları ile RSI lift arasında belirgin bir sıralama korelasyonu bulunamamıştır (Spearman ρ = -0,018, p = 0,929). Ayrıca alanlar arası transferin asimetrik olduğu belirlenmiştir; örneğin Claude Opus 5'in SWE ile evrilen iskeleti Science alanında +16,67 pp artış sağlarken Environment Learning üzerinde -4,38 pp gerilemeye yol açmıştır. Modellerin en sık düzenlediği modüller her zaman en yüksek genelleme başarısını getirmemiştir.\n\n### Sınırlamalar ve Notlar\nÇalışma, eğitim setinde başarılı olan iskelet değişikliklerinin test setine her zaman taşınamadığını ve aşırı uyum riskinin yazılım iskeleti seviyesinde de geçerli olduğunu göstermektedir. Ayrıca etkili harness bileşenlerinin modele sıkı sıkıya bağlı olduğu görülmüştür; örneğin sadece yönlendirme metinlerini düzenlemek Opus 5'e +15,56 pp kazandırırken DeepSeek V4 Pro'da 4,44 pp kayba neden olmuştur. Bu durum, iskelet iyileştirmelerinin modelden bağımsız genel geçer kurallar yerine modele özel optimize edilmesi gerektiğini ortaya koymaktadır.",
+   "abstract_tr": "Recursive self-improvement (özyinelemeli kendi kendini geliştirme - RSI) basit bir döngüye dayanır: bir yapay zeka sistemi kendini geliştirir ve güncellenen her sürüm bu süreci tekrarlar. Ajan iskeletleri, dil modellerinin bağlamı, araçları ve geri bildirimleri nasıl kullandığını giderek daha fazla şekillendirdiğinden, bu iskeletleri evriltmek söz konusu döngüyü gerçekleştirmek adına yakın vadeli ve makul bir yol sunar. Ancak günümüz ajanları kendi iskeletlerini geliştirebilir mi? Bu kazanımlar görülmemiş görevlere genellenebilir mi? Hangi iskelet değişiklikleri fayda sağlar? Bu soruları yanıtlamak için, ajanların kendi iskeletlerini geliştirip geliştiremeyeceğini test eden bir kıyaslama platformu olan RSIBench'i sunuyoruz. Her turda ajan, açık kaynaklı Pi iskeletini revize etmek için görev yürütme izlerini kullanırken model ağırlıkları sabit kalır. Eğer bir iskelet revizyonu eğitim görevlerindeki performansı artırırsa, mevcut iskeletin yerini alır. Ajan daha sonra görevleri çözmek ve bir sonraki revizyonu önermek için bu revize edilmiş iskeleti kullanır. Önceki çalışmaların çoğundan farklı olarak, nihai iskeleti ayrılmış görevler üzerinde değerlendiriyoruz. Yedi modeli Terminal, Environment Learning, Software Engineering ve Science alanlarındaki 100 görev üzerinde değerlendiriyoruz. RSI lift metriğini, nihai iskeletin ayrılmış görev puanından ilk iskeletin ayrılmış görev puanının çıkarılması olarak tanımlıyoruz. Claude Opus 5, tüm ayrılmış görevlerde +8,33 yüzdelik puanlık (pp) bir RSI lift elde eder. Bununla birlikte GPT-5,5 için genel kazanç küçük (+0,55 pp) ve dengesizdir: Science eğitim görevlerinde gelişme gösterse de ayrılmış görevlerde 8,33 pp kaybeder ve alanlar arası transfer kaynak-hedef çiftlerine göre değişiklik gösterir; bu durum RSI'ın ayrılmış görevler üzerinde değerlendirilmesinin önemini vurgular. Genel olarak RSIBench, RSI'a doğru somut bir adım için ampirik bir test ortamı sağlar: bir modelin devralınan bir döngü altında kendi iskeletini revize edip edemeyeceği ve bu kazanımları görülmemiş görevlere genelleyip genelleyemeyeceği.",
+   "why": "Model ağırlıklarına dokunmadan inference (çıkarım) boru hatlarını, bağlam yönetimini ve araç çağırma mantığını kendi kendine optimize eden otonom ajan mimarileri, karmaşık multi-modal (çok modlu) ve görüntü işleme iş akışlarının otomatik olarak yapılandırılması için kritik bir yöntem sunmaktadır.",
+   "terms": [
+    {
+     "term": "harness",
+     "tr": "yazılım iskeleti",
+     "def": "Bir yapay zeka modelinin bağlamı nasıl okuyacağını, dış araçları nasıl çağıracağını ve çıktıları nasıl doğrulayacağını denetleyen yönlendirme, mantık döngüsü ve çalışma zamanı yazılım katmanı."
+    },
+    {
+     "term": "recursive self-improvement",
+     "tr": "özyinelemeli kendi kendini geliştirme",
+     "def": "Bir yapay zeka sisteminin kendi kodunu veya mimarisini güncellediği ve ortaya çıkan yeni sürümün bu iyileştirme sürecini döngüsel olarak sürdürdüğü kuramsal süreç."
+    },
+    {
+     "term": "trajectory",
+     "tr": "görev yürütme izi",
+     "def": "Bir ajanın belirli bir görevi çözerken ürettiği mesajlar, çağırdığı araçlar, aldığı çalışma zamanı çıktıları ve oluşturduğu ara kodların ardışık kayıt geçmişi."
+    },
+    {
+     "term": "held-out task",
+     "tr": "ayrılmış görev",
+     "def": "Modelin veya ajanın optimizasyon/revizyon döngüsü sırasında görmediği, yalnızca genelleme yeteneğini doğrulamak için saklanan bağımsız test görevi."
+    }
+   ]
+  },
+  {
+   "id": "2612.41291",
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "authors": [
+    "Yuanhang Xiao",
+    "Weijia Zhang",
+    "Qiyi Wang",
+    "Dongming Zhang",
+    "Zetao Lian",
+    "Ruiqi Chen",
+    "Yuhang Tian",
+    "Haozhe Wang"
+   ],
+   "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 137,
+   "github": "https://github.com/suyoumo/3DGameAgentBench",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.41291",
+   "pdf": "https://arxiv.org/pdf/2612.41291",
+   "hf": "https://huggingface.co/papers/2612.41291",
+   "score": 2.9471
+  },
   {
    "id": "2612.39766",
    "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
@@ -16,7 +94,7 @@
    ],
    "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
    "published": "2026-12-22T19:00:00Z",
-   "upvotes": 224,
+   "upvotes": 230,
    "github": "https://github.com/TIGER-AI-Lab/WebsiteBench",
    "source": "hf",
    "categories": [],
@@ -48,59 +126,7 @@
    "url": "https://arxiv.org/abs/2612.39766",
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "hf": "https://huggingface.co/papers/2612.39766",
-   "score": 3.3106
-  },
-  {
-   "id": "2612.41450",
-   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-   "authors": [
-    "Yuxuan Zhang",
-    "Haoxiang Cao",
-    "Weicheng Gu",
-    "Weichu Xie",
-    "Hao Zhang",
-    "Yiwen Xie",
-    "Zhishang Xiang",
-    "Junwen Miao"
-   ],
-   "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 99,
-   "github": "https://github.com/AgentExams/RSIBench",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.41450",
-   "pdf": "https://arxiv.org/pdf/2612.41450",
-   "hf": "https://huggingface.co/papers/2612.41450",
-   "score": 3.226
-  },
-  {
-   "id": "2612.41291",
-   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-   "authors": [
-    "Yuanhang Xiao",
-    "Weijia Zhang",
-    "Qiyi Wang",
-    "Dongming Zhang",
-    "Zetao Lian",
-    "Ruiqi Chen",
-    "Yuhang Tian",
-    "Haozhe Wang"
-   ],
-   "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 94,
-   "github": "https://github.com/suyoumo/3DGameAgentBench",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.41291",
-   "pdf": "https://arxiv.org/pdf/2612.41291",
-   "hf": "https://huggingface.co/papers/2612.41291",
-   "score": 3.1986
+   "score": 2.881
   },
   {
    "id": "2612.31967",
@@ -117,7 +143,7 @@
    ],
    "abstract": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles. While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits. Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls. We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs. Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced. Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 77,
+   "upvotes": 79,
    "github": "https://github.com/NoetixAI/awesome-org-agi",
    "source": "hf",
    "categories": [],
@@ -126,7 +152,7 @@
    "url": "https://arxiv.org/abs/2612.31967",
    "pdf": "https://arxiv.org/pdf/2612.31967",
    "hf": "https://huggingface.co/papers/2612.31967",
-   "score": 3.0935
+   "score": 2.6949
   },
   {
    "id": "2612.41443",
@@ -160,7 +186,7 @@
    "url": "https://arxiv.org/abs/2612.41443",
    "pdf": "https://arxiv.org/pdf/2612.41443",
    "hf": "https://huggingface.co/papers/2612.41443",
-   "score": 3.0793
+   "score": 2.6708
   },
   {
    "id": "2612.40964",
@@ -177,7 +203,7 @@
    ],
    "abstract": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One rightarrow Many rightarrow Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 15,
+   "upvotes": 17,
    "github": "https://github.com/morphi-ai/MoRA-World",
    "source": "hf",
    "categories": [
@@ -194,7 +220,7 @@
    "url": "https://arxiv.org/abs/2612.40964",
    "pdf": "https://arxiv.org/pdf/2612.40964",
    "hf": "https://huggingface.co/papers/2612.40964",
-   "score": 2.8413
+   "score": 2.5189
   },
   {
    "id": "2612.41441",
@@ -211,7 +237,7 @@
    ],
    "abstract": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the trajectory, distort the moving subject, or misplace it in the target view. Reliable evaluation needs references along the trajectory, yet existing sources are limited. Synthetic data has a domain gap, multi-camera capture covers only recorded views, and most internet videos come from a single camera. As a result, evaluations on real videos rely on realism or semantic metrics, which do not measure camera following or subject preservation. To tackle this, we introduce RetakeBench, an object-centric benchmark for evaluating camera redirection of real dynamic videos under extreme viewpoint changes. Its training-free pipeline builds pseudo-4D ground truth by reconstructing each source video as a 4D scene and completing the moving subject, so the same dynamics can be retaken along multiple trajectories. Based on this ground truth, we measure camera accuracy and propose object fidelity. On 83 cases and seven models, CLIP, FID/FVD, and VBench often reward videos that miss the trajectory or break the subject, whereas our metrics agree with human judgment.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 14,
+   "upvotes": 15,
    "github": "https://github.com/VVeiCao/RetakeBench",
    "source": "hf",
    "categories": [
@@ -226,7 +252,40 @@
    "url": "https://arxiv.org/abs/2612.41441",
    "pdf": "https://arxiv.org/pdf/2612.41441",
    "hf": "https://huggingface.co/papers/2612.41441",
-   "score": 2.8069
+   "score": 2.4644
+  },
+  {
+   "id": "2612.41454",
+   "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+   "authors": [
+    "Ying Wu",
+    "Boxuan Dong",
+    "Heshuai Li",
+    "Xuanchen Liu",
+    "Yuanhao Guo",
+    "Junyi Hu",
+    "Weijia Wu",
+    "Zhenxiong Tan"
+   ],
+   "abstract": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 13,
+   "github": "https://github.com/iPPLab/WAM-vs-VLA",
+   "source": "hf",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV"
+   ],
+   "methods": [],
+   "tags": [
+    "cv",
+    "robot"
+   ],
+   "url": "https://arxiv.org/abs/2612.41454",
+   "pdf": "https://arxiv.org/pdf/2612.41454",
+   "hf": "https://huggingface.co/papers/2612.41454",
+   "score": 2.4026
   },
   {
    "id": "2612.39625",
@@ -283,40 +342,7 @@
    "url": "https://arxiv.org/abs/2612.39625",
    "pdf": "https://arxiv.org/pdf/2612.39625",
    "hf": "https://huggingface.co/papers/2612.39625",
-   "score": 2.7404
-  },
-  {
-   "id": "2612.41454",
-   "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-   "authors": [
-    "Ying Wu",
-    "Boxuan Dong",
-    "Heshuai Li",
-    "Xuanchen Liu",
-    "Yuanhao Guo",
-    "Junyi Hu",
-    "Weijia Wu",
-    "Zhenxiong Tan"
-   ],
-   "abstract": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 12,
-   "github": "https://github.com/iPPLab/WAM-vs-VLA",
-   "source": "hf",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.CV"
-   ],
-   "methods": [],
-   "tags": [
-    "cv",
-    "robot"
-   ],
-   "url": "https://arxiv.org/abs/2612.41454",
-   "pdf": "https://arxiv.org/pdf/2612.41454",
-   "hf": "https://huggingface.co/papers/2612.41454",
-   "score": 2.7305
+   "score": 2.3769
   },
   {
    "id": "2612.39353",
@@ -346,7 +372,7 @@
    "url": "https://arxiv.org/abs/2612.39353",
    "pdf": "https://arxiv.org/pdf/2612.39353",
    "hf": "https://huggingface.co/papers/2612.39353",
-   "score": 2.669
+   "score": 2.315
   },
   {
    "id": "2612.39578",
@@ -379,7 +405,7 @@
    "url": "https://arxiv.org/abs/2612.39578",
    "pdf": "https://arxiv.org/pdf/2612.39578",
    "hf": "https://huggingface.co/papers/2612.39578",
-   "score": 2.5609
+   "score": 2.2213
   },
   {
    "id": "2612.41332",
@@ -411,7 +437,36 @@
    "url": "https://arxiv.org/abs/2612.41332",
    "pdf": "https://arxiv.org/pdf/2612.41332",
    "hf": "https://huggingface.co/papers/2612.41332",
-   "score": 2.5345
+   "score": 2.1983
+  },
+  {
+   "id": "2612.38897",
+   "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+   "authors": [
+    "Yin Xie",
+    "Yunyao Yan",
+    "Weisong Liu",
+    "Feilong Tang",
+    "Zijun Li",
+    "Kaicheng Yang",
+    "Yize Liu",
+    "Weiyang Jin"
+   ],
+   "abstract": "High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify offline and streaming video understanding with shared weights and support full-frame-rate streaming at up to 30 fps through codec-based tokenization. Specifically, Adaptive Peak-Canvas (APC) uses coding costs from the video bitstream to select the most active block at each spatial location across frames, ensuring full spatial coverage within a fixed visual token budget. During streaming inference, fork-and-commit duplex inference architecture allows the parent stream to continuously process incoming frames while a forked decoder generates a response, which is then committed to the parent stream's memory. With codec-based tokenization, OV2.5-9B outperforms Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks. On 10 benchmarks, it matches or exceeds Qwen3.5-9B's best score with a 2.3--24.1times reduction in visual token count. For streaming video understanding, OV2.5-9B achieves an overall score of 72.0 on OVO-Bench, outperforming MOSS-VL-11B (70.2). On RefSpatial-Bench, a spatial referring benchmark for robotics, OV2.5-9B surpasses Qwen3.5-9B by 21.4 points (61.4 vs. 40.0). At an input rate of 1 fps, fork-and-commit reduces peak frame delay during 2,048-token responses from 25.2s to 187ms. We release our code, data, and model weights to facilitate future research.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 32,
+   "github": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv",
+    "robot"
+   ],
+   "url": "https://arxiv.org/abs/2612.38897",
+   "pdf": "https://arxiv.org/pdf/2612.38897",
+   "hf": "https://huggingface.co/papers/2612.38897",
+   "score": 2.1801
   },
   {
    "id": "2612.38306",
@@ -466,36 +521,7 @@
    "url": "https://arxiv.org/abs/2612.38306",
    "pdf": "https://arxiv.org/pdf/2612.38306",
    "hf": "https://huggingface.co/papers/2612.38306",
-   "score": 2.5006
-  },
-  {
-   "id": "2612.38897",
-   "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
-   "authors": [
-    "Yin Xie",
-    "Yunyao Yan",
-    "Weisong Liu",
-    "Feilong Tang",
-    "Zijun Li",
-    "Kaicheng Yang",
-    "Yize Liu",
-    "Weiyang Jin"
-   ],
-   "abstract": "High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify offline and streaming video understanding with shared weights and support full-frame-rate streaming at up to 30 fps through codec-based tokenization. Specifically, Adaptive Peak-Canvas (APC) uses coding costs from the video bitstream to select the most active block at each spatial location across frames, ensuring full spatial coverage within a fixed visual token budget. During streaming inference, fork-and-commit duplex inference architecture allows the parent stream to continuously process incoming frames while a forked decoder generates a response, which is then committed to the parent stream's memory. With codec-based tokenization, OV2.5-9B outperforms Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks. On 10 benchmarks, it matches or exceeds Qwen3.5-9B's best score with a 2.3--24.1times reduction in visual token count. For streaming video understanding, OV2.5-9B achieves an overall score of 72.0 on OVO-Bench, outperforming MOSS-VL-11B (70.2). On RefSpatial-Bench, a spatial referring benchmark for robotics, OV2.5-9B surpasses Qwen3.5-9B by 21.4 points (61.4 vs. 40.0). At an input rate of 1 fps, fork-and-commit reduces peak frame delay during 2,048-token responses from 25.2s to 187ms. We release our code, data, and model weights to facilitate future research.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 29,
-   "github": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv",
-    "robot"
-   ],
-   "url": "https://arxiv.org/abs/2612.38897",
-   "pdf": "https://arxiv.org/pdf/2612.38897",
-   "hf": "https://huggingface.co/papers/2612.38897",
-   "score": 2.4738
+   "score": 2.169
   },
   {
    "id": "2612.41368",
@@ -512,7 +538,7 @@
    ],
    "abstract": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate to Analyze to Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at h_0 to 79.5% (+27.1 pp across h_1--h_5, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67times (40 to 24) and SFT length (155.9k to 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 30,
+   "upvotes": 31,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -523,7 +549,7 @@
    "url": "https://arxiv.org/abs/2612.41368",
    "pdf": "https://arxiv.org/pdf/2612.41368",
    "hf": "https://huggingface.co/papers/2612.41368",
-   "score": 2.4237
+   "score": 2.1169
   },
   {
    "id": "2612.39200",
@@ -577,7 +603,7 @@
    "url": "https://arxiv.org/abs/2612.39200",
    "pdf": "https://arxiv.org/pdf/2612.39200",
    "hf": "https://huggingface.co/papers/2612.39200",
-   "score": 2.3812
+   "score": 2.0653
   },
   {
    "id": "2612.38455",
@@ -634,7 +660,7 @@
    "url": "https://arxiv.org/abs/2612.38455",
    "pdf": "https://arxiv.org/pdf/2612.38455",
    "hf": "https://huggingface.co/papers/2612.38455",
-   "score": 2.345
+   "score": 2.034
   },
   {
    "id": "2612.38500",
@@ -693,7 +719,7 @@
    "url": "https://arxiv.org/abs/2612.38500",
    "pdf": "https://arxiv.org/pdf/2612.38500",
    "hf": "https://huggingface.co/papers/2612.38500",
-   "score": 2.3055
+   "score": 1.9997
   },
   {
    "id": "2612.37079",
@@ -753,7 +779,7 @@
    "url": "https://arxiv.org/abs/2612.37079",
    "pdf": "https://arxiv.org/pdf/2612.37079",
    "hf": "https://huggingface.co/papers/2612.37079",
-   "score": 2.2994
+   "score": 1.9945
   },
   {
    "id": "2612.38446",
@@ -768,7 +794,7 @@
    ],
    "abstract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on keyframes from demonstrations, the model learns from its own rollouts in simulation with a binary task reward. On RLBench-18, JevBot reaches 59.1% success at 0.331 s per round on one A800, and on a real robot it succeeds in 100 of 120 trials without any real-robot data.",
    "published": "2026-12-22T19:00:00Z",
-   "upvotes": 14,
+   "upvotes": 15,
    "github": "https://github.com/AIGeeksGroup/JevBot",
    "source": "hf",
    "categories": [],
@@ -814,7 +840,35 @@
    "url": "https://arxiv.org/abs/2612.38446",
    "pdf": "https://arxiv.org/pdf/2612.38446",
    "hf": "https://huggingface.co/papers/2612.38446",
-   "score": 2.186
+   "score": 1.9193
+  },
+  {
+   "id": "2612.41057",
+   "title": "Nesterov Policy Optimization",
+   "authors": [
+    "Yuzhong Zhao",
+    "Lingjie Jiang",
+    "Yilin Jia",
+    "Xun Wu",
+    "Daixuan Cheng",
+    "Tengchao Lv",
+    "Zhiliang Peng",
+    "Shaohan Huang"
+   ],
+   "abstract": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially. To maximize task-specific gains while keeping general capability intact, we propose Nesterov Policy Optimization (NPO), an off-policy RL algorithm derived from Policy Mirror Descent with a Nesterov-updated anchor policy. This anchor uses slow parameter averaging to damp short-term drift and lookahead to track the current policy. By regularizing updates toward this moving anchor, our ratio-free mirror-descent objective stabilizes learning from stale, mismatched rollouts. Across reasoning and multi-environment agentic RL benchmarks under FP4 asynchronous training, NPO prevents collapse, substantially improves task accuracy over strong off-policy baselines, and keeps general-text perplexity close to the base model, offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic off-policy settings. Code is available at https://github.com/callsys/NPO.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 13,
+   "github": "https://github.com/callsys/NPO",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.41057",
+   "pdf": "https://arxiv.org/pdf/2612.41057",
+   "hf": "https://huggingface.co/papers/2612.41057",
+   "score": 1.8887
   },
   {
    "id": "2612.40532",
@@ -843,7 +897,7 @@
    "url": "https://arxiv.org/abs/2612.40532",
    "pdf": "https://arxiv.org/pdf/2612.40532",
    "hf": "https://huggingface.co/papers/2612.40532",
-   "score": 2.102
+   "score": 1.8232
   },
   {
    "id": "2612.37536",
@@ -860,7 +914,7 @@
    ],
    "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
    "published": "2026-12-21T19:00:00Z",
-   "upvotes": 214,
+   "upvotes": 216,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -898,7 +952,30 @@
    "url": "https://arxiv.org/abs/2612.37536",
    "pdf": "https://arxiv.org/pdf/2612.37536",
    "hf": "https://huggingface.co/papers/2612.37536",
-   "score": 2.0964
+   "score": 1.821
+  },
+  {
+   "id": "2612.40502",
+   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+   "authors": [
+    "Lucian Bicsi"
+   ],
+   "abstract": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 11,
+   "github": "https://github.com/hashgrid-labs/kvbits",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "distillation"
+   ],
+   "tags": [
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.40502",
+   "pdf": "https://arxiv.org/pdf/2612.40502",
+   "hf": "https://huggingface.co/papers/2612.40502",
+   "score": 1.8174
   },
   {
    "id": "2612.36232",
@@ -950,7 +1027,7 @@
    "url": "https://arxiv.org/abs/2612.36232",
    "pdf": "https://arxiv.org/pdf/2612.36232",
    "hf": "https://huggingface.co/papers/2612.36232",
-   "score": 2.0718
+   "score": 1.797
   },
   {
    "id": "2612.38632",
@@ -1011,7 +1088,65 @@
    "url": "https://arxiv.org/abs/2612.38632",
    "pdf": "https://arxiv.org/pdf/2612.38632",
    "hf": "https://huggingface.co/papers/2612.38632",
-   "score": 2.0572
+   "score": 1.7843
+  },
+  {
+   "id": "2612.38982",
+   "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+   "authors": [
+    "Taekhyun Park",
+    "Minseop Kim",
+    "Sunghyun Sim",
+    "Hyerim Bae"
+   ],
+   "abstract": "Visual world models still believe in Platonic Forms. A latent state is treated as an Idea, an essence of its own (svabhāva), prior to and apart from the actions it serves. Yet we uncover a Rank--Control Paradox, where states with higher effective rank or linear probe R^2 can yield worse control, because control depends on how a state relates to action. The paradox points to Nāgārjuna, for whom nothing has an intrinsic nature (Śūnyatā) and things exist only in mutual dependence (Pratītyasamutpāda). Taking both as design principles, we propose SunyaWM, an end-to-end World Action Model. SIGReg imposes an isotropic prior with no privileged coordinate axes, 4-mode Masked Rectified Flow infers missing states and actions jointly, and Mutual Phase-Coupled Attention lets intervening actions modulate attention between states. The same model plans by completing the trajectory between current and goal images and checks each plan by predicting its outcome. Without knowing the remaining horizon, SunyaWM reaches 90.8% mean success across seven settings in six environments, beating the strongest baseline (85.1%) using a far more compact, lower-rank latent space.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 10,
+   "github": "https://github.com/Thrillcrazyer/SunyaWM",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nGörsel dünya modelleri geleneksel olarak Platoncu Formlar yaklaşımını benimser; yani gizli bir durum (latent state), eylemlerden bağımsız, kendine has bir öze (svabhāva) sahip bir fikir olarak ele alınır. Yazar, bu çalışmada \"Rank-Control Paradox\" adını verdiği bir çelişkiyi ortaya çıkarır. Bu çelişkide, daha yüksek etkin sıra (effective rank) veya lineer prob R² değerine sahip durumlar daha kötü kontrole yol açabilmektedir; çünkü kontrol, bir durumun eylemle nasıl ilişki kurduğuna bağlıdır. Mevcut modeller, durumu eylemlerden ayrı olarak değerlendirip optimize ettiği için bu kopukluk yaşanmaktadır.\n\n### Yöntem\nYazar, Budist felsefedeki boşluk (Śūnyatā - içsel doğanın yokluğu) ve karşılıklı bağımlılık (Pratītyasamutpāda) kavramlarını tasarım ilkesi olarak benimseyerek SunyaWM'yi önerir. Model üç temel bileşenden oluşur. Birincisi, SIGReg (Simple Isotropic Gaussian Regularization), görsel gizli uzayı (latent space) ayrıcalıklı koordinat eksenleri olmayan izotropik (isotropic) bir Gauss uzayında tutar. İkincisi, 4 modlu Maskeli Düzeltilmiş Akış (Masked Rectified Flow), eksik durumları ve eylemleri dört farklı maske altında (ileri, ters, hedef köprüleme ve rastgele) ortaklaşa çıkarır (infer). Üçüncüsü, Karşılıklı Faz Eşleşmeli Dikkat (Mutual Phase-Coupled Attention), iki kare (frame) arasında alınan eylemlerin aralarındaki dikkati nasıl döndüreceğini ayarlamak için dönel gömmeleri (rotary embeddings - RoPE) genişletir.\n\n### Sonuçlar\nSunyaWM, kalan ufku (remaining horizon) bilmeden altı ortamdaki yedi farklı ayarda ortalama %90.8 başarı oranına ulaşmış ve en güçlü temel yöntemi (%85.1) daha kompakt, daha düşük sıralı bir gizli uzay kullanarak geçmiştir. PushT görevinde, önerilen ortak tamamlama (joint completion) planlayıcısı, geleneksel Cross-Entropy Method (CEM) tabanlı ileri arama (forward search) yöntemlerine kıyasla başarıyı %30 ila %56 oranında artırmış ve arama süresini önemli ölçüde kısaltmıştır.\n\n### Sınırlamalar ve Notlar\nÇalışma, çevrimdışı (offline) değerlendirmede statik geometri metriklerinin (etkin sıra veya lineer prob R²) kontrol başarısını güvenilir bir şekilde öngöremediğini, bunun yerine ileri yönlü geri alma (forward retrieval) ve ters dinamik ortalama mutlak hatasının (inverse-dynamics MAE) başarıyla güçlü bir korelasyon gösterdiğini vurgulamaktadır. Pratik çıkarım olarak, model eğitimi ve değerlendirmesinin statik özellikler yerine eylem-bağımlı geçişlere odaklanması gerekmektedir.",
+   "why": "Bu makale, görsel dünya modellerinde statik gizli temsil kalitesi ile eylem kontrol başarısı arasındaki ezber bozan kopukluğu (Rank-Control Paradox) inceleyip, eylem ve durumları uçtan uca ortak bir akışta birleştiren yenilikçi bir mimari sunduğu için computer vision mühendisleri açısından oldukça ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "world model",
+     "tr": "dünya modeli",
+     "def": "Ajanın çevrenin dinamiklerini öğrenerek gelecekteki durumları tahmin etmesini ve plan yapmasını sağlayan yapay zeka sistemi."
+    },
+    {
+     "term": "latent state",
+     "tr": "gizli durum",
+     "def": "Gözlemlenemeyen veya sıkıştırılmış özellik uzayında çevrenin veya verinin durumunu temsil eden vektör."
+    },
+    {
+     "term": "rectified flow",
+     "tr": "düzeltilmiş akış",
+     "def": "Veri dağılımları arasında düz ve doğrudan yörüngeler oluşturarak üretken modelleme (generative modeling) ve örnekleme yapan bir yöntem."
+    },
+    {
+     "term": "effective rank",
+     "tr": "etkin sıra",
+     "def": "Bir matrisin veya temsilin, tekil değerlerinin (singular values) entropisine dayalı olarak kaç boyutlu bir uzayı etkili bir şekilde kapladığını ölçen metrik."
+    },
+    {
+     "term": "rotary embedding",
+     "tr": "dönel gömme",
+     "def": "Transformer mimarilerinde konum bilgisini vektörleri döndürerek kodlayan ve göreceli mesafeleri korumayı amaçlayan bir yöntem."
+    }
+   ],
+   "tldr": "Bu makale, görsel dünya modellerindeki (visual world models) mevcut \"önce durum, sonra eylem\" (state-first) varsayımını sorgulayarak, yüksek doğrusal olmayan (linear) skorların her zaman daha iyi kontrole yol açmadığını gösteren \"Rank-Control Paradox\" (Sıra-Kontrol Paradoksu) kavramını ortaya koymaktadır. Bu paradokstan ilham alarak geliştirilen SunyaWM, kodlayıcı (encoder), dinamikler ve planlayıcıyı uçtan uca (end-to-end) ortak bir mimaride birleştiren bir dünya-eylem modelidir. Önerilen yöntem, altı ortamdaki yedi farklı ayarda ortalama %90.8 başarı oranına ulaşarak en güçlü temel yöntemi (baseline) geride bırakmaktadır.",
+   "abstract_tr": "Görsel dünya modelleri hala Platoncu Formlara inanmaktadır. Gizli bir durum, hizmet ettiği eylemlerden önce ve ayrı olarak, kendi başına bir fikir, öz (svabhāva) olarak ele alınır. Yine de, daha yüksek etkin sıra veya lineer prob R² değerine sahip durumların daha kötü kontrole yol açabileceği bir Sıra-Kontrol Paradoksu ortaya koyuyoruz, çünkü kontrol, bir durumun eylemle nasıl ilişkili olduğuna bağlıdır. Paradoks, hiçbir şeyin içsel bir doğaya sahip olmadığı (Śūnyatā) ve şeylerin yalnızca karşılıklı bağımlılık içinde var olduğu (Pratītyasamutpāda) Nāgārjuna'ya işaret eder. Her ikisini de tasarım ilkeleri olarak alarak, uçtan uca bir Dünya Eylem Modeli olan SunyaWM'yi öneriyoruz. SIGReg, ayrıcalıklı koordinat eksenleri olmayan izotropik bir önsel (prior) dayatır; 4 modlu Maskeli Düzeltilmiş Akış, eksik durumları ve eylemleri ortaklaşa çıkarır; ve Karşılıklı Faz Eşleşmeli Dikkat, araya giren eylemlerin durumlar arasındaki dikkati modüle etmesine izin verir. Aynı model, mevcut ve hedef görüntüler arasındaki yörüngeyi tamamlayarak plan yapar ve her planın sonucunu tahmin ederek kontrol eder. Kalan ufku bilmeden SunyaWM, altı ortamdaki yedi ayarda %90.8 ortalama başarıya ulaşarak, çok daha kompakt, daha düşük sıralı bir gizli uzay kullanarak en güçlü temel yöntemi (%85.1) yenmektedir.",
+   "methods": [
+    "attention",
+    "flow-matching"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.38982",
+   "pdf": "https://arxiv.org/pdf/2612.38982",
+   "hf": "https://huggingface.co/papers/2612.38982",
+   "score": 1.7843
   },
   {
    "id": "2612.38896",
@@ -1068,7 +1203,7 @@
    "url": "https://arxiv.org/abs/2612.38896",
    "pdf": "https://arxiv.org/pdf/2612.38896",
    "hf": "https://huggingface.co/papers/2612.38896",
-   "score": 2.0572
+   "score": 1.7843
   },
   {
    "id": "2612.37744",
@@ -1129,35 +1264,7 @@
    "url": "https://arxiv.org/abs/2612.37744",
    "pdf": "https://arxiv.org/pdf/2612.37744",
    "hf": "https://huggingface.co/papers/2612.37744",
-   "score": 2.0505
-  },
-  {
-   "id": "2612.41057",
-   "title": "Nesterov Policy Optimization",
-   "authors": [
-    "Yuzhong Zhao",
-    "Lingjie Jiang",
-    "Yilin Jia",
-    "Xun Wu",
-    "Daixuan Cheng",
-    "Tengchao Lv",
-    "Zhiliang Peng",
-    "Shaohan Huang"
-   ],
-   "abstract": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially. To maximize task-specific gains while keeping general capability intact, we propose Nesterov Policy Optimization (NPO), an off-policy RL algorithm derived from Policy Mirror Descent with a Nesterov-updated anchor policy. This anchor uses slow parameter averaging to damp short-term drift and lookahead to track the current policy. By regularizing updates toward this moving anchor, our ratio-free mirror-descent objective stabilizes learning from stale, mismatched rollouts. Across reasoning and multi-environment agentic RL benchmarks under FP4 asynchronous training, NPO prevents collapse, substantially improves task accuracy over strong off-policy baselines, and keeps general-text perplexity close to the base model, offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic off-policy settings. Code is available at https://github.com/callsys/NPO.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 10,
-   "github": "https://github.com/callsys/NPO",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "rl"
-   ],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.41057",
-   "pdf": "https://arxiv.org/pdf/2612.41057",
-   "hf": "https://huggingface.co/papers/2612.41057",
-   "score": 2.049
+   "score": 1.7785
   },
   {
    "id": "2612.39173",
@@ -1188,65 +1295,7 @@
    "url": "https://arxiv.org/abs/2612.39173",
    "pdf": "https://arxiv.org/pdf/2612.39173",
    "hf": "https://huggingface.co/papers/2612.39173",
-   "score": 2.0433
-  },
-  {
-   "id": "2612.38982",
-   "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
-   "authors": [
-    "Taekhyun Park",
-    "Minseop Kim",
-    "Sunghyun Sim",
-    "Hyerim Bae"
-   ],
-   "abstract": "Visual world models still believe in Platonic Forms. A latent state is treated as an Idea, an essence of its own (svabhāva), prior to and apart from the actions it serves. Yet we uncover a Rank--Control Paradox, where states with higher effective rank or linear probe R^2 can yield worse control, because control depends on how a state relates to action. The paradox points to Nāgārjuna, for whom nothing has an intrinsic nature (Śūnyatā) and things exist only in mutual dependence (Pratītyasamutpāda). Taking both as design principles, we propose SunyaWM, an end-to-end World Action Model. SIGReg imposes an isotropic prior with no privileged coordinate axes, 4-mode Masked Rectified Flow infers missing states and actions jointly, and Mutual Phase-Coupled Attention lets intervening actions modulate attention between states. The same model plans by completing the trajectory between current and goal images and checks each plan by predicting its outcome. Without knowing the remaining horizon, SunyaWM reaches 90.8% mean success across seven settings in six environments, beating the strongest baseline (85.1%) using a far more compact, lower-rank latent space.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 9,
-   "github": "https://github.com/Thrillcrazyer/SunyaWM",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nGörsel dünya modelleri geleneksel olarak Platoncu Formlar yaklaşımını benimser; yani gizli bir durum (latent state), eylemlerden bağımsız, kendine has bir öze (svabhāva) sahip bir fikir olarak ele alınır. Yazar, bu çalışmada \"Rank-Control Paradox\" adını verdiği bir çelişkiyi ortaya çıkarır. Bu çelişkide, daha yüksek etkin sıra (effective rank) veya lineer prob R² değerine sahip durumlar daha kötü kontrole yol açabilmektedir; çünkü kontrol, bir durumun eylemle nasıl ilişki kurduğuna bağlıdır. Mevcut modeller, durumu eylemlerden ayrı olarak değerlendirip optimize ettiği için bu kopukluk yaşanmaktadır.\n\n### Yöntem\nYazar, Budist felsefedeki boşluk (Śūnyatā - içsel doğanın yokluğu) ve karşılıklı bağımlılık (Pratītyasamutpāda) kavramlarını tasarım ilkesi olarak benimseyerek SunyaWM'yi önerir. Model üç temel bileşenden oluşur. Birincisi, SIGReg (Simple Isotropic Gaussian Regularization), görsel gizli uzayı (latent space) ayrıcalıklı koordinat eksenleri olmayan izotropik (isotropic) bir Gauss uzayında tutar. İkincisi, 4 modlu Maskeli Düzeltilmiş Akış (Masked Rectified Flow), eksik durumları ve eylemleri dört farklı maske altında (ileri, ters, hedef köprüleme ve rastgele) ortaklaşa çıkarır (infer). Üçüncüsü, Karşılıklı Faz Eşleşmeli Dikkat (Mutual Phase-Coupled Attention), iki kare (frame) arasında alınan eylemlerin aralarındaki dikkati nasıl döndüreceğini ayarlamak için dönel gömmeleri (rotary embeddings - RoPE) genişletir.\n\n### Sonuçlar\nSunyaWM, kalan ufku (remaining horizon) bilmeden altı ortamdaki yedi farklı ayarda ortalama %90.8 başarı oranına ulaşmış ve en güçlü temel yöntemi (%85.1) daha kompakt, daha düşük sıralı bir gizli uzay kullanarak geçmiştir. PushT görevinde, önerilen ortak tamamlama (joint completion) planlayıcısı, geleneksel Cross-Entropy Method (CEM) tabanlı ileri arama (forward search) yöntemlerine kıyasla başarıyı %30 ila %56 oranında artırmış ve arama süresini önemli ölçüde kısaltmıştır.\n\n### Sınırlamalar ve Notlar\nÇalışma, çevrimdışı (offline) değerlendirmede statik geometri metriklerinin (etkin sıra veya lineer prob R²) kontrol başarısını güvenilir bir şekilde öngöremediğini, bunun yerine ileri yönlü geri alma (forward retrieval) ve ters dinamik ortalama mutlak hatasının (inverse-dynamics MAE) başarıyla güçlü bir korelasyon gösterdiğini vurgulamaktadır. Pratik çıkarım olarak, model eğitimi ve değerlendirmesinin statik özellikler yerine eylem-bağımlı geçişlere odaklanması gerekmektedir.",
-   "why": "Bu makale, görsel dünya modellerinde statik gizli temsil kalitesi ile eylem kontrol başarısı arasındaki ezber bozan kopukluğu (Rank-Control Paradox) inceleyip, eylem ve durumları uçtan uca ortak bir akışta birleştiren yenilikçi bir mimari sunduğu için computer vision mühendisleri açısından oldukça ilgi çekicidir.",
-   "terms": [
-    {
-     "term": "world model",
-     "tr": "dünya modeli",
-     "def": "Ajanın çevrenin dinamiklerini öğrenerek gelecekteki durumları tahmin etmesini ve plan yapmasını sağlayan yapay zeka sistemi."
-    },
-    {
-     "term": "latent state",
-     "tr": "gizli durum",
-     "def": "Gözlemlenemeyen veya sıkıştırılmış özellik uzayında çevrenin veya verinin durumunu temsil eden vektör."
-    },
-    {
-     "term": "rectified flow",
-     "tr": "düzeltilmiş akış",
-     "def": "Veri dağılımları arasında düz ve doğrudan yörüngeler oluşturarak üretken modelleme (generative modeling) ve örnekleme yapan bir yöntem."
-    },
-    {
-     "term": "effective rank",
-     "tr": "etkin sıra",
-     "def": "Bir matrisin veya temsilin, tekil değerlerinin (singular values) entropisine dayalı olarak kaç boyutlu bir uzayı etkili bir şekilde kapladığını ölçen metrik."
-    },
-    {
-     "term": "rotary embedding",
-     "tr": "dönel gömme",
-     "def": "Transformer mimarilerinde konum bilgisini vektörleri döndürerek kodlayan ve göreceli mesafeleri korumayı amaçlayan bir yöntem."
-    }
-   ],
-   "tldr": "Bu makale, görsel dünya modellerindeki (visual world models) mevcut \"önce durum, sonra eylem\" (state-first) varsayımını sorgulayarak, yüksek doğrusal olmayan (linear) skorların her zaman daha iyi kontrole yol açmadığını gösteren \"Rank-Control Paradox\" (Sıra-Kontrol Paradoksu) kavramını ortaya koymaktadır. Bu paradokstan ilham alarak geliştirilen SunyaWM, kodlayıcı (encoder), dinamikler ve planlayıcıyı uçtan uca (end-to-end) ortak bir mimaride birleştiren bir dünya-eylem modelidir. Önerilen yöntem, altı ortamdaki yedi farklı ayarda ortalama %90.8 başarı oranına ulaşarak en güçlü temel yöntemi (baseline) geride bırakmaktadır.",
-   "abstract_tr": "Görsel dünya modelleri hala Platoncu Formlara inanmaktadır. Gizli bir durum, hizmet ettiği eylemlerden önce ve ayrı olarak, kendi başına bir fikir, öz (svabhāva) olarak ele alınır. Yine de, daha yüksek etkin sıra veya lineer prob R² değerine sahip durumların daha kötü kontrole yol açabileceği bir Sıra-Kontrol Paradoksu ortaya koyuyoruz, çünkü kontrol, bir durumun eylemle nasıl ilişkili olduğuna bağlıdır. Paradoks, hiçbir şeyin içsel bir doğaya sahip olmadığı (Śūnyatā) ve şeylerin yalnızca karşılıklı bağımlılık içinde var olduğu (Pratītyasamutpāda) Nāgārjuna'ya işaret eder. Her ikisini de tasarım ilkeleri olarak alarak, uçtan uca bir Dünya Eylem Modeli olan SunyaWM'yi öneriyoruz. SIGReg, ayrıcalıklı koordinat eksenleri olmayan izotropik bir önsel (prior) dayatır; 4 modlu Maskeli Düzeltilmiş Akış, eksik durumları ve eylemleri ortaklaşa çıkarır; ve Karşılıklı Faz Eşleşmeli Dikkat, araya giren eylemlerin durumlar arasındaki dikkati modüle etmesine izin verir. Aynı model, mevcut ve hedef görüntüler arasındaki yörüngeyi tamamlayarak plan yapar ve her planın sonucunu tahmin ederek kontrol eder. Kalan ufku bilmeden SunyaWM, altı ortamdaki yedi ayarda %90.8 ortalama başarıya ulaşarak, çok daha kompakt, daha düşük sıralı bir gizli uzay kullanarak en güçlü temel yöntemi (%85.1) yenmektedir.",
-   "methods": [
-    "attention",
-    "flow-matching"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.38982",
-   "pdf": "https://arxiv.org/pdf/2612.38982",
-   "hf": "https://huggingface.co/papers/2612.38982",
-   "score": 2.0176
+   "score": 1.7722
   },
   {
    "id": "2612.39604",
@@ -1305,7 +1354,69 @@
    "url": "https://arxiv.org/abs/2612.39604",
    "pdf": "https://arxiv.org/pdf/2612.39604",
    "hf": "https://huggingface.co/papers/2612.39604",
-   "score": 1.9738
+   "score": 1.712
+  },
+  {
+   "id": "2612.39464",
+   "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+   "authors": [
+    "Sicheng Yang",
+    "Hongqiu Wang",
+    "Haipeng Zhou",
+    "Fei Song",
+    "Jiashu Xu",
+    "Rui Tang",
+    "Long Bai",
+    "Guang Yang"
+   ],
+   "abstract": "Medical image segmentation involves outlining structures across diverse imaging modalities and organs. Existing approaches often rely on task-specific networks or dedicated mask decoders to predict whether each pixel belongs to the target. We found that tracing a boundary one point at a time naturally aligns with the autoregressive generation of large language models. We developed SegScale, a vision-language model that takes an image and a text prompt as input and generates the target's boundary coordinates directly as text. Training and evaluation spanned 270 datasets across 12 imaging modalities. During the training stage, we used 3.62 million images with 16.15 million annotations drawn from 246 datasets after filtering and deduplication. We tested SegScale on 774,619 image-target pairs from 34 public subsets, 77 internal subsets and 24 external datasets. Our results suggest that larger models and more training data improve segmentation performance. We improved mask overlap through reinforcement learning and visualised how the model's attention shifted as it traced each boundary. SegScale demonstrated strong segmentation performance across all three benchmarks. By framing segmentation as next-token prediction, SegScale offers a simple and effective way to make segmentation a native capability of vision-language models, enabling it to benefit directly from advances in training, post-training and inference within the rapidly evolving large language model ecosystem.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 8,
+   "github": "https://github.com/script-Yang/SegScale",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nTıbbi görüntü segmentasyonu (medical image segmentation), tümör hacmi ölçümü ve radyoterapi planlaması gibi birçok klinik görevde merkezi bir rol oynamaktadır. Mevcut yaklaşımlar genellikle her pikselin hedefe ait olup olmadığını tahmin etmek için göreve özel ağlara (task-specific networks) veya adanmış maske çözücülere dayanmaktadır. Bu modeller genellikle yalıtılmış olarak gelişmekte ve mimarilerini iyileştirmek için ayrı çabalar gerektirmektedir. Büyük dil modelleri (LLM), ön eğitim (pre-training), ince ayar ve dağıtım altyapısındaki yatırımlarla hızla ilerlerken, tıbbi segmentasyonun bu ekosistemden doğrudan faydalanıp faydalanamayacağı ve segmentasyon performansının model boyutu ile veri miktarıyla nasıl ölçeklendiği belirsizliğini koruyordu.\n\n### Yöntem\nÇalışmada, tıbbi görüntüleri özel bir maske çözücü kullanmadan doğrudan metin olarak sınır koordinatları üreterek segmente eden bir vision-language model (görüntü-dil modeli) olan SegScale geliştirilmiştir. Temel model olarak Qwen3.5-9B kullanılmıştır. Görüntü kodlayıcı (vision encoder), tıbbi görüntüyü görsel belirteçlere (visual tokens) dönüştürür; dil modeli ise hedef segmentasyonu belirten bir metin komutuyla (text prompt) birlikte bunları işler. Dil modeli, hedef sınırını her seferinde bir nokta olacak şekilde otoregresif (autoregressive) olarak izler. Eğitim ve değerlendirme süreci, 12 farklı görüntüleme modalitesinden 270 veri setini kapsamıştır. Filtreleme ve tekilleştirme sonrasında eğitim aşamasında 16.15 milyon etiket içeren 3.62 milyon görüntü kullanılmıştır. SegScale iki aşamada eğitilmiştir: ilk olarak referans koordinat dizileri üzerinde fine-tuning (ince ayar) yapılmış, ardından tahmin edilen ve referans maskeler arasındaki örtüşmeyi maksimize etmek için maske IoU (intersection over union - kesişimin birleşime oranı) ödülüyle pekiştirmeli öğrenme uygulanmıştır.\n\n### Sonuçlar\nSegScale, tüm kıyaslama testlerinde en yüksek ortalama Dice skorunu elde etmiştir. Genel olarak SegScale, %80.62 ortalama Dice ve %73.01 ortalama IoU skoru elde ederek sonraki en iyi model olan DeepSeek-V4.1-Flash-1017'yi (sırasıyla %29.15 ve %21.20) geride bırakmıştır. Temel model olan Qwen3.5-9B ile karşılaştırıldığında SegScale, Dice skorunu 70.75 yüzde puan artırmıştır. Paylaşılan kamu benchmark testinde 34 alt kümede %80.62 ortalama Dice elde ederken, BiomedParse %75.23'te kalmıştır. İç benchmark testinde 77 alt kümede ortalama Dice %72.21 olarak gerçekleşmiştir. Harici veri setlerinde ise SegScale %64.04 ortalama Dice elde ederken UniBiomed %41.49, BiomedParse ise %40.52 oranında kalmıştır. Ölçekleme deneyleri, model boyutunun 0.8B'den 9B'ye çıkarılmasının ve eğitim verisinin %25'ten %100'e çıkarılmasının belirteç kayıp (token loss) oranını düşürdüğünü ve segmentasyon doğruluğunu artırdığını göstermiştir. Ayrıca pekiştirmeli öğrenme, kesintiye uğrama (truncation) oranını %4.175'ten %0.305'e düşürmüştür.\n\n### Sınırlamalar ve Notlar\nOtotegresif segmentasyonun ölçeklendirilmesinde sabit bir eğitim bütçesinin en verimli nasıl kullanılacağı hala açık bir sorudur. Düz bir sınır birkaç köşe ile tanımlanabilirken, düzensiz bir lezyon şeklini korumak için çok daha fazla köşe gerektirebilir. Köşe yoğunluğunun yerel sınır eğriliğine uyarlanması, görüntü başına eğitim belirteci sayısını azaltabilir. Ayrıca çalışmada pekiştirmeli öğrenme için tek ödül olarak maske IoU kullanılmıştır, ancak klinik görevlerde hata türlerinin önemi değişiklik gösterebilir.",
+   "why": "Bu çalışma, maske çözücülere olan ihtiyacı ortadan kaldırıp segmentasyonu otoregresif bir metin üretimi (next-token prediction) görevi olarak yeniden tanımlayarak vision-language model ekosistemindeki ölçekleme yasalarının tıbbi görüntü segmentasyonuna nasıl başarıyla uyarlanabileceğini gösterdiği için bilgisayarla görü mühendisleri açısından son derece ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "vision-language model",
+     "tr": "görüntü-dil modeli",
+     "def": "Görsel girdileri (görüntüler) ve metinsel girdileri aynı anda işleyebilen ve üretebilen yapay zeka mimarisi."
+    },
+    {
+     "term": "autoregressive",
+     "tr": "otoregresif",
+     "def": "Bir modelin çıktı dizisini, daha önce ürettiği çıktıları girdi olarak kullanarak sırayla ve adım adım üretmesi yöntemi."
+    },
+    {
+     "term": "reinforcement learning",
+     "tr": "pekiştirmeli öğrenme",
+     "def": "Bir ajanın ortamdaki eylemlerine karşılık aldığı ödül veya cezalar yoluyla en iyi stratejiyi öğrenmesini sağlayan makine öğrenmesi yöntemi."
+    },
+    {
+     "term": "scaling laws",
+     "tr": "ölçekleme yasaları",
+     "def": "Model boyutu, veri miktarı ve hesaplama gücü artırıldığında model performansının nasıl değiştiğini inceleyen matematiksel eğilimler."
+    },
+    {
+     "term": "rasterise",
+     "tr": "rasterleştirme",
+     "def": "Vektörel veya koordinat tabanlı geometrik bilgilerin piksellerden oluşan bir görüntü matrisine (raster maskeye) dönüştürülmesi işlemi."
+    }
+   ],
+   "tldr": "Bu çalışmada, tıbbi görüntü segmentasyonunu metin tabanlı bir sonraki belirteç tahmini (next-token prediction) olarak ele alan ve özel maske çözücülere (mask decoders) ihtiyaç duymayan SegScale modeli önerilmiştir. Qwen3.5-9B omurga ağ üzerine kurulan model, 12 farklı görüntüleme modalitesinden milyonlarca veri ile eğitilmiş olup, model boyutu ve veri artışının performans üzerindeki olumlu ölçeklenme yasalarını (scaling laws) doğrulamıştır. Sonuçlar, pekiştirmeli öğrenme (reinforcement learning) ile desteklenen modelin mevcut benchmark (kıyaslama) testlerinde üstün başarım gösterdiğini kanıtlamaktadır.",
+   "abstract_tr": "Tıbbi görüntü segmentasyonu, çeşitli görüntüleme modaliteleri ve organlar üzerindeki yapıların sınırlandırılmasını içerir. Mevcut yaklaşımlar genellikle her pikselin hedefe ait olup olmadığını tahmin etmek için göreve özel ağlara veya adanmış maske çözücülere dayanır. Bir sınırı aynı anda tek bir nokta takip ederek çizmenin, büyük dil modellerinin otoregresif üretimiyle doğal olarak uyumlu olduğunu bulduk. Girdi olarak bir görüntü ve bir metin komutu alan, hedefin sınır koordinatlarını doğrudan metin olarak üreten bir görüntü-dil modeli olan SegScale'i geliştirdik. Eğitim ve değerlendirme, 12 görüntüleme modalitesi genelinde 270 veri setini kapsamıştır. Eğitim aşamasında, filtreleme ve tekilleştirme sonrasında 246 veri setinden alınan 16.15 milyon etiketli 3.62 milyon görüntü kullandık. SegScale'i 34 kamu alt kümesi, 77 dahili alt küme ve 24 harici veri setinden gelen 774,619 görüntü-hedef çifti üzerinde test ettik. Sonuçlarımız, daha büyük modellerin ve daha fazla eğitim verisinin segmentasyon performansını iyileştirdiğini göstermektedir. Pekiştirmeli öğrenme yoluyla maske örtüşmesini iyileştirdik ve her sınırı çizerken modelin dikkat kelimelerinin (attention) nasıl kaydığını görselleştirdik. SegScale, her üç benchmark üzerinde de güçlü segmentasyon performansı göstermiştir. Segmentasyonu sonraki belirteç tahmini olarak çerçeveleyen SegScale, segmentasyonu görüntü-dil modellerinin yerel bir yeteneği haline getirmek için basit ve etkili bir yol sunarak, hızla gelişen büyük dil modeli ekosistemindeki eğitim, son eğitim (post-training) ve çıkarım alanındaki ilerlemelerden doğrudan yararlanmasını sağlar.",
+   "methods": [
+    "attention",
+    "rl"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.39464",
+   "pdf": "https://arxiv.org/pdf/2612.39464",
+   "hf": "https://huggingface.co/papers/2612.39464",
+   "score": 1.712
   },
   {
    "id": "2612.37032",
@@ -1367,7 +1478,7 @@
    "url": "https://arxiv.org/abs/2612.37032",
    "pdf": "https://arxiv.org/pdf/2612.37032",
    "hf": "https://huggingface.co/papers/2612.37032",
-   "score": 1.9671
+   "score": 1.7062
   },
   {
    "id": "2612.36899",
@@ -1426,30 +1537,30 @@
    "url": "https://arxiv.org/abs/2612.36899",
    "pdf": "https://arxiv.org/pdf/2612.36899",
    "hf": "https://huggingface.co/papers/2612.36899",
-   "score": 1.9599
+   "score": 1.6999
   },
   {
-   "id": "2612.40502",
-   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+   "id": "2612.41432",
+   "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
    "authors": [
-    "Lucian Bicsi"
+    "Abdelrahman Elsayed",
+    "Ahmed Heakl",
+    "Abdelrahman Shaker",
+    "Fahad Khan",
+    "Salman Khan"
    ],
-   "abstract": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
+   "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
    "published": "2026-12-23T19:00:00Z",
    "upvotes": 8,
-   "github": "https://github.com/hashgrid-labs/kvbits",
+   "github": "https://github.com/mbzuai-oryx/LoopedWSP",
    "source": "hf",
    "categories": [],
-   "methods": [
-    "distillation"
-   ],
-   "tags": [
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.40502",
-   "pdf": "https://arxiv.org/pdf/2612.40502",
-   "hf": "https://huggingface.co/papers/2612.40502",
-   "score": 1.9419
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.41432",
+   "pdf": "https://arxiv.org/pdf/2612.41432",
+   "hf": "https://huggingface.co/papers/2612.41432",
+   "score": 1.6844
   },
   {
    "id": "2612.37602",
@@ -1502,69 +1613,37 @@
    "url": "https://arxiv.org/abs/2612.37602",
    "pdf": "https://arxiv.org/pdf/2612.37602",
    "hf": "https://huggingface.co/papers/2612.37602",
-   "score": 1.9372
+   "score": 1.6803
   },
   {
-   "id": "2612.39464",
-   "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+   "id": "2612.39741",
+   "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
    "authors": [
-    "Sicheng Yang",
-    "Hongqiu Wang",
-    "Haipeng Zhou",
-    "Fei Song",
-    "Jiashu Xu",
-    "Rui Tang",
-    "Long Bai",
-    "Guang Yang"
+    "Hongbo Zhao",
+    "Fanhu Zeng",
+    "Mingkun Yang",
+    "Fei Zhu",
+    "Zhibo Yang",
+    "Shuai Bai",
+    "Gaofeng Meng",
+    "Zhaoxiang Zhang"
    ],
-   "abstract": "Medical image segmentation involves outlining structures across diverse imaging modalities and organs. Existing approaches often rely on task-specific networks or dedicated mask decoders to predict whether each pixel belongs to the target. We found that tracing a boundary one point at a time naturally aligns with the autoregressive generation of large language models. We developed SegScale, a vision-language model that takes an image and a text prompt as input and generates the target's boundary coordinates directly as text. Training and evaluation spanned 270 datasets across 12 imaging modalities. During the training stage, we used 3.62 million images with 16.15 million annotations drawn from 246 datasets after filtering and deduplication. We tested SegScale on 774,619 image-target pairs from 34 public subsets, 77 internal subsets and 24 external datasets. Our results suggest that larger models and more training data improve segmentation performance. We improved mask overlap through reinforcement learning and visualised how the model's attention shifted as it traced each boundary. SegScale demonstrated strong segmentation performance across all three benchmarks. By framing segmentation as next-token prediction, SegScale offers a simple and effective way to make segmentation a native capability of vision-language models, enabling it to benefit directly from advances in training, post-training and inference within the rapidly evolving large language model ecosystem.",
+   "abstract": "Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards (RLVR) updates. We show that RLVR task vectors exhibit two properties that are especially important for merging: (i) apparent sparsity under low-precision representation, and (ii) substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging. Motivated by this observation, we propose DESA (Delivered-Energy Spectral Allocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget. Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts. Code has been released at https://github.com/bjzhb666/DESA.",
    "published": "2026-12-22T19:00:00Z",
    "upvotes": 7,
-   "github": "https://github.com/script-Yang/SegScale",
+   "github": "https://github.com/bjzhb666/DESA",
    "source": "hf",
    "categories": [],
-   "detail": "### Problem\nTıbbi görüntü segmentasyonu (medical image segmentation), tümör hacmi ölçümü ve radyoterapi planlaması gibi birçok klinik görevde merkezi bir rol oynamaktadır. Mevcut yaklaşımlar genellikle her pikselin hedefe ait olup olmadığını tahmin etmek için göreve özel ağlara (task-specific networks) veya adanmış maske çözücülere dayanmaktadır. Bu modeller genellikle yalıtılmış olarak gelişmekte ve mimarilerini iyileştirmek için ayrı çabalar gerektirmektedir. Büyük dil modelleri (LLM), ön eğitim (pre-training), ince ayar ve dağıtım altyapısındaki yatırımlarla hızla ilerlerken, tıbbi segmentasyonun bu ekosistemden doğrudan faydalanıp faydalanamayacağı ve segmentasyon performansının model boyutu ile veri miktarıyla nasıl ölçeklendiği belirsizliğini koruyordu.\n\n### Yöntem\nÇalışmada, tıbbi görüntüleri özel bir maske çözücü kullanmadan doğrudan metin olarak sınır koordinatları üreterek segmente eden bir vision-language model (görüntü-dil modeli) olan SegScale geliştirilmiştir. Temel model olarak Qwen3.5-9B kullanılmıştır. Görüntü kodlayıcı (vision encoder), tıbbi görüntüyü görsel belirteçlere (visual tokens) dönüştürür; dil modeli ise hedef segmentasyonu belirten bir metin komutuyla (text prompt) birlikte bunları işler. Dil modeli, hedef sınırını her seferinde bir nokta olacak şekilde otoregresif (autoregressive) olarak izler. Eğitim ve değerlendirme süreci, 12 farklı görüntüleme modalitesinden 270 veri setini kapsamıştır. Filtreleme ve tekilleştirme sonrasında eğitim aşamasında 16.15 milyon etiket içeren 3.62 milyon görüntü kullanılmıştır. SegScale iki aşamada eğitilmiştir: ilk olarak referans koordinat dizileri üzerinde fine-tuning (ince ayar) yapılmış, ardından tahmin edilen ve referans maskeler arasındaki örtüşmeyi maksimize etmek için maske IoU (intersection over union - kesişimin birleşime oranı) ödülüyle pekiştirmeli öğrenme uygulanmıştır.\n\n### Sonuçlar\nSegScale, tüm kıyaslama testlerinde en yüksek ortalama Dice skorunu elde etmiştir. Genel olarak SegScale, %80.62 ortalama Dice ve %73.01 ortalama IoU skoru elde ederek sonraki en iyi model olan DeepSeek-V4.1-Flash-1017'yi (sırasıyla %29.15 ve %21.20) geride bırakmıştır. Temel model olan Qwen3.5-9B ile karşılaştırıldığında SegScale, Dice skorunu 70.75 yüzde puan artırmıştır. Paylaşılan kamu benchmark testinde 34 alt kümede %80.62 ortalama Dice elde ederken, BiomedParse %75.23'te kalmıştır. İç benchmark testinde 77 alt kümede ortalama Dice %72.21 olarak gerçekleşmiştir. Harici veri setlerinde ise SegScale %64.04 ortalama Dice elde ederken UniBiomed %41.49, BiomedParse ise %40.52 oranında kalmıştır. Ölçekleme deneyleri, model boyutunun 0.8B'den 9B'ye çıkarılmasının ve eğitim verisinin %25'ten %100'e çıkarılmasının belirteç kayıp (token loss) oranını düşürdüğünü ve segmentasyon doğruluğunu artırdığını göstermiştir. Ayrıca pekiştirmeli öğrenme, kesintiye uğrama (truncation) oranını %4.175'ten %0.305'e düşürmüştür.\n\n### Sınırlamalar ve Notlar\nOtotegresif segmentasyonun ölçeklendirilmesinde sabit bir eğitim bütçesinin en verimli nasıl kullanılacağı hala açık bir sorudur. Düz bir sınır birkaç köşe ile tanımlanabilirken, düzensiz bir lezyon şeklini korumak için çok daha fazla köşe gerektirebilir. Köşe yoğunluğunun yerel sınır eğriliğine uyarlanması, görüntü başına eğitim belirteci sayısını azaltabilir. Ayrıca çalışmada pekiştirmeli öğrenme için tek ödül olarak maske IoU kullanılmıştır, ancak klinik görevlerde hata türlerinin önemi değişiklik gösterebilir.",
-   "why": "Bu çalışma, maske çözücülere olan ihtiyacı ortadan kaldırıp segmentasyonu otoregresif bir metin üretimi (next-token prediction) görevi olarak yeniden tanımlayarak vision-language model ekosistemindeki ölçekleme yasalarının tıbbi görüntü segmentasyonuna nasıl başarıyla uyarlanabileceğini gösterdiği için bilgisayarla görü mühendisleri açısından son derece ilgi çekicidir.",
-   "terms": [
-    {
-     "term": "vision-language model",
-     "tr": "görüntü-dil modeli",
-     "def": "Görsel girdileri (görüntüler) ve metinsel girdileri aynı anda işleyebilen ve üretebilen yapay zeka mimarisi."
-    },
-    {
-     "term": "autoregressive",
-     "tr": "otoregresif",
-     "def": "Bir modelin çıktı dizisini, daha önce ürettiği çıktıları girdi olarak kullanarak sırayla ve adım adım üretmesi yöntemi."
-    },
-    {
-     "term": "reinforcement learning",
-     "tr": "pekiştirmeli öğrenme",
-     "def": "Bir ajanın ortamdaki eylemlerine karşılık aldığı ödül veya cezalar yoluyla en iyi stratejiyi öğrenmesini sağlayan makine öğrenmesi yöntemi."
-    },
-    {
-     "term": "scaling laws",
-     "tr": "ölçekleme yasaları",
-     "def": "Model boyutu, veri miktarı ve hesaplama gücü artırıldığında model performansının nasıl değiştiğini inceleyen matematiksel eğilimler."
-    },
-    {
-     "term": "rasterise",
-     "tr": "rasterleştirme",
-     "def": "Vektörel veya koordinat tabanlı geometrik bilgilerin piksellerden oluşan bir görüntü matrisine (raster maskeye) dönüştürülmesi işlemi."
-    }
-   ],
-   "tldr": "Bu çalışmada, tıbbi görüntü segmentasyonunu metin tabanlı bir sonraki belirteç tahmini (next-token prediction) olarak ele alan ve özel maske çözücülere (mask decoders) ihtiyaç duymayan SegScale modeli önerilmiştir. Qwen3.5-9B omurga ağ üzerine kurulan model, 12 farklı görüntüleme modalitesinden milyonlarca veri ile eğitilmiş olup, model boyutu ve veri artışının performans üzerindeki olumlu ölçeklenme yasalarını (scaling laws) doğrulamıştır. Sonuçlar, pekiştirmeli öğrenme (reinforcement learning) ile desteklenen modelin mevcut benchmark (kıyaslama) testlerinde üstün başarım gösterdiğini kanıtlamaktadır.",
-   "abstract_tr": "Tıbbi görüntü segmentasyonu, çeşitli görüntüleme modaliteleri ve organlar üzerindeki yapıların sınırlandırılmasını içerir. Mevcut yaklaşımlar genellikle her pikselin hedefe ait olup olmadığını tahmin etmek için göreve özel ağlara veya adanmış maske çözücülere dayanır. Bir sınırı aynı anda tek bir nokta takip ederek çizmenin, büyük dil modellerinin otoregresif üretimiyle doğal olarak uyumlu olduğunu bulduk. Girdi olarak bir görüntü ve bir metin komutu alan, hedefin sınır koordinatlarını doğrudan metin olarak üreten bir görüntü-dil modeli olan SegScale'i geliştirdik. Eğitim ve değerlendirme, 12 görüntüleme modalitesi genelinde 270 veri setini kapsamıştır. Eğitim aşamasında, filtreleme ve tekilleştirme sonrasında 246 veri setinden alınan 16.15 milyon etiketli 3.62 milyon görüntü kullandık. SegScale'i 34 kamu alt kümesi, 77 dahili alt küme ve 24 harici veri setinden gelen 774,619 görüntü-hedef çifti üzerinde test ettik. Sonuçlarımız, daha büyük modellerin ve daha fazla eğitim verisinin segmentasyon performansını iyileştirdiğini göstermektedir. Pekiştirmeli öğrenme yoluyla maske örtüşmesini iyileştirdik ve her sınırı çizerken modelin dikkat kelimelerinin (attention) nasıl kaydığını görselleştirdik. SegScale, her üç benchmark üzerinde de güçlü segmentasyon performansı göstermiştir. Segmentasyonu sonraki belirteç tahmini olarak çerçeveleyen SegScale, segmentasyonu görüntü-dil modellerinin yerel bir yeteneği haline getirmek için basit ve etkili bir yol sunarak, hızla gelişen büyük dil modeli ekosistemindeki eğitim, son eğitim (post-training) ve çıkarım alanındaki ilerlemelerden doğrudan yararlanmasını sağlar.",
    "methods": [
-    "attention",
     "rl"
    ],
    "tags": [
     "cv"
    ],
-   "url": "https://arxiv.org/abs/2612.39464",
-   "pdf": "https://arxiv.org/pdf/2612.39464",
-   "hf": "https://huggingface.co/papers/2612.39464",
-   "score": 1.9249
+   "url": "https://arxiv.org/abs/2612.39741",
+   "pdf": "https://arxiv.org/pdf/2612.39741",
+   "hf": "https://huggingface.co/papers/2612.39741",
+   "score": 1.6696
   },
   {
    "id": "2612.39846",
@@ -1593,7 +1672,7 @@
    "url": "https://arxiv.org/abs/2612.39846",
    "pdf": "https://arxiv.org/pdf/2612.39846",
    "hf": "https://huggingface.co/papers/2612.39846",
-   "score": 1.9187
+   "score": 1.6642
   },
   {
    "id": "2612.36271",
@@ -1650,7 +1729,7 @@
    "url": "https://arxiv.org/abs/2612.36271",
    "pdf": "https://arxiv.org/pdf/2612.36271",
    "hf": "https://huggingface.co/papers/2612.36271",
-   "score": 1.9043
+   "score": 1.6517
   },
   {
    "id": "2612.38888",
@@ -1705,30 +1784,31 @@
    "url": "https://arxiv.org/abs/2612.38888",
    "pdf": "https://arxiv.org/pdf/2612.38888",
    "hf": "https://huggingface.co/papers/2612.38888",
-   "score": 1.9021
+   "score": 1.6498
   },
   {
-   "id": "2612.41432",
-   "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+   "id": "2612.40097",
+   "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
    "authors": [
-    "Abdelrahman Elsayed",
-    "Ahmed Heakl",
-    "Abdelrahman Shaker",
-    "Fahad Khan",
-    "Salman Khan"
+    "Yiheng Sun",
+    "Huifei Wang",
+    "Yancheng Zhu",
+    "Zhenyu Li",
+    "Zebin Zhao",
+    "Yifan Yuan"
    ],
-   "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
+   "abstract": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next acts. Across 360 tasks from six public corpora, handoffs filter out noise but can also discard critical context. We detect unwarranted shifts in claim status in 16.8% of single-step handoffs. A requirement may become a suggestion, or an open question a conclusion. Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions. Across 15 controlled variations spanning four categories of natural-language interaction, we examine both what writers convey and how readers act on it. With the handoff text held fixed, readers follow a plan more often when it is presented as a commitment, yet overall accuracy barely changes. A handoff that supports a correct decision to wait can leave readers waiting even after the evidence warrants action. In structured handoffs, highlighting unresolved issues can help agents uphold restrictions but also discourage warranted action. Taken together, our findings show how natural language allows agents to carry work forward by reorganizing information and, in doing so, reshapes the very state on which future work depends.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 7,
-   "github": "https://github.com/mbzuai-oryx/LoopedWSP",
+   "upvotes": 10,
+   "github": null,
    "source": "hf",
    "categories": [],
    "methods": [],
    "tags": [],
-   "url": "https://arxiv.org/abs/2612.41432",
-   "pdf": "https://arxiv.org/pdf/2612.41432",
-   "hf": "https://huggingface.co/papers/2612.41432",
-   "score": 1.8791
+   "url": "https://arxiv.org/abs/2612.40097",
+   "pdf": "https://arxiv.org/pdf/2612.40097",
+   "hf": "https://huggingface.co/papers/2612.40097",
+   "score": 1.623
   },
   {
    "id": "2612.36757",
@@ -1782,7 +1862,7 @@
    "url": "https://arxiv.org/abs/2612.36757",
    "pdf": "https://arxiv.org/pdf/2612.36757",
    "hf": "https://huggingface.co/papers/2612.36757",
-   "score": 1.8545
+   "score": 1.6085
   },
   {
    "id": "2612.37737",
@@ -1832,31 +1912,7 @@
    "url": "https://arxiv.org/abs/2612.37737",
    "pdf": "https://arxiv.org/pdf/2612.37737",
    "hf": "https://huggingface.co/papers/2612.37737",
-   "score": 1.8407
-  },
-  {
-   "id": "2612.40097",
-   "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
-   "authors": [
-    "Yiheng Sun",
-    "Huifei Wang",
-    "Yancheng Zhu",
-    "Zhenyu Li",
-    "Zebin Zhao",
-    "Yifan Yuan"
-   ],
-   "abstract": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next acts. Across 360 tasks from six public corpora, handoffs filter out noise but can also discard critical context. We detect unwarranted shifts in claim status in 16.8% of single-step handoffs. A requirement may become a suggestion, or an open question a conclusion. Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions. Across 15 controlled variations spanning four categories of natural-language interaction, we examine both what writers convey and how readers act on it. With the handoff text held fixed, readers follow a plan more often when it is presented as a commitment, yet overall accuracy barely changes. A handoff that supports a correct decision to wait can leave readers waiting even after the evidence warrants action. In structured handoffs, highlighting unresolved issues can help agents uphold restrictions but also discourage warranted action. Taken together, our findings show how natural language allows agents to carry work forward by reorganizing information and, in doing so, reshapes the very state on which future work depends.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 9,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.40097",
-   "pdf": "https://arxiv.org/pdf/2612.40097",
-   "hf": "https://huggingface.co/papers/2612.40097",
-   "score": 1.8204
+   "score": 1.5965
   },
   {
    "id": "2612.35593",
@@ -1908,7 +1964,31 @@
    "url": "https://arxiv.org/abs/2612.35593",
    "pdf": "https://arxiv.org/pdf/2612.35593",
    "hf": "https://huggingface.co/papers/2612.35593",
-   "score": 1.7855
+   "score": 1.5486
+  },
+  {
+   "id": "2612.39608",
+   "title": "Polyphase Looped Language Models",
+   "authors": [
+    "Zekun Wang",
+    "Shijie Geng",
+    "Huiyuan Chen",
+    "Chuanneng Sun",
+    "Zekai Wang",
+    "Yingqiang Ge"
+   ],
+   "abstract": "A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference. They apply one block of layers to the latent state repeatedly, so that the state converges before the next token is decoded, in the hope of better reasoning. No matter how many rounds the loop runs, the state it converges to is a point estimate of the latent state. People, in contrast, are thought to hold a distribution over explanations of what they observe rather than a single explanation, and to judge from a few samples of it. Inspired by this, we estimate the distribution of the latent state. Sampling the latent state directly is costly, since each sample needs a run of the loop of its own. A polyphase looped language model instead parameterizes a neighborhood of the state that its loop has reached with a sinusoidal embedding of a phase, and computes K states in this neighborhood side by side in one forward pass. It predicts with the average of their next-token distributions and is trained on the negative log-likelihood of this average. From 140M to 1.3B parameters, polyphase models reach a lower validation loss and a higher LAMBADA accuracy and CORE than the looped language model Parcae with the same parameters and training tokens, and their training remains stable without any of the techniques that prior looped language models rely on. A model that decodes one state under the same training is comparable to Parcae. Polyphase models also reach the final loss of Parcae with fewer training tokens and generate tokens faster. Directly after pretraining, they score higher than Parcae on ARC, HellaSwag, PIQA and BBH at every size. After the same post-training on math problems, they solve more problems of GSM8K and MATH-500 at 370M parameters and above.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 16,
+   "github": "https://github.com/ndrsn0208/Polyphase-Looped-Language-Models",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.39608",
+   "pdf": "https://arxiv.org/pdf/2612.39608",
+   "hf": "https://huggingface.co/papers/2612.39608",
+   "score": 1.5409
   },
   {
    "id": "2612.41084",
@@ -1939,7 +2019,7 @@
    "url": "https://arxiv.org/abs/2612.41084",
    "pdf": "https://arxiv.org/pdf/2612.41084",
    "hf": "https://huggingface.co/papers/2612.41084",
-   "score": 1.7709
+   "score": 1.536
   },
   {
    "id": "2507.14503",
@@ -1969,37 +2049,7 @@
    "url": "https://arxiv.org/abs/2507.14503",
    "pdf": "https://arxiv.org/pdf/2507.14503",
    "hf": "https://huggingface.co/papers/2507.14503",
-   "score": 1.7324
-  },
-  {
-   "id": "2612.39741",
-   "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
-   "authors": [
-    "Hongbo Zhao",
-    "Fanhu Zeng",
-    "Mingkun Yang",
-    "Fei Zhu",
-    "Zhibo Yang",
-    "Shuai Bai",
-    "Gaofeng Meng",
-    "Zhaoxiang Zhang"
-   ],
-   "abstract": "Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards (RLVR) updates. We show that RLVR task vectors exhibit two properties that are especially important for merging: (i) apparent sparsity under low-precision representation, and (ii) substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging. Motivated by this observation, we propose DESA (Delivered-Energy Spectral Allocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget. Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts. Code has been released at https://github.com/bjzhb666/DESA.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 4,
-   "github": "https://github.com/bjzhb666/DESA",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "rl"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.39741",
-   "pdf": "https://arxiv.org/pdf/2612.39741",
-   "hf": "https://huggingface.co/papers/2612.39741",
-   "score": 1.7297
+   "score": 1.5026
   },
   {
    "id": "2612.38570",
@@ -2052,31 +2102,60 @@
    "url": "https://arxiv.org/abs/2612.38570",
    "pdf": "https://arxiv.org/pdf/2612.38570",
    "hf": "https://huggingface.co/papers/2612.38570",
-   "score": 1.7245
+   "score": 1.4958
   },
   {
-   "id": "2612.39608",
-   "title": "Polyphase Looped Language Models",
+   "id": "2612.40749",
+   "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
    "authors": [
-    "Zekun Wang",
-    "Shijie Geng",
-    "Huiyuan Chen",
-    "Chuanneng Sun",
-    "Zekai Wang",
-    "Yingqiang Ge"
+    "Yongkang Yang",
+    "Zhezheng Hao",
+    "Jiarui Yu",
+    "Hong Wang",
+    "Lixin Liu",
+    "Qiang Lin",
+    "Xiaoyun Liang",
+    "Hande Dong"
    ],
-   "abstract": "A language model can be viewed as a latent-variable model that infers a latent state from the context and decodes the next token from it. Looped language models use looping as an inductive bias for this inference. They apply one block of layers to the latent state repeatedly, so that the state converges before the next token is decoded, in the hope of better reasoning. No matter how many rounds the loop runs, the state it converges to is a point estimate of the latent state. People, in contrast, are thought to hold a distribution over explanations of what they observe rather than a single explanation, and to judge from a few samples of it. Inspired by this, we estimate the distribution of the latent state. Sampling the latent state directly is costly, since each sample needs a run of the loop of its own. A polyphase looped language model instead parameterizes a neighborhood of the state that its loop has reached with a sinusoidal embedding of a phase, and computes K states in this neighborhood side by side in one forward pass. It predicts with the average of their next-token distributions and is trained on the negative log-likelihood of this average. From 140M to 1.3B parameters, polyphase models reach a lower validation loss and a higher LAMBADA accuracy and CORE than the looped language model Parcae with the same parameters and training tokens, and their training remains stable without any of the techniques that prior looped language models rely on. A model that decodes one state under the same training is comparable to Parcae. Polyphase models also reach the final loss of Parcae with fewer training tokens and generate tokens faster. Directly after pretraining, they score higher than Parcae on ARC, HellaSwag, PIQA and BBH at every size. After the same post-training on math problems, they solve more problems of GSM8K and MATH-500 at 370M parameters and above.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 12,
-   "github": "https://github.com/ndrsn0208/Polyphase-Looped-Language-Models",
+   "abstract": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncover the Epistemic Contrast Law: the difference in the level of reflection between teacher and student, measured before training, strongly predicts the student's performance after training. This shows that reflection contrast, rather than solution content, governs the effectiveness of OPSD, while single-context distillation remains capped by the teacher. Building on this, we propose Epistemic Contrastive Self-Distillation (EpiC), which contrasts a frozen model under deliberative and direct contexts to form a static target without reference solutions or verifiers. Within a unified optimization framework, we theoretically show that EpiC preserves strict convexity with a unique optimum beyond a single teacher, and that its closed-form target avoids iterative repulsive drift. Across 14 configurations spanning six models, three families, and four regimes, EpiC consistently improves over base models and outperforms standard OPSD, surpassing native thinking baselines on competition math in cross-mode distillation while generalizing across reasoning domains.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 7,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "distillation"
+   ],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.40749",
+   "pdf": "https://arxiv.org/pdf/2612.40749",
+   "hf": "https://huggingface.co/papers/2612.40749",
+   "score": 1.4757
+  },
+  {
+   "id": "2612.35524",
+   "title": "Omni-Agent: Harnessing Agents for Any Modality",
+   "authors": [
+    "Hao Fei",
+    "Mingyang Hao",
+    "Tianjie Ju",
+    "Bobo Li",
+    "Shengqiong Wu"
+   ],
+   "abstract": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.",
+   "published": "2026-12-20T19:00:00Z",
+   "upvotes": 59,
+   "github": "https://github.com/Omni-Verses/Omni-Agent",
    "source": "hf",
    "categories": [],
    "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.39608",
-   "pdf": "https://arxiv.org/pdf/2612.39608",
-   "hf": "https://huggingface.co/papers/2612.39608",
-   "score": 1.6651
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.35524",
+   "pdf": "https://arxiv.org/pdf/2612.35524",
+   "hf": "https://huggingface.co/papers/2612.35524",
+   "score": 1.4529
   },
   {
    "id": "2612.35514",
@@ -2124,7 +2203,7 @@
    "url": "https://arxiv.org/abs/2612.35514",
    "pdf": "https://arxiv.org/pdf/2612.35514",
    "hf": "https://huggingface.co/papers/2612.35514",
-   "score": 1.6636
+   "score": 1.4429
   },
   {
    "id": "2612.36998",
@@ -2168,35 +2247,7 @@
    "url": "https://arxiv.org/abs/2612.36998",
    "pdf": "https://arxiv.org/pdf/2612.36998",
    "hf": "https://huggingface.co/papers/2612.36998",
-   "score": 1.6603
-  },
-  {
-   "id": "2612.40749",
-   "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-   "authors": [
-    "Yongkang Yang",
-    "Zhezheng Hao",
-    "Jiarui Yu",
-    "Hong Wang",
-    "Lixin Liu",
-    "Qiang Lin",
-    "Xiaoyun Liang",
-    "Hande Dong"
-   ],
-   "abstract": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncover the Epistemic Contrast Law: the difference in the level of reflection between teacher and student, measured before training, strongly predicts the student's performance after training. This shows that reflection contrast, rather than solution content, governs the effectiveness of OPSD, while single-context distillation remains capped by the teacher. Building on this, we propose Epistemic Contrastive Self-Distillation (EpiC), which contrasts a frozen model under deliberative and direct contexts to form a static target without reference solutions or verifiers. Within a unified optimization framework, we theoretically show that EpiC preserves strict convexity with a unique optimum beyond a single teacher, and that its closed-form target avoids iterative repulsive drift. Across 14 configurations spanning six models, three families, and four regimes, EpiC consistently improves over base models and outperforms standard OPSD, surpassing native thinking baselines on competition math in cross-mode distillation while generalizing across reasoning domains.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 6,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "distillation"
-   ],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.40749",
-   "pdf": "https://arxiv.org/pdf/2612.40749",
-   "hf": "https://huggingface.co/papers/2612.40749",
-   "score": 1.6302
+   "score": 1.4401
   },
   {
    "id": "2612.34628",
@@ -2241,7 +2292,7 @@
    "url": "https://arxiv.org/abs/2612.34628",
    "pdf": "https://arxiv.org/pdf/2612.34628",
    "hf": "https://huggingface.co/papers/2612.34628",
-   "score": 1.6182
+   "score": 1.4036
   },
   {
    "id": "2612.34577",
@@ -2299,7 +2350,7 @@
    "url": "https://arxiv.org/abs/2612.34577",
    "pdf": "https://arxiv.org/pdf/2612.34577",
    "hf": "https://huggingface.co/papers/2612.34577",
-   "score": 1.6135
+   "score": 1.3995
   },
   {
    "id": "2612.35234",
@@ -2351,7 +2402,7 @@
    "url": "https://arxiv.org/abs/2612.35234",
    "pdf": "https://arxiv.org/pdf/2612.35234",
    "hf": "https://huggingface.co/papers/2612.35234",
-   "score": 1.5969
+   "score": 1.3851
   },
   {
    "id": "2612.36781",
@@ -2408,7 +2459,7 @@
    "url": "https://arxiv.org/abs/2612.36781",
    "pdf": "https://arxiv.org/pdf/2612.36781",
    "hf": "https://huggingface.co/papers/2612.36781",
-   "score": 1.5946
+   "score": 1.3831
   },
   {
    "id": "2612.34071",
@@ -2466,7 +2517,7 @@
    "url": "https://arxiv.org/abs/2612.34071",
    "pdf": "https://arxiv.org/pdf/2612.34071",
    "hf": "https://huggingface.co/papers/2612.34071",
-   "score": 1.5791
+   "score": 1.3697
   },
   {
    "id": "2612.34004",
@@ -2521,7 +2572,7 @@
    "url": "https://arxiv.org/abs/2612.34004",
    "pdf": "https://arxiv.org/pdf/2612.34004",
    "hf": "https://huggingface.co/papers/2612.34004",
-   "score": 1.5729
+   "score": 1.3643
   },
   {
    "id": "2612.37522",
@@ -2580,7 +2631,7 @@
    "url": "https://arxiv.org/abs/2612.37522",
    "pdf": "https://arxiv.org/pdf/2612.37522",
    "hf": "https://huggingface.co/papers/2612.37522",
-   "score": 1.5673
+   "score": 1.3594
   },
   {
    "id": "2612.35410",
@@ -2629,7 +2680,7 @@
    "url": "https://arxiv.org/abs/2612.35410",
    "pdf": "https://arxiv.org/pdf/2612.35410",
    "hf": "https://huggingface.co/papers/2612.35410",
-   "score": 1.56
+   "score": 1.3531
   },
   {
    "id": "2612.38130",
@@ -2648,7 +2699,7 @@
    "url": "https://arxiv.org/abs/2612.38130",
    "pdf": "https://arxiv.org/pdf/2612.38130",
    "hf": "https://huggingface.co/papers/2612.38130",
-   "score": 1.5561
+   "score": 1.3497
   },
   {
    "id": "2612.35428",
@@ -2679,7 +2730,7 @@
    "url": "https://arxiv.org/abs/2612.35428",
    "pdf": "https://arxiv.org/pdf/2612.35428",
    "hf": "https://huggingface.co/papers/2612.35428",
-   "score": 1.5273,
+   "score": 1.3247,
    "tldr": "Bu çalışmada, 284 milyar parametreli bir Mixture-of-Experts modeli olan INTELLECT-4 sunulmakta ve uzun soluklu yapay zeka ajanı (agentic) görevleri için veri üretimi, denetimli ince ayar (supervised fine-tuning - SFT), asenkron pekiştirmeli öğrenme (reinforcement learning - RL) ve değerlendirmeyi birleştiren birleşik bir altyapı mimarisi önerilmektedir. 14 farklı ajan benchmark'ında (başarım ölçütü) değerlendirilen model, aynı taban modelden eğitilen DeepSeek-V4-Flash-0731'i 14 testin 13'ünde geride bırakarak açık ağırlıklı (open-weight) modeller arasında genel sıralamada zirveye yerleşmiştir.",
    "detail": "### Problem\nAçık ağırlıklı modellerin uzun soluklu ajan görevlerinde ne kadar başarılı olduğu; son eğitim (post-training) verileri, ortamlar (environments), ajan çatıları (agent harnesses) ve RL altyapısının ortak tasarımıyla (co-design) doğrudan ilişkilidir. Mevcut açık kaynaklı ekosistemde modellerin ağırlıkları paylaşılsa da, bu modelleri üreten kapsamlı son eğitim sistemleri ve veri hatları (data pipelines) genellikle tescilli (kapalı) kalmaktadır. Uzun süreli ajan rolleri (rollouts) yüzbinlerce token içerebilir ve senkron RL sistemlerinde en yavaş ajanın bitişini bekleyen GPU'lar boşa kürek çekmektedir. Bu durum, hem yeniden üretilebilirliği (reproducibility) engellemekte hem de hesaplama maliyetini ve gecikme (latency) sürelerini artırmaktadır.\n\n### Yöntem\nÖnerilen INTELLECT-4 yaklaşımı, veri üretiminden değerlendirmeye kadar uzanan tek bir birleşik yığın (unified stack) üzerinde, DeepSeek-V4-Flash-Base taban modeli kullanılarak eğitilen 284B parametreli bir Mixture-of-Experts mimarisine dayanır. Model eğitimi iki ana aşamadan oluşur: 136B token üzerinde SFT ve ardından yaklaşık 21.400 doğrulanabilir ajan görevi üzerinde eş zamanlı 20.000'den fazla rollout ile gerçekleştirilen asenkron RL. prime-rl altyapısı; çıkarım (inference), eğitim ve orkestrasyon iş yüklerini birbirinden ayırarak (decouple) her bir alt sistemin kendi hızında asenkron olarak çalışmasını sağlar. Trainer (eğitici) B200 GPU'lar üzerinde FSDP2, 8 yönlü bağlam ve uzman paralelliği (expert parallelism) ile çalışırken; MoE katmanlarında en az yüklenen uzman paralelliği (least-loaded expert parallelism - LLEP) kullanan özel bir Mega MoE eğitim çekirdeği ve MXFP8 kuantalama farkındalıklı eğitim (quantization-aware training) tercih edilmiştir. Çıkarım filosu vLLM kullanır, prefill (ön dolgu) ve decode (kod çözme) aşamalarını birbirinden ayırır ve istem (prompt) token'larının yaklaşık yüzde 99'unun tur boyunca yeniden kullanılmasını sağlayan çift yönlü KV önbellek transferi (bidirectional KV transfer) uygular. Ayrıca model, kalıcı bir çekirdekte Python yazma, koddan araç çağırma, bağlam penceresinin ötesinde bağlamı sıkıştırma ve alt görevleri alt ajanlara devretme yetenekleriyle yerel bir yinelemeli dil modeli (recursive language model - RLM) olarak çalışacak şekilde eğitilmiştir.\n\n### Sonuçlar\nYazılım mühendisliği, bilgi çalışması ve öncü ajan ortamlarını kapsayan 14 ajan benchmark'ında yapılan değerlendirmelerde INTELLECT-4, aynı temel modelden eğitilen DeepSeek-V4-Flash-0731'i 14 testin 13'ünde geride bırakmıştır. Değerlendirilen altı açık ağırlıklı model arasında genel sıralamada ve yedi bireysel pakette birinci olan INTELLECT-4; SWE-sweep (%2.35'e karşılık %0.47), ProgramBench (%16.5'e karşılık %6.5), AutomationBench v1.0.6 (%74.5'e karşılık %65.3), APEX-Agents 1.1 (%64.3'e karşılık %55.3) ve HLE-Diamond (%68.3'e karşılık %63.9) gibi zorlu testlerde üstün başarım göstermiştir. RuneScapeBench ve FutureSim testlerinde ise ikinci sırada yer almıştır.\n\n### Sınırlamalar ve Notlar\nAsenkron RL eğitimi, model güncellemeleri ile rollout üretimi arasında bir politika uyumsuzluğu (policy mismatch) yaratmaktadır; bu durum, 64 adımdan eski rolloların atılması ve kayıp (loss) fonksiyonunda düzeltmeler yapılmasıyla sınırlandırılmıştır. Uzun soluklu ajan görevlerinin doğası gereği yüksek donanım kaynağı (456 adet B200 GPU kümesi) gerektirmesi, bu ölçekteki altyapıların maliyetini ve erişilebilirliğini pratik bir sınırlama olarak öne çıkarmaktadır.",
    "abstract_tr": "Açık ağırlıklı modellerin uzun soluklu ajan çalışmalarını ne kadar iyi yönettiği, son eğitim verilerinin, ortamların, ajan çatılarının ve pekiştirmeli öğrenme altyapısının ortak tasarımına bağlıdır. Bu çalışmada, veri üretimi, denetimli ince ayar, asenkron pekiştirmeli öğrenme ve değerlendirmeyi kapsayan tek bir birleşik yığın üzerinde DeepSeek-V4-Flash-Base'den sonradan eğitilmiş 284B parametreli bir Mixture-of-Experts modeli olan INTELLECT-4 sunulmaktadır. Model ağırlıkları, prime-rl, verifiers ve prime-agent dahil olmak üzere çekirdek yığınla birlikte Hugging Face üzerinden açık kaynaklı olarak paylaşılmaktadır. INTELLECT-4, kalıcı bir çekirdekte Python yazma, koddan araç çağırma, bağlam penceresinin ötesinde bağlamı sıkıştırma ve alt görevleri alt ajanlara devretme yetenekleriyle yerel bir yinelemeli dil modeli olarak çalışacak şekilde eğitilmiştir. Kodlama, bilgi çalışması ve öncü ortamları kapsayan 14 ajan benchmark'ında INTELLECT-4, aynı temel modelden sonradan eğitilen DeepSeek-V4-Flash-0731'i 14 süitin 13'ünde geride bırakmış, değerlendirilen altı açık ağırlıklı model arasında genel olarak ve yedi bireysel süitte birinci sırada yer alarak genel puan-çıkarım-maliyet Pareto sınırını belirlemiştir.",
@@ -2713,6 +2764,32 @@
    ]
   },
   {
+   "id": "2612.39025",
+   "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+   "authors": [
+    "Xilin Xia",
+    "Qianzhen Chen",
+    "Tianfu Wang",
+    "Zhezheng Hao",
+    "Ziyan Liu",
+    "Lixin Liu",
+    "Heying Chen",
+    "Yiyang Lu"
+   ],
+   "abstract": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required specialized expertise, and someone who knows how to read a meter may not know how to listen to a snack bag. Can one general-purpose coding agent do it all? We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings. Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information. Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts. Even rejected answers can reveal substantial information. On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit. The data has not changed. The observer has.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 12,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.39025",
+   "pdf": "https://arxiv.org/pdf/2612.39025",
+   "hf": "https://huggingface.co/papers/2612.39025",
+   "score": 1.3242
+  },
+  {
    "id": "2612.41457",
    "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
    "authors": [
@@ -2739,7 +2816,7 @@
    "url": "https://arxiv.org/abs/2612.41457",
    "pdf": "https://arxiv.org/pdf/2612.41457",
    "hf": "https://huggingface.co/papers/2612.41457",
-   "score": 1.5216
+   "score": 1.3198
   },
   {
    "id": "2612.41456",
@@ -2772,7 +2849,7 @@
    "url": "https://arxiv.org/abs/2612.41456",
    "pdf": "https://arxiv.org/pdf/2612.41456",
    "hf": "https://huggingface.co/papers/2612.41456",
-   "score": 1.5216
+   "score": 1.3198
   },
   {
    "id": "2612.41455",
@@ -2798,7 +2875,7 @@
    "url": "https://arxiv.org/abs/2612.41455",
    "pdf": "https://arxiv.org/pdf/2612.41455",
    "hf": "https://huggingface.co/papers/2612.41455",
-   "score": 1.5216
+   "score": 1.3197
   },
   {
    "id": "2612.41453",
@@ -2826,7 +2903,7 @@
    "url": "https://arxiv.org/abs/2612.41453",
    "pdf": "https://arxiv.org/pdf/2612.41453",
    "hf": "https://huggingface.co/papers/2612.41453",
-   "score": 1.5216
+   "score": 1.3197
   },
   {
    "id": "2612.41449",
@@ -2854,7 +2931,7 @@
    "url": "https://arxiv.org/abs/2612.41449",
    "pdf": "https://arxiv.org/pdf/2612.41449",
    "hf": "https://huggingface.co/papers/2612.41449",
-   "score": 1.5215
+   "score": 1.3197
   },
   {
    "id": "2612.41447",
@@ -2887,7 +2964,7 @@
    "url": "https://arxiv.org/abs/2612.41447",
    "pdf": "https://arxiv.org/pdf/2612.41447",
    "hf": "https://huggingface.co/papers/2612.41447",
-   "score": 1.5214
+   "score": 1.3196
   },
   {
    "id": "2612.41439",
@@ -2918,7 +2995,7 @@
    "url": "https://arxiv.org/abs/2612.41439",
    "pdf": "https://arxiv.org/pdf/2612.41439",
    "hf": "https://huggingface.co/papers/2612.41439",
-   "score": 1.5212
+   "score": 1.3194
   },
   {
    "id": "2612.41416",
@@ -2944,7 +3021,7 @@
    "url": "https://arxiv.org/abs/2612.41416",
    "pdf": "https://arxiv.org/pdf/2612.41416",
    "hf": "https://huggingface.co/papers/2612.41416",
-   "score": 1.519
+   "score": 1.3175
   },
   {
    "id": "2612.39740",
@@ -2997,7 +3074,7 @@
    "url": "https://arxiv.org/abs/2612.39740",
    "pdf": "https://arxiv.org/pdf/2612.39740",
    "hf": "https://huggingface.co/papers/2612.39740",
-   "score": 1.5176
+   "score": 1.3163
   },
   {
    "id": "2612.41410",
@@ -3029,7 +3106,7 @@
    "url": "https://arxiv.org/abs/2612.41410",
    "pdf": "https://arxiv.org/pdf/2612.41410",
    "hf": "https://huggingface.co/papers/2612.41410",
-   "score": 1.5175
+   "score": 1.3162
   },
   {
    "id": "2612.41409",
@@ -3061,7 +3138,7 @@
    "url": "https://arxiv.org/abs/2612.41409",
    "pdf": "https://arxiv.org/pdf/2612.41409",
    "hf": "https://huggingface.co/papers/2612.41409",
-   "score": 1.5175
+   "score": 1.3162
   },
   {
    "id": "2612.41405",
@@ -3090,32 +3167,7 @@
    "url": "https://arxiv.org/abs/2612.41405",
    "pdf": "https://arxiv.org/pdf/2612.41405",
    "hf": "https://huggingface.co/papers/2612.41405",
-   "score": 1.5168
-  },
-  {
-   "id": "2612.35524",
-   "title": "Omni-Agent: Harnessing Agents for Any Modality",
-   "authors": [
-    "Hao Fei",
-    "Mingyang Hao",
-    "Tianjie Ju",
-    "Bobo Li",
-    "Shengqiong Wu"
-   ],
-   "abstract": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.",
-   "published": "2026-12-20T19:00:00Z",
-   "upvotes": 31,
-   "github": "https://github.com/Omni-Verses/Omni-Agent",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.35524",
-   "pdf": "https://arxiv.org/pdf/2612.35524",
-   "hf": "https://huggingface.co/papers/2612.35524",
-   "score": 1.5167
+   "score": 1.3157
   },
   {
    "id": "2612.41394",
@@ -3140,7 +3192,7 @@
    "url": "https://arxiv.org/abs/2612.41394",
    "pdf": "https://arxiv.org/pdf/2612.41394",
    "hf": "https://huggingface.co/papers/2612.41394",
-   "score": 1.515
+   "score": 1.314
   },
   {
    "id": "2612.41372",
@@ -3172,7 +3224,7 @@
    "url": "https://arxiv.org/abs/2612.41372",
    "pdf": "https://arxiv.org/pdf/2612.41372",
    "hf": "https://huggingface.co/papers/2612.41372",
-   "score": 1.512
+   "score": 1.3115
   },
   {
    "id": "2612.41229",
@@ -3191,7 +3243,7 @@
    "url": "https://arxiv.org/abs/2612.41229",
    "pdf": "https://arxiv.org/pdf/2612.41229",
    "hf": "https://huggingface.co/papers/2612.41229",
-   "score": 1.5095
+   "score": 1.3093
   },
   {
    "id": "2612.40954",
@@ -3218,7 +3270,7 @@
    "url": "https://arxiv.org/abs/2612.40954",
    "pdf": "https://arxiv.org/pdf/2612.40954",
    "hf": "https://huggingface.co/papers/2612.40954",
-   "score": 1.5095
+   "score": 1.3093
   },
   {
    "id": "2612.41358",
@@ -3248,7 +3300,7 @@
    "url": "https://arxiv.org/abs/2612.41358",
    "pdf": "https://arxiv.org/pdf/2612.41358",
    "hf": "https://huggingface.co/papers/2612.41358",
-   "score": 1.5088
+   "score": 1.3087
   },
   {
    "id": "2612.41351",
@@ -3272,7 +3324,7 @@
    "url": "https://arxiv.org/abs/2612.41351",
    "pdf": "https://arxiv.org/pdf/2612.41351",
    "hf": "https://huggingface.co/papers/2612.41351",
-   "score": 1.5073
+   "score": 1.3073
   },
   {
    "id": "2612.41311",
@@ -3296,7 +3348,7 @@
    "url": "https://arxiv.org/abs/2612.41311",
    "pdf": "https://arxiv.org/pdf/2612.41311",
    "hf": "https://huggingface.co/papers/2612.41311",
-   "score": 1.5007
+   "score": 1.3016
   },
   {
    "id": "2612.41301",
@@ -3323,7 +3375,7 @@
    "url": "https://arxiv.org/abs/2612.41301",
    "pdf": "https://arxiv.org/pdf/2612.41301",
    "hf": "https://huggingface.co/papers/2612.41301",
-   "score": 1.4988
+   "score": 1.3
   },
   {
    "id": "2612.41293",
@@ -3353,7 +3405,7 @@
    "url": "https://arxiv.org/abs/2612.41293",
    "pdf": "https://arxiv.org/pdf/2612.41293",
    "hf": "https://huggingface.co/papers/2612.41293",
-   "score": 1.4975
+   "score": 1.2989
   },
   {
    "id": "2612.41284",
@@ -3388,33 +3440,7 @@
    "url": "https://arxiv.org/abs/2612.41284",
    "pdf": "https://arxiv.org/pdf/2612.41284",
    "hf": "https://huggingface.co/papers/2612.41284",
-   "score": 1.4946
-  },
-  {
-   "id": "2612.39025",
-   "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
-   "authors": [
-    "Xilin Xia",
-    "Qianzhen Chen",
-    "Tianfu Wang",
-    "Zhezheng Hao",
-    "Ziyan Liu",
-    "Lixin Liu",
-    "Heying Chen",
-    "Yiyang Lu"
-   ],
-   "abstract": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required specialized expertise, and someone who knows how to read a meter may not know how to listen to a snack bag. Can one general-purpose coding agent do it all? We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings. Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information. Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts. Even rejected answers can reveal substantial information. On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit. The data has not changed. The observer has.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 11,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.39025",
-   "pdf": "https://arxiv.org/pdf/2612.39025",
-   "hf": "https://huggingface.co/papers/2612.39025",
-   "score": 1.4934
+   "score": 1.2964
   },
   {
    "id": "2612.41273",
@@ -3443,7 +3469,7 @@
    "url": "https://arxiv.org/abs/2612.41273",
    "pdf": "https://arxiv.org/pdf/2612.41273",
    "hf": "https://huggingface.co/papers/2612.41273",
-   "score": 1.4932
+   "score": 1.2951
   },
   {
    "id": "2612.41252",
@@ -3475,7 +3501,7 @@
    "url": "https://arxiv.org/abs/2612.41252",
    "pdf": "https://arxiv.org/pdf/2612.41252",
    "hf": "https://huggingface.co/papers/2612.41252",
-   "score": 1.4888
+   "score": 1.2914
   },
   {
    "id": "2612.41213",
@@ -3505,7 +3531,7 @@
    "url": "https://arxiv.org/abs/2612.41213",
    "pdf": "https://arxiv.org/pdf/2612.41213",
    "hf": "https://huggingface.co/papers/2612.41213",
-   "score": 1.4816
+   "score": 1.2851
   },
   {
    "id": "2612.41209",
@@ -3538,7 +3564,7 @@
    "url": "https://arxiv.org/abs/2612.41209",
    "pdf": "https://arxiv.org/pdf/2612.41209",
    "hf": "https://huggingface.co/papers/2612.41209",
-   "score": 1.4812
+   "score": 1.2847
   },
   {
    "id": "2612.41193",
@@ -3570,7 +3596,7 @@
    "url": "https://arxiv.org/abs/2612.41193",
    "pdf": "https://arxiv.org/pdf/2612.41193",
    "hf": "https://huggingface.co/papers/2612.41193",
-   "score": 1.4771
+   "score": 1.2812
   },
   {
    "id": "2612.41192",
@@ -3600,7 +3626,7 @@
    "url": "https://arxiv.org/abs/2612.41192",
    "pdf": "https://arxiv.org/pdf/2612.41192",
    "hf": "https://huggingface.co/papers/2612.41192",
-   "score": 1.4769
+   "score": 1.281
   },
   {
    "id": "2612.41174",
@@ -3634,7 +3660,7 @@
    "url": "https://arxiv.org/abs/2612.41174",
    "pdf": "https://arxiv.org/pdf/2612.41174",
    "hf": "https://huggingface.co/papers/2612.41174",
-   "score": 1.4745
+   "score": 1.2789
   },
   {
    "id": "2612.41171",
@@ -3665,7 +3691,7 @@
    "url": "https://arxiv.org/abs/2612.41171",
    "pdf": "https://arxiv.org/pdf/2612.41171",
    "hf": "https://huggingface.co/papers/2612.41171",
-   "score": 1.474
+   "score": 1.2785
   },
   {
    "id": "2612.33998",
@@ -3694,7 +3720,7 @@
    "url": "https://arxiv.org/abs/2612.33998",
    "pdf": "https://arxiv.org/pdf/2612.33998",
    "hf": "https://huggingface.co/papers/2612.33998",
-   "score": 1.4739,
+   "score": 1.2784,
    "tldr": "Bu makale, robotik sistemlerde temel modellerin (foundation model) tahminlerini güvenilir fiziksel işlemlere dönüştüren çalışma zamanı (runtime) sistemlerini 'embodied agent harness' (somutlaştırılmış ajan donanımı) olarak tanımlayarak birleşik bir mimari çerçeve sunar. Çalışma, eylem temellendirme (action grounding), sürekli etkileşim (continuous interaction) ve deneyim dönüşümü (experience transformation) olmak üzere üç temel boşluğu analiz eder. Sonuç olarak, genel amaçlı robotların güvenilir bir şekilde uzun vadeli deployment (konuşlandırma) yapabilmesi için model-donanım birlikte evrimleşmesi gerektiğini vurgular.",
    "detail": "### Problem\nTemel modeller (dil, vizyon-dil, vizyomotor ve dünya modelleri) robotik sistemlerin yeteneklerini büyük ölçüde artırmış olsa da, model tahminlerinin güvenilir fiziksel operasyonlara çevrilmesi çevredeki çalışma zamanı sistemine bağlıdır. Dijital ajanların aksine somutlaştırılmış ajanlar sürekli fiziksel dinamikler, kısmi gözlemlenebilirlik (partial observability), donanım heterojenliği ve geri dönüşü olmayan riskler altında çalışmak zorundadır. Ancak bu mekanizmalar şu ana kadar robotik boru hatlarında (pipelines) dağınık halde kalmış ve birleşik bir mimari perspektiften yoksun olmuştur.\n\n### Yöntem\nBu çalışma, 'embodied agent harness' kavramını birinci sınıf bir mimari araştırma nesnesi olarak kurar ve delibaratif akıl yürütmeyi düşük seviyeli kontrolle bağlayan kapalı çevrim (closed-loop) analitik bir çerçeve geliştirir. Tasarım uzayı üç temel boşluk etrafında ayrıştırılır: (i) Eylem temellendirme boşluğu (modellerin çıkışlarını simülasyon-gerçek backend'ler arasında fiziksel olarak yapılabilir eylemlere dönüştürme), (ii) Sürekli etkileşim boşluğu (hata kurtarma ile durumsal çoklu zaman ölçekli yürütmeyi sürdürme), ve (iii) Deneyim dönüşümü boşluğu (epizodik belleği çalışma zamanı adaptasyonuna ve sürekli veri döngülerine dönüştürme).\n\n### Sonuçlar\nÇalışma, çok boyutlu değerlendirme metriklerini sentezlemekte ve mevcut benchmark (kıyaslama) kapsamını inceleyerek kapalı çevrim performansında model ve donanım katkılarının ayrıştırılmasındaki kalıcı sınırlamaları tespit etmektedir. Temel modeller ilerlese de, genel amaçlı robotların laboratuvar denemelerinden uzun vadeli konuşlandırmaya taşınması, doğrulanabilir güvenlik ve kanıta dayalı adaptasyon gerektiren sistem düzeyinde bir zorluk olarak kalmaktadır.\n\n### Sınırlamalar ve Notlar\nÇıkarım gecikmesi (inference latency), model çıkarımı sırasında çevrenin değişmesi nedeniyle gözlem ve önerilen eylemleri güncelliğini yitirmiş hale getirebilir. Ayrıca, semantik olarak uygun kararlar, yürütme kısıtları ve sonuçları doğrulanmadığı sürece güvenli fiziksel davranış garanti etmez.",
    "abstract_tr": "Dil, vizyon-dil, vizyomotor ve dünya-eylem modellerini içeren temel modeller, robotik sistemlerin yeteneklerini önemli ölçüde genişletmiştir. Bununla birlikte, koşullu model tahminlerinin güvenilir fiziksel operasyona çevrilmesi, somutlaştırılmış ajan donanımı olarak adlandırdığımız çevreleyen çalışma zamanı sistemine bağlıdır. Ayrık, büyük ölçüde geri alınabilir yazılım ortamlarındaki saf dijital ajan donanımlarının aksine, somutlaştırılmış donanımlar sürekli dinamikler, kısmi gözlemlenebilirlik, donanım heterojenliği ve geri dönüşü olmayan riskler altında fiziksel dünya ile etkileşime aracılık eder. Yine de somutlaştırılmış ajanları destekleyen çalışma zamanı mekanizmaları, birleşik bir mimari perspektif olmaksızın robotik boru hatları ve uygulama ekleri arasında parçalanmış kalmaktadır. Bu çalışma, somutlaştırılmış ajan donanımını birinci sınıf bir mimari araştırma nesnesi olarak kurar ve delibaratif akıl yürütmeyi düşük seviyeli kontrolle bağlayan kapalı çevrim analitik bir çerçeve geliştirir.",
@@ -3749,7 +3775,7 @@
    "url": "https://arxiv.org/abs/2612.41154",
    "pdf": "https://arxiv.org/pdf/2612.41154",
    "hf": "https://huggingface.co/papers/2612.41154",
-   "score": 1.4715
+   "score": 1.2763
   },
   {
    "id": "2612.41152",
@@ -3780,7 +3806,7 @@
    "url": "https://arxiv.org/abs/2612.41152",
    "pdf": "https://arxiv.org/pdf/2612.41152",
    "hf": "https://huggingface.co/papers/2612.41152",
-   "score": 1.4712
+   "score": 1.2761
   },
   {
    "id": "2612.41145",
@@ -3810,7 +3836,7 @@
    "url": "https://arxiv.org/abs/2612.41145",
    "pdf": "https://arxiv.org/pdf/2612.41145",
    "hf": "https://huggingface.co/papers/2612.41145",
-   "score": 1.4698
+   "score": 1.2748
   },
   {
    "id": "2612.41140",
@@ -3839,7 +3865,7 @@
    "url": "https://arxiv.org/abs/2612.41140",
    "pdf": "https://arxiv.org/pdf/2612.41140",
    "hf": "https://huggingface.co/papers/2612.41140",
-   "score": 1.4694
+   "score": 1.2745
   },
   {
    "id": "2612.41138",
@@ -3865,7 +3891,7 @@
    "url": "https://arxiv.org/abs/2612.41138",
    "pdf": "https://arxiv.org/pdf/2612.41138",
    "hf": "https://huggingface.co/papers/2612.41138",
-   "score": 1.4692
+   "score": 1.2744
   },
   {
    "id": "2612.41130",
@@ -3891,7 +3917,7 @@
    "url": "https://arxiv.org/abs/2612.41130",
    "pdf": "https://arxiv.org/pdf/2612.41130",
    "hf": "https://huggingface.co/papers/2612.41130",
-   "score": 1.4676
+   "score": 1.273
   },
   {
    "id": "2612.41124",
@@ -3915,7 +3941,7 @@
    "url": "https://arxiv.org/abs/2612.41124",
    "pdf": "https://arxiv.org/pdf/2612.41124",
    "hf": "https://huggingface.co/papers/2612.41124",
-   "score": 1.4666
+   "score": 1.2721
   },
   {
    "id": "2612.35523",
@@ -3945,7 +3971,33 @@
    "url": "https://arxiv.org/abs/2612.35523",
    "pdf": "https://arxiv.org/pdf/2612.35523",
    "hf": "https://huggingface.co/papers/2612.35523",
-   "score": 1.4644
+   "score": 1.2702
+  },
+  {
+   "id": "2612.38977",
+   "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
+   "authors": [
+    "Yan Hong",
+    "Ziheng Peng",
+    "Yujie Zhou",
+    "Zhihao Chen",
+    "Jun Lan",
+    "Huijia Zhu",
+    "Weiqiang Wang",
+    "Jianfu Zhang"
+   ],
+   "abstract": "When specialist models share a pretrained checkpoint, their weights reveal what changed but rarely which inputs depend on each change. Naive parameter averaging and weight-only objectives struggle when specialist updates overlap across domains and vary widely in norm, while activation-only regressions risk amplifying drift along poorly sampled directions. CalibFlow combines a weight-based proxy with prompt activations to identify where to match each specialist through alignment-adaptive mixing, and can include the pretrained model (Base) as a zero-target boundary domain on unlabeled general prompts. Width-normalized finite-time spectral flow preserves Base on the joint kernel and bounds drift in weakly constrained directions, while a restarted second pass from the same update gives greater weight to specialists with larger relative pilot errors. Across four pretrained base models spanning two architecture families and merging settings ranging from 4 to 16 experts, CalibFlow outperforms competitive baselines in both general-capability retention and specialist absorption without task-specific hyperparameter retuning.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 7,
+   "github": "https://github.com/inclusionAI/Uni-merge",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.38977",
+   "pdf": "https://arxiv.org/pdf/2612.38977",
+   "hf": "https://huggingface.co/papers/2612.38977",
+   "score": 1.2694
   },
   {
    "id": "2612.37438",
@@ -3974,7 +4026,7 @@
    "url": "https://arxiv.org/abs/2612.37438",
    "pdf": "https://arxiv.org/pdf/2612.37438",
    "hf": "https://huggingface.co/papers/2612.37438",
-   "score": 1.4635
+   "score": 1.2694
   },
   {
    "id": "2612.41081",
@@ -4000,7 +4052,7 @@
    "url": "https://arxiv.org/abs/2612.41081",
    "pdf": "https://arxiv.org/pdf/2612.41081",
    "hf": "https://huggingface.co/papers/2612.41081",
-   "score": 1.4579
+   "score": 1.2645
   },
   {
    "id": "2612.36561",
@@ -4056,7 +4108,7 @@
    "url": "https://arxiv.org/abs/2612.36561",
    "pdf": "https://arxiv.org/pdf/2612.36561",
    "hf": "https://huggingface.co/papers/2612.36561",
-   "score": 1.4559
+   "score": 1.2628
   },
   {
    "id": "2612.41068",
@@ -4090,7 +4142,7 @@
    "url": "https://arxiv.org/abs/2612.41068",
    "pdf": "https://arxiv.org/pdf/2612.41068",
    "hf": "https://huggingface.co/papers/2612.41068",
-   "score": 1.4553
+   "score": 1.2623
   },
   {
    "id": "2612.41065",
@@ -4119,7 +4171,7 @@
    "url": "https://arxiv.org/abs/2612.41065",
    "pdf": "https://arxiv.org/pdf/2612.41065",
    "hf": "https://huggingface.co/papers/2612.41065",
-   "score": 1.4551
+   "score": 1.2621
   },
   {
    "id": "2612.41059",
@@ -4143,7 +4195,7 @@
    "url": "https://arxiv.org/abs/2612.41059",
    "pdf": "https://arxiv.org/pdf/2612.41059",
    "hf": "https://huggingface.co/papers/2612.41059",
-   "score": 1.4529
+   "score": 1.2602
   },
   {
    "id": "2612.41051",
@@ -4173,7 +4225,7 @@
    "url": "https://arxiv.org/abs/2612.41051",
    "pdf": "https://arxiv.org/pdf/2612.41051",
    "hf": "https://huggingface.co/papers/2612.41051",
-   "score": 1.4513
+   "score": 1.2588
   },
   {
    "id": "2612.41040",
@@ -4198,7 +4250,7 @@
    "url": "https://arxiv.org/abs/2612.41040",
    "pdf": "https://arxiv.org/pdf/2612.41040",
    "hf": "https://huggingface.co/papers/2612.41040",
-   "score": 1.4496
+   "score": 1.2573
   },
   {
    "id": "2612.41004",
@@ -4226,7 +4278,7 @@
    "url": "https://arxiv.org/abs/2612.41004",
    "pdf": "https://arxiv.org/pdf/2612.41004",
    "hf": "https://huggingface.co/papers/2612.41004",
-   "score": 1.4429
+   "score": 1.2515
   },
   {
    "id": "2612.40991",
@@ -4255,7 +4307,7 @@
    "url": "https://arxiv.org/abs/2612.40991",
    "pdf": "https://arxiv.org/pdf/2612.40991",
    "hf": "https://huggingface.co/papers/2612.40991",
-   "score": 1.4414
+   "score": 1.2502
   },
   {
    "id": "2612.40989",
@@ -4281,7 +4333,7 @@
    "url": "https://arxiv.org/abs/2612.40989",
    "pdf": "https://arxiv.org/pdf/2612.40989",
    "hf": "https://huggingface.co/papers/2612.40989",
-   "score": 1.441
+   "score": 1.2499
   },
   {
    "id": "2612.40975",
@@ -4313,7 +4365,33 @@
    "url": "https://arxiv.org/abs/2612.40975",
    "pdf": "https://arxiv.org/pdf/2612.40975",
    "hf": "https://huggingface.co/papers/2612.40975",
-   "score": 1.4388
+   "score": 1.2479
+  },
+  {
+   "id": "2612.35112",
+   "title": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
+   "authors": [
+    "Huihui Xu",
+    "Lei Chen",
+    "Pengcheng Chen",
+    "Yirong Chen",
+    "Zhongxing Chen",
+    "Ziyang Chen",
+    "Ye Du",
+    "Qi Duan"
+   ],
+   "abstract": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure. However, building and maintaining such infrastructure by hand becomes impractical as an agent covers more specialties and tasks. To address this, we present med-e1, a plugin library that pairs stepwise clinical skills with 15 tools for consulting 75 reference sources, and the evolution engine that built it through plugin-level recursive self-improvement. Specifically, a step proposer reads a task agent's sessions and edits the plugins, using sources that human supply on request, and validation tasks periodically decide whether the edited library is kept or rolled back. An outer proposer further revises the strategy that guides later step proposers, which lets the evolution mechanism evolve itself. The engine also guards against fitting plugins to individual tasks and isolates roles and services. Evolved with Qwen3.8-27B, med-e1 consistently improves the agent on MedXpertQA, HealthBench Professional, and MentalHealthBench over the same agent without plugins. The evolved plugins also transfer to base models from several other model families. These results show that integrating generalizable medical plugins is an effective way to improve the performance of medical agents. We release the engine and the plugin library, and hope to build an open ecosystem of action infrastructure for medical agents together with the community.",
+   "published": "2026-12-20T19:00:00Z",
+   "upvotes": 70,
+   "github": "https://github.com/uni-medical/med-e1",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.35112",
+   "pdf": "https://arxiv.org/pdf/2612.35112",
+   "hf": "https://huggingface.co/papers/2612.35112",
+   "score": 1.2469
   },
   {
    "id": "2612.40961",
@@ -4343,7 +4421,7 @@
    "url": "https://arxiv.org/abs/2612.40961",
    "pdf": "https://arxiv.org/pdf/2612.40961",
    "hf": "https://huggingface.co/papers/2612.40961",
-   "score": 1.4346
+   "score": 1.2443
   },
   {
    "id": "2612.40959",
@@ -4373,7 +4451,7 @@
    "url": "https://arxiv.org/abs/2612.40959",
    "pdf": "https://arxiv.org/pdf/2612.40959",
    "hf": "https://huggingface.co/papers/2612.40959",
-   "score": 1.4338
+   "score": 1.2436
   },
   {
    "id": "2612.40950",
@@ -4399,7 +4477,7 @@
    "url": "https://arxiv.org/abs/2612.40950",
    "pdf": "https://arxiv.org/pdf/2612.40950",
    "hf": "https://huggingface.co/papers/2612.40950",
-   "score": 1.4316
+   "score": 1.2417
   },
   {
    "id": "2612.40948",
@@ -4428,63 +4506,7 @@
    "url": "https://arxiv.org/abs/2612.40948",
    "pdf": "https://arxiv.org/pdf/2612.40948",
    "hf": "https://huggingface.co/papers/2612.40948",
-   "score": 1.431
-  },
-  {
-   "id": "2612.40933",
-   "title": "SGDG-MRE: Satellite-Guided Dual-Granularity Mixture of Radar Experts for Multi-Modal Precipitation Nowcasting",
-   "authors": [
-    "Qifeng Zhou",
-    "Baoquan Zhang",
-    "Xiang Fan",
-    "Kenghong Lin",
-    "Xutao Li",
-    "Yunming Ye"
-   ],
-   "abstract": "Multimodal precipitation nowcasting integrates radar and satellite observations to predict precipitation evolution, yet accurate forecasting at longer lead times and during extreme events remains challenging. Recent methods have made progress by fusing spatially and temporally aligned observations from the two modalities. However, temporal alignment of observations does not necessarily imply synchronized predictive information. To figure out this issue, in this paper, we analyze precipitation evolution and identify two key findings: (1) the predictive signals from the two modalities exhibit temporal offsets, as satellite-observed cloud development can precede radar echo intensification; and (2) similar radar histories can lead to different futures, yet satellite histories already show distinct cloud development. These findings suggest that directly fusing radar and satellite features under the assumption of temporal synchrony overlooks their asymmetric predictive roles, whereas satellite-observed cloud development can serve as a predictive prior to guide subsequent radar modeling. To this end, we propose a novel Satellite-Guided Dual-Granularity Mixture of Radar Experts framework for multimodal precipitation nowcasting, called SGDG-MRE. Specifically, we first model cloud development from satellite observations to establish a predictive prior, and then use this prior to guide dual-granularity expert routing for radar dynamics modeling. Frame-wise routing selects radar attention experts for different future frames, while token-wise routing further selects local spatiotemporal experts at individual positions. Extensive experiments on SEVIR and MMGD demonstrate improved forecasting performance, particularly at longer lead times and for strong precipitation.",
-   "published": "2026-12-24T12:55:32Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [
-    "attention"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.40933",
-   "pdf": "https://arxiv.org/pdf/2612.40933",
-   "hf": "https://huggingface.co/papers/2612.40933",
-   "score": 1.4283
-  },
-  {
-   "id": "2612.35112",
-   "title": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
-   "authors": [
-    "Huihui Xu",
-    "Lei Chen",
-    "Pengcheng Chen",
-    "Yirong Chen",
-    "Zhongxing Chen",
-    "Ziyang Chen",
-    "Ye Du",
-    "Qi Duan"
-   ],
-   "abstract": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure. However, building and maintaining such infrastructure by hand becomes impractical as an agent covers more specialties and tasks. To address this, we present med-e1, a plugin library that pairs stepwise clinical skills with 15 tools for consulting 75 reference sources, and the evolution engine that built it through plugin-level recursive self-improvement. Specifically, a step proposer reads a task agent's sessions and edits the plugins, using sources that human supply on request, and validation tasks periodically decide whether the edited library is kept or rolled back. An outer proposer further revises the strategy that guides later step proposers, which lets the evolution mechanism evolve itself. The engine also guards against fitting plugins to individual tasks and isolates roles and services. Evolved with Qwen3.8-27B, med-e1 consistently improves the agent on MedXpertQA, HealthBench Professional, and MentalHealthBench over the same agent without plugins. The evolved plugins also transfer to base models from several other model families. These results show that integrating generalizable medical plugins is an effective way to improve the performance of medical agents. We release the engine and the plugin library, and hope to build an open ecosystem of action infrastructure for medical agents together with the community.",
-   "published": "2026-12-20T19:00:00Z",
-   "upvotes": 67,
-   "github": "https://github.com/uni-medical/med-e1",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.35112",
-   "pdf": "https://arxiv.org/pdf/2612.35112",
-   "hf": "https://huggingface.co/papers/2612.35112",
-   "score": 1.4267
+   "score": 1.2412
   }
  ]
 }
