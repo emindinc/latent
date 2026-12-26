@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T10:54:22Z",
+ "generated_at": "2026-12-26T20:00:24Z",
  "items": [
   {
    "id": "2612.41450",
@@ -16,19 +16,11 @@
    ],
    "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 176,
+   "upvotes": 180,
    "github": "https://github.com/AgentExams/RSIBench",
    "source": "hf",
    "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.41450",
-   "pdf": "https://arxiv.org/pdf/2612.41450",
-   "hf": "https://huggingface.co/papers/2612.41450",
-   "score": 3.0622,
-   "tldr": "Bu çalışma, yapay zeka ajanlarının model ağırlıkları sabitken kendi yazılım iskeletlerini yinelemeli olarak iyileştirip iyileştiremeyeceğini test etmek amacıyla RSIBench kıyaslama platformunu sunmaktadır. Ajanlar eğitim görevlerinden elde ettikleri izlerle harness kodlarını günceller ve kabul edilen revizyonlar bir sonraki adımı üretmek üzere döngüye dahil edilir. Claude Opus 5 ayrılmış test görevlerinde +8,33 yüzdelik puanlık bir başarı artışı sağlarken, GPT-5,5 gibi modellerde kazanımların sınırlı kaldığı ve görevler arası genellemenin modele oldukça bağımlı olduğu görülmüştür.",
    "detail": "### Problem\nYapay genel zekaya ulaşmada uzun süredir öne sürülen recursive self-improvement (özyinelemeli kendi kendini geliştirme - RSI) döngüsünün günümüz yapay zeka ajanları tarafından ne ölçüde gerçekleştirilebildiği belirsizdir. Mevcut yaklaşımlar çoğunlukla model ağırlıklarını güncellemeye, veri kümesi düzenlemeye veya sabit bir dış iskelet kullanarak ajan kodlarını optimize etmeye odaklanmaktadır. Ancak bir ajanın; bağlam yönetimini, araç çağrılarını, yönlendirmeleri ve çalışma zamanını kontrol eden harness (yazılım iskeleti) mimarisini bizzat kendisinin recursive (özyinelemeli) olarak geliştirip geliştiremeyeceği, bu kazanımların daha önce hiç görülmemiş görevlere genelleyip genellemediği ve hangi modüler değişikliklerin fayda sağladığı açık bir soru olarak durmaktadır.\n\n### Yöntem\nRSIBench, model weights (model ağırlıkları) dondurulmuş 7 farklı modelin açık kaynaklı Pi harness üzerindeki 18 modülü revize etmesini sağlayan bir değerlendirme çerçevesi kurar. Sistem Terminal, Environment Learning, Software Engineering (SWE) ve Science olmak üzere 4 alanda toplam 100 doğrulayıcı destekli görevden oluşur (50 eğitim, 50 ayrılmış test görevi). Her döngüde ajan, eğitim görevlerini çalıştırarak elde ettiği trajectory (görev yürütme izi) verilerini inceler ve iskelet üzerinde bir kod revizyonu önerir. Önerilen revizyon; izin verilen dosya sınırlarında kalması, hatasız başlaması, ortalama eğitim skorunu artırması, en az iki görevi iyileştirmesi ve önceden çözülmüş görevlerde ciddi bir regresyona yol açmaması durumunda kabul edilir. Kabul edilen yeni iskelet, bir sonraki döngüde hem görevleri çözmek hem de bir sonraki revizyonu önermek için miras alınır. 5 döngünün sonunda nihai iskelet, optimizasyon sürecinde asla gösterilmeyen held-out (ayrılmış/görülmemiş) test görevleri üzerinde değerlendirilir ve performans farkı 'RSI lift' olarak hesaplanır.\n\n### Sonuçlar\nYürütülen 28 tekil arama testinin tamamında modeller pozitif genel ayrılmış RSI lift elde etmiştir (artışlar +0,55 ile +8,33 yüzdelik puan [pp] arasındadır). Claude Opus 5, dört alanın tamamında başarı sağlayarak toplamda +8,33 pp lift elde etmiş, SWE alanında tamamlanma kontrolleri ekleyerek held-out skorunu 66,67'den 79,17'ye çıkarmıştır. Ancak GPT-5,5 genelinde kazanç +0,55 pp ile sınırlı kalmış; Science eğitim görevlerinde iyileşmesine rağmen ayrılmış test görevlerinde 8,33 pp kayıp yaşamıştır. Başlangıç görev skorları ile RSI lift arasında belirgin bir sıralama korelasyonu bulunamamıştır (Spearman ρ = -0,018, p = 0,929). Ayrıca alanlar arası transferin asimetrik olduğu belirlenmiştir; örneğin Claude Opus 5'in SWE ile evrilen iskeleti Science alanında +16,67 pp artış sağlarken Environment Learning üzerinde -4,38 pp gerilemeye yol açmıştır. Modellerin en sık düzenlediği modüller her zaman en yüksek genelleme başarısını getirmemiştir.\n\n### Sınırlamalar ve Notlar\nÇalışma, eğitim setinde başarılı olan iskelet değişikliklerinin test setine her zaman taşınamadığını ve aşırı uyum riskinin yazılım iskeleti seviyesinde de geçerli olduğunu göstermektedir. Ayrıca etkili harness bileşenlerinin modele sıkı sıkıya bağlı olduğu görülmüştür; örneğin sadece yönlendirme metinlerini düzenlemek Opus 5'e +15,56 pp kazandırırken DeepSeek V4 Pro'da 4,44 pp kayba neden olmuştur. Bu durum, iskelet iyileştirmelerinin modelden bağımsız genel geçer kurallar yerine modele özel optimize edilmesi gerektiğini ortaya koymaktadır.",
-   "abstract_tr": "Recursive self-improvement (özyinelemeli kendi kendini geliştirme - RSI) basit bir döngüye dayanır: bir yapay zeka sistemi kendini geliştirir ve güncellenen her sürüm bu süreci tekrarlar. Ajan iskeletleri, dil modellerinin bağlamı, araçları ve geri bildirimleri nasıl kullandığını giderek daha fazla şekillendirdiğinden, bu iskeletleri evriltmek söz konusu döngüyü gerçekleştirmek adına yakın vadeli ve makul bir yol sunar. Ancak günümüz ajanları kendi iskeletlerini geliştirebilir mi? Bu kazanımlar görülmemiş görevlere genellenebilir mi? Hangi iskelet değişiklikleri fayda sağlar? Bu soruları yanıtlamak için, ajanların kendi iskeletlerini geliştirip geliştiremeyeceğini test eden bir kıyaslama platformu olan RSIBench'i sunuyoruz. Her turda ajan, açık kaynaklı Pi iskeletini revize etmek için görev yürütme izlerini kullanırken model ağırlıkları sabit kalır. Eğer bir iskelet revizyonu eğitim görevlerindeki performansı artırırsa, mevcut iskeletin yerini alır. Ajan daha sonra görevleri çözmek ve bir sonraki revizyonu önermek için bu revize edilmiş iskeleti kullanır. Önceki çalışmaların çoğundan farklı olarak, nihai iskeleti ayrılmış görevler üzerinde değerlendiriyoruz. Yedi modeli Terminal, Environment Learning, Software Engineering ve Science alanlarındaki 100 görev üzerinde değerlendiriyoruz. RSI lift metriğini, nihai iskeletin ayrılmış görev puanından ilk iskeletin ayrılmış görev puanının çıkarılması olarak tanımlıyoruz. Claude Opus 5, tüm ayrılmış görevlerde +8,33 yüzdelik puanlık (pp) bir RSI lift elde eder. Bununla birlikte GPT-5,5 için genel kazanç küçük (+0,55 pp) ve dengesizdir: Science eğitim görevlerinde gelişme gösterse de ayrılmış görevlerde 8,33 pp kaybeder ve alanlar arası transfer kaynak-hedef çiftlerine göre değişiklik gösterir; bu durum RSI'ın ayrılmış görevler üzerinde değerlendirilmesinin önemini vurgular. Genel olarak RSIBench, RSI'a doğru somut bir adım için ampirik bir test ortamı sağlar: bir modelin devralınan bir döngü altında kendi iskeletini revize edip edemeyeceği ve bu kazanımları görülmemiş görevlere genelleyip genelleyemeyeceği.",
    "why": "Model ağırlıklarına dokunmadan inference (çıkarım) boru hatlarını, bağlam yönetimini ve araç çağırma mantığını kendi kendine optimize eden otonom ajan mimarileri, karmaşık multi-modal (çok modlu) ve görüntü işleme iş akışlarının otomatik olarak yapılandırılması için kritik bir yöntem sunmaktadır.",
    "terms": [
     {
@@ -51,7 +43,15 @@
      "tr": "ayrılmış görev",
      "def": "Modelin veya ajanın optimizasyon/revizyon döngüsü sırasında görmediği, yalnızca genelleme yeteneğini doğrulamak için saklanan bağımsız test görevi."
     }
-   ]
+   ],
+   "tldr": "Bu çalışma, yapay zeka ajanlarının model ağırlıkları sabitken kendi yazılım iskeletlerini yinelemeli olarak iyileştirip iyileştiremeyeceğini test etmek amacıyla RSIBench kıyaslama platformunu sunmaktadır. Ajanlar eğitim görevlerinden elde ettikleri izlerle harness kodlarını günceller ve kabul edilen revizyonlar bir sonraki adımı üretmek üzere döngüye dahil edilir. Claude Opus 5 ayrılmış test görevlerinde +8,33 yüzdelik puanlık bir başarı artışı sağlarken, GPT-5,5 gibi modellerde kazanımların sınırlı kaldığı ve görevler arası genellemenin modele oldukça bağımlı olduğu görülmüştür.",
+   "abstract_tr": "Recursive self-improvement (özyinelemeli kendi kendini geliştirme - RSI) basit bir döngüye dayanır: bir yapay zeka sistemi kendini geliştirir ve güncellenen her sürüm bu süreci tekrarlar. Ajan iskeletleri, dil modellerinin bağlamı, araçları ve geri bildirimleri nasıl kullandığını giderek daha fazla şekillendirdiğinden, bu iskeletleri evriltmek söz konusu döngüyü gerçekleştirmek adına yakın vadeli ve makul bir yol sunar. Ancak günümüz ajanları kendi iskeletlerini geliştirebilir mi? Bu kazanımlar görülmemiş görevlere genellenebilir mi? Hangi iskelet değişiklikleri fayda sağlar? Bu soruları yanıtlamak için, ajanların kendi iskeletlerini geliştirip geliştiremeyeceğini test eden bir kıyaslama platformu olan RSIBench'i sunuyoruz. Her turda ajan, açık kaynaklı Pi iskeletini revize etmek için görev yürütme izlerini kullanırken model ağırlıkları sabit kalır. Eğer bir iskelet revizyonu eğitim görevlerindeki performansı artırırsa, mevcut iskeletin yerini alır. Ajan daha sonra görevleri çözmek ve bir sonraki revizyonu önermek için bu revize edilmiş iskeleti kullanır. Önceki çalışmaların çoğundan farklı olarak, nihai iskeleti ayrılmış görevler üzerinde değerlendiriyoruz. Yedi modeli Terminal, Environment Learning, Software Engineering ve Science alanlarındaki 100 görev üzerinde değerlendiriyoruz. RSI lift metriğini, nihai iskeletin ayrılmış görev puanından ilk iskeletin ayrılmış görev puanının çıkarılması olarak tanımlıyoruz. Claude Opus 5, tüm ayrılmış görevlerde +8,33 yüzdelik puanlık (pp) bir RSI lift elde eder. Bununla birlikte GPT-5,5 için genel kazanç küçük (+0,55 pp) ve dengesizdir: Science eğitim görevlerinde gelişme gösterse de ayrılmış görevlerde 8,33 pp kaybeder ve alanlar arası transfer kaynak-hedef çiftlerine göre değişiklik gösterir; bu durum RSI'ın ayrılmış görevler üzerinde değerlendirilmesinin önemini vurgular. Genel olarak RSIBench, RSI'a doğru somut bir adım için ampirik bir test ortamı sağlar: bir modelin devralınan bir döngü altında kendi iskeletini revize edip edemeyeceği ve bu kazanımları görülmemiş görevlere genelleyip genelleyemeyeceği.",
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.41450",
+   "pdf": "https://arxiv.org/pdf/2612.41450",
+   "hf": "https://huggingface.co/papers/2612.41450",
+   "score": 2.7947
   },
   {
    "id": "2612.41291",
@@ -68,7 +68,7 @@
    ],
    "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 137,
+   "upvotes": 142,
    "github": "https://github.com/suyoumo/3DGameAgentBench",
    "source": "hf",
    "categories": [],
@@ -77,7 +77,7 @@
    "url": "https://arxiv.org/abs/2612.41291",
    "pdf": "https://arxiv.org/pdf/2612.41291",
    "hf": "https://huggingface.co/papers/2612.41291",
-   "score": 2.9471
+   "score": 2.6955
   },
   {
    "id": "2612.39766",
@@ -94,7 +94,7 @@
    ],
    "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
    "published": "2026-12-22T19:00:00Z",
-   "upvotes": 230,
+   "upvotes": 232,
    "github": "https://github.com/TIGER-AI-Lab/WebsiteBench",
    "source": "hf",
    "categories": [],
@@ -126,7 +126,41 @@
    "url": "https://arxiv.org/abs/2612.39766",
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "hf": "https://huggingface.co/papers/2612.39766",
-   "score": 2.881
+   "score": 2.6233
+  },
+  {
+   "id": "2612.41443",
+   "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+   "authors": [
+    "Guian Fang",
+    "Dongyue Lu",
+    "Shengju Qian",
+    "Hanlin Chen",
+    "Dixuan Lin",
+    "Junchao Huang",
+    "Lutao Jiang",
+    "Yuchao Gu"
+   ],
+   "abstract": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 32,
+   "github": "https://github.com/Enderfga/PixRenderer",
+   "source": "hf",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [
+    "vae",
+    "distillation"
+   ],
+   "tags": [
+    "cv",
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.41443",
+   "pdf": "https://arxiv.org/pdf/2612.41443",
+   "hf": "https://huggingface.co/papers/2612.41443",
+   "score": 2.5461
   },
   {
    "id": "2612.31967",
@@ -152,41 +186,7 @@
    "url": "https://arxiv.org/abs/2612.31967",
    "pdf": "https://arxiv.org/pdf/2612.31967",
    "hf": "https://huggingface.co/papers/2612.31967",
-   "score": 2.6949
-  },
-  {
-   "id": "2612.41443",
-   "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
-   "authors": [
-    "Guian Fang",
-    "Dongyue Lu",
-    "Shengju Qian",
-    "Hanlin Chen",
-    "Dixuan Lin",
-    "Junchao Huang",
-    "Lutao Jiang",
-    "Yuchao Gu"
-   ],
-   "abstract": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 24,
-   "github": "https://github.com/Enderfga/PixRenderer",
-   "source": "hf",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [
-    "vae",
-    "distillation"
-   ],
-   "tags": [
-    "cv",
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.41443",
-   "pdf": "https://arxiv.org/pdf/2612.41443",
-   "hf": "https://huggingface.co/papers/2612.41443",
-   "score": 2.6708
+   "score": 2.4512
   },
   {
    "id": "2612.40964",
@@ -203,7 +203,7 @@
    ],
    "abstract": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One rightarrow Many rightarrow Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 17,
+   "upvotes": 20,
    "github": "https://github.com/morphi-ai/MoRA-World",
    "source": "hf",
    "categories": [
@@ -220,7 +220,7 @@
    "url": "https://arxiv.org/abs/2612.40964",
    "pdf": "https://arxiv.org/pdf/2612.40964",
    "hf": "https://huggingface.co/papers/2612.40964",
-   "score": 2.5189
+   "score": 2.3559
   },
   {
    "id": "2612.41441",
@@ -252,7 +252,7 @@
    "url": "https://arxiv.org/abs/2612.41441",
    "pdf": "https://arxiv.org/pdf/2612.41441",
    "hf": "https://huggingface.co/papers/2612.41441",
-   "score": 2.4644
+   "score": 2.2415
   },
   {
    "id": "2612.41454",
@@ -269,7 +269,7 @@
    ],
    "abstract": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 13,
+   "upvotes": 14,
    "github": "https://github.com/iPPLab/WAM-vs-VLA",
    "source": "hf",
    "categories": [
@@ -285,7 +285,7 @@
    "url": "https://arxiv.org/abs/2612.41454",
    "pdf": "https://arxiv.org/pdf/2612.41454",
    "hf": "https://huggingface.co/papers/2612.41454",
-   "score": 2.4026
+   "score": 2.2144
   },
   {
    "id": "2612.39625",
@@ -302,7 +302,7 @@
    ],
    "abstract": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%). On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1.",
    "published": "2026-12-22T19:00:00Z",
-   "upvotes": 56,
+   "upvotes": 58,
    "github": "https://github.com/inclusionAI/Agent-Venus",
    "source": "hf",
    "categories": [],
@@ -342,7 +342,7 @@
    "url": "https://arxiv.org/abs/2612.39625",
    "pdf": "https://arxiv.org/pdf/2612.39625",
    "hf": "https://huggingface.co/papers/2612.39625",
-   "score": 2.3769
+   "score": 2.1733
   },
   {
    "id": "2612.39353",
@@ -359,7 +359,7 @@
    ],
    "abstract": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting further enables agents to iterate on their own improvement methods. The Unified Gate provides controlled access to heterogeneous devices and operating environments. This standardized boundary guarantees safe execution and reliable evaluation across diverse tasks. We validate Multivac-RSI across multimodal channels (text, image, video, and audio) and heterogeneous devices (CPUs, GPUs, KVM desktops, containers, and 3D simulators). Experiments spanning scientific discovery, computer use, embodied manipulation, and network optimization demonstrate both live self-adjustment of evolutionary algorithms and seamless integration of diverse scenarios.",
    "published": "2026-12-22T19:00:00Z",
-   "upvotes": 47,
+   "upvotes": 48,
    "github": "https://github.com/biuboomc/Multivac-RSI",
    "source": "hf",
    "categories": [],
@@ -372,40 +372,7 @@
    "url": "https://arxiv.org/abs/2612.39353",
    "pdf": "https://arxiv.org/pdf/2612.39353",
    "hf": "https://huggingface.co/papers/2612.39353",
-   "score": 2.315
-  },
-  {
-   "id": "2612.39578",
-   "title": "WorldVerse: Any Views To Compose, One World To Traverse",
-   "authors": [
-    "Yuxue Yang",
-    "Chenjie Cao",
-    "Yisu Zhang",
-    "Xuhui Zuo",
-    "Yuyang Yin",
-    "Junta Wu",
-    "Lue Fan",
-    "Chunchao Guo"
-   ],
-   "abstract": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits. We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs. First, frame-wise VAE latents and bidirectional joint attention decouple views from sequential clips to compose discrete, continuous, and hybrid layouts in one pass. Second, Rank-Based Rotary Positional Encoding (RankRoPE) replaces frame indices with pose ranks for trajectory smoothness, permutation invariance, and spatial memory across revisits. Third, unified 3D rendering guidance injects point-cloud or 3D Gaussian Splatting (3DGS) priors alongside Plücker rays and camera-only training to preserve generative priors across unobserved and corrupted regions. We further adapt WorldVerse into a 4-step autoregressive variant for streaming, long-horizon exploration. Experiments show that WorldVerse excels in single-image exploration with precise camera control and spatial memory, sparse-view novel view synthesis, and 3DGS enhancement. Our project page is available at https://world-verse.github.io.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 36,
-   "github": "https://github.com/YuxueYang1204/WorldVerse",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "attention",
-    "diffusion",
-    "vae",
-    "gaussian-splatting"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.39578",
-   "pdf": "https://arxiv.org/pdf/2612.39578",
-   "hf": "https://huggingface.co/papers/2612.39578",
-   "score": 2.2213
+   "score": 2.1124
   },
   {
    "id": "2612.41332",
@@ -422,7 +389,7 @@
    ],
    "abstract": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifications, and existing native CAD projects, requiring agents to coordinate interdependent operations in native CAD environments to deliver a coherent design. To evaluate these open-ended deliverables, we combine programmatic checks of explicit constraints with independent agent inspection, scoring functional correctness, engineering quality, and visual quality separately. Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50. While current models can often construct plausible basic geometry, they struggle to maintain coherence across long-horizon workflows and satisfy professional assembly and manufacturing requirements.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 8,
+   "upvotes": 10,
    "github": "https://github.com/wangyuchi369/CADFlow_Bench",
    "source": "hf",
    "categories": [
@@ -437,7 +404,40 @@
    "url": "https://arxiv.org/abs/2612.41332",
    "pdf": "https://arxiv.org/pdf/2612.41332",
    "hf": "https://huggingface.co/papers/2612.41332",
-   "score": 2.1983
+   "score": 2.0839
+  },
+  {
+   "id": "2612.39578",
+   "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+   "authors": [
+    "Yuxue Yang",
+    "Chenjie Cao",
+    "Yisu Zhang",
+    "Xuhui Zuo",
+    "Yuyang Yin",
+    "Junta Wu",
+    "Lue Fan",
+    "Chunchao Guo"
+   ],
+   "abstract": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits. We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs. First, frame-wise VAE latents and bidirectional joint attention decouple views from sequential clips to compose discrete, continuous, and hybrid layouts in one pass. Second, Rank-Based Rotary Positional Encoding (RankRoPE) replaces frame indices with pose ranks for trajectory smoothness, permutation invariance, and spatial memory across revisits. Third, unified 3D rendering guidance injects point-cloud or 3D Gaussian Splatting (3DGS) priors alongside Plücker rays and camera-only training to preserve generative priors across unobserved and corrupted regions. We further adapt WorldVerse into a 4-step autoregressive variant for streaming, long-horizon exploration. Experiments show that WorldVerse excels in single-image exploration with precise camera control and spatial memory, sparse-view novel view synthesis, and 3DGS enhancement. Our project page is available at https://world-verse.github.io.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 37,
+   "github": "https://github.com/YuxueYang1204/WorldVerse",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "attention",
+    "diffusion",
+    "vae",
+    "gaussian-splatting"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.39578",
+   "pdf": "https://arxiv.org/pdf/2612.39578",
+   "hf": "https://huggingface.co/papers/2612.39578",
+   "score": 2.0291
   },
   {
    "id": "2612.38897",
@@ -466,7 +466,7 @@
    "url": "https://arxiv.org/abs/2612.38897",
    "pdf": "https://arxiv.org/pdf/2612.38897",
    "hf": "https://huggingface.co/papers/2612.38897",
-   "score": 2.1801
+   "score": 1.9829
   },
   {
    "id": "2612.38306",
@@ -521,7 +521,7 @@
    "url": "https://arxiv.org/abs/2612.38306",
    "pdf": "https://arxiv.org/pdf/2612.38306",
    "hf": "https://huggingface.co/papers/2612.38306",
-   "score": 2.169
+   "score": 1.9728
   },
   {
    "id": "2612.41368",
@@ -538,7 +538,7 @@
    ],
    "abstract": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate to Analyze to Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at h_0 to 79.5% (+27.1 pp across h_1--h_5, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67times (40 to 24) and SFT length (155.9k to 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 31,
+   "upvotes": 34,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -549,7 +549,7 @@
    "url": "https://arxiv.org/abs/2612.41368",
    "pdf": "https://arxiv.org/pdf/2612.41368",
    "hf": "https://huggingface.co/papers/2612.41368",
-   "score": 2.1169
+   "score": 1.9632
   },
   {
    "id": "2612.39200",
@@ -603,7 +603,7 @@
    "url": "https://arxiv.org/abs/2612.39200",
    "pdf": "https://arxiv.org/pdf/2612.39200",
    "hf": "https://huggingface.co/papers/2612.39200",
-   "score": 2.0653
+   "score": 1.8785
   },
   {
    "id": "2612.38455",
@@ -660,7 +660,7 @@
    "url": "https://arxiv.org/abs/2612.38455",
    "pdf": "https://arxiv.org/pdf/2612.38455",
    "hf": "https://huggingface.co/papers/2612.38455",
-   "score": 2.034
+   "score": 1.85
   },
   {
    "id": "2612.38500",
@@ -719,7 +719,7 @@
    "url": "https://arxiv.org/abs/2612.38500",
    "pdf": "https://arxiv.org/pdf/2612.38500",
    "hf": "https://huggingface.co/papers/2612.38500",
-   "score": 1.9997
+   "score": 1.8188
   },
   {
    "id": "2612.37079",
@@ -779,7 +779,36 @@
    "url": "https://arxiv.org/abs/2612.37079",
    "pdf": "https://arxiv.org/pdf/2612.37079",
    "hf": "https://huggingface.co/papers/2612.37079",
-   "score": 1.9945
+   "score": 1.8141
+  },
+  {
+   "id": "2612.40532",
+   "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+   "authors": [
+    "WorldEngine AI Inc.",
+    "Boqian Li",
+    "Changhao Song",
+    "Jieyu Zhao",
+    "Haonan Chang",
+    "Jiawei Yang",
+    "Di Huang",
+    "Yue Wang"
+   ],
+   "abstract": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state report and answers with tool calls that locate points, move the arms and shape the hands. We evaluate seven models, each at its provider's high reasoning setting, on 33 tasks in 4,305 trials, and a human judge scores every trial against a rubric of steps. With the full harness the best model, GPT-6.3 Astra, succeeds in 45.2% of its trials and the weakest in 4.8%. Success does not hold up across repeated trials: the best model solves 22 tasks at least once but only 5 in all ten. Over 40% of full-harness trials complete no rubric step, and those that get further most often stall where a held object has to act on another, such as a key entering a lock. When models declare a task done, Claude Opus 5.5 is wrong in 14 of 33 cases, Gemini 4 Neon and GPT-6.3 Astra in only 3% and 5%. On 19 core tasks, removing depth perception does not lower success; removing calibration as well lowers it by 10.8 percentage points, and removing the library of hand postures lowers it by 6.8 points on average, though not for the best model. Three of the models also ran at lower and higher reasoning settings, in 1,045 more trials: at their highest settings two of them spend most of their trial time waiting for replies and succeed less often. Task cards, trial videos and the data behind each chart are on the project blog (https://worldengine.ai/wedex/), and the harness code is available at https://github.com/worldEngineDev/WEDex-Harness.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 4,
+   "github": "https://github.com/worldEngineDev/WEDex-Harness",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv",
+    "robot"
+   ],
+   "url": "https://arxiv.org/abs/2612.40532",
+   "pdf": "https://arxiv.org/pdf/2612.40532",
+   "hf": "https://huggingface.co/papers/2612.40532",
+   "score": 1.7522
   },
   {
    "id": "2612.38446",
@@ -840,7 +869,30 @@
    "url": "https://arxiv.org/abs/2612.38446",
    "pdf": "https://arxiv.org/pdf/2612.38446",
    "hf": "https://huggingface.co/papers/2612.38446",
-   "score": 1.9193
+   "score": 1.7457
+  },
+  {
+   "id": "2612.40502",
+   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+   "authors": [
+    "Lucian Bicsi"
+   ],
+   "abstract": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 13,
+   "github": "https://github.com/hashgrid-labs/kvbits",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "distillation"
+   ],
+   "tags": [
+    "hw"
+   ],
+   "url": "https://arxiv.org/abs/2612.40502",
+   "pdf": "https://arxiv.org/pdf/2612.40502",
+   "hf": "https://huggingface.co/papers/2612.40502",
+   "score": 1.7179
   },
   {
    "id": "2612.41057",
@@ -868,36 +920,90 @@
    "url": "https://arxiv.org/abs/2612.41057",
    "pdf": "https://arxiv.org/pdf/2612.41057",
    "hf": "https://huggingface.co/papers/2612.41057",
-   "score": 1.8887
+   "score": 1.7179
   },
   {
-   "id": "2612.40532",
-   "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+   "id": "2612.39173",
+   "title": "DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models",
    "authors": [
-    "WorldEngine AI Inc.",
-    "Boqian Li",
-    "Changhao Song",
-    "Jieyu Zhao",
-    "Haonan Chang",
-    "Jiawei Yang",
-    "Di Huang",
-    "Yue Wang"
+    "Haobo Li",
+    "Yanhong Zeng",
+    "Zeyu Lou",
+    "ZePeng Lin",
+    "Haoran Qian",
+    "Qin Zhao",
+    "Zhihao Xie",
+    "Yujun Shen"
    ],
-   "abstract": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state report and answers with tool calls that locate points, move the arms and shape the hands. We evaluate seven models, each at its provider's high reasoning setting, on 33 tasks in 4,305 trials, and a human judge scores every trial against a rubric of steps. With the full harness the best model, GPT-6.3 Astra, succeeds in 45.2% of its trials and the weakest in 4.8%. Success does not hold up across repeated trials: the best model solves 22 tasks at least once but only 5 in all ten. Over 40% of full-harness trials complete no rubric step, and those that get further most often stall where a held object has to act on another, such as a key entering a lock. When models declare a task done, Claude Opus 5.5 is wrong in 14 of 33 cases, Gemini 4 Neon and GPT-6.3 Astra in only 3% and 5%. On 19 core tasks, removing depth perception does not lower success; removing calibration as well lowers it by 10.8 percentage points, and removing the library of hand postures lowers it by 6.8 points on average, though not for the best model. Three of the models also ran at lower and higher reasoning settings, in 1,045 more trials: at their highest settings two of them spend most of their trial time waiting for replies and succeed less often. Task cards, trial videos and the data behind each chart are on the project blog (https://worldengine.ai/wedex/), and the harness code is available at https://github.com/worldEngineDev/WEDex-Harness.",
+   "abstract": "Action-conditioned world models (ACWMs) predict future observations from past frames and robot actions, and are increasingly used in place of real-world interaction for policy learning, planning, and evaluation. In these settings, a prediction is useful only if it faithfully reflects the consequences of the given actions. We observe that pretrained ACWMs frequently violate this requirement: under identical observations and actions, changing only the sampling seed can alter the predicted interaction outcome. By branching the denoising trajectory, we find that this variation originates mainly in the early denoising steps, which determine the interaction, whereas later steps primarily affect visual detail. We further find that post-training with an image-similarity reward alone can be exploited: the model learns to suppress hard-to-predict arm motion, which raises the reward while contradicting the given actions. Motivated by these findings, we propose DreamTamer, a reinforcement learning (RL) post-training method that decides where to learn, by concentrating optimization on the outcome-determining early steps, and what to learn, by combining visual similarity with a motion reward and penalizing low-quality samples. On Ctrl-World, DreamDojo, and Genie Envisioner, DreamTamer improves both mean and worst-of-four prediction quality and substantially reduces variance across seeds. Ablations show that each component contributes and that DreamTamer outperforms Flow-GRPO-fast with fewer training steps. Experiments on real-robot trajectories from RoboArena show that its predictions preserve the outcome of the real execution more often, raising success recall from 72.7\\% (Ctrl-World) and 81.3\\% (PersistWorld) to 90.6\\%. All training and evaluation code and model checkpoints are publicly available at https://github.com/robbyant-research/DreamTamer.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 3,
-   "github": "https://github.com/worldEngineDev/WEDex-Harness",
+   "upvotes": 5,
+   "github": null,
    "source": "hf",
    "categories": [],
-   "methods": [],
+   "methods": [
+    "rl"
+   ],
    "tags": [
     "cv",
     "robot"
    ],
-   "url": "https://arxiv.org/abs/2612.40532",
-   "pdf": "https://arxiv.org/pdf/2612.40532",
-   "hf": "https://huggingface.co/papers/2612.40532",
-   "score": 1.8232
+   "url": "https://arxiv.org/abs/2612.39173",
+   "pdf": "https://arxiv.org/pdf/2612.39173",
+   "hf": "https://huggingface.co/papers/2612.39173",
+   "score": 1.6887
+  },
+  {
+   "id": "2612.36232",
+   "title": "Confucius4-T3PO: simulTaneous Translation via pareTo Policy Optimization",
+   "authors": [
+    "Lixin Wu",
+    "Yunfei Liu",
+    "Qiao Cheng",
+    "Yitao Duan"
+   ],
+   "abstract": "Simultaneous machine translation (SiMT) must balance translation quality against latency through irrevocable READ/WRITE decisions at every step. Adapting a large language model to this setting requires both suitable streaming supervision and effective optimization of conflicting objectives. We present Confucius4-T3PO, a text-to-text SiMT model trained through a two-stage pipeline. First, Sentence-wise Iterative Beam Search Segmentation (SIBS) constructs segment-aligned data using the target model itself as the translator. It combines latency-guided segmentation sampling with soft linguistic weights and iterative beam search scored by full-text translation quality, providing model-aligned supervision for streaming cold-start. Second, Frontier-Aware Trajectory-GRPO (FAT-GRPO) augments sampled rollouts with shared-prefix alternatives that explore earlier or later commitment. Its Satisficing Pareto Advantage (SPA) prioritizes quality-aware Pareto ranks and regulates within-rank latency preferences, rather than ordering all trajectories by a fixed-weight scalar reward. This encourages exploration of quality--latency trade-offs while discouraging low-quality, low-latency shortcuts. Built on Qwen2.5-14B-Instruct, our model achieves 86.95 COMET with a mean source-segment length of 4.50 words on ACL 60/60 English--Chinese; its low-latency setting achieves 85.65 COMET at 2.82 words. Evaluations on RealSI, newstest2021, and CoVoST 2 further characterize its quality--latency trade-offs, and training comparisons show greater frontier advancement than a scalar-reward GRPO baseline. We release the model at https://github.com/netease-youdao/Confucius4-T3PO.",
+   "published": "2026-12-21T19:00:00Z",
+   "upvotes": 51,
+   "github": "https://github.com/netease-youdao/Confucius4-T3PO",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nEşzamanlı makine çevirisi (SiMT - simultaneous machine translation), tam kaynak metin henüz kullanılabilir olmadan çeviri üretmek zorundadır. Her adımda ek kaynak bağlamı beklemek (READ) veya bir çeviri segmenti taahhüt etmek (WRITE) arasında geri alınamaz kararlar verilmesini gerektirir. Mevcut büyük dil modellerini (LLM - large language model) bu ortama uyarlamak iki temel zorluk barındırır. Birincisi, akış (streaming) kararları için uygun denetimin (supervision) sağlanmasıdır. İnsan yorumlama korpusları maliyetlidir ve otomatik bölme kuralları genellikle hedef modelin çeviri yeteneğini veya erken taahhüdün aşağı akış (downstream) etkilerini hesaba katmaz. İkincisi, çelişen amaçların (kalite ve gecikme) optimizasyonudur. Sabit ağırlıklı skaler ödüller (scalar reward), kalibre edilmiş bir takas oranına dayanır ancak dışbükey olmayan (non-convex) sınırlar üzerindeki Pareto optimal noktaları yakalayamaz. Mevcut yöntemler, kalitesi düşük ancak gecikmesi çok az olan kısayolları engelleyememektedir.\n\n### Yöntem\nÖnerilen Confucius4-T3PO modeli, iki aşamalı bir eğitim boru hattı ile bu sorunları çözer. İlk aşamada, hedef modelin kendisini çevirmen olarak kullanan Cümle Tabanlı Yinelemeli Işın Araması Bölümlemesi (SIBS - Sentence-wise Iterative Beam Search Segmentation) uygulanır. SIBS; gecikme rehberliğinde bölümleme örneklemesini, yumuşak dilsel ağırlıkları ve tam metin çeviri kalitesiyle puanlanan yinelemeli ışın aramasını (iterative beam search) birleştirerek akışlı soğuk başlangıç (streaming cold-start) için model uyumlu denetim sağlar. İkinci aşamada ise Sınır Farkında Yörünge-GRPO (FAT-GRPO - Frontier-Aware Trajectory-GRPO) devreye girer. FAT-GRPO, örneklenen yolları, daha erken veya daha geç taahhütleri keşfeden paylaşımlı önek alternatifleriyle (shared-prefix alternatives) zenginleştirir. Tatmin Edici Pareto Avantajı (SPA - Satisficing Pareto Advantage) mekanizması, tüm yörüngeleri sabit ağırlıklı skaler bir ödülle sıralamak yerine, kalite farkında Pareto derecelerini önceliklendirir ve derece içindeki gecikme tercihlerini düzenler. Qwen2.5-14B-Instruct omurgası üzerine inşa edilen model, hem READ/WRITE kararlarını hem de çok amaçlı optimizasyonu uçtan uca öğrenir.\n\n### Sonuçlar\nModel, ACL 60/60 İngilizce-Çince veri setinde 4.50 kelimelik ortalama kaynak segment uzunluğu ile 86.95 COMET skoru elde ederken, düşük gecikme (low-latency) ayarında 2.82 kelimede 85.65 COMET skoruna ulaşır. EAST-8B modelinin en düşük gecikme ayarındaki 10.29 kelimede 85.48 COMET sonucuna kıyasla belirgin bir üstünlük gösterir. RealSI, newstest2021 ve CoVoST 2 üzerindeki değerlendirmeler, kalite-gecikme takaslarını doğrulamış; eğitim karşılaştırmaları, FAT-GRPO'nun skaler ödüllü GRPO taban çizgisine (baseline) kıyasla daha büyük bir sınır ilerlemesi (frontier advancement) kaydettiğini göstermiştir.\n\n### Sınırlamalar ve Notlar\nKonuşma tabanlı sistemlerle yapılan karşılaştırmalar, duvar saati uçtan uca gecikmesi (wall-clock end-to-end latency) yerine kaynak ekseni gecikme projeksiyonlarını kullanır; modelin kendisi metinden metne (text-to-text) çalışır. Sabit bir çıkarım zamanı karar eşiği, aynı ağırlıkları kullanarak ek çalışma noktaları (operating points) ortaya çıkarır. SPA mekanizması dışbükey bir sınır varsaymaz, ancak tüm sınırın kurtarılacağını garanti etmez.",
+   "why": "Model, bilgisayarı görme ve işleme sistemlerinde kritik olan çok amaçlı pekiştirmeli öğrenme (multi-objective reinforcement learning) ve Pareto optimizasyonu zorluklarını, eşzamanlı çeviri gibi sıralı karar mekanizmalarına başarıyla uygulamaktadır.",
+   "terms": [
+    {
+     "term": "SiMT",
+     "tr": "eşzamanlı makine çevirisi",
+     "def": "Kaynak metnin tamamı henüz okunmadan, akış halinde (streaming) çeviri üretilmesini sağlayan makine çevirisi alt alanı."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir sinir ağının yeni ve görülmemiş veriler üzerinde tahmin veya karar üretmesi."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Karmaşık bir model mimarisinde temel özellik çıkarımını (feature extraction) gerçekleştiren ana derin öğrenme yapısı."
+    },
+    {
+     "term": "latency",
+     "tr": "gecikme",
+     "def": "Bir sistemin girdiyi almasından çıktı üretmesine kadar geçen süre."
+    }
+   ],
+   "tldr": "Confucius4-T3PO, eşzamanlı makine çevirisi (SiMT) sistemlerinde çeviri kalitesi ile gecikme (latency) arasındaki dengeyi optimize etmek için iki aşamalı bir boru hattı (pipeline) sunar. Yöntem, ilk aşamada model uyumlu denetim için cümle tabanlı yinelemeli ışın aramalı bölümleme (SIBS) kullanırken, ikinci aşamada kalite-gecelik ödüllerini Pareto üstünlüğü ile dengeleyen sınır farkında yörünge grubu göreceli politika optimizasyonu (FAT-GRPO) uygular. Sonuç olarak Qwen2.5-14B-Instruct tabanlı model, ACL İngilizce-Çince benchmark'larında yüksek COMET skorlarına ulaşarak geleneksel skaler ödüllü yaklaşımları geride bırakır.",
+   "abstract_tr": "Eşzamanlı makine çevirisi (SiMT), her adımda geri alınamaz READ/WRITE kararları yoluyla çeviri kalitesini gecikmeye karşı dengelemek zorundadır. Büyük bir dil modelini bu ortama uyarlamak, hem uygun akış denetimi hem de çelişen amaçların etkili bir şekilde optimize edilmesini gerektirir. İki aşamalı bir boru hattı aracılığıyla eğitilen bir metinden metne SiMT modeli olan Confucius4-T3PO'yu sunuyoruz. İlk olarak, Cümle Tabanlı Yinelemeli Işın Araması Bölümlemesi (SIBS), hedef modelin kendisini çevirmen olarak kullanarak segment hizalı veriler oluşturur. Akışlı soğuk başlangıç için model uyumlu denetim sağlayarak, gecikme rehberliğinde bölümleme örneklemesini yumuşak dilsel ağırlıklar ve tam metin çeviri kalitesiyle puanlanan yinelemeli ışın aramasıyla birleştirir. İkinci olarak, Sınır Farkında Yörünge-GRPO (FAT-GRPO), örneklenen roll-out'ları daha erken veya daha geç taahhütleri keşfeden paylaşımlı önek alternatifleriyle zenginleştirir. Tatmin Edici Pareto Avantajı (SPA), tüm yörüngeleri sabit ağırlıklı skaler bir ödülle sıralamak yerine, kalite farkında Pareto derecelerine öncelik verir ve derece içindeki gecikme tercihlerini düzenler. Qwen2.5-14B-Instruct üzerine inşa edilen modelimiz, ACL 60/60 İngilizce-Çince üzerinde 4.50 kelimelik ortalama kaynak segment uzunluğuyla 86.95 COMET elde ederken; düşük gecikme ayarı 2.82 kelimede 85.65 COMET elde eder.",
+   "methods": [
+    "rl"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.36232",
+   "pdf": "https://arxiv.org/pdf/2612.36232",
+   "hf": "https://huggingface.co/papers/2612.36232",
+   "score": 1.6603
   },
   {
    "id": "2612.37536",
@@ -952,82 +1058,7 @@
    "url": "https://arxiv.org/abs/2612.37536",
    "pdf": "https://arxiv.org/pdf/2612.37536",
    "hf": "https://huggingface.co/papers/2612.37536",
-   "score": 1.821
-  },
-  {
-   "id": "2612.40502",
-   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-   "authors": [
-    "Lucian Bicsi"
-   ],
-   "abstract": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 11,
-   "github": "https://github.com/hashgrid-labs/kvbits",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "distillation"
-   ],
-   "tags": [
-    "hw"
-   ],
-   "url": "https://arxiv.org/abs/2612.40502",
-   "pdf": "https://arxiv.org/pdf/2612.40502",
-   "hf": "https://huggingface.co/papers/2612.40502",
-   "score": 1.8174
-  },
-  {
-   "id": "2612.36232",
-   "title": "Confucius4-T3PO: simulTaneous Translation via pareTo Policy Optimization",
-   "authors": [
-    "Lixin Wu",
-    "Yunfei Liu",
-    "Qiao Cheng",
-    "Yitao Duan"
-   ],
-   "abstract": "Simultaneous machine translation (SiMT) must balance translation quality against latency through irrevocable READ/WRITE decisions at every step. Adapting a large language model to this setting requires both suitable streaming supervision and effective optimization of conflicting objectives. We present Confucius4-T3PO, a text-to-text SiMT model trained through a two-stage pipeline. First, Sentence-wise Iterative Beam Search Segmentation (SIBS) constructs segment-aligned data using the target model itself as the translator. It combines latency-guided segmentation sampling with soft linguistic weights and iterative beam search scored by full-text translation quality, providing model-aligned supervision for streaming cold-start. Second, Frontier-Aware Trajectory-GRPO (FAT-GRPO) augments sampled rollouts with shared-prefix alternatives that explore earlier or later commitment. Its Satisficing Pareto Advantage (SPA) prioritizes quality-aware Pareto ranks and regulates within-rank latency preferences, rather than ordering all trajectories by a fixed-weight scalar reward. This encourages exploration of quality--latency trade-offs while discouraging low-quality, low-latency shortcuts. Built on Qwen2.5-14B-Instruct, our model achieves 86.95 COMET with a mean source-segment length of 4.50 words on ACL 60/60 English--Chinese; its low-latency setting achieves 85.65 COMET at 2.82 words. Evaluations on RealSI, newstest2021, and CoVoST 2 further characterize its quality--latency trade-offs, and training comparisons show greater frontier advancement than a scalar-reward GRPO baseline. We release the model at https://github.com/netease-youdao/Confucius4-T3PO.",
-   "published": "2026-12-21T19:00:00Z",
-   "upvotes": 46,
-   "github": "https://github.com/netease-youdao/Confucius4-T3PO",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nEşzamanlı makine çevirisi (SiMT - simultaneous machine translation), tam kaynak metin henüz kullanılabilir olmadan çeviri üretmek zorundadır. Her adımda ek kaynak bağlamı beklemek (READ) veya bir çeviri segmenti taahhüt etmek (WRITE) arasında geri alınamaz kararlar verilmesini gerektirir. Mevcut büyük dil modellerini (LLM - large language model) bu ortama uyarlamak iki temel zorluk barındırır. Birincisi, akış (streaming) kararları için uygun denetimin (supervision) sağlanmasıdır. İnsan yorumlama korpusları maliyetlidir ve otomatik bölme kuralları genellikle hedef modelin çeviri yeteneğini veya erken taahhüdün aşağı akış (downstream) etkilerini hesaba katmaz. İkincisi, çelişen amaçların (kalite ve gecikme) optimizasyonudur. Sabit ağırlıklı skaler ödüller (scalar reward), kalibre edilmiş bir takas oranına dayanır ancak dışbükey olmayan (non-convex) sınırlar üzerindeki Pareto optimal noktaları yakalayamaz. Mevcut yöntemler, kalitesi düşük ancak gecikmesi çok az olan kısayolları engelleyememektedir.\n\n### Yöntem\nÖnerilen Confucius4-T3PO modeli, iki aşamalı bir eğitim boru hattı ile bu sorunları çözer. İlk aşamada, hedef modelin kendisini çevirmen olarak kullanan Cümle Tabanlı Yinelemeli Işın Araması Bölümlemesi (SIBS - Sentence-wise Iterative Beam Search Segmentation) uygulanır. SIBS; gecikme rehberliğinde bölümleme örneklemesini, yumuşak dilsel ağırlıkları ve tam metin çeviri kalitesiyle puanlanan yinelemeli ışın aramasını (iterative beam search) birleştirerek akışlı soğuk başlangıç (streaming cold-start) için model uyumlu denetim sağlar. İkinci aşamada ise Sınır Farkında Yörünge-GRPO (FAT-GRPO - Frontier-Aware Trajectory-GRPO) devreye girer. FAT-GRPO, örneklenen yolları, daha erken veya daha geç taahhütleri keşfeden paylaşımlı önek alternatifleriyle (shared-prefix alternatives) zenginleştirir. Tatmin Edici Pareto Avantajı (SPA - Satisficing Pareto Advantage) mekanizması, tüm yörüngeleri sabit ağırlıklı skaler bir ödülle sıralamak yerine, kalite farkında Pareto derecelerini önceliklendirir ve derece içindeki gecikme tercihlerini düzenler. Qwen2.5-14B-Instruct omurgası üzerine inşa edilen model, hem READ/WRITE kararlarını hem de çok amaçlı optimizasyonu uçtan uca öğrenir.\n\n### Sonuçlar\nModel, ACL 60/60 İngilizce-Çince veri setinde 4.50 kelimelik ortalama kaynak segment uzunluğu ile 86.95 COMET skoru elde ederken, düşük gecikme (low-latency) ayarında 2.82 kelimede 85.65 COMET skoruna ulaşır. EAST-8B modelinin en düşük gecikme ayarındaki 10.29 kelimede 85.48 COMET sonucuna kıyasla belirgin bir üstünlük gösterir. RealSI, newstest2021 ve CoVoST 2 üzerindeki değerlendirmeler, kalite-gecikme takaslarını doğrulamış; eğitim karşılaştırmaları, FAT-GRPO'nun skaler ödüllü GRPO taban çizgisine (baseline) kıyasla daha büyük bir sınır ilerlemesi (frontier advancement) kaydettiğini göstermiştir.\n\n### Sınırlamalar ve Notlar\nKonuşma tabanlı sistemlerle yapılan karşılaştırmalar, duvar saati uçtan uca gecikmesi (wall-clock end-to-end latency) yerine kaynak ekseni gecikme projeksiyonlarını kullanır; modelin kendisi metinden metne (text-to-text) çalışır. Sabit bir çıkarım zamanı karar eşiği, aynı ağırlıkları kullanarak ek çalışma noktaları (operating points) ortaya çıkarır. SPA mekanizması dışbükey bir sınır varsaymaz, ancak tüm sınırın kurtarılacağını garanti etmez.",
-   "why": "Model, bilgisayarı görme ve işleme sistemlerinde kritik olan çok amaçlı pekiştirmeli öğrenme (multi-objective reinforcement learning) ve Pareto optimizasyonu zorluklarını, eşzamanlı çeviri gibi sıralı karar mekanizmalarına başarıyla uygulamaktadır.",
-   "terms": [
-    {
-     "term": "SiMT",
-     "tr": "eşzamanlı makine çevirisi",
-     "def": "Kaynak metnin tamamı henüz okunmadan, akış halinde (streaming) çeviri üretilmesini sağlayan makine çevirisi alt alanı."
-    },
-    {
-     "term": "inference",
-     "tr": "çıkarım",
-     "def": "Eğitilmiş bir sinir ağının yeni ve görülmemiş veriler üzerinde tahmin veya karar üretmesi."
-    },
-    {
-     "term": "backbone",
-     "tr": "omurga ağ",
-     "def": "Karmaşık bir model mimarisinde temel özellik çıkarımını (feature extraction) gerçekleştiren ana derin öğrenme yapısı."
-    },
-    {
-     "term": "latency",
-     "tr": "gecikme",
-     "def": "Bir sistemin girdiyi almasından çıktı üretmesine kadar geçen süre."
-    }
-   ],
-   "tldr": "Confucius4-T3PO, eşzamanlı makine çevirisi (SiMT) sistemlerinde çeviri kalitesi ile gecikme (latency) arasındaki dengeyi optimize etmek için iki aşamalı bir boru hattı (pipeline) sunar. Yöntem, ilk aşamada model uyumlu denetim için cümle tabanlı yinelemeli ışın aramalı bölümleme (SIBS) kullanırken, ikinci aşamada kalite-gecelik ödüllerini Pareto üstünlüğü ile dengeleyen sınır farkında yörünge grubu göreceli politika optimizasyonu (FAT-GRPO) uygular. Sonuç olarak Qwen2.5-14B-Instruct tabanlı model, ACL İngilizce-Çince benchmark'larında yüksek COMET skorlarına ulaşarak geleneksel skaler ödüllü yaklaşımları geride bırakır.",
-   "abstract_tr": "Eşzamanlı makine çevirisi (SiMT), her adımda geri alınamaz READ/WRITE kararları yoluyla çeviri kalitesini gecikmeye karşı dengelemek zorundadır. Büyük bir dil modelini bu ortama uyarlamak, hem uygun akış denetimi hem de çelişen amaçların etkili bir şekilde optimize edilmesini gerektirir. İki aşamalı bir boru hattı aracılığıyla eğitilen bir metinden metne SiMT modeli olan Confucius4-T3PO'yu sunuyoruz. İlk olarak, Cümle Tabanlı Yinelemeli Işın Araması Bölümlemesi (SIBS), hedef modelin kendisini çevirmen olarak kullanarak segment hizalı veriler oluşturur. Akışlı soğuk başlangıç için model uyumlu denetim sağlayarak, gecikme rehberliğinde bölümleme örneklemesini yumuşak dilsel ağırlıklar ve tam metin çeviri kalitesiyle puanlanan yinelemeli ışın aramasıyla birleştirir. İkinci olarak, Sınır Farkında Yörünge-GRPO (FAT-GRPO), örneklenen roll-out'ları daha erken veya daha geç taahhütleri keşfeden paylaşımlı önek alternatifleriyle zenginleştirir. Tatmin Edici Pareto Avantajı (SPA), tüm yörüngeleri sabit ağırlıklı skaler bir ödülle sıralamak yerine, kalite farkında Pareto derecelerine öncelik verir ve derece içindeki gecikme tercihlerini düzenler. Qwen2.5-14B-Instruct üzerine inşa edilen modelimiz, ACL 60/60 İngilizce-Çince üzerinde 4.50 kelimelik ortalama kaynak segment uzunluğuyla 86.95 COMET elde ederken; düşük gecikme ayarı 2.82 kelimede 85.65 COMET elde eder.",
-   "methods": [
-    "rl"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.36232",
-   "pdf": "https://arxiv.org/pdf/2612.36232",
-   "hf": "https://huggingface.co/papers/2612.36232",
-   "score": 1.797
+   "score": 1.6563
   },
   {
    "id": "2612.38632",
@@ -1088,7 +1119,7 @@
    "url": "https://arxiv.org/abs/2612.38632",
    "pdf": "https://arxiv.org/pdf/2612.38632",
    "hf": "https://huggingface.co/papers/2612.38632",
-   "score": 1.7843
+   "score": 1.6229
   },
   {
    "id": "2612.38982",
@@ -1146,7 +1177,7 @@
    "url": "https://arxiv.org/abs/2612.38982",
    "pdf": "https://arxiv.org/pdf/2612.38982",
    "hf": "https://huggingface.co/papers/2612.38982",
-   "score": 1.7843
+   "score": 1.6229
   },
   {
    "id": "2612.38896",
@@ -1203,7 +1234,7 @@
    "url": "https://arxiv.org/abs/2612.38896",
    "pdf": "https://arxiv.org/pdf/2612.38896",
    "hf": "https://huggingface.co/papers/2612.38896",
-   "score": 1.7843
+   "score": 1.6229
   },
   {
    "id": "2612.37744",
@@ -1264,38 +1295,92 @@
    "url": "https://arxiv.org/abs/2612.37744",
    "pdf": "https://arxiv.org/pdf/2612.37744",
    "hf": "https://huggingface.co/papers/2612.37744",
-   "score": 1.7785
+   "score": 1.6177
   },
   {
-   "id": "2612.39173",
-   "title": "DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models",
+   "id": "2612.41432",
+   "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
    "authors": [
-    "Haobo Li",
-    "Yanhong Zeng",
-    "Zeyu Lou",
-    "ZePeng Lin",
-    "Haoran Qian",
-    "Qin Zhao",
-    "Zhihao Xie",
-    "Yujun Shen"
+    "Abdelrahman Elsayed",
+    "Ahmed Heakl",
+    "Abdelrahman Shaker",
+    "Fahad Khan",
+    "Salman Khan"
    ],
-   "abstract": "Action-conditioned world models (ACWMs) predict future observations from past frames and robot actions, and are increasingly used in place of real-world interaction for policy learning, planning, and evaluation. In these settings, a prediction is useful only if it faithfully reflects the consequences of the given actions. We observe that pretrained ACWMs frequently violate this requirement: under identical observations and actions, changing only the sampling seed can alter the predicted interaction outcome. By branching the denoising trajectory, we find that this variation originates mainly in the early denoising steps, which determine the interaction, whereas later steps primarily affect visual detail. We further find that post-training with an image-similarity reward alone can be exploited: the model learns to suppress hard-to-predict arm motion, which raises the reward while contradicting the given actions. Motivated by these findings, we propose DreamTamer, a reinforcement learning (RL) post-training method that decides where to learn, by concentrating optimization on the outcome-determining early steps, and what to learn, by combining visual similarity with a motion reward and penalizing low-quality samples. On Ctrl-World, DreamDojo, and Genie Envisioner, DreamTamer improves both mean and worst-of-four prediction quality and substantially reduces variance across seeds. Ablations show that each component contributes and that DreamTamer outperforms Flow-GRPO-fast with fewer training steps. Experiments on real-robot trajectories from RoboArena show that its predictions preserve the outcome of the real execution more often, raising success recall from 72.7\\% (Ctrl-World) and 81.3\\% (PersistWorld) to 90.6\\%. All training and evaluation code and model checkpoints are publicly available at https://github.com/robbyant-research/DreamTamer.",
+   "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
    "published": "2026-12-23T19:00:00Z",
-   "upvotes": 4,
-   "github": null,
+   "upvotes": 10,
+   "github": "https://github.com/mbzuai-oryx/LoopedWSP",
    "source": "hf",
    "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.41432",
+   "pdf": "https://arxiv.org/pdf/2612.41432",
+   "hf": "https://huggingface.co/papers/2612.41432",
+   "score": 1.6165
+  },
+  {
+   "id": "2612.37032",
+   "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+   "authors": [
+    "Yifan Yang",
+    "Yanlin Jin",
+    "Bowen Yang",
+    "Yunliang Wang",
+    "Zishuo Li",
+    "Zhaowen Zhou",
+    "Changtao Miao",
+    "Zhao Zhang"
+   ],
+   "abstract": "Human egocentric video captures dexterous manipulation at scale. Robots learning from it need supervision for hand-object approach, contact onset, and changes in tactile response during contact. Touch-AoE unifies this supervision using measured geometry and touch. We define the Ego Hand Interface (EHI) to represent hand pose, a surface interaction field (SIF), contact, and relative tactile response on a shared hand mesh. We introduce FeelFormer, a model that jointly predicts these fields for both hands from four consecutive RGB frames and camera intrinsics. We train it using hand poses, object motion capture, and tactile glove measurements synchronized with egocentric video. Our public evaluation spans 14 datasets. Bidirectional appearance pairing and regional contrastive learning reduce aligned joint error by 2.0 mm on real gloved video and raise response cIoU by 9.0 percentage points on edited bare-hand video. FeelFormer improves response vIoU over tactile specialists. Two high-precision systems provide geometry and touch for Touch-AoE GT. Qualitative examples on in-the-wild egocentric video show FeelFormer generalizing to novel objects in unseen scenes. We validate the transferability and scaling effects of FeelFormer Annotations for tactile forecasting on a physical dexterous hand. We publicly release FeelFormer, Touch-AoE GT, and FeelFormer Annotations.",
+   "published": "2026-12-21T19:00:00Z",
+   "upvotes": 34,
+   "github": "https://github.com/ant-research/Touch-AoE",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nİnsan merkezli (egocentric) videolar, ölçeklenebilir bir şekilde maharetli el manipülasyonlarını kaydetmektedir. Bu verilerden öğrenim yapacak olan robotların; el-nesne yaklaşımı, temas başlangıcı ve temas sırasındaki dokunma tepkisi değişiklikleri gibi kritik etkenler için denetime (supervision) ihtiyacı vardır. Ancak mevcut yöntemler, geometri ve dokunma verilerini ortak bir temsilde birleştirmede yetersiz kalmaktadır.\n\n### Yöntem\nÇalışma, bu denetimi ölçülen geometri ve dokunma verileriyle birleştiren Touch-AoE yaklaşımını önerir. El pozunu, bir yüzey etkileşim alanını (surface interaction field - SIF), teması ve göreceli dokunma tepkisini ortak bir el kafesinde (mesh) temsil etmek için Ego Hand Interface (EHI) tanımlanmıştır. Ardından, ardışık dört RGB karesinden ve kamera içsel parametrelerinden (camera intrinsics) hareketle bu alanları her iki el için ortaklaşa tahmin eden FeelFormer adlı bir model mimarisi tanıtılmıştır. Bu model; el pozları, nesne hareket yakalama (motion capture) verileri ve egocentric video ile senkronize edilmiş dokunma eldiveni ölçümleri kullanılarak eğitilmiştir. Eğitimi desteklemek için çift yönlü görünüm eşleştirme (bidirectional appearance pairing) ve bölgesel karşılaştırmalı öğrenme (regional contrastive learning) teknikleri uygulanmıştır.\n\n### Sonuçlar\nÖnerilen yaklaşımın kamuya açık değerlendirmesi 14 farklı veri kümesi üzerinde gerçekleştirilmiştir. Çift yönlü görünüm eşleştirme ve bölgesel karşılaştırmalı öğrenme stratejileri, gerçek eldivenli videolarda hizalanmış eklem hatasını (aligned joint error) 2.0 mm azaltmış ve düzenlenmiş çıplak el videolarda yanıt cIoU değerini 9.0 yüzde puan artırmıştır. Ayrıca FeelFormer, dokunma uzmanı (tactile specialist) modellere kıyasla yanıt vIoU metriklerinde iyileşme kaydetmiştir. Vahşi doğadaki (in-the-wild) egocentric videolar üzerinde yapılan nitel örnekler, modelin görülmemiş sahnelerdeki yeni nesnelere başarıyla genelleme yapabildiğini göstermiştir.\n\n### Sınırlamalar ve Notlar\nÇalışmada iki yüksek hassasiyetli sistem Touch-AoE GT için geometri ve dokunma verisi sağlamıştır. FeelFormer Annotations'ın aktarılabilirlik (transferability) ve ölçekleme etkileri, fiziksel bir maharetli el (dexterous hand) üzerinde dokunma tahmini (tactile forecasting) bağlamında doğrulanmıştır. Araştırmacılar FeelFormer, Touch-AoE GT ve FeelFormer Annotations'ı kamuya açık olarak paylaşmıştır.",
+   "why": "Bu makale, egocentric videolardan elde edilen RGB karelerini dokunma ve geometri verileriyle birleştirerek robotik eller için gelişmiş bir etkileşim ve tahmin modeli sunduğu için computer vision mühendisleri açısından oldukça ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "egocentric",
+     "tr": "insan merkezli",
+     "def": "Kullanıcının göz hizasından veya giyilebilir kamera açısıyla kaydedilen görsel verileri ifade eder."
+    },
+    {
+     "term": "mesh",
+     "tr": "kafes",
+     "def": "3D nesnelerin ve vücut parçalarının yüzeyini temsil eden çokgen köşe ve kenar ağı."
+    },
+    {
+     "term": "motion capture",
+     "tr": "hareket yakalama",
+     "def": "Nesnelerin veya insan organlarının hareketlerinin dijital ortama aktarılması süreci."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir derin öğrenme modelinin yeni veriler üzerinde tahmin üretmesi aşaması."
+    },
+    {
+     "term": "contrastive learning",
+     "tr": "karşılaştırmalı öğrenme",
+     "def": "Benzer veri örneklerini birbirine yaklaştırırken farklı örnekleri birbirinden uzaklaştırmayı amaçlayan temsil öğrenme yöntemi."
+    }
+   ],
+   "tldr": "Bu makale, insan merkezli (egocentric) videolardan el manipülasyonu sırasında dokunma ve geometrik modellemeyi ortaklaşa öğrenen Touch-AoE çerçevesini sunar. Önerilen FeelFormer modeli, RGB karelerinden hareket, temas ve dokunma tepkilerini başarıyla tahmin ederek robotik öğrenme için gereken denetimi sağlar. 14 veri kümesi üzerinde yapılan değerlendirmeler, modelin genelleme yeteneğini ve doğruluğunu kanıtlamıştır.",
+   "abstract_tr": "İnsan merkezli (egocentric) videolar, maharetli manipülasyonları büyük ölçekte kaydeder. Bunlardan öğrenen robotların el-nesne yaklaşımı, temas başlangıcı ve temas sırasındaki dokunma tepkisi değişiklikleri için denetime ihtiyacı vardır. Touch-AoE, ölçülen geometri ve dokunmayı kullanarak bu denetimi birleştirir. El pozunu, bir yüzey etkileşim alanını (surface interaction field), teması ve paylaşılan bir el kafesi üzerinde göreceli dokunma tepkisini temsil etmek için Ego Hand Interface'i tanımlıyoruz. Ardışık dört RGB karesinden ve kamera içsel parametrelerinden her iki el için bu alanları ortaklaşa tahmin eden FeelFormer modelini tanıtıyoruz. Modeli egocentric video ile senkronize edilmiş el pozları, nesne hareket yakalama ve dokunma eldiveni ölçümleri kullanarak eğitiyoruz. Kamuya açık değerlendirmemiz 14 veri kümesini kapsamaktadır. Çift yönlü görünüm eşleştirme ve bölgesel karşılaştırmalı öğrenme, gerçek eldivenli videoda hizalanmış eklem hatasını 2.0 mm azaltır ve düzenlenmiş çıplak el videosunda yanıt cIoU'sunu 9.0 yüzde puan artırır. FeelFormer, dokunma uzmanlarına göre yanıt vIoU'sunu iyileştirir. İki yüksek hassasiyetli sistem Touch-AoE GT için geometri ve dokunma sağlar. Doğal ortamlardaki egocentric video üzerindeki nitel örnekler, FeelFormer'ın görünmeyen sahnelerdeki yeni nesnelere genelleştiğini gösterir. Fiziksel maharetli bir el üzerinde dokunma tahmini için FeelFormer Ek açıklamalarının aktarılabilirlik ve ölçekleme etkilerini doğruluyoruz. FeelFormer, Touch-AoE GT ve FeelFormer Ek açıklamalarını kamuya açık olarak yayınlıyoruz.",
    "methods": [
-    "rl"
+    "contrastive"
    ],
    "tags": [
     "cv",
     "robot"
    ],
-   "url": "https://arxiv.org/abs/2612.39173",
-   "pdf": "https://arxiv.org/pdf/2612.39173",
-   "hf": "https://huggingface.co/papers/2612.39173",
-   "score": 1.7722
+   "url": "https://arxiv.org/abs/2612.37032",
+   "pdf": "https://arxiv.org/pdf/2612.37032",
+   "hf": "https://huggingface.co/papers/2612.37032",
+   "score": 1.5593
   },
   {
    "id": "2612.39604",
@@ -1354,7 +1439,7 @@
    "url": "https://arxiv.org/abs/2612.39604",
    "pdf": "https://arxiv.org/pdf/2612.39604",
    "hf": "https://huggingface.co/papers/2612.39604",
-   "score": 1.712
+   "score": 1.5572
   },
   {
    "id": "2612.39464",
@@ -1416,69 +1501,7 @@
    "url": "https://arxiv.org/abs/2612.39464",
    "pdf": "https://arxiv.org/pdf/2612.39464",
    "hf": "https://huggingface.co/papers/2612.39464",
-   "score": 1.712
-  },
-  {
-   "id": "2612.37032",
-   "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
-   "authors": [
-    "Yifan Yang",
-    "Yanlin Jin",
-    "Bowen Yang",
-    "Yunliang Wang",
-    "Zishuo Li",
-    "Zhaowen Zhou",
-    "Changtao Miao",
-    "Zhao Zhang"
-   ],
-   "abstract": "Human egocentric video captures dexterous manipulation at scale. Robots learning from it need supervision for hand-object approach, contact onset, and changes in tactile response during contact. Touch-AoE unifies this supervision using measured geometry and touch. We define the Ego Hand Interface (EHI) to represent hand pose, a surface interaction field (SIF), contact, and relative tactile response on a shared hand mesh. We introduce FeelFormer, a model that jointly predicts these fields for both hands from four consecutive RGB frames and camera intrinsics. We train it using hand poses, object motion capture, and tactile glove measurements synchronized with egocentric video. Our public evaluation spans 14 datasets. Bidirectional appearance pairing and regional contrastive learning reduce aligned joint error by 2.0 mm on real gloved video and raise response cIoU by 9.0 percentage points on edited bare-hand video. FeelFormer improves response vIoU over tactile specialists. Two high-precision systems provide geometry and touch for Touch-AoE GT. Qualitative examples on in-the-wild egocentric video show FeelFormer generalizing to novel objects in unseen scenes. We validate the transferability and scaling effects of FeelFormer Annotations for tactile forecasting on a physical dexterous hand. We publicly release FeelFormer, Touch-AoE GT, and FeelFormer Annotations.",
-   "published": "2026-12-21T19:00:00Z",
-   "upvotes": 33,
-   "github": "https://github.com/ant-research/Touch-AoE",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nİnsan merkezli (egocentric) videolar, ölçeklenebilir bir şekilde maharetli el manipülasyonlarını kaydetmektedir. Bu verilerden öğrenim yapacak olan robotların; el-nesne yaklaşımı, temas başlangıcı ve temas sırasındaki dokunma tepkisi değişiklikleri gibi kritik etkenler için denetime (supervision) ihtiyacı vardır. Ancak mevcut yöntemler, geometri ve dokunma verilerini ortak bir temsilde birleştirmede yetersiz kalmaktadır.\n\n### Yöntem\nÇalışma, bu denetimi ölçülen geometri ve dokunma verileriyle birleştiren Touch-AoE yaklaşımını önerir. El pozunu, bir yüzey etkileşim alanını (surface interaction field - SIF), teması ve göreceli dokunma tepkisini ortak bir el kafesinde (mesh) temsil etmek için Ego Hand Interface (EHI) tanımlanmıştır. Ardından, ardışık dört RGB karesinden ve kamera içsel parametrelerinden (camera intrinsics) hareketle bu alanları her iki el için ortaklaşa tahmin eden FeelFormer adlı bir model mimarisi tanıtılmıştır. Bu model; el pozları, nesne hareket yakalama (motion capture) verileri ve egocentric video ile senkronize edilmiş dokunma eldiveni ölçümleri kullanılarak eğitilmiştir. Eğitimi desteklemek için çift yönlü görünüm eşleştirme (bidirectional appearance pairing) ve bölgesel karşılaştırmalı öğrenme (regional contrastive learning) teknikleri uygulanmıştır.\n\n### Sonuçlar\nÖnerilen yaklaşımın kamuya açık değerlendirmesi 14 farklı veri kümesi üzerinde gerçekleştirilmiştir. Çift yönlü görünüm eşleştirme ve bölgesel karşılaştırmalı öğrenme stratejileri, gerçek eldivenli videolarda hizalanmış eklem hatasını (aligned joint error) 2.0 mm azaltmış ve düzenlenmiş çıplak el videolarda yanıt cIoU değerini 9.0 yüzde puan artırmıştır. Ayrıca FeelFormer, dokunma uzmanı (tactile specialist) modellere kıyasla yanıt vIoU metriklerinde iyileşme kaydetmiştir. Vahşi doğadaki (in-the-wild) egocentric videolar üzerinde yapılan nitel örnekler, modelin görülmemiş sahnelerdeki yeni nesnelere başarıyla genelleme yapabildiğini göstermiştir.\n\n### Sınırlamalar ve Notlar\nÇalışmada iki yüksek hassasiyetli sistem Touch-AoE GT için geometri ve dokunma verisi sağlamıştır. FeelFormer Annotations'ın aktarılabilirlik (transferability) ve ölçekleme etkileri, fiziksel bir maharetli el (dexterous hand) üzerinde dokunma tahmini (tactile forecasting) bağlamında doğrulanmıştır. Araştırmacılar FeelFormer, Touch-AoE GT ve FeelFormer Annotations'ı kamuya açık olarak paylaşmıştır.",
-   "why": "Bu makale, egocentric videolardan elde edilen RGB karelerini dokunma ve geometri verileriyle birleştirerek robotik eller için gelişmiş bir etkileşim ve tahmin modeli sunduğu için computer vision mühendisleri açısından oldukça ilgi çekicidir.",
-   "terms": [
-    {
-     "term": "egocentric",
-     "tr": "insan merkezli",
-     "def": "Kullanıcının göz hizasından veya giyilebilir kamera açısıyla kaydedilen görsel verileri ifade eder."
-    },
-    {
-     "term": "mesh",
-     "tr": "kafes",
-     "def": "3D nesnelerin ve vücut parçalarının yüzeyini temsil eden çokgen köşe ve kenar ağı."
-    },
-    {
-     "term": "motion capture",
-     "tr": "hareket yakalama",
-     "def": "Nesnelerin veya insan organlarının hareketlerinin dijital ortama aktarılması süreci."
-    },
-    {
-     "term": "inference",
-     "tr": "çıkarım",
-     "def": "Eğitilmiş bir derin öğrenme modelinin yeni veriler üzerinde tahmin üretmesi aşaması."
-    },
-    {
-     "term": "contrastive learning",
-     "tr": "karşılaştırmalı öğrenme",
-     "def": "Benzer veri örneklerini birbirine yaklaştırırken farklı örnekleri birbirinden uzaklaştırmayı amaçlayan temsil öğrenme yöntemi."
-    }
-   ],
-   "tldr": "Bu makale, insan merkezli (egocentric) videolardan el manipülasyonu sırasında dokunma ve geometrik modellemeyi ortaklaşa öğrenen Touch-AoE çerçevesini sunar. Önerilen FeelFormer modeli, RGB karelerinden hareket, temas ve dokunma tepkilerini başarıyla tahmin ederek robotik öğrenme için gereken denetimi sağlar. 14 veri kümesi üzerinde yapılan değerlendirmeler, modelin genelleme yeteneğini ve doğruluğunu kanıtlamıştır.",
-   "abstract_tr": "İnsan merkezli (egocentric) videolar, maharetli manipülasyonları büyük ölçekte kaydeder. Bunlardan öğrenen robotların el-nesne yaklaşımı, temas başlangıcı ve temas sırasındaki dokunma tepkisi değişiklikleri için denetime ihtiyacı vardır. Touch-AoE, ölçülen geometri ve dokunmayı kullanarak bu denetimi birleştirir. El pozunu, bir yüzey etkileşim alanını (surface interaction field), teması ve paylaşılan bir el kafesi üzerinde göreceli dokunma tepkisini temsil etmek için Ego Hand Interface'i tanımlıyoruz. Ardışık dört RGB karesinden ve kamera içsel parametrelerinden her iki el için bu alanları ortaklaşa tahmin eden FeelFormer modelini tanıtıyoruz. Modeli egocentric video ile senkronize edilmiş el pozları, nesne hareket yakalama ve dokunma eldiveni ölçümleri kullanarak eğitiyoruz. Kamuya açık değerlendirmemiz 14 veri kümesini kapsamaktadır. Çift yönlü görünüm eşleştirme ve bölgesel karşılaştırmalı öğrenme, gerçek eldivenli videoda hizalanmış eklem hatasını 2.0 mm azaltır ve düzenlenmiş çıplak el videosunda yanıt cIoU'sunu 9.0 yüzde puan artırır. FeelFormer, dokunma uzmanlarına göre yanıt vIoU'sunu iyileştirir. İki yüksek hassasiyetli sistem Touch-AoE GT için geometri ve dokunma sağlar. Doğal ortamlardaki egocentric video üzerindeki nitel örnekler, FeelFormer'ın görünmeyen sahnelerdeki yeni nesnelere genelleştiğini gösterir. Fiziksel maharetli bir el üzerinde dokunma tahmini için FeelFormer Ek açıklamalarının aktarılabilirlik ve ölçekleme etkilerini doğruluyoruz. FeelFormer, Touch-AoE GT ve FeelFormer Ek açıklamalarını kamuya açık olarak yayınlıyoruz.",
-   "methods": [
-    "contrastive"
-   ],
-   "tags": [
-    "cv",
-    "robot"
-   ],
-   "url": "https://arxiv.org/abs/2612.37032",
-   "pdf": "https://arxiv.org/pdf/2612.37032",
-   "hf": "https://huggingface.co/papers/2612.37032",
-   "score": 1.7062
+   "score": 1.5572
   },
   {
    "id": "2612.36899",
@@ -1537,30 +1560,7 @@
    "url": "https://arxiv.org/abs/2612.36899",
    "pdf": "https://arxiv.org/pdf/2612.36899",
    "hf": "https://huggingface.co/papers/2612.36899",
-   "score": 1.6999
-  },
-  {
-   "id": "2612.41432",
-   "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-   "authors": [
-    "Abdelrahman Elsayed",
-    "Ahmed Heakl",
-    "Abdelrahman Shaker",
-    "Fahad Khan",
-    "Salman Khan"
-   ],
-   "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 8,
-   "github": "https://github.com/mbzuai-oryx/LoopedWSP",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.41432",
-   "pdf": "https://arxiv.org/pdf/2612.41432",
-   "hf": "https://huggingface.co/papers/2612.41432",
-   "score": 1.6844
+   "score": 1.5462
   },
   {
    "id": "2612.37602",
@@ -1613,7 +1613,7 @@
    "url": "https://arxiv.org/abs/2612.37602",
    "pdf": "https://arxiv.org/pdf/2612.37602",
    "hf": "https://huggingface.co/papers/2612.37602",
-   "score": 1.6803
+   "score": 1.5283
   },
   {
    "id": "2612.39741",
@@ -1643,7 +1643,62 @@
    "url": "https://arxiv.org/abs/2612.39741",
    "pdf": "https://arxiv.org/pdf/2612.39741",
    "hf": "https://huggingface.co/papers/2612.39741",
-   "score": 1.6696
+   "score": 1.5186
+  },
+  {
+   "id": "2612.38888",
+   "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+   "authors": [
+    "Thomas De Min",
+    "Dawid J. Kopiczko",
+    "Stéphane Lathuilière",
+    "Elisa Ricci",
+    "Massimiliano Mancini",
+    "Yuki M. Asano"
+   ],
+   "abstract": "Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches models new facts about the world, it might induce forgetting of factual knowledge acquired during pretraining. Previous studies of this phenomenon either rely on aggregate measures that mask individual facts or compare only two checkpoints. We propose a different way to approach this problem, investigating how the probability of recalling individual facts is altered across the entire post-training trajectory. Using repeated rollouts across intermediate checkpoints, we show that individual facts' recall probabilities fluctuate substantially during post-training, repeatedly increasing and decreasing even when aggregate accuracy remains relatively stable. Although changes in the underlying probability of recalling each fact largely explain the magnitude of these fluctuations, sampling variability alone produces a large share of disappearances and reappearances. Thus, we show that prior methods can substantially overestimate persistent knowledge loss. Finally, we derive a certified lower bound on factual knowledge loss, measured in bits. We show that our metric is more consistent than existing ones and can be easily extended to account for recall fluctuations.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 23,
+   "github": "https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nModern LLM eğitim boru hatları ön eğitim (pretraining) ve post-training olarak iki aşamaya ayrılır. Post-training aşaması, modelin tercih uyumlaması (alignment) ve uzun akıl yürütme (reasoning) yörüngeleriyle davranışını şekillendirirken, ön eğitimde kazanılan olgusal bilgilerin unutulmasına (catastrophic forgetting) yol açabileceği varsayılır. Önceki çalışmalar bu olguyu ölçmek için ya bireysel olguları maskeleyen toplu metrikler kullanmış ya da yalnızca iki checkpoint (başlangıç ve bitiş) kıyaslamıştır. Bu yaklaşım, ara aşamalardaki dalgalanmaları ve örnekleme varyansını göz ardı ederek kalıcı bilgi kaybının büyük ölçüde abartılmasına neden olmaktadır.\n\n### Yöntem\nAraştırmacılar, olgusal hatırlama olasılığının tüm post-training yörüngesi boyunca nasıl değiştiğini incelemek için ara checkpoint'ler üzerinde tekrarlanan çıktılar (repeated rollouts) kullanmıştır. Olmo-3-7B, SmolLM3-3B ve K2-Horizon-7B modellerinden toplam 55 ara checkpoint test edilmiştir. Olgusal değerlendirmeler için EntityQuestions, SimpleQA Verified ve Incompressible Knowledge Probes veri setlerinden yararlanılmıştır. Her bir soru için 128 rollout örneklenerek modelin bir olguyu doğru üretme olasılığı (p_theta) hesaplanmıştır. Ayrıca, dalgalanmaların veri kontaminasyonundan mı yoksa örnekleme dinamiklerinden mi kaynaklandığı analiz edilmiş ve bit cinsinden ifade edilen sertifikalı bir bilgi kayıp alt sınırı türetilmiştir.\n\n### Sonuçlar\nBulgular, toplu olgu hatırlama doğruluğu oldukça istikrarlı kalırken, bireysel olgu yörüngelerinin post-training boyunca önemli ölçüde dalgalandığını göstermektedir. Örneğin SmolLM3-3B için bitişik checkpoint'ler arasındaki kök ortalama kare (RMS) farkı EntityQuestions üzerinde %7.3, K2-Horizon-7B için IKP üzerinde %6.7 olarak ölçülmüştür. RMS maksimum farkı ise Olmo-3-7B'de %21.2'ye, SmolLM3-3B'de %28.3'e ulaşmaktadır. Örnekleme varyansının, kaybolduğu düşünülen olguların büyük bir kısmının aslında kaybolmadığını, sadece sınırlı örnekleme bütçesinden kaynaklandığını gösteren yazarlar, örnekleme bütçesi artırılarak görünüşte unutulan olguların önemli bir kısmının yeniden kazanılabileceğini kanıtlamıştır.\n\n### Sınırlamalar ve Notlar\nSonuçlar, sonlu örnekleme altındaki unutulmanın katastrofik unutulma olarak yorumlanmaması gerektiğini ortaya koyar. Örnekleme bütçesinin artırılması kayıp sanılan olguları geri getirebilir. Bu durum, unlearning (öğrenme silme) ve güvenlik uyumlama (safety-alignment) yöntemlerinin etkinliğini değerlendirirken bilgi dalgalanmalarının hesaba katılması gerektiğini vurgular.",
+   "why": "Bu çalışma, LLM post-training sürecindeki bilgi kaybının aslında kalıcı bir unutturmadan ziyade örnekleme varyansı ve yörünge dalgalanmalarından kaynaklandığını göstererek model değerlendirme metodolojisine kritik bir bakış açısı kazandırır.",
+   "terms": [
+    {
+     "term": "post-training",
+     "tr": "sonrası eğitim",
+     "def": "Ön eğitim tamamlandıktan sonra modeli insan tercihlerine ve belirli görevlere uyarlamak için uygulanan eğitim aşaması."
+    },
+    {
+     "term": "checkpoint",
+     "tr": "kontrol noktası",
+     "def": "Eğitim sürecinin belirli bir anında model ağırlıklarının disk üzerine kaydedilmiş hali."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir modelin yeni girdiler kullanarak tahmin veya üretim yapması süreci."
+    },
+    {
+     "term": "catastrophic forgetting",
+     "tr": "katastrofik unutulma",
+     "def": "Bir yapay sinir ağının yeni bilgiler öğrenirken önceden edindiği bilgileri ani ve büyük ölçüde unutması durumu."
+    },
+    {
+     "term": "robustness",
+     "tr": "dayanıklılık",
+     "def": "Modelin gürültülü verilere, dağılım kaymalarına veya adversaryal girdilere karşı performansını koruma yeteneği."
+    }
+   ],
+   "tldr": "Bu makale, Large Language Models (LLMs) modellerinin post-training (sonrası eğitim) sürecinde olgusal bilgileri (factual knowledge) unutup unutmadığını, ara checkpoint'ler (kontrol noktaları) üzerinden inceler. Yazarlar, toplu doğruluğun (aggregate accuracy) sabit kalmasına rağmen bireysel olguların hatırlama olasılıklarının dalgalandığını, örnekleme varyansının (sampling variance) unutulma oranlarını olduğundan fazla gösterdiğini kanıtlar ve bilgi kaybı için sertifikalı bir alt sınır (certified lower bound) metriği önerir.",
+   "abstract_tr": "Post-training, modelleri kullanıcı tercihleriyle uyumlu hale getirmek ve uzun akıl yürütme yörüngeleri aracılığıyla test zamanı hesaplamasını ölçeklendirmek gibi yollarla LLM davranışını şekillendirir. Post-training nadiren modellere dünya hakkında yeni olgular öğretse de, ön eğitim sırasında edinilen olgusal bilginin unutulmasına neden olabilir. Bu olguya yönelik önceki çalışmalar, ya bireysel olguları maskeleyen toplu ölçümlere dayanmakta ya da yalnızca iki checkpoint'i karşılaştırmaktadır. Biz bu soruna farklı bir yaklaşım önererek, bireysel olguları hatırlama olasılığının tüm post-training yörüngesi boyunca nasıl değiştiğini araştırıyoruz. Ara checkpoint'ler genelinde tekrarlanan rollout'lar kullanarak, toplu doğruluk nispeten sabit kaldığında bile bireysel olguların hatırlama olasılıklarının post-training boyunca önemli ölçüde dalgalandığını, defalarca artıp azaldığını gösteriyoruz. Her olguyu hatırlamanın altta yatan olasılığındaki değişimler bu dalgalanmaların büyüklüğünü büyük ölçüde açıklasa da, yalnızca örnekleme varyansı kaybolma ve yeniden ortaya çıkmaların büyük bir payını üretecektir. Böylece, önceki yöntemlerin kalıcı bilgi kaybını hatırı sayılır ölçüde abartabileceğini gösteriyoruz. Son olarak, bit cinsinden ölçülen olgusal bilgi kaybı üzerine sertifikalı bir alt sınır türetiyoruz. Metriğimizin mevcut olanlardan daha tutarlı olduğunu ve hatırlama dalgalanmalarını hesaba katmak üzere kolayca genişletilebileceğini gösteriyoruz.",
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.38888",
+   "pdf": "https://arxiv.org/pdf/2612.38888",
+   "hf": "https://huggingface.co/papers/2612.38888",
+   "score": 1.5145
   },
   {
    "id": "2612.39846",
@@ -1672,7 +1727,7 @@
    "url": "https://arxiv.org/abs/2612.39846",
    "pdf": "https://arxiv.org/pdf/2612.39846",
    "hf": "https://huggingface.co/papers/2612.39846",
-   "score": 1.6642
+   "score": 1.5137
   },
   {
    "id": "2612.36271",
@@ -1729,62 +1784,7 @@
    "url": "https://arxiv.org/abs/2612.36271",
    "pdf": "https://arxiv.org/pdf/2612.36271",
    "hf": "https://huggingface.co/papers/2612.36271",
-   "score": 1.6517
-  },
-  {
-   "id": "2612.38888",
-   "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
-   "authors": [
-    "Thomas De Min",
-    "Dawid J. Kopiczko",
-    "Stéphane Lathuilière",
-    "Elisa Ricci",
-    "Massimiliano Mancini",
-    "Yuki M. Asano"
-   ],
-   "abstract": "Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches models new facts about the world, it might induce forgetting of factual knowledge acquired during pretraining. Previous studies of this phenomenon either rely on aggregate measures that mask individual facts or compare only two checkpoints. We propose a different way to approach this problem, investigating how the probability of recalling individual facts is altered across the entire post-training trajectory. Using repeated rollouts across intermediate checkpoints, we show that individual facts' recall probabilities fluctuate substantially during post-training, repeatedly increasing and decreasing even when aggregate accuracy remains relatively stable. Although changes in the underlying probability of recalling each fact largely explain the magnitude of these fluctuations, sampling variability alone produces a large share of disappearances and reappearances. Thus, we show that prior methods can substantially overestimate persistent knowledge loss. Finally, we derive a certified lower bound on factual knowledge loss, measured in bits. We show that our metric is more consistent than existing ones and can be easily extended to account for recall fluctuations.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 22,
-   "github": "https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nModern LLM eğitim boru hatları ön eğitim (pretraining) ve post-training olarak iki aşamaya ayrılır. Post-training aşaması, modelin tercih uyumlaması (alignment) ve uzun akıl yürütme (reasoning) yörüngeleriyle davranışını şekillendirirken, ön eğitimde kazanılan olgusal bilgilerin unutulmasına (catastrophic forgetting) yol açabileceği varsayılır. Önceki çalışmalar bu olguyu ölçmek için ya bireysel olguları maskeleyen toplu metrikler kullanmış ya da yalnızca iki checkpoint (başlangıç ve bitiş) kıyaslamıştır. Bu yaklaşım, ara aşamalardaki dalgalanmaları ve örnekleme varyansını göz ardı ederek kalıcı bilgi kaybının büyük ölçüde abartılmasına neden olmaktadır.\n\n### Yöntem\nAraştırmacılar, olgusal hatırlama olasılığının tüm post-training yörüngesi boyunca nasıl değiştiğini incelemek için ara checkpoint'ler üzerinde tekrarlanan çıktılar (repeated rollouts) kullanmıştır. Olmo-3-7B, SmolLM3-3B ve K2-Horizon-7B modellerinden toplam 55 ara checkpoint test edilmiştir. Olgusal değerlendirmeler için EntityQuestions, SimpleQA Verified ve Incompressible Knowledge Probes veri setlerinden yararlanılmıştır. Her bir soru için 128 rollout örneklenerek modelin bir olguyu doğru üretme olasılığı (p_theta) hesaplanmıştır. Ayrıca, dalgalanmaların veri kontaminasyonundan mı yoksa örnekleme dinamiklerinden mi kaynaklandığı analiz edilmiş ve bit cinsinden ifade edilen sertifikalı bir bilgi kayıp alt sınırı türetilmiştir.\n\n### Sonuçlar\nBulgular, toplu olgu hatırlama doğruluğu oldukça istikrarlı kalırken, bireysel olgu yörüngelerinin post-training boyunca önemli ölçüde dalgalandığını göstermektedir. Örneğin SmolLM3-3B için bitişik checkpoint'ler arasındaki kök ortalama kare (RMS) farkı EntityQuestions üzerinde %7.3, K2-Horizon-7B için IKP üzerinde %6.7 olarak ölçülmüştür. RMS maksimum farkı ise Olmo-3-7B'de %21.2'ye, SmolLM3-3B'de %28.3'e ulaşmaktadır. Örnekleme varyansının, kaybolduğu düşünülen olguların büyük bir kısmının aslında kaybolmadığını, sadece sınırlı örnekleme bütçesinden kaynaklandığını gösteren yazarlar, örnekleme bütçesi artırılarak görünüşte unutulan olguların önemli bir kısmının yeniden kazanılabileceğini kanıtlamıştır.\n\n### Sınırlamalar ve Notlar\nSonuçlar, sonlu örnekleme altındaki unutulmanın katastrofik unutulma olarak yorumlanmaması gerektiğini ortaya koyar. Örnekleme bütçesinin artırılması kayıp sanılan olguları geri getirebilir. Bu durum, unlearning (öğrenme silme) ve güvenlik uyumlama (safety-alignment) yöntemlerinin etkinliğini değerlendirirken bilgi dalgalanmalarının hesaba katılması gerektiğini vurgular.",
-   "why": "Bu çalışma, LLM post-training sürecindeki bilgi kaybının aslında kalıcı bir unutturmadan ziyade örnekleme varyansı ve yörünge dalgalanmalarından kaynaklandığını göstererek model değerlendirme metodolojisine kritik bir bakış açısı kazandırır.",
-   "terms": [
-    {
-     "term": "post-training",
-     "tr": "sonrası eğitim",
-     "def": "Ön eğitim tamamlandıktan sonra modeli insan tercihlerine ve belirli görevlere uyarlamak için uygulanan eğitim aşaması."
-    },
-    {
-     "term": "checkpoint",
-     "tr": "kontrol noktası",
-     "def": "Eğitim sürecinin belirli bir anında model ağırlıklarının disk üzerine kaydedilmiş hali."
-    },
-    {
-     "term": "inference",
-     "tr": "çıkarım",
-     "def": "Eğitilmiş bir modelin yeni girdiler kullanarak tahmin veya üretim yapması süreci."
-    },
-    {
-     "term": "catastrophic forgetting",
-     "tr": "katastrofik unutulma",
-     "def": "Bir yapay sinir ağının yeni bilgiler öğrenirken önceden edindiği bilgileri ani ve büyük ölçüde unutması durumu."
-    },
-    {
-     "term": "robustness",
-     "tr": "dayanıklılık",
-     "def": "Modelin gürültülü verilere, dağılım kaymalarına veya adversaryal girdilere karşı performansını koruma yeteneği."
-    }
-   ],
-   "tldr": "Bu makale, Large Language Models (LLMs) modellerinin post-training (sonrası eğitim) sürecinde olgusal bilgileri (factual knowledge) unutup unutmadığını, ara checkpoint'ler (kontrol noktaları) üzerinden inceler. Yazarlar, toplu doğruluğun (aggregate accuracy) sabit kalmasına rağmen bireysel olguların hatırlama olasılıklarının dalgalandığını, örnekleme varyansının (sampling variance) unutulma oranlarını olduğundan fazla gösterdiğini kanıtlar ve bilgi kaybı için sertifikalı bir alt sınır (certified lower bound) metriği önerir.",
-   "abstract_tr": "Post-training, modelleri kullanıcı tercihleriyle uyumlu hale getirmek ve uzun akıl yürütme yörüngeleri aracılığıyla test zamanı hesaplamasını ölçeklendirmek gibi yollarla LLM davranışını şekillendirir. Post-training nadiren modellere dünya hakkında yeni olgular öğretse de, ön eğitim sırasında edinilen olgusal bilginin unutulmasına neden olabilir. Bu olguya yönelik önceki çalışmalar, ya bireysel olguları maskeleyen toplu ölçümlere dayanmakta ya da yalnızca iki checkpoint'i karşılaştırmaktadır. Biz bu soruna farklı bir yaklaşım önererek, bireysel olguları hatırlama olasılığının tüm post-training yörüngesi boyunca nasıl değiştiğini araştırıyoruz. Ara checkpoint'ler genelinde tekrarlanan rollout'lar kullanarak, toplu doğruluk nispeten sabit kaldığında bile bireysel olguların hatırlama olasılıklarının post-training boyunca önemli ölçüde dalgalandığını, defalarca artıp azaldığını gösteriyoruz. Her olguyu hatırlamanın altta yatan olasılığındaki değişimler bu dalgalanmaların büyüklüğünü büyük ölçüde açıklasa da, yalnızca örnekleme varyansı kaybolma ve yeniden ortaya çıkmaların büyük bir payını üretecektir. Böylece, önceki yöntemlerin kalıcı bilgi kaybını hatırı sayılır ölçüde abartabileceğini gösteriyoruz. Son olarak, bit cinsinden ölçülen olgusal bilgi kaybı üzerine sertifikalı bir alt sınır türetiyoruz. Metriğimizin mevcut olanlardan daha tutarlı olduğunu ve hatırlama dalgalanmalarını hesaba katmak üzere kolayca genişletilebileceğini gösteriyoruz.",
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.38888",
-   "pdf": "https://arxiv.org/pdf/2612.38888",
-   "hf": "https://huggingface.co/papers/2612.38888",
-   "score": 1.6498
+   "score": 1.5023
   },
   {
    "id": "2612.40097",
@@ -1808,7 +1808,7 @@
    "url": "https://arxiv.org/abs/2612.40097",
    "pdf": "https://arxiv.org/pdf/2612.40097",
    "hf": "https://huggingface.co/papers/2612.40097",
-   "score": 1.623
+   "score": 1.4762
   },
   {
    "id": "2612.36757",
@@ -1862,7 +1862,7 @@
    "url": "https://arxiv.org/abs/2612.36757",
    "pdf": "https://arxiv.org/pdf/2612.36757",
    "hf": "https://huggingface.co/papers/2612.36757",
-   "score": 1.6085
+   "score": 1.463
   },
   {
    "id": "2612.37737",
@@ -1912,7 +1912,7 @@
    "url": "https://arxiv.org/abs/2612.37737",
    "pdf": "https://arxiv.org/pdf/2612.37737",
    "hf": "https://huggingface.co/papers/2612.37737",
-   "score": 1.5965
+   "score": 1.4522
   },
   {
    "id": "2612.35593",
@@ -1964,7 +1964,7 @@
    "url": "https://arxiv.org/abs/2612.35593",
    "pdf": "https://arxiv.org/pdf/2612.35593",
    "hf": "https://huggingface.co/papers/2612.35593",
-   "score": 1.5486
+   "score": 1.4086
   },
   {
    "id": "2612.39608",
@@ -1988,7 +1988,7 @@
    "url": "https://arxiv.org/abs/2612.39608",
    "pdf": "https://arxiv.org/pdf/2612.39608",
    "hf": "https://huggingface.co/papers/2612.39608",
-   "score": 1.5409
+   "score": 1.4015
   },
   {
    "id": "2612.41084",
@@ -2019,7 +2019,35 @@
    "url": "https://arxiv.org/abs/2612.41084",
    "pdf": "https://arxiv.org/pdf/2612.41084",
    "hf": "https://huggingface.co/papers/2612.41084",
-   "score": 1.536
+   "score": 1.3971
+  },
+  {
+   "id": "2612.40749",
+   "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+   "authors": [
+    "Yongkang Yang",
+    "Zhezheng Hao",
+    "Jiarui Yu",
+    "Hong Wang",
+    "Lixin Liu",
+    "Qiang Lin",
+    "Xiaoyun Liang",
+    "Hande Dong"
+   ],
+   "abstract": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncover the Epistemic Contrast Law: the difference in the level of reflection between teacher and student, measured before training, strongly predicts the student's performance after training. This shows that reflection contrast, rather than solution content, governs the effectiveness of OPSD, while single-context distillation remains capped by the teacher. Building on this, we propose Epistemic Contrastive Self-Distillation (EpiC), which contrasts a frozen model under deliberative and direct contexts to form a static target without reference solutions or verifiers. Within a unified optimization framework, we theoretically show that EpiC preserves strict convexity with a unique optimum beyond a single teacher, and that its closed-form target avoids iterative repulsive drift. Across 14 configurations spanning six models, three families, and four regimes, EpiC consistently improves over base models and outperforms standard OPSD, surpassing native thinking baselines on competition math in cross-mode distillation while generalizing across reasoning domains.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 8,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "distillation"
+   ],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.40749",
+   "pdf": "https://arxiv.org/pdf/2612.40749",
+   "hf": "https://huggingface.co/papers/2612.40749",
+   "score": 1.3918
   },
   {
    "id": "2507.14503",
@@ -2049,7 +2077,7 @@
    "url": "https://arxiv.org/abs/2507.14503",
    "pdf": "https://arxiv.org/pdf/2507.14503",
    "hf": "https://huggingface.co/papers/2507.14503",
-   "score": 1.5026
+   "score": 1.3667
   },
   {
    "id": "2612.38570",
@@ -2102,35 +2130,7 @@
    "url": "https://arxiv.org/abs/2612.38570",
    "pdf": "https://arxiv.org/pdf/2612.38570",
    "hf": "https://huggingface.co/papers/2612.38570",
-   "score": 1.4958
-  },
-  {
-   "id": "2612.40749",
-   "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-   "authors": [
-    "Yongkang Yang",
-    "Zhezheng Hao",
-    "Jiarui Yu",
-    "Hong Wang",
-    "Lixin Liu",
-    "Qiang Lin",
-    "Xiaoyun Liang",
-    "Hande Dong"
-   ],
-   "abstract": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncover the Epistemic Contrast Law: the difference in the level of reflection between teacher and student, measured before training, strongly predicts the student's performance after training. This shows that reflection contrast, rather than solution content, governs the effectiveness of OPSD, while single-context distillation remains capped by the teacher. Building on this, we propose Epistemic Contrastive Self-Distillation (EpiC), which contrasts a frozen model under deliberative and direct contexts to form a static target without reference solutions or verifiers. Within a unified optimization framework, we theoretically show that EpiC preserves strict convexity with a unique optimum beyond a single teacher, and that its closed-form target avoids iterative repulsive drift. Across 14 configurations spanning six models, three families, and four regimes, EpiC consistently improves over base models and outperforms standard OPSD, surpassing native thinking baselines on competition math in cross-mode distillation while generalizing across reasoning domains.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 7,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "distillation"
-   ],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.40749",
-   "pdf": "https://arxiv.org/pdf/2612.40749",
-   "hf": "https://huggingface.co/papers/2612.40749",
-   "score": 1.4757
+   "score": 1.3605
   },
   {
    "id": "2612.35524",
@@ -2144,7 +2144,7 @@
    ],
    "abstract": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.",
    "published": "2026-12-20T19:00:00Z",
-   "upvotes": 59,
+   "upvotes": 64,
    "github": "https://github.com/Omni-Verses/Omni-Agent",
    "source": "hf",
    "categories": [],
@@ -2155,7 +2155,7 @@
    "url": "https://arxiv.org/abs/2612.35524",
    "pdf": "https://arxiv.org/pdf/2612.35524",
    "hf": "https://huggingface.co/papers/2612.35524",
-   "score": 1.4529
+   "score": 1.3374
   },
   {
    "id": "2612.35514",
@@ -2203,7 +2203,7 @@
    "url": "https://arxiv.org/abs/2612.35514",
    "pdf": "https://arxiv.org/pdf/2612.35514",
    "hf": "https://huggingface.co/papers/2612.35514",
-   "score": 1.4429
+   "score": 1.3124
   },
   {
    "id": "2612.36998",
@@ -2247,7 +2247,26 @@
    "url": "https://arxiv.org/abs/2612.36998",
    "pdf": "https://arxiv.org/pdf/2612.36998",
    "hf": "https://huggingface.co/papers/2612.36998",
-   "score": 1.4401
+   "score": 1.3098
+  },
+  {
+   "id": "2612.41229",
+   "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+   "authors": [
+    "Jie Ying"
+   ],
+   "abstract": "LLMs increasingly help both write and review scientific papers. This overlap raises a fairness question: do LLM reviewers favor LLM-rewritten manuscripts over human-written versions of the same work? Such a preference could disadvantage authors who do not use LLMs, even when the science is unchanged. A deeper concern is whether the response persists when a rewrite goes beyond the source evidence. We introduce AIRBench, a matched benchmark built from 117 accepted papers whose arXiv sources predate ChatGPT and serve as human-written proxies. From each source manuscript (H), we independently generate two rewrites. The neutral rewrite (A) aims to improve clarity while preserving scientific content, as assessed by multiple LLMs without access to reviews or scores. The acceptance-maximizing rewrite (C) may alter results, invent experiments, or exaggerate claims. Five LLMs review each body-TeX version in a separate session, producing 1,755 reviews. Most Ratings tie. Relative to H, A and C attain tie-adjusted win rates of 53.4% and 55.9%; both directions persist when evaluation is restricted to reviewer models that did not participate in semantic auditing. Compared with A, C receives higher Contribution, lower Presentation, little pooled Soundness change, and a small but uncertain Rating increase. These patterns reveal reviewer-dependent sensitivity to neutral AI rewriting and a distinct scoring shift under acceptance maximization: higher Contribution without clearer Soundness separation. AI review should reward clearer writing while keeping scientific judgments tied to evidence.",
+   "published": "2026-12-23T19:00:00Z",
+   "upvotes": 4,
+   "github": "https://github.com/12869741/AIRBench",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.41229",
+   "pdf": "https://arxiv.org/pdf/2612.41229",
+   "hf": "https://huggingface.co/papers/2612.41229",
+   "score": 1.2848
   },
   {
    "id": "2612.34628",
@@ -2292,7 +2311,7 @@
    "url": "https://arxiv.org/abs/2612.34628",
    "pdf": "https://arxiv.org/pdf/2612.34628",
    "hf": "https://huggingface.co/papers/2612.34628",
-   "score": 1.4036
+   "score": 1.2767
   },
   {
    "id": "2612.34577",
@@ -2350,7 +2369,7 @@
    "url": "https://arxiv.org/abs/2612.34577",
    "pdf": "https://arxiv.org/pdf/2612.34577",
    "hf": "https://huggingface.co/papers/2612.34577",
-   "score": 1.3995
+   "score": 1.273
   },
   {
    "id": "2612.35234",
@@ -2402,7 +2421,26 @@
    "url": "https://arxiv.org/abs/2612.35234",
    "pdf": "https://arxiv.org/pdf/2612.35234",
    "hf": "https://huggingface.co/papers/2612.35234",
-   "score": 1.3851
+   "score": 1.2598
+  },
+  {
+   "id": "2612.38130",
+   "title": "Adaptive Gradient Descent Breaks the Silver Rate",
+   "authors": [
+    "Maxim Divilkovskiy"
+   ],
+   "abstract": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among deterministic schedules fixed in advance, where s=log_2(1+2)approx 1.2716. We construct a deterministic adaptive stepsize policy that achieves a last-iterate objective error of O(T^{-51/40}) uniformly over all dimensions and horizons, using one first-order oracle evaluation per iteration. Since 51/40=1.275>s, this establishes a polynomial separation in worst-case oracle complexity between adaptive and predetermined deterministic gradient descent. Our recursive composition framework also yields a randomized schedule that is sampled before optimization begins and attains the same exponent in expectation for every fixed objective. We further improve the dependence on the condition number for strongly convex minimization and quantify the acceleration achievable with a limited number of function-value evaluations.",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 10,
+   "github": "https://github.com/sizzziy/adaptive-gd-break-silver",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.38130",
+   "pdf": "https://arxiv.org/pdf/2612.38130",
+   "hf": "https://huggingface.co/papers/2612.38130",
+   "score": 1.2589
   },
   {
    "id": "2612.36781",
@@ -2459,7 +2497,7 @@
    "url": "https://arxiv.org/abs/2612.36781",
    "pdf": "https://arxiv.org/pdf/2612.36781",
    "hf": "https://huggingface.co/papers/2612.36781",
-   "score": 1.3831
+   "score": 1.258
   },
   {
    "id": "2612.34071",
@@ -2517,7 +2555,7 @@
    "url": "https://arxiv.org/abs/2612.34071",
    "pdf": "https://arxiv.org/pdf/2612.34071",
    "hf": "https://huggingface.co/papers/2612.34071",
-   "score": 1.3697
+   "score": 1.2458
   },
   {
    "id": "2612.34004",
@@ -2572,7 +2610,7 @@
    "url": "https://arxiv.org/abs/2612.34004",
    "pdf": "https://arxiv.org/pdf/2612.34004",
    "hf": "https://huggingface.co/papers/2612.34004",
-   "score": 1.3643
+   "score": 1.2409
   },
   {
    "id": "2612.37522",
@@ -2631,7 +2669,7 @@
    "url": "https://arxiv.org/abs/2612.37522",
    "pdf": "https://arxiv.org/pdf/2612.37522",
    "hf": "https://huggingface.co/papers/2612.37522",
-   "score": 1.3594
+   "score": 1.2364
   },
   {
    "id": "2612.35410",
@@ -2680,26 +2718,7 @@
    "url": "https://arxiv.org/abs/2612.35410",
    "pdf": "https://arxiv.org/pdf/2612.35410",
    "hf": "https://huggingface.co/papers/2612.35410",
-   "score": 1.3531
-  },
-  {
-   "id": "2612.38130",
-   "title": "Adaptive Gradient Descent Breaks the Silver Rate",
-   "authors": [
-    "Maxim Divilkovskiy"
-   ],
-   "abstract": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among deterministic schedules fixed in advance, where s=log_2(1+2)approx 1.2716. We construct a deterministic adaptive stepsize policy that achieves a last-iterate objective error of O(T^{-51/40}) uniformly over all dimensions and horizons, using one first-order oracle evaluation per iteration. Since 51/40=1.275>s, this establishes a polynomial separation in worst-case oracle complexity between adaptive and predetermined deterministic gradient descent. Our recursive composition framework also yields a randomized schedule that is sampled before optimization begins and attains the same exponent in expectation for every fixed objective. We further improve the dependence on the condition number for strongly convex minimization and quantify the acceleration achievable with a limited number of function-value evaluations.",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 9,
-   "github": "https://github.com/sizzziy/adaptive-gd-break-silver",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.38130",
-   "pdf": "https://arxiv.org/pdf/2612.38130",
-   "hf": "https://huggingface.co/papers/2612.38130",
-   "score": 1.3497
+   "score": 1.2307
   },
   {
    "id": "2612.35428",
@@ -2730,7 +2749,7 @@
    "url": "https://arxiv.org/abs/2612.35428",
    "pdf": "https://arxiv.org/pdf/2612.35428",
    "hf": "https://huggingface.co/papers/2612.35428",
-   "score": 1.3247,
+   "score": 1.2049,
    "tldr": "Bu çalışmada, 284 milyar parametreli bir Mixture-of-Experts modeli olan INTELLECT-4 sunulmakta ve uzun soluklu yapay zeka ajanı (agentic) görevleri için veri üretimi, denetimli ince ayar (supervised fine-tuning - SFT), asenkron pekiştirmeli öğrenme (reinforcement learning - RL) ve değerlendirmeyi birleştiren birleşik bir altyapı mimarisi önerilmektedir. 14 farklı ajan benchmark'ında (başarım ölçütü) değerlendirilen model, aynı taban modelden eğitilen DeepSeek-V4-Flash-0731'i 14 testin 13'ünde geride bırakarak açık ağırlıklı (open-weight) modeller arasında genel sıralamada zirveye yerleşmiştir.",
    "detail": "### Problem\nAçık ağırlıklı modellerin uzun soluklu ajan görevlerinde ne kadar başarılı olduğu; son eğitim (post-training) verileri, ortamlar (environments), ajan çatıları (agent harnesses) ve RL altyapısının ortak tasarımıyla (co-design) doğrudan ilişkilidir. Mevcut açık kaynaklı ekosistemde modellerin ağırlıkları paylaşılsa da, bu modelleri üreten kapsamlı son eğitim sistemleri ve veri hatları (data pipelines) genellikle tescilli (kapalı) kalmaktadır. Uzun süreli ajan rolleri (rollouts) yüzbinlerce token içerebilir ve senkron RL sistemlerinde en yavaş ajanın bitişini bekleyen GPU'lar boşa kürek çekmektedir. Bu durum, hem yeniden üretilebilirliği (reproducibility) engellemekte hem de hesaplama maliyetini ve gecikme (latency) sürelerini artırmaktadır.\n\n### Yöntem\nÖnerilen INTELLECT-4 yaklaşımı, veri üretiminden değerlendirmeye kadar uzanan tek bir birleşik yığın (unified stack) üzerinde, DeepSeek-V4-Flash-Base taban modeli kullanılarak eğitilen 284B parametreli bir Mixture-of-Experts mimarisine dayanır. Model eğitimi iki ana aşamadan oluşur: 136B token üzerinde SFT ve ardından yaklaşık 21.400 doğrulanabilir ajan görevi üzerinde eş zamanlı 20.000'den fazla rollout ile gerçekleştirilen asenkron RL. prime-rl altyapısı; çıkarım (inference), eğitim ve orkestrasyon iş yüklerini birbirinden ayırarak (decouple) her bir alt sistemin kendi hızında asenkron olarak çalışmasını sağlar. Trainer (eğitici) B200 GPU'lar üzerinde FSDP2, 8 yönlü bağlam ve uzman paralelliği (expert parallelism) ile çalışırken; MoE katmanlarında en az yüklenen uzman paralelliği (least-loaded expert parallelism - LLEP) kullanan özel bir Mega MoE eğitim çekirdeği ve MXFP8 kuantalama farkındalıklı eğitim (quantization-aware training) tercih edilmiştir. Çıkarım filosu vLLM kullanır, prefill (ön dolgu) ve decode (kod çözme) aşamalarını birbirinden ayırır ve istem (prompt) token'larının yaklaşık yüzde 99'unun tur boyunca yeniden kullanılmasını sağlayan çift yönlü KV önbellek transferi (bidirectional KV transfer) uygular. Ayrıca model, kalıcı bir çekirdekte Python yazma, koddan araç çağırma, bağlam penceresinin ötesinde bağlamı sıkıştırma ve alt görevleri alt ajanlara devretme yetenekleriyle yerel bir yinelemeli dil modeli (recursive language model - RLM) olarak çalışacak şekilde eğitilmiştir.\n\n### Sonuçlar\nYazılım mühendisliği, bilgi çalışması ve öncü ajan ortamlarını kapsayan 14 ajan benchmark'ında yapılan değerlendirmelerde INTELLECT-4, aynı temel modelden eğitilen DeepSeek-V4-Flash-0731'i 14 testin 13'ünde geride bırakmıştır. Değerlendirilen altı açık ağırlıklı model arasında genel sıralamada ve yedi bireysel pakette birinci olan INTELLECT-4; SWE-sweep (%2.35'e karşılık %0.47), ProgramBench (%16.5'e karşılık %6.5), AutomationBench v1.0.6 (%74.5'e karşılık %65.3), APEX-Agents 1.1 (%64.3'e karşılık %55.3) ve HLE-Diamond (%68.3'e karşılık %63.9) gibi zorlu testlerde üstün başarım göstermiştir. RuneScapeBench ve FutureSim testlerinde ise ikinci sırada yer almıştır.\n\n### Sınırlamalar ve Notlar\nAsenkron RL eğitimi, model güncellemeleri ile rollout üretimi arasında bir politika uyumsuzluğu (policy mismatch) yaratmaktadır; bu durum, 64 adımdan eski rolloların atılması ve kayıp (loss) fonksiyonunda düzeltmeler yapılmasıyla sınırlandırılmıştır. Uzun soluklu ajan görevlerinin doğası gereği yüksek donanım kaynağı (456 adet B200 GPU kümesi) gerektirmesi, bu ölçekteki altyapıların maliyetini ve erişilebilirliğini pratik bir sınırlama olarak öne çıkarmaktadır.",
    "abstract_tr": "Açık ağırlıklı modellerin uzun soluklu ajan çalışmalarını ne kadar iyi yönettiği, son eğitim verilerinin, ortamların, ajan çatılarının ve pekiştirmeli öğrenme altyapısının ortak tasarımına bağlıdır. Bu çalışmada, veri üretimi, denetimli ince ayar, asenkron pekiştirmeli öğrenme ve değerlendirmeyi kapsayan tek bir birleşik yığın üzerinde DeepSeek-V4-Flash-Base'den sonradan eğitilmiş 284B parametreli bir Mixture-of-Experts modeli olan INTELLECT-4 sunulmaktadır. Model ağırlıkları, prime-rl, verifiers ve prime-agent dahil olmak üzere çekirdek yığınla birlikte Hugging Face üzerinden açık kaynaklı olarak paylaşılmaktadır. INTELLECT-4, kalıcı bir çekirdekte Python yazma, koddan araç çağırma, bağlam penceresinin ötesinde bağlamı sıkıştırma ve alt görevleri alt ajanlara devretme yetenekleriyle yerel bir yinelemeli dil modeli olarak çalışacak şekilde eğitilmiştir. Kodlama, bilgi çalışması ve öncü ortamları kapsayan 14 ajan benchmark'ında INTELLECT-4, aynı temel modelden sonradan eğitilen DeepSeek-V4-Flash-0731'i 14 süitin 13'ünde geride bırakmış, değerlendirilen altı açık ağırlıklı model arasında genel olarak ve yedi bireysel süitte birinci sırada yer alarak genel puan-çıkarım-maliyet Pareto sınırını belirlemiştir.",
@@ -2787,7 +2806,7 @@
    "url": "https://arxiv.org/abs/2612.39025",
    "pdf": "https://arxiv.org/pdf/2612.39025",
    "hf": "https://huggingface.co/papers/2612.39025",
-   "score": 1.3242
+   "score": 1.2044
   },
   {
    "id": "2612.41457",
@@ -2816,7 +2835,7 @@
    "url": "https://arxiv.org/abs/2612.41457",
    "pdf": "https://arxiv.org/pdf/2612.41457",
    "hf": "https://huggingface.co/papers/2612.41457",
-   "score": 1.3198
+   "score": 1.2004
   },
   {
    "id": "2612.41456",
@@ -2849,7 +2868,7 @@
    "url": "https://arxiv.org/abs/2612.41456",
    "pdf": "https://arxiv.org/pdf/2612.41456",
    "hf": "https://huggingface.co/papers/2612.41456",
-   "score": 1.3198
+   "score": 1.2004
   },
   {
    "id": "2612.41455",
@@ -2875,7 +2894,7 @@
    "url": "https://arxiv.org/abs/2612.41455",
    "pdf": "https://arxiv.org/pdf/2612.41455",
    "hf": "https://huggingface.co/papers/2612.41455",
-   "score": 1.3197
+   "score": 1.2004
   },
   {
    "id": "2612.41453",
@@ -2903,7 +2922,7 @@
    "url": "https://arxiv.org/abs/2612.41453",
    "pdf": "https://arxiv.org/pdf/2612.41453",
    "hf": "https://huggingface.co/papers/2612.41453",
-   "score": 1.3197
+   "score": 1.2004
   },
   {
    "id": "2612.41449",
@@ -2931,7 +2950,7 @@
    "url": "https://arxiv.org/abs/2612.41449",
    "pdf": "https://arxiv.org/pdf/2612.41449",
    "hf": "https://huggingface.co/papers/2612.41449",
-   "score": 1.3197
+   "score": 1.2003
   },
   {
    "id": "2612.41447",
@@ -2964,7 +2983,7 @@
    "url": "https://arxiv.org/abs/2612.41447",
    "pdf": "https://arxiv.org/pdf/2612.41447",
    "hf": "https://huggingface.co/papers/2612.41447",
-   "score": 1.3196
+   "score": 1.2003
   },
   {
    "id": "2612.41439",
@@ -2995,7 +3014,7 @@
    "url": "https://arxiv.org/abs/2612.41439",
    "pdf": "https://arxiv.org/pdf/2612.41439",
    "hf": "https://huggingface.co/papers/2612.41439",
-   "score": 1.3194
+   "score": 1.2001
   },
   {
    "id": "2612.41416",
@@ -3021,7 +3040,7 @@
    "url": "https://arxiv.org/abs/2612.41416",
    "pdf": "https://arxiv.org/pdf/2612.41416",
    "hf": "https://huggingface.co/papers/2612.41416",
-   "score": 1.3175
+   "score": 1.1984
   },
   {
    "id": "2612.39740",
@@ -3074,7 +3093,7 @@
    "url": "https://arxiv.org/abs/2612.39740",
    "pdf": "https://arxiv.org/pdf/2612.39740",
    "hf": "https://huggingface.co/papers/2612.39740",
-   "score": 1.3163
+   "score": 1.1972
   },
   {
    "id": "2612.41410",
@@ -3106,7 +3125,7 @@
    "url": "https://arxiv.org/abs/2612.41410",
    "pdf": "https://arxiv.org/pdf/2612.41410",
    "hf": "https://huggingface.co/papers/2612.41410",
-   "score": 1.3162
+   "score": 1.1972
   },
   {
    "id": "2612.41409",
@@ -3138,7 +3157,7 @@
    "url": "https://arxiv.org/abs/2612.41409",
    "pdf": "https://arxiv.org/pdf/2612.41409",
    "hf": "https://huggingface.co/papers/2612.41409",
-   "score": 1.3162
+   "score": 1.1972
   },
   {
    "id": "2612.41405",
@@ -3167,7 +3186,7 @@
    "url": "https://arxiv.org/abs/2612.41405",
    "pdf": "https://arxiv.org/pdf/2612.41405",
    "hf": "https://huggingface.co/papers/2612.41405",
-   "score": 1.3157
+   "score": 1.1967
   },
   {
    "id": "2612.41394",
@@ -3192,7 +3211,36 @@
    "url": "https://arxiv.org/abs/2612.41394",
    "pdf": "https://arxiv.org/pdf/2612.41394",
    "hf": "https://huggingface.co/papers/2612.41394",
-   "score": 1.314
+   "score": 1.1952
+  },
+  {
+   "id": "2612.37438",
+   "title": "Roll-JEPA: Compressing the World Without Losing Control",
+   "authors": [
+    "Fan Yang",
+    "Yuting Su",
+    "Yuncheng You",
+    "Zesen Gan",
+    "Fugui Fan",
+    "Ningyuan Zhao",
+    "Xiaobo Wang",
+    "Peiguang Jing"
+   ],
+   "abstract": "Learning compact representations for robot manipulation requires suppressing task-irrelevant variation while preserving information essential for control. We introduce Roll-JEPA, a simple and efficient Joint-Embedding Predictive Architecture for implicit representation compression. Roll-JEPA jointly optimizes two complementary objectives. Future prediction encourages compactness by suppressing unpredictable variations, while action supervision preserves control-relevant information and counteracts representation collapse. This design enables end-to-end training without separate target networks or explicit anti-collapse regularization. Roll-JEPA factorizes future latent prediction into successive updates conditioned on short blocks of expert actions. We establish conditions under which a constant encoder is suboptimal and bound the fraction of feature variance attributable to appearance changes. We evaluate Roll-JEPA on five simulation benchmarks and two real-world tasks. With 20M parameters at inference, Roll-JEPA achieves 96.7\\% success across 40 LIBERO tasks after two hours of training on one RTX~5090. It also achieves 64.3\\% on DexJoCo and 86.3\\%/83.7\\% on RoboTwin~2.0. On LIBERO, future prediction reduces the effective rank of the feature covariance by 79\\% while improving success by 4.17 percentage points. Using only the top 32 of 384 principal components, the policy succeeds in 113 of 120 trials. These findings suggest that small robot policies can achieve competitive performance with compact representations of the world. Homepage: https://teee000.github.io/Roll-JEPA/{https://teee000.github.io/Roll-JEPA/} \\quad Code: https://github.com/teee000/Roll-JEPA/{https://github.com/teee000/Roll-JEPA}",
+   "published": "2026-12-22T19:00:00Z",
+   "upvotes": 8,
+   "github": "https://github.com/teee000/Roll-JEPA",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "hw",
+    "robot"
+   ],
+   "url": "https://arxiv.org/abs/2612.37438",
+   "pdf": "https://arxiv.org/pdf/2612.37438",
+   "hf": "https://huggingface.co/papers/2612.37438",
+   "score": 1.1931
   },
   {
    "id": "2612.41372",
@@ -3224,26 +3272,7 @@
    "url": "https://arxiv.org/abs/2612.41372",
    "pdf": "https://arxiv.org/pdf/2612.41372",
    "hf": "https://huggingface.co/papers/2612.41372",
-   "score": 1.3115
-  },
-  {
-   "id": "2612.41229",
-   "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
-   "authors": [
-    "Jie Ying"
-   ],
-   "abstract": "LLMs increasingly help both write and review scientific papers. This overlap raises a fairness question: do LLM reviewers favor LLM-rewritten manuscripts over human-written versions of the same work? Such a preference could disadvantage authors who do not use LLMs, even when the science is unchanged. A deeper concern is whether the response persists when a rewrite goes beyond the source evidence. We introduce AIRBench, a matched benchmark built from 117 accepted papers whose arXiv sources predate ChatGPT and serve as human-written proxies. From each source manuscript (H), we independently generate two rewrites. The neutral rewrite (A) aims to improve clarity while preserving scientific content, as assessed by multiple LLMs without access to reviews or scores. The acceptance-maximizing rewrite (C) may alter results, invent experiments, or exaggerate claims. Five LLMs review each body-TeX version in a separate session, producing 1,755 reviews. Most Ratings tie. Relative to H, A and C attain tie-adjusted win rates of 53.4% and 55.9%; both directions persist when evaluation is restricted to reviewer models that did not participate in semantic auditing. Compared with A, C receives higher Contribution, lower Presentation, little pooled Soundness change, and a small but uncertain Rating increase. These patterns reveal reviewer-dependent sensitivity to neutral AI rewriting and a distinct scoring shift under acceptance maximization: higher Contribution without clearer Soundness separation. AI review should reward clearer writing while keeping scientific judgments tied to evidence.",
-   "published": "2026-12-23T19:00:00Z",
-   "upvotes": 3,
-   "github": "https://github.com/12869741/AIRBench",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.41229",
-   "pdf": "https://arxiv.org/pdf/2612.41229",
-   "hf": "https://huggingface.co/papers/2612.41229",
-   "score": 1.3093
+   "score": 1.1928
   },
   {
    "id": "2612.40954",
@@ -3270,7 +3299,7 @@
    "url": "https://arxiv.org/abs/2612.40954",
    "pdf": "https://arxiv.org/pdf/2612.40954",
    "hf": "https://huggingface.co/papers/2612.40954",
-   "score": 1.3093
+   "score": 1.1909
   },
   {
    "id": "2612.41358",
@@ -3300,7 +3329,7 @@
    "url": "https://arxiv.org/abs/2612.41358",
    "pdf": "https://arxiv.org/pdf/2612.41358",
    "hf": "https://huggingface.co/papers/2612.41358",
-   "score": 1.3087
+   "score": 1.1903
   },
   {
    "id": "2612.41351",
@@ -3324,7 +3353,7 @@
    "url": "https://arxiv.org/abs/2612.41351",
    "pdf": "https://arxiv.org/pdf/2612.41351",
    "hf": "https://huggingface.co/papers/2612.41351",
-   "score": 1.3073
+   "score": 1.1891
   },
   {
    "id": "2612.41311",
@@ -3348,7 +3377,7 @@
    "url": "https://arxiv.org/abs/2612.41311",
    "pdf": "https://arxiv.org/pdf/2612.41311",
    "hf": "https://huggingface.co/papers/2612.41311",
-   "score": 1.3016
+   "score": 1.1839
   },
   {
    "id": "2612.41301",
@@ -3375,7 +3404,7 @@
    "url": "https://arxiv.org/abs/2612.41301",
    "pdf": "https://arxiv.org/pdf/2612.41301",
    "hf": "https://huggingface.co/papers/2612.41301",
-   "score": 1.3
+   "score": 1.1824
   },
   {
    "id": "2612.41293",
@@ -3405,7 +3434,7 @@
    "url": "https://arxiv.org/abs/2612.41293",
    "pdf": "https://arxiv.org/pdf/2612.41293",
    "hf": "https://huggingface.co/papers/2612.41293",
-   "score": 1.2989
+   "score": 1.1814
   },
   {
    "id": "2612.41284",
@@ -3440,7 +3469,7 @@
    "url": "https://arxiv.org/abs/2612.41284",
    "pdf": "https://arxiv.org/pdf/2612.41284",
    "hf": "https://huggingface.co/papers/2612.41284",
-   "score": 1.2964
+   "score": 1.1791
   },
   {
    "id": "2612.41273",
@@ -3469,7 +3498,7 @@
    "url": "https://arxiv.org/abs/2612.41273",
    "pdf": "https://arxiv.org/pdf/2612.41273",
    "hf": "https://huggingface.co/papers/2612.41273",
-   "score": 1.2951
+   "score": 1.178
   },
   {
    "id": "2612.41252",
@@ -3501,7 +3530,7 @@
    "url": "https://arxiv.org/abs/2612.41252",
    "pdf": "https://arxiv.org/pdf/2612.41252",
    "hf": "https://huggingface.co/papers/2612.41252",
-   "score": 1.2914
+   "score": 1.1746
   },
   {
    "id": "2612.41213",
@@ -3531,7 +3560,7 @@
    "url": "https://arxiv.org/abs/2612.41213",
    "pdf": "https://arxiv.org/pdf/2612.41213",
    "hf": "https://huggingface.co/papers/2612.41213",
-   "score": 1.2851
+   "score": 1.1688
   },
   {
    "id": "2612.41209",
@@ -3564,7 +3593,7 @@
    "url": "https://arxiv.org/abs/2612.41209",
    "pdf": "https://arxiv.org/pdf/2612.41209",
    "hf": "https://huggingface.co/papers/2612.41209",
-   "score": 1.2847
+   "score": 1.1685
   },
   {
    "id": "2612.41193",
@@ -3596,7 +3625,7 @@
    "url": "https://arxiv.org/abs/2612.41193",
    "pdf": "https://arxiv.org/pdf/2612.41193",
    "hf": "https://huggingface.co/papers/2612.41193",
-   "score": 1.2812
+   "score": 1.1653
   },
   {
    "id": "2612.41192",
@@ -3626,7 +3655,7 @@
    "url": "https://arxiv.org/abs/2612.41192",
    "pdf": "https://arxiv.org/pdf/2612.41192",
    "hf": "https://huggingface.co/papers/2612.41192",
-   "score": 1.281
+   "score": 1.1651
   },
   {
    "id": "2612.41174",
@@ -3660,7 +3689,7 @@
    "url": "https://arxiv.org/abs/2612.41174",
    "pdf": "https://arxiv.org/pdf/2612.41174",
    "hf": "https://huggingface.co/papers/2612.41174",
-   "score": 1.2789
+   "score": 1.1633
   },
   {
    "id": "2612.41171",
@@ -3691,7 +3720,7 @@
    "url": "https://arxiv.org/abs/2612.41171",
    "pdf": "https://arxiv.org/pdf/2612.41171",
    "hf": "https://huggingface.co/papers/2612.41171",
-   "score": 1.2785
+   "score": 1.1629
   },
   {
    "id": "2612.33998",
@@ -3720,7 +3749,7 @@
    "url": "https://arxiv.org/abs/2612.33998",
    "pdf": "https://arxiv.org/pdf/2612.33998",
    "hf": "https://huggingface.co/papers/2612.33998",
-   "score": 1.2784,
+   "score": 1.1628,
    "tldr": "Bu makale, robotik sistemlerde temel modellerin (foundation model) tahminlerini güvenilir fiziksel işlemlere dönüştüren çalışma zamanı (runtime) sistemlerini 'embodied agent harness' (somutlaştırılmış ajan donanımı) olarak tanımlayarak birleşik bir mimari çerçeve sunar. Çalışma, eylem temellendirme (action grounding), sürekli etkileşim (continuous interaction) ve deneyim dönüşümü (experience transformation) olmak üzere üç temel boşluğu analiz eder. Sonuç olarak, genel amaçlı robotların güvenilir bir şekilde uzun vadeli deployment (konuşlandırma) yapabilmesi için model-donanım birlikte evrimleşmesi gerektiğini vurgular.",
    "detail": "### Problem\nTemel modeller (dil, vizyon-dil, vizyomotor ve dünya modelleri) robotik sistemlerin yeteneklerini büyük ölçüde artırmış olsa da, model tahminlerinin güvenilir fiziksel operasyonlara çevrilmesi çevredeki çalışma zamanı sistemine bağlıdır. Dijital ajanların aksine somutlaştırılmış ajanlar sürekli fiziksel dinamikler, kısmi gözlemlenebilirlik (partial observability), donanım heterojenliği ve geri dönüşü olmayan riskler altında çalışmak zorundadır. Ancak bu mekanizmalar şu ana kadar robotik boru hatlarında (pipelines) dağınık halde kalmış ve birleşik bir mimari perspektiften yoksun olmuştur.\n\n### Yöntem\nBu çalışma, 'embodied agent harness' kavramını birinci sınıf bir mimari araştırma nesnesi olarak kurar ve delibaratif akıl yürütmeyi düşük seviyeli kontrolle bağlayan kapalı çevrim (closed-loop) analitik bir çerçeve geliştirir. Tasarım uzayı üç temel boşluk etrafında ayrıştırılır: (i) Eylem temellendirme boşluğu (modellerin çıkışlarını simülasyon-gerçek backend'ler arasında fiziksel olarak yapılabilir eylemlere dönüştürme), (ii) Sürekli etkileşim boşluğu (hata kurtarma ile durumsal çoklu zaman ölçekli yürütmeyi sürdürme), ve (iii) Deneyim dönüşümü boşluğu (epizodik belleği çalışma zamanı adaptasyonuna ve sürekli veri döngülerine dönüştürme).\n\n### Sonuçlar\nÇalışma, çok boyutlu değerlendirme metriklerini sentezlemekte ve mevcut benchmark (kıyaslama) kapsamını inceleyerek kapalı çevrim performansında model ve donanım katkılarının ayrıştırılmasındaki kalıcı sınırlamaları tespit etmektedir. Temel modeller ilerlese de, genel amaçlı robotların laboratuvar denemelerinden uzun vadeli konuşlandırmaya taşınması, doğrulanabilir güvenlik ve kanıta dayalı adaptasyon gerektiren sistem düzeyinde bir zorluk olarak kalmaktadır.\n\n### Sınırlamalar ve Notlar\nÇıkarım gecikmesi (inference latency), model çıkarımı sırasında çevrenin değişmesi nedeniyle gözlem ve önerilen eylemleri güncelliğini yitirmiş hale getirebilir. Ayrıca, semantik olarak uygun kararlar, yürütme kısıtları ve sonuçları doğrulanmadığı sürece güvenli fiziksel davranış garanti etmez.",
    "abstract_tr": "Dil, vizyon-dil, vizyomotor ve dünya-eylem modellerini içeren temel modeller, robotik sistemlerin yeteneklerini önemli ölçüde genişletmiştir. Bununla birlikte, koşullu model tahminlerinin güvenilir fiziksel operasyona çevrilmesi, somutlaştırılmış ajan donanımı olarak adlandırdığımız çevreleyen çalışma zamanı sistemine bağlıdır. Ayrık, büyük ölçüde geri alınabilir yazılım ortamlarındaki saf dijital ajan donanımlarının aksine, somutlaştırılmış donanımlar sürekli dinamikler, kısmi gözlemlenebilirlik, donanım heterojenliği ve geri dönüşü olmayan riskler altında fiziksel dünya ile etkileşime aracılık eder. Yine de somutlaştırılmış ajanları destekleyen çalışma zamanı mekanizmaları, birleşik bir mimari perspektif olmaksızın robotik boru hatları ve uygulama ekleri arasında parçalanmış kalmaktadır. Bu çalışma, somutlaştırılmış ajan donanımını birinci sınıf bir mimari araştırma nesnesi olarak kurar ve delibaratif akıl yürütmeyi düşük seviyeli kontrolle bağlayan kapalı çevrim analitik bir çerçeve geliştirir.",
@@ -3775,7 +3804,7 @@
    "url": "https://arxiv.org/abs/2612.41154",
    "pdf": "https://arxiv.org/pdf/2612.41154",
    "hf": "https://huggingface.co/papers/2612.41154",
-   "score": 1.2763
+   "score": 1.1609
   },
   {
    "id": "2612.41152",
@@ -3806,7 +3835,7 @@
    "url": "https://arxiv.org/abs/2612.41152",
    "pdf": "https://arxiv.org/pdf/2612.41152",
    "hf": "https://huggingface.co/papers/2612.41152",
-   "score": 1.2761
+   "score": 1.1607
   },
   {
    "id": "2612.41145",
@@ -3836,7 +3865,7 @@
    "url": "https://arxiv.org/abs/2612.41145",
    "pdf": "https://arxiv.org/pdf/2612.41145",
    "hf": "https://huggingface.co/papers/2612.41145",
-   "score": 1.2748
+   "score": 1.1595
   },
   {
    "id": "2612.41140",
@@ -3865,7 +3894,7 @@
    "url": "https://arxiv.org/abs/2612.41140",
    "pdf": "https://arxiv.org/pdf/2612.41140",
    "hf": "https://huggingface.co/papers/2612.41140",
-   "score": 1.2745
+   "score": 1.1592
   },
   {
    "id": "2612.41138",
@@ -3891,7 +3920,7 @@
    "url": "https://arxiv.org/abs/2612.41138",
    "pdf": "https://arxiv.org/pdf/2612.41138",
    "hf": "https://huggingface.co/papers/2612.41138",
-   "score": 1.2744
+   "score": 1.1591
   },
   {
    "id": "2612.41130",
@@ -3917,7 +3946,7 @@
    "url": "https://arxiv.org/abs/2612.41130",
    "pdf": "https://arxiv.org/pdf/2612.41130",
    "hf": "https://huggingface.co/papers/2612.41130",
-   "score": 1.273
+   "score": 1.1578
   },
   {
    "id": "2612.41124",
@@ -3941,7 +3970,7 @@
    "url": "https://arxiv.org/abs/2612.41124",
    "pdf": "https://arxiv.org/pdf/2612.41124",
    "hf": "https://huggingface.co/papers/2612.41124",
-   "score": 1.2721
+   "score": 1.1571
   },
   {
    "id": "2612.35523",
@@ -3971,7 +4000,7 @@
    "url": "https://arxiv.org/abs/2612.35523",
    "pdf": "https://arxiv.org/pdf/2612.35523",
    "hf": "https://huggingface.co/papers/2612.35523",
-   "score": 1.2702
+   "score": 1.1553
   },
   {
    "id": "2612.38977",
@@ -3997,36 +4026,7 @@
    "url": "https://arxiv.org/abs/2612.38977",
    "pdf": "https://arxiv.org/pdf/2612.38977",
    "hf": "https://huggingface.co/papers/2612.38977",
-   "score": 1.2694
-  },
-  {
-   "id": "2612.37438",
-   "title": "Roll-JEPA: Compressing the World Without Losing Control",
-   "authors": [
-    "Fan Yang",
-    "Yuting Su",
-    "Yuncheng You",
-    "Zesen Gan",
-    "Fugui Fan",
-    "Ningyuan Zhao",
-    "Xiaobo Wang",
-    "Peiguang Jing"
-   ],
-   "abstract": "Learning compact representations for robot manipulation requires suppressing task-irrelevant variation while preserving information essential for control. We introduce Roll-JEPA, a simple and efficient Joint-Embedding Predictive Architecture for implicit representation compression. Roll-JEPA jointly optimizes two complementary objectives. Future prediction encourages compactness by suppressing unpredictable variations, while action supervision preserves control-relevant information and counteracts representation collapse. This design enables end-to-end training without separate target networks or explicit anti-collapse regularization. Roll-JEPA factorizes future latent prediction into successive updates conditioned on short blocks of expert actions. We establish conditions under which a constant encoder is suboptimal and bound the fraction of feature variance attributable to appearance changes. We evaluate Roll-JEPA on five simulation benchmarks and two real-world tasks. With 20M parameters at inference, Roll-JEPA achieves 96.7\\% success across 40 LIBERO tasks after two hours of training on one RTX~5090. It also achieves 64.3\\% on DexJoCo and 86.3\\%/83.7\\% on RoboTwin~2.0. On LIBERO, future prediction reduces the effective rank of the feature covariance by 79\\% while improving success by 4.17 percentage points. Using only the top 32 of 384 principal components, the policy succeeds in 113 of 120 trials. These findings suggest that small robot policies can achieve competitive performance with compact representations of the world. Homepage: https://teee000.github.io/Roll-JEPA/{https://teee000.github.io/Roll-JEPA/} \\quad Code: https://github.com/teee000/Roll-JEPA/{https://github.com/teee000/Roll-JEPA}",
-   "published": "2026-12-22T19:00:00Z",
-   "upvotes": 7,
-   "github": "https://github.com/teee000/Roll-JEPA",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "hw",
-    "robot"
-   ],
-   "url": "https://arxiv.org/abs/2612.37438",
-   "pdf": "https://arxiv.org/pdf/2612.37438",
-   "hf": "https://huggingface.co/papers/2612.37438",
-   "score": 1.2694
+   "score": 1.1546
   },
   {
    "id": "2612.41081",
@@ -4052,7 +4052,7 @@
    "url": "https://arxiv.org/abs/2612.41081",
    "pdf": "https://arxiv.org/pdf/2612.41081",
    "hf": "https://huggingface.co/papers/2612.41081",
-   "score": 1.2645
+   "score": 1.1501
   },
   {
    "id": "2612.36561",
@@ -4108,7 +4108,7 @@
    "url": "https://arxiv.org/abs/2612.36561",
    "pdf": "https://arxiv.org/pdf/2612.36561",
    "hf": "https://huggingface.co/papers/2612.36561",
-   "score": 1.2628
+   "score": 1.1486
   },
   {
    "id": "2612.41068",
@@ -4142,7 +4142,7 @@
    "url": "https://arxiv.org/abs/2612.41068",
    "pdf": "https://arxiv.org/pdf/2612.41068",
    "hf": "https://huggingface.co/papers/2612.41068",
-   "score": 1.2623
+   "score": 1.1481
   },
   {
    "id": "2612.41065",
@@ -4171,7 +4171,7 @@
    "url": "https://arxiv.org/abs/2612.41065",
    "pdf": "https://arxiv.org/pdf/2612.41065",
    "hf": "https://huggingface.co/papers/2612.41065",
-   "score": 1.2621
+   "score": 1.1479
   },
   {
    "id": "2612.41059",
@@ -4195,7 +4195,7 @@
    "url": "https://arxiv.org/abs/2612.41059",
    "pdf": "https://arxiv.org/pdf/2612.41059",
    "hf": "https://huggingface.co/papers/2612.41059",
-   "score": 1.2602
+   "score": 1.1462
   },
   {
    "id": "2612.41051",
@@ -4225,7 +4225,7 @@
    "url": "https://arxiv.org/abs/2612.41051",
    "pdf": "https://arxiv.org/pdf/2612.41051",
    "hf": "https://huggingface.co/papers/2612.41051",
-   "score": 1.2588
+   "score": 1.1449
   },
   {
    "id": "2612.41040",
@@ -4250,7 +4250,7 @@
    "url": "https://arxiv.org/abs/2612.41040",
    "pdf": "https://arxiv.org/pdf/2612.41040",
    "hf": "https://huggingface.co/papers/2612.41040",
-   "score": 1.2573
+   "score": 1.1436
   },
   {
    "id": "2612.41004",
@@ -4278,7 +4278,7 @@
    "url": "https://arxiv.org/abs/2612.41004",
    "pdf": "https://arxiv.org/pdf/2612.41004",
    "hf": "https://huggingface.co/papers/2612.41004",
-   "score": 1.2515
+   "score": 1.1383
   },
   {
    "id": "2612.40991",
@@ -4307,7 +4307,7 @@
    "url": "https://arxiv.org/abs/2612.40991",
    "pdf": "https://arxiv.org/pdf/2612.40991",
    "hf": "https://huggingface.co/papers/2612.40991",
-   "score": 1.2502
+   "score": 1.1371
   },
   {
    "id": "2612.40989",
@@ -4333,7 +4333,7 @@
    "url": "https://arxiv.org/abs/2612.40989",
    "pdf": "https://arxiv.org/pdf/2612.40989",
    "hf": "https://huggingface.co/papers/2612.40989",
-   "score": 1.2499
+   "score": 1.1368
   },
   {
    "id": "2612.40975",
@@ -4365,7 +4365,7 @@
    "url": "https://arxiv.org/abs/2612.40975",
    "pdf": "https://arxiv.org/pdf/2612.40975",
    "hf": "https://huggingface.co/papers/2612.40975",
-   "score": 1.2479
+   "score": 1.1351
   },
   {
    "id": "2612.35112",
@@ -4391,7 +4391,7 @@
    "url": "https://arxiv.org/abs/2612.35112",
    "pdf": "https://arxiv.org/pdf/2612.35112",
    "hf": "https://huggingface.co/papers/2612.35112",
-   "score": 1.2469
+   "score": 1.1341
   },
   {
    "id": "2612.40961",
@@ -4421,7 +4421,7 @@
    "url": "https://arxiv.org/abs/2612.40961",
    "pdf": "https://arxiv.org/pdf/2612.40961",
    "hf": "https://huggingface.co/papers/2612.40961",
-   "score": 1.2443
+   "score": 1.1318
   },
   {
    "id": "2612.40959",
@@ -4451,7 +4451,7 @@
    "url": "https://arxiv.org/abs/2612.40959",
    "pdf": "https://arxiv.org/pdf/2612.40959",
    "hf": "https://huggingface.co/papers/2612.40959",
-   "score": 1.2436
+   "score": 1.1311
   },
   {
    "id": "2612.40950",
@@ -4477,7 +4477,7 @@
    "url": "https://arxiv.org/abs/2612.40950",
    "pdf": "https://arxiv.org/pdf/2612.40950",
    "hf": "https://huggingface.co/papers/2612.40950",
-   "score": 1.2417
+   "score": 1.1294
   },
   {
    "id": "2612.40948",
@@ -4506,7 +4506,7 @@
    "url": "https://arxiv.org/abs/2612.40948",
    "pdf": "https://arxiv.org/pdf/2612.40948",
    "hf": "https://huggingface.co/papers/2612.40948",
-   "score": 1.2412
+   "score": 1.1289
   }
  ]
 }
