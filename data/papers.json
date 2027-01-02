@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T22:04:42Z",
+ "generated_at": "2027-01-02T11:16:14Z",
  "items": [
   {
    "id": "2612.51192",
@@ -16,7 +16,7 @@
    ],
    "abstract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine successful video futures can also improve their action predictions, and (2) the correctness of imagined videos is easier to assess than that of actions, as it can be directly evaluated through multimodal understanding without physical execution. Building on these insights, we present DreamOne, a test-time self-improvement framework that leverages the video generation and understanding capabilities of unified WAMs for self-rewarded video dreaming. Specifically, DreamOne generates imagined future trajectories for unseen tasks and uses video understanding to evaluate and select successful rollouts. These selected videos are then incorporated into test-time finetuning, without requiring additional action demonstrations or physical interactions. Extensive experiments in simulation and real-world Franka manipulation demonstrate that DreamOne substantially improves generalization to unseen tasks while preserving existing capabilities, with further gains from iterative self-improvement. We further show that video-only training exhibits favorable scaling behavior and enables efficient adaptation without action labels, suggesting a promising direction for training general multimodal models beyond WAMs.",
    "published": "2026-12-30T19:00:00Z",
-   "upvotes": 33,
+   "upvotes": 41,
    "github": "https://github.com/jyzhang1208/DreamOne",
    "source": "hf",
    "categories": [],
@@ -54,7 +54,68 @@
    "url": "https://arxiv.org/abs/2612.51192",
    "pdf": "https://arxiv.org/pdf/2612.51192",
    "hf": "https://huggingface.co/papers/2612.51192",
-   "score": 3.2152
+   "score": 2.8998
+  },
+  {
+   "id": "2612.48821",
+   "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+   "authors": [
+    "Yuhan Guo",
+    "Pengfei Wang",
+    "Qiankun Shi",
+    "Feng Ji",
+    "Wang Qi",
+    "Yidong He",
+    "Sicong Xie",
+    "Guannan Zhang"
+   ],
+   "abstract": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.",
+   "published": "2026-12-29T19:00:00Z",
+   "upvotes": 108,
+   "github": "https://github.com/Accio-org/SkyCUA",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nBilgisayar kullanım ajanları, ekran görüntüsü girdilerini eylemlere dönüştürmek için vision-language model (VLM) mimarilerine güvenmektedir. Her tıklama ve etkileşimden önce açık bir akıl yürütme izi (reasoning trace) üretmek, eylemin yürütülmesini geciktirerek özellikle gerçek zamanlı oyunlarda ve reaktif görevlerde hareketli hedeflerin kaçırılmasına yol açmaktadır. Mevcut yaklaşımlarda açık akıl yürütmenin devre dışı bırakılması görev tamamlama oranını ciddi biçimde düşürmektedir. Doğrudan eylem tahmini (direct action prediction) decoding (çözümleme) süresini azaltsa da, ajanların karmaşık kararların arkasındaki stratejiyi öğrenmesini zorlaştırmaktadır. SkyCUA, tek adımlı hızlı yürütme hızını yakalarken açık akıl yürütmenin karar kalitesini korumayı hedeflemektedir.\n\n### Yöntem\nÖnerilen SkyCUA çerçevesi, paylaşılan dondurulmuş bir VLM omurgası üzerinde çalışan hızlı bir eylem politikası ile yavaş bir akıl yürütme politikasını birleştirir. Mimari dört aşamalı bir yapı kurar: İlk olarak, düşük sıralı adaptörler (LoRA) ve öğrenilen düşünme yuvaları (thinking slots) kullanılarak tek bir forward pass (ileri besleme) ile kompakt bir eylem durumu üretilir. İkinci aşamada, mekânsal konumlandırma için signed attention fusion (işaretli dikkat birleştirme) ve yerel iyileştirme başlıkları kullanılarak koordinatlar piksel hassasiyetine yakın bir şekilde belirlenir. Üçüncü aşamada, yavaş öğretmen modelin eylem öncesi gizli durumu (pre-action hidden state), hızlı eylem yuvasına damıtılarak (distillation) hızlı politikanın gerekçe üretmeden hareket etmesi sağlanır. Dördüncü aşamada ise hızlı-yavaş iş birliği (fast-slow collaboration) mekanizması, zor adımlarda dondurulmuş yavaş modelin devreye girmesine ve sonraki adımlar için kısa bir plan (short plan) bırakmasına olanak tanır.\n\n### Sonuçlar\nAim Trainer üzerinde yapılan testlerde SkyCUA-9B, hedef başına ortalama yanıt süresini yerel akıl yürütmeye kıyasla 2.091 milisaniyeden 208.3 milisaniyeye düşürmüştür. WebArena-282 benchmark testinde SkyCUA-27B, görev tamamlama oranını %54.26'dan %62.77'ye çıkarırken görev başına model süresini 134.0 saniyeden 32.8 saniyeye indirmiştir. Ayrıca sistem OSWorld-50 üzerinde %65.62 ve ScaleWoB-162 üzerinde %84.57 başarı oranına ulaşmıştır.\n\n### Sınırlamalar ve Notlar\nÇalışma, gerçek zamanlı oyunlar ve statik konumlandırma senaryolarındaki bazı sınırları karakterize etmektedir. İki politika arasındaki iletişim ve plan devri (plan handoff), karmaşık çok adımlı görevlerde stratejik kararların doğru aktarılmasına bağlıdır. Pratik çıkarım olarak, bu çift hızlı yaklaşım, hem düşük gecikme hem de yüksek karar kalitesi gerektiren GUI (grafik arayüzü) ajanları için güçlü bir denge sağlamaktadır.",
+   "why": "Bu çalışma, bilgisayar görüşü ajanlarında çıkarım süresini (inference time) dramatik biçimde azaltırken GUI (grafik kullanıcı arayüzü) üzerinde piksel hassasiyetinde eylem tahminini korumak için tasarlanmış yenilikçi bir gizli durum damıtma (hidden-state distillation) ve çift hızlı (dual-speed) mimari sunmaktadır.",
+   "terms": [
+    {
+     "term": "vision-language model",
+     "tr": "görüntü-dil modeli",
+     "def": "Görsel ve metinsel verileri aynı anda işleyerek ortak bir temsil uzayında çalışan yapay zeka modeli."
+    },
+    {
+     "term": "inference time",
+     "tr": "çıkarım süresi",
+     "def": "Eğitilmiş bir modelin yeni bir girdi alarak tahmin veya eylem üretmesi için geçen süre."
+    },
+    {
+     "term": "distillation",
+     "tr": "damıtma",
+     "def": "Daha büyük veya yavaş bir modelin (öğretmen) öğrendiği bilgilerin, daha küçük veya hızlı bir modele (öğrenci) aktarılması süreci."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Bir sinir ağının temel özellik çıkarımını gerçekleştiren ana mimari bileşeni."
+    },
+    {
+     "term": "forward pass",
+     "tr": "ileri besleme",
+     "def": "Girdinin sinir ağının katmanlarından baştan sona geçirilerek bir tahmin üretilmesi aşaması."
+    }
+   ],
+   "tldr": "Bu makale, vision-language model (görüntü-dil modeli) tabanlı bilgisayar kullanım ajanlarında her tıklama öncesi metinsel akıl yürütme (reasoning trace) yapmaktan kaynaklanan yüksek latency (gecikme) sorununu çözen, çift hızlı (dual-speed) bir çerçeve olan SkyCUA'yı sunmaktadır. Yöntem, ortak bir frozen backbone (dondurulmuş omurga ağ) üzerinde doğrudan eylem tahmini ile açık akıl yürütmeyi birleştirerek çok adımlı benchmark'larda (kıyaslama testleri) çıkarım süresini (inference time) önemli ölçüde düşürürken başarı oranını artırmaktadır. SkyCUA, hızlı politika ile yavaş öğretmen modelin gizli durumlarını (hidden state) damıtarak (distillation) çalışır.",
+   "abstract_tr": "Bilgisayar kullanım ajanları, ekran görüntülerinin eylemlerle eşleştirilmesi için vision-language model (görüntü-dil modeli) yapılarına dayanır. Her tıklamadan önce bir akıl yürütme izi (reasoning trace) üretmek, yürütmeyi geciktirir. Bu çalışmada, paylaşılan dondurulmuş bir omurga ağ (frozen backbone) üzerinde açık akıl yürütmeyi korurken doğrudan eylem tahminini öğrenen çift hızlı (dual-speed) bir çerçeve olan SkyCUA sunulmaktadır. İlk olarak, öğrenilen düşünme yuvaları ve yapılandırılmış başlıklar, hızlı bir politikanın tek bir ileri beslemede (forward pass) tıklamaları tahmin etmesini sağlar. İkinci olarak, yavaş bir öğretmenin eylem öncesi gizli durumu (pre-action hidden state), hızlı eylem yuvasına damıtılır (distill), böylece hızlı politika bir gerekçe üretmeden hareket edebilir. Üçüncü olarak, hızlı-yavaş iş birliği, zor adımları dondurulmuş modele yönlendirerek eylem almasını ve sonraki hızlı adımlar için kısa bir plan bırakmasını sağlar. SkyCUA; reaktif görevlerde ve gerçek zamanlı oyunlarda yanıt sürelerini kısaltır. Masaüstü, web ve mobil web görevlerinde, çıkarım süresini (inference time) tutarlı bir şekilde azaltır ve çoğu çok adımlı kıyaslama testinde (benchmark) yerel akıl yürütmeyi geride bırakır.",
+   "methods": [
+    "distillation"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.48821",
+   "pdf": "https://arxiv.org/pdf/2612.48821",
+   "hf": "https://huggingface.co/papers/2612.48821",
+   "score": 2.6006
   },
   {
    "id": "2612.48994",
@@ -104,68 +165,7 @@
    "url": "https://arxiv.org/abs/2612.48994",
    "pdf": "https://arxiv.org/pdf/2612.48994",
    "hf": "https://huggingface.co/papers/2612.48994",
-   "score": 2.9799
-  },
-  {
-   "id": "2612.48821",
-   "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
-   "authors": [
-    "Yuhan Guo",
-    "Pengfei Wang",
-    "Qiankun Shi",
-    "Feng Ji",
-    "Wang Qi",
-    "Yidong He",
-    "Sicong Xie",
-    "Guannan Zhang"
-   ],
-   "abstract": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass. Second, we distill a slow teacher's pre-action hidden state into the fast action slot so the fast policy can act without generating a rationale. Third, fast-slow collaboration routes difficult steps to the frozen model to act and leave a short plan for subsequent fast steps. SkyCUA reduces response times on reactive tasks and in real-time games. Across desktop, web, and mobile web tasks, it consistently reduces inference time and outperforms native reasoning on most multi-step benchmarks.",
-   "published": "2026-12-29T19:00:00Z",
-   "upvotes": 70,
-   "github": "https://github.com/Accio-org/SkyCUA",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nBilgisayar kullanım ajanları, ekran görüntüsü girdilerini eylemlere dönüştürmek için vision-language model (VLM) mimarilerine güvenmektedir. Her tıklama ve etkileşimden önce açık bir akıl yürütme izi (reasoning trace) üretmek, eylemin yürütülmesini geciktirerek özellikle gerçek zamanlı oyunlarda ve reaktif görevlerde hareketli hedeflerin kaçırılmasına yol açmaktadır. Mevcut yaklaşımlarda açık akıl yürütmenin devre dışı bırakılması görev tamamlama oranını ciddi biçimde düşürmektedir. Doğrudan eylem tahmini (direct action prediction) decoding (çözümleme) süresini azaltsa da, ajanların karmaşık kararların arkasındaki stratejiyi öğrenmesini zorlaştırmaktadır. SkyCUA, tek adımlı hızlı yürütme hızını yakalarken açık akıl yürütmenin karar kalitesini korumayı hedeflemektedir.\n\n### Yöntem\nÖnerilen SkyCUA çerçevesi, paylaşılan dondurulmuş bir VLM omurgası üzerinde çalışan hızlı bir eylem politikası ile yavaş bir akıl yürütme politikasını birleştirir. Mimari dört aşamalı bir yapı kurar: İlk olarak, düşük sıralı adaptörler (LoRA) ve öğrenilen düşünme yuvaları (thinking slots) kullanılarak tek bir forward pass (ileri besleme) ile kompakt bir eylem durumu üretilir. İkinci aşamada, mekânsal konumlandırma için signed attention fusion (işaretli dikkat birleştirme) ve yerel iyileştirme başlıkları kullanılarak koordinatlar piksel hassasiyetine yakın bir şekilde belirlenir. Üçüncü aşamada, yavaş öğretmen modelin eylem öncesi gizli durumu (pre-action hidden state), hızlı eylem yuvasına damıtılarak (distillation) hızlı politikanın gerekçe üretmeden hareket etmesi sağlanır. Dördüncü aşamada ise hızlı-yavaş iş birliği (fast-slow collaboration) mekanizması, zor adımlarda dondurulmuş yavaş modelin devreye girmesine ve sonraki adımlar için kısa bir plan (short plan) bırakmasına olanak tanır.\n\n### Sonuçlar\nAim Trainer üzerinde yapılan testlerde SkyCUA-9B, hedef başına ortalama yanıt süresini yerel akıl yürütmeye kıyasla 2.091 milisaniyeden 208.3 milisaniyeye düşürmüştür. WebArena-282 benchmark testinde SkyCUA-27B, görev tamamlama oranını %54.26'dan %62.77'ye çıkarırken görev başına model süresini 134.0 saniyeden 32.8 saniyeye indirmiştir. Ayrıca sistem OSWorld-50 üzerinde %65.62 ve ScaleWoB-162 üzerinde %84.57 başarı oranına ulaşmıştır.\n\n### Sınırlamalar ve Notlar\nÇalışma, gerçek zamanlı oyunlar ve statik konumlandırma senaryolarındaki bazı sınırları karakterize etmektedir. İki politika arasındaki iletişim ve plan devri (plan handoff), karmaşık çok adımlı görevlerde stratejik kararların doğru aktarılmasına bağlıdır. Pratik çıkarım olarak, bu çift hızlı yaklaşım, hem düşük gecikme hem de yüksek karar kalitesi gerektiren GUI (grafik arayüzü) ajanları için güçlü bir denge sağlamaktadır.",
-   "why": "Bu çalışma, bilgisayar görüşü ajanlarında çıkarım süresini (inference time) dramatik biçimde azaltırken GUI (grafik kullanıcı arayüzü) üzerinde piksel hassasiyetinde eylem tahminini korumak için tasarlanmış yenilikçi bir gizli durum damıtma (hidden-state distillation) ve çift hızlı (dual-speed) mimari sunmaktadır.",
-   "terms": [
-    {
-     "term": "vision-language model",
-     "tr": "görüntü-dil modeli",
-     "def": "Görsel ve metinsel verileri aynı anda işleyerek ortak bir temsil uzayında çalışan yapay zeka modeli."
-    },
-    {
-     "term": "inference time",
-     "tr": "çıkarım süresi",
-     "def": "Eğitilmiş bir modelin yeni bir girdi alarak tahmin veya eylem üretmesi için geçen süre."
-    },
-    {
-     "term": "distillation",
-     "tr": "damıtma",
-     "def": "Daha büyük veya yavaş bir modelin (öğretmen) öğrendiği bilgilerin, daha küçük veya hızlı bir modele (öğrenci) aktarılması süreci."
-    },
-    {
-     "term": "backbone",
-     "tr": "omurga ağ",
-     "def": "Bir sinir ağının temel özellik çıkarımını gerçekleştiren ana mimari bileşeni."
-    },
-    {
-     "term": "forward pass",
-     "tr": "ileri besleme",
-     "def": "Girdinin sinir ağının katmanlarından baştan sona geçirilerek bir tahmin üretilmesi aşaması."
-    }
-   ],
-   "tldr": "Bu makale, vision-language model (görüntü-dil modeli) tabanlı bilgisayar kullanım ajanlarında her tıklama öncesi metinsel akıl yürütme (reasoning trace) yapmaktan kaynaklanan yüksek latency (gecikme) sorununu çözen, çift hızlı (dual-speed) bir çerçeve olan SkyCUA'yı sunmaktadır. Yöntem, ortak bir frozen backbone (dondurulmuş omurga ağ) üzerinde doğrudan eylem tahmini ile açık akıl yürütmeyi birleştirerek çok adımlı benchmark'larda (kıyaslama testleri) çıkarım süresini (inference time) önemli ölçüde düşürürken başarı oranını artırmaktadır. SkyCUA, hızlı politika ile yavaş öğretmen modelin gizli durumlarını (hidden state) damıtarak (distillation) çalışır.",
-   "abstract_tr": "Bilgisayar kullanım ajanları, ekran görüntülerinin eylemlerle eşleştirilmesi için vision-language model (görüntü-dil modeli) yapılarına dayanır. Her tıklamadan önce bir akıl yürütme izi (reasoning trace) üretmek, yürütmeyi geciktirir. Bu çalışmada, paylaşılan dondurulmuş bir omurga ağ (frozen backbone) üzerinde açık akıl yürütmeyi korurken doğrudan eylem tahminini öğrenen çift hızlı (dual-speed) bir çerçeve olan SkyCUA sunulmaktadır. İlk olarak, öğrenilen düşünme yuvaları ve yapılandırılmış başlıklar, hızlı bir politikanın tek bir ileri beslemede (forward pass) tıklamaları tahmin etmesini sağlar. İkinci olarak, yavaş bir öğretmenin eylem öncesi gizli durumu (pre-action hidden state), hızlı eylem yuvasına damıtılır (distill), böylece hızlı politika bir gerekçe üretmeden hareket edebilir. Üçüncü olarak, hızlı-yavaş iş birliği, zor adımları dondurulmuş modele yönlendirerek eylem almasını ve sonraki hızlı adımlar için kısa bir plan bırakmasını sağlar. SkyCUA; reaktif görevlerde ve gerçek zamanlı oyunlarda yanıt sürelerini kısaltır. Masaüstü, web ve mobil web görevlerinde, çıkarım süresini (inference time) tutarlı bir şekilde azaltır ve çoğu çok adımlı kıyaslama testinde (benchmark) yerel akıl yürütmeyi geride bırakır.",
-   "methods": [
-    "distillation"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.48821",
-   "pdf": "https://arxiv.org/pdf/2612.48821",
-   "hf": "https://huggingface.co/papers/2612.48821",
-   "score": 2.8072
+   "score": 2.5973
   },
   {
    "id": "2612.51119",
@@ -182,7 +182,7 @@
    ],
    "abstract": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error. A reactive takeover teaches recovery at error onset. We reset and replay to the selected state. In simulation, the frozen policy or a program supplies new actions. On hardware, the policy or a human takes over. We mask replayed actions and local defects, train on the remaining segments alongside demonstrations and earlier corrections, and repeat with the updated policy. Across 50 RoboTwin 2.0 tasks, two rounds raise π_{0.5} success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random. On five physical tasks, average success rises from 14% to 67% in Round 1 and 84% in Round 2.",
    "published": "2026-12-30T19:00:00Z",
-   "upvotes": 20,
+   "upvotes": 22,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -220,7 +220,7 @@
    "url": "https://arxiv.org/abs/2612.51119",
    "pdf": "https://arxiv.org/pdf/2612.51119",
    "hf": "https://huggingface.co/papers/2612.51119",
-   "score": 2.7843
+   "score": 2.4687
   },
   {
    "id": "2612.47620",
@@ -230,7 +230,7 @@
    ],
    "abstract": "Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. During hospitalization, this challenge is compounded by the high temporal density and irregular timing of diverse clinical observations and therapeutic interventions. Here we present LYNIC, a medical world model that learns the dynamics of inpatient clinical trajectories. We assembled a corpus of 506.4 million clinical events, and pretrained LYNIC on 2.09 million stays from 1.49 million patients. LYNIC learns a unified representation space encompassing over 53,000 standardized clinical concepts spanning diagnoses, medications, laboratory tests, examinations and procedures, alongside free-text clinical narratives. Through self-supervised learning, LYNIC predicts the timing of the next clinical event and its representation in this shared space. At inference, LYNIC combines observed and predicted event embeddings to form a unified patient representation. To assess the generalizability of these patient representations, we evaluated LYNIC on 606 prediction and retrieval tasks across 10 clinical task families involving 37,074 patients from two hospital cohorts. Frozen LYNIC representations supported a broad range of clinical applications, spanning patient phenotyping, clinical risk assessment and outcome prediction during and after hospitalization. Beyond clinical prediction, we demonstrate the potential of LYNIC as a clinical search engine for identifying patients with similar clinical trajectories and retrieving candidate cohorts based on free-text eligibility criteria. By learning transferable patient representations from longitudinal clinical records, LYNIC provides a foundation for advancing clinical prediction and data-driven medical research.",
    "published": "2026-12-29T19:00:00Z",
-   "upvotes": 71,
+   "upvotes": 72,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -269,7 +269,110 @@
    "url": "https://arxiv.org/abs/2612.47620",
    "pdf": "https://arxiv.org/pdf/2612.47620",
    "hf": "https://huggingface.co/papers/2612.47620",
-   "score": 2.6757
+   "score": 2.3371
+  },
+  {
+   "id": "2612.49973",
+   "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+   "authors": [
+    "Cai Xu",
+    "Zheyuan Yang",
+    "Yilun Zhao"
+   ],
+   "abstract": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
+   "published": "2026-12-30T19:00:00Z",
+   "upvotes": 28,
+   "github": "https://github.com/SlowGuess/Abforge",
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "rl"
+   ],
+   "tags": [],
+   "url": "https://arxiv.org/abs/2612.49973",
+   "pdf": "https://arxiv.org/pdf/2612.49973",
+   "hf": "https://huggingface.co/papers/2612.49973",
+   "score": 2.2171,
+   "tldr": "Bu makale, büyük dil modellerinin (large language models - LLM) bilimsel makalelerdeki ablasyon (bileşen çıkarma) çalışmalarını tasarlama yeteneğini geliştiren AbForge çerçevesini sunmaktadır. Yöntem, eksik deney detaylarını tam metinlerden kurtararak ve denetimli ince ayar (supervised fine-tuning - SFT) ile pekiştirmeli öğrenme (reinforcement learning - RL) kullanarak Qwen-3-8B modelini eğitmektedir. Sonuç olarak önerilen AbForge-8B modeli, iki temel ablasyon görevinde önceki açık kaynaklı modelleri geride bırakmaktadır.",
+   "detail": "### Problem\nAblasyon çalışmaları, bir yöntemin başarısından hangi bileşenlerin sorumlu olduğunu izole etmek için bilimsel araştırmaların temel taşını oluşturur. Ancak titiz bir ablasyon tasarımı; hipotezler, değişken izolasyonu, karşılaştırma adilliği ve değerlendirme kriterleri açısından oldukça zahmetli ve entelektüel açıdan zorlayıcıdır. Mevcut araştırmalar ya tekil ablasyon tasarımlarını değerlendirmekte ya da tam otomasyon hedeflemektedir ancak hiçbiri makale tabanlı ablasyon tasarımı için özel bir eğitim verisi veya sonradan eğitim (post-training) reçetesi sunmamaktadır. Ayrıca makalelerdeki ablasyon bölümleri eksiktir; neyin değiştirildiğini ve ne olduğunu söylerken temel yapılandırma (baseline configuration), eğitim protokolü ve veri setleri gibi detaylar metnin farklı yerlerinde kalır.\n\n### Yöntem\nYazarlar, ablasyon tasarımını iki bağımsız göreve ayırmaktadır: Ablasyon Hedefi Tespiti (Task 1) ve Ablasyon Deneyi Sentezi (Task 2). Bu görevler için AbForge adlı bir sonradan eğitim çerçevesi geliştirilmiştir. AbForge, 80.327 makaleyi ayrı ablasyon çalışmalarına bölerek eksik deneysel detayları tam metinden kurtarır ve denetim döngülü (audit-in-the-loop) bir sentez mekanizması kullanır. Bu döngüde bir üretici (generator) model sadece girdiyle taslak oluştururken, tam makaleyi gören bir denetçi (auditor) modeli eksik kontrolleri eleştirir. Elde edilen izler üzerinde Qwen-3-8B modeli SFT ve ardından göreve özel ödüllerle Grup Göreli Politika Optimizasyonu (Group Relative Policy Optimization - GRPO) ile eğitilerek AbForge-8B elde edilir.\n\n### Sonuçlar\nModelleri değerlendirmek için 40 bilgisayar bilimi alt alanından 1.000 uzman onaylı örnek içeren Ablation-Eval benchmark (kıyaslama) seti tanıtılmıştır. 200 örnekli alt küme üzerinde yapılan değerlendirmede AbForge-8B, Task 1 başarımını 45.8'den 59.2'ye, Task 2 başarımını ise 51.8'den 67.8'e yükseltmiştir. Bu skorlarla, kendisinden önce çıkan ve aralarında DeepSeek-V3.2 gibi çok daha büyük modellerin de bulunduğu tüm açık kaynaklı modelleri geride bırakmıştır. Ayrıca harici AbGen ve AblationBench kıyaslamalarında da baz modele (base model) göre iyileşme sağlanmıştır. Denetim döngüsünün kaldırılması Task 2 performansını 10.3 puan düşürmektedir.\n\n### Sınırlamalar ve Notlar\nÖnerilen yaklaşım, ablasyon çalışmalarının mantıksal geçerliliğini artırsa da, metin içi eksik bilgilerin kurtarılması büyük ölçekli veri setlerinde gürültü yaratabilir. Denetim döngüsünün varlığı eğitim maliyetini artırmasına rağmen karmaşık deney tasarımlarının sentezlenmesi için kritik bir öneme sahiptir.",
+   "abstract_tr": "Ablasyon çalışmaları, bir yöntemin sonuçlarından hangi bileşenlerin sorumlu olduğunu test eder. Bir tane tasarlamak iki karar gerektirir: neyin test edileceği ve yalnızca hedef faktörü değiştiren kontrollü bir karşılaştırmayla bunun nasıl test edileceği. Bu kararları Ablasyon Hedefi Tespiti ve Ablasyon Deneyi Sentezi olarak iki göreve formüle ediyor ve her ikisi için bir sonradan eğitim çerçevesi olan AbForge'u sunuyoruz. AbForge, ablasyon bölümlerinin dışarıda bıraktığı temel hatları (baseline) ve protokolleri kurtararak makalelerden eksiksiz ablasyon şartnamelerini yeniden oluşturur ve bir denetim döngüsüyle akıl yürütme izleri sentezler. Qwen-3-8B modelini bu izler üzerinde SFT ve ardından göreve özel ödüllerle GRPO ile eğiterek AbForge-8B'yi elde ediyoruz. Her iki görevi değerlendirmek için, hedefe özel derecelendirme ölçütlerine (rubric) sahip 1.000 uzman onaylı örnekten oluşan Ablation-Eval benchmark setini tanıtıyoruz. 200 örnekli bir değerlendirme alt kümesinde AbForge-8B, hedef tespitini 45.8'den 59.2'ye ve deney sentezini 51.8'den 67.8'e çıkararak, kendisinden önce piyasaya sürülen ve çok daha büyük olanlar dahil tüm değerlendirilen açık kaynaklı modelleri geride bırakmaktadır. Çalışma, kağıt tabanlı sonradan eğitimin güvenilir deneyler tasarlayan LLM'lere doğru bir yol olduğunu göstermektedir.",
+   "why": "Bu çalışma, bilgisayar görü modellerindeki bileşen katkılarını izole etmek için kullanılan ablasyon deneylerinin LLM ajanları tarafından otomatik ve bilimsel olarak tutarlı bir şekilde tasarlanmasını sağladığı için ilginçtir.",
+   "terms": [
+    {
+     "term": "ablation study",
+     "tr": "ablasyon çalışması (bileşen çıkarma çalışması)",
+     "def": "Bir yapay zeka modelinin veya yöntemin belirli bileşenlerinin performans üzerindeki etkisini izole etmek için yapılan deneyler."
+    },
+    {
+     "term": "supervised fine-tuning",
+     "tr": "denetimli ince ayar",
+     "def": "Önceden eğitilmiş bir modelin, etiketli örnekler kullanılarak belirli görevler için optimize edilmesi süreci."
+    },
+    {
+     "term": "group relative policy optimization",
+     "tr": "grup göreli politika optimizasyonu",
+     "def": "Pekiştirmeli öğrenme süreçlerinde model çıktılarını bir grup içindeki göreceli başarılarına göre optimize eden bir algoritma."
+    },
+    {
+     "term": "benchmark",
+     "tr": "kıyaslama",
+     "def": "Modellerin performansını standartlaştırılmış veri setleri ve metrikler üzerinden ölçmek için kullanılan değerlendirme aracı."
+    }
+   ]
+  },
+  {
+   "id": "2612.48539",
+   "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+   "authors": [
+    "Yingbo Xiao",
+    "Zhenyu Li",
+    "Bin Hu",
+    "Liujia Ma",
+    "Zhengwentai Sun",
+    "Mutian Xu",
+    "Yuantao Chen",
+    "Jiahao Chang"
+   ],
+   "abstract": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate. We argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting. Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D observations with complete meshes and geometrically verified poses for 61,062 object instances from over 1,000 indoor scenes. We use it to fine-tune the pose branch of ReconViaGen-Occ, an object model that generates posed meshes from RGB-D views and achieves state-of-the-art surface accuracy on SCANnotate++ and ADT Static. Geometric alignment then refines the mesh poses against the input views, and a coding agent builds the rest of the scene around the aligned meshes with per-object error feedback. On ScanNet++ rooms, ReconViaGen-Agent improves the rendering quality and depth accuracy of both DeepSeek-V4.1-Flash and Mistral 5 Flash.",
+   "published": "2026-12-29T19:00:00Z",
+   "upvotes": 41,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.48539",
+   "pdf": "https://arxiv.org/pdf/2612.48539",
+   "hf": "https://huggingface.co/papers/2612.48539",
+   "score": 2.1387,
+   "tldr": "Bu çalışma, açık ağırlıklı vizyon-dil modellerinin (open-weight VLM) taranmış iç mekanları tam düzenlenebilir 3D sahneler olarak yeniden oluşturma yeteneğini artıran ReconViaGen-Agent çerçevesini sunmaktadır. Yöntem, serbest formlu nesneleri özel bir 3D model ile üretirken, VLM'in odağını oda yapısı ve hareketli parçalara yönlendirerek geometri doğruluğunu önemli ölçüde artırmaktadır.",
+   "detail": "### Problem\nİç mekan sahnelerini çalıştırılabilir bir programa (executable program) dönüştürmek, nesnelerin, malzemelerin ve ışıklandırmanın ayrı ayrı düzenlenebilmesini sağlar. Açık ağırlıklı VLM'ler (open-weight VLM) kapalı modellere (closed models) kıyasla erişilebilirlik açısından caziptir ancak geometrik doğrulukta geride kalmaktadır. Her nesneyi sıfırdan kodlamak, özellikle serbest formlu (free-form) ve rijit nesnelerin kodla ifade edilmesini zorlaştırdığı ve çok sayıda render-ve-karşılaştır döngüsü gerektirdiği için süreci yavaşlatır.\n\n### Yöntem\nÖnerilen ReconViaGen-Agent çerçevesi, rijit ve serbest formlu nesnelerin özel bir 3D model tarafından üretilip yerleştirilmesini, VLM'in ise oda yapısına ve hareketli parçalara odaklanmasını sağlar. Gerçek sahnelerde doğru nesne yerleştirmeyi öğrenmek amacıyla 1000'den fazla iç mekandan elde edilen 61.062 nesne örneğini içeren ReconSceneNet veri seti oluşturulmuştur. Bu veri seti, ReconViaGen-Occ modelinin poz dalının (pose branch) fine-tuning (ince ayar) edilmesinde kullanılır. Geometrik hizalama modülü pozları iyileştirirken, kodlama ajanı nesne bazlı hata geri bildirimi (per-object error feedback) ile sahnenin geri kalanını inşa eder.\n\n### Sonuçlar\nScanNet++ odalarında yapılan değerlendirmelerde, ReconViaGen-Agent; DeepSeek-V4.1-Flash ve Mistral 5 Flash modellerinin rendering (görüntü oluşturma) kalitesini ve derinlik doğruluğunu (depth accuracy) belirgin şekilde artırmıştır. Eşit çağrı sınırlarında (matched call limits), sırasıyla PSNR değerlerinde 2.40 ve 3.13 dB, 5 cm altındaki derinlik doğruluğunda (D@5) ise yüzde 16.30 ve 25.22 puanlık iyileşmeler kaydedilmiştir.\n\n### Sınırlamalar ve Notlar\nGerçek taramalar yalnızca görünen yüzeyleri kapsadığı için ağ (mesh) uydurma süreçlerinde ön-arka yönelimi ve ölçek belirsizlikleri ortaya çıkabilmektedir. Bu durum, veri setinde geometrik doğrulama ve harici doğrulamalarla aşılmaya çalışılmıştır. Yaklaşım, açık ağırlıklı VLM'lerin ağırlıklarını değiştirmeden sahne rekonstrüksiyon başarımını artırmak için pratik bir yol sunmaktadır.",
+   "abstract_tr": "Kodlama ajanları, bir iç mekan sahnesini her nesnenin, malzemenin ve ışığın düzenlenebilir kaldı çalıştırılabilir bir program olarak yeniden oluşturabilir. Bununla birlikte, açık ağırlıklı vizyon-dil modelleri (VLM) hala geometrik doğruluk açısından kapalı modellerin gerisinde kalmaktadır. Her nesneyi sıfırdan kodlamak görevi zorlaştırmaktadır, çünkü rijit serbest formlu nesnelerin kodla ifade edilmesi zordur ve yaklaşmak için birçok render-ve-karşılaştır düzenlemesi gerektirir. Bu tür nesnelerin özel bir 3D model tarafından üretilmesi gerektiğini savunuyoruz; böylece VLM oda yapısına, hareketli parçalara sahip nesnelere, malzemelere ve aydınlatmaya odaklanabilir. Bu içgörüye dayanarak, açık ağırlıklı VLM'lerin sahne rekonstrüksiyon yeteneğini ağırlıklarını değiştirmeden artıran bir çerçeve olan ReconViaGen-Agent'ı tanıtıyoruz. Gerçek sahnelerde doğru nesne yerleştirmeyi öğrenmek için, 1.000'den fazla iç mekandan 61.062 nesne örneği için gerçek RGB-D gözlemlerini tam ağlar (mesh) ve geometrik olarak doğrulanmış pozlarla eşleştiren ReconSceneNet'i oluşturuyoruz. Bunu, RGB-D görünümlerinden poz verilmiş ağlar üreten ve SCANnotate++ ile ADT Static üzerinde state-of-the-art (en son teknik düzeyde) yüzey doğruluğuna ulaşan bir nesne modeli olan ReconViaGen-Occ'nin poz dalına ince ayar yapmak için kullanıyoruz.",
+   "why": "Bu çalışma, açık ağırlıklı vizyon-dil modellerinin ağırlıklarını değiştirmeden, özel 3D nesne üretim modülleri ve geometrik hizalama teknikleriyle 3D iç mekan rekonstrüksiyon başarımını nasıl dramatik ölçüde artırabileceğini gösterdiği için bilgisayarla görme mühendisleri adına büyük önem taşımaktadır.",
+   "terms": [
+    {
+     "term": "vision-language models (VLM)",
+     "tr": "vizyon-dil modelleri",
+     "def": "Görsel ve metinsel verileri aynı anda işleyebilen, görüntü anlama ve metin üretme yeteneğine sahip yapay zeka modelleridir."
+    },
+    {
+     "term": "fine-tuning (ince ayar)",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin, belirli bir alt göreve veya veri setine adapte edilmesi için ek eğitim sürecinden geçirilmesidir."
+    },
+    {
+     "term": "mesh",
+     "tr": "ağ",
+     "def": "3D nesnelerin yüzey geometrisini temsil etmek için kullanılan köşe, kenar ve üçgen yüzeylerden oluşan 3D grafik veri yapısıdır."
+    },
+    {
+     "term": "inference (çıkarım)",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir sinir ağının, yeni ve görülmemiş veriler üzerinden tahmin veya karar üretme aşamasıdır."
+    }
+   ]
   },
   {
    "id": "2612.48479",
@@ -286,7 +389,7 @@
    ],
    "abstract": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet 256times256. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.",
    "published": "2026-12-29T19:00:00Z",
-   "upvotes": 27,
+   "upvotes": 28,
    "github": "https://github.com/cosmosjhj/R-DiT",
    "source": "hf",
    "categories": [],
@@ -330,7 +433,7 @@
    "url": "https://arxiv.org/abs/2612.48479",
    "pdf": "https://arxiv.org/pdf/2612.48479",
    "hf": "https://huggingface.co/papers/2612.48479",
-   "score": 2.4241
+   "score": 2.1254
   },
   {
    "id": "2612.47164",
@@ -347,7 +450,7 @@
    ],
    "abstract": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0",
    "published": "2026-12-28T19:00:00Z",
-   "upvotes": 117,
+   "upvotes": 121,
    "github": "https://github.com/worv-ai/WoRV-0",
    "source": "hf",
    "categories": [],
@@ -386,7 +489,7 @@
    "url": "https://arxiv.org/abs/2612.47164",
    "pdf": "https://arxiv.org/pdf/2612.47164",
    "hf": "https://huggingface.co/papers/2612.47164",
-   "score": 2.3491
+   "score": 2.0568
   },
   {
    "id": "2612.47616",
@@ -401,7 +504,7 @@
    ],
    "abstract": "Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transition to support downstream applications. Sparse line structures make reliable endpoint correspondence challenging, and even correctly matched endpoints leave the motion trajectories. We present SketchInbetween, a generative line-art inbetweening framework that uses the video synthesis objective to train its sparse point trajectory predictor, helping preserve fine strokes and contour continuity across intermediate frames. An endpoint-constrained trajectory predictor separates point matching from trajectory shape, using aligned shape supervision and a shared latent variable to produce multiple plausible motions. To reduce the cost of dense spatiotemporal attention while retaining interactions between corresponding regions across frames, we introduce motion sparse attention, which uses the same trajectories to prioritize motion-linked block pairs within a fixed attention budget. On our synthetic benchmark, SketchInbetween reduces Chamfer Distance by 61% relative to the next-best method and achieves the highest camera consistency. It also reduces attention calculation by 50% without lowering the quality on the ML240 benchmark.",
    "published": "2026-12-29T19:00:00Z",
-   "upvotes": 19,
+   "upvotes": 20,
    "github": "https://github.com/YinHan-Zhang/SketchIn-between",
    "source": "hf",
    "categories": [],
@@ -440,7 +543,7 @@
    "url": "https://arxiv.org/abs/2612.47616",
    "pdf": "https://arxiv.org/pdf/2612.47616",
    "hf": "https://huggingface.co/papers/2612.47616",
-   "score": 2.2855
+   "score": 2.0096
   },
   {
    "id": "2612.45408",
@@ -495,63 +598,7 @@
    "url": "https://arxiv.org/abs/2612.45408",
    "pdf": "https://arxiv.org/pdf/2612.45408",
    "hf": "https://huggingface.co/papers/2612.45408",
-   "score": 2.0952
-  },
-  {
-   "id": "2612.47191",
-   "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
-   "authors": [
-    "Yawen Luo",
-    "Nanxuan Zhao",
-    "Ziwen Chen",
-    "Difan Liu",
-    "Haitian Zheng",
-    "Krishna Kumar Singh",
-    "Yiran Xu",
-    "Tianfan Xue"
-   ],
-   "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
-   "published": "2026-12-28T19:00:00Z",
-   "upvotes": 48,
-   "github": "https://github.com/luo0207/PreciseGen",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nMevcut Unified Multimodal Models (UMMs) mimarileri, çoklu nesne kompozisyonu ve hassas mekansal manipülasyon gibi ince taneli (fine-grained) görsel üretim ve düzenleme görevlerinde zorlanmaktadır. Bu sınırlama temel olarak içsel bir yetenek kopukluğundan (capability disconnect) kaynaklanmaktadır: anlama kulesi (understanding tower) güçlü bir görsel zeminleme (visual grounding) ve planlama sergilemesine rağmen, UMM'ler bu öncülleri kesin sentez için üretim kulesine (generation tower) aktaracak etkili bir mekanizmadan uzaktır. Doğrudan metinsel koordinatların beslenmesi ise modelin bu koordinatları 2D konumlara dönüştürememesi nedeniyle başarısız olmaktadır.\n\n### Yöntem\nBu boşluğu doldurmak için yazar, anlama kulesinin nesne düzeyinde koordinat ve altyazı planları oluşturduğu, üretim kulesinin ise bunu uyguladığı PreciseGen adlı bir Plan-and-Execute çerçevesi önermektedir. Üretim kulesinin metinsel koordinatları doğrudan yorumlayamaması sorununu aşmak için iki aşamalı kaba-taneliden-inceye (coarse-to-fine) tasarım sunulmaktadır. İlk olarak, Region-Aware Routing Attention, ortak dikkat (joint attention) sırasında her nesne altyazısını yalnızca planlanan kutu içerisindeki görsel belirteçlere (visual tokens) yönlendirerek token düzeyinde yerelleştirme (token-level localization) sağlar. İkinci olarak, görsel belirteçlerin alt örneklenmiş (downsampled) yamalar olması nedeniyle, sınır belirteçleri (boundary tokens) iç ve dış pikselleri karıştırır; bu nedenle Boundary-Aligned RoPE, bu sınır belirteçlerinin RoPE (Rotary Position Embedding) konum indislerini kutu kenarlarına kaydırarak alt-token hizalaması (sub-token alignment) için kesin sınır bilgisi enjekte eder. Özellikle bu tasarımlar ek eğitilebilir parametre veya modül gerektirmez. Ayrıca, nesne düzeyinde kutular ve altyazılar içeren 350K örnekli yüksek kaliteli PreciseGen360K veri seti oluşturulmuştur.\n\n### Sonuçlar\nKapsamlı deneyler, PreciseGen'in UMM'lerde ince taneli görsel sentezi önemli ölçüde güçlendirdiğini göstermektedir. Üretim tarafında, model COCO-MIG üzerinde yüzde 82.48 ile en yüksek mIoU (mean Intersection over Union) değerine ulaşmış ve T2I-CoReBench üzerinde karmaşık kompozisyonlarda başarı göstermiştir. Düzenleme (editing) görevlerinde ise SpatialEdit-Bench üzerinde baz modelin IoU değerini konum manipülasyonunda 0.176'dan 0.826'ya (+0.650) çıkararak düzenlenmemiş bölgeleri sadakatle korumuştur.\n\n### Sınırlamalar ve Notlar\nÖnerilen yöntem ek parametre gerektirmese de, performans büyük ölçüde anlama kulesinin ürettiği ilk planların (bounding boxes ve altyazılar) kalitesine bağlıdır. Planlama aşamasındaki hatalar doğrudan üretim kalitesini etkileyebilir. Kod ve veri seti proje sayfasında paylaşılmıştır.",
-   "why": "Bu çalışma, ek eğitilebilir parametre eklemeden Unified Multimodal Models mimarilerinde nesne konumlandırma ve düzenleme hassasiyetini artıran kaba-taneliden-inceye dikkat ve konumlandırma mekanizmaları sunması açısından bilgisayarla görü mühendisleri için oldukça ilgi çekicidir.",
-   "terms": [
-    {
-     "term": "Unified Multimodal Models (UMMs)",
-     "tr": "Birleştirilmiş Çok Modelli Modeller",
-     "def": "Anlama ve üretim yeteneklerini tek bir mimaride birleştiren multimodal yapay zeka modelleridir."
-    },
-    {
-     "term": "Visual Grounding",
-     "tr": "Görsel Zeminleme",
-     "def": "Metinsel ifadelerin görsel uzaydaki belirli nesne veya bölgelerle ilişkilendirilmesi sürecidir."
-    },
-    {
-     "term": "Bounding Box",
-     "tr": "Sınırlayıcı Kutu",
-     "def": "Görsel içerisindeki nesnelerin konumunu ve boyutunu belirten piksel koordinat sınırlarıdır."
-    },
-    {
-     "term": "Rotary Position Embedding (RoPE)",
-     "tr": "Döner Konum Gmellemesi",
-     "def": "Transformer modellerinde belirteçlerin göreceli konum bilgilerini kodlamak için kullanılan bir yöntemdir."
-    }
-   ],
-   "tldr": "Mevcut Unified Multimodal Models (UMMs) nesne kompozisyonu ve mekansal manipülasyon gibi ince taneli (fine-grained) görsel sentezde yetersiz kalmaktadır. Bu sorunu çözmek için yazar, anlamakulelerinin planlama öncüllerini üretim kulesine aktaran Plan-and-Execute paradigmasına dayanan PreciseGen çerçevesini önerir. Yapılan deneyler, bu yöntemin ek eğitilebilir parametre gerektirmeden görsel sentez başarısını önemli ölçüde artırdığını göstermektedir.",
-   "abstract_tr": "Mevcut unified multimodal models (UMMs), çoklu nesne kompozisyonu ve hassas mekansal manipülasyon gibi ince taneli görsel üretim ve düzenlemede zorlanmaktadır. Bu sınırlama temel olarak içsel bir yetenek kopukluğundan kaynaklanmaktadır: anlama kulesi güçlü görsel zeminleme ve planlama sergilemesine rağmen, UMM'ler bu öncülleri kesin sentez için üretim kulesine aktaracak etkili bir mekanizmadan yoksundur. Bu boşluğu kapatmak için, anlama kulesinin görsel belirteç üretimini yönlendirmek için sınırlayıcı kutu koordinatlarının ve altyazıların açık bir nesne düzeyinde planını oluşturduğu bir Plan-and-Execute çerçevesi olan PreciseGen'i öneriyoruz. Üretim kulesi metinsel koordinatları doğrudan yorumlamakta zorlandığı için, bu planı sadakatle yürütmek üzere kabadan inceye iki tasarım sunuyoruz. İlk olarak, Region-Aware Routing Attention, ortak dikkat sırasında her nesne altyazısını yalnızca planlanan kutusu içindeki görsel belirteçlere yönlendirerek token düzeyli yerelleştirmeyi etkinleştirir. İkinci olarak, görsel belirteçler alt örneklenmiş yamalar olduğundan, sınır belirteçleri iç ve dış pikselleri karıştırarak token düzeyli yönlendirme altında kesin kutu kenarlarını belirsiz bırakır. Bu nedenle Boundary-Aligned RoPE, karşılık gelen nesne altyazısına katılırken bu sınır belirteçlerinin RoPE konum indislerini kutu kenarlarına kaydırarak alt-token hizalaması için kesin sınır bilgisi enjekte eder. Önemli olarak, her iki tasarım da ek eğitilebilir parametre veya modül gerektirmez. Ayrıca, üretimdeki bireysel nesneler ve düzenlemedeki hedef nesneler için sınırlayıcı kutular ve açıklamalar sağlayan yüksek kaliteli bir veri seti olan PreciseGen360K'yı inşa ediyoruz. Kapsamlı deneyler, PreciseGen'in UMM'lerde ince taneli görsel sentezi önemli ölçüde artırdığını ve son derece kontrol edilebilir ve etkileşimli üretim sistemlerinin önünü açtığını göstermektedir.",
-   "methods": [
-    "attention"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.47191",
-   "pdf": "https://arxiv.org/pdf/2612.47191",
-   "hf": "https://huggingface.co/papers/2612.47191",
-   "score": 2.0673
+   "score": 1.8262
   },
   {
    "id": "2612.48731",
@@ -568,7 +615,7 @@
    ],
    "abstract": "Current approaches to reinforcing physical understanding in multimodal large language models (MLLMs) follow two tracks: physical question answering (QA) training and agentic robot training. The former scales easily but lacks physical interaction; the latter enables physical interaction, yet couples supervision to specific embodiments, scenes, and tasks, limiting generalization and scalability. We bridge this gap with Code as Generator, a paradigm in which an MLLM reconstructs an interactive 3D object from video as an executable simulation program. Executing it in a physics engine verifies feasibility, appearance, and dynamics, strengthening the model's understanding of physical space and how real-world objects behave under interaction. This scales with 3D assets alone, without human labels, reference code, or robot trajectories. We build VisionCoder-Sim (6,311 interactive objects across 1,309 categories) and train VisionCoder from Qwen4-35B-A3B via self-bootstrapped supervised fine-tuning (SFT) and agentic reinforcement learning (RL), keeping the vision encoder and projector frozen. Trained solely on single-object reconstruction, VisionCoder transfers zero-shot across three unseen domains: cutting 3DHarnessBench Chamfer distance by 37% and raising SigLIP2 to 0.922; lifting spatial QA on VSI-Bench and MMSI-Bench by 3.4 and 2.5 percentage points; and improving robotic manipulation on RoboTwin 2.0, RoboDojo, and RoboCasa365 by up to 5.2 points, with up to 43% fewer reasoning tokens. Ablations over training stages and rewards confirm that physics-grounded interaction drives scalable physical understanding.",
    "published": "2026-12-29T19:00:00Z",
-   "upvotes": 15,
+   "upvotes": 16,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -608,7 +655,63 @@
    "url": "https://arxiv.org/abs/2612.48731",
    "pdf": "https://arxiv.org/pdf/2612.48731",
    "hf": "https://huggingface.co/papers/2612.48731",
-   "score": 2.0564
+   "score": 1.8142
+  },
+  {
+   "id": "2612.47191",
+   "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+   "authors": [
+    "Yawen Luo",
+    "Nanxuan Zhao",
+    "Ziwen Chen",
+    "Difan Liu",
+    "Haitian Zheng",
+    "Krishna Kumar Singh",
+    "Yiran Xu",
+    "Tianfan Xue"
+   ],
+   "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+   "published": "2026-12-28T19:00:00Z",
+   "upvotes": 49,
+   "github": "https://github.com/luo0207/PreciseGen",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nMevcut Unified Multimodal Models (UMMs) mimarileri, çoklu nesne kompozisyonu ve hassas mekansal manipülasyon gibi ince taneli (fine-grained) görsel üretim ve düzenleme görevlerinde zorlanmaktadır. Bu sınırlama temel olarak içsel bir yetenek kopukluğundan (capability disconnect) kaynaklanmaktadır: anlama kulesi (understanding tower) güçlü bir görsel zeminleme (visual grounding) ve planlama sergilemesine rağmen, UMM'ler bu öncülleri kesin sentez için üretim kulesine (generation tower) aktaracak etkili bir mekanizmadan uzaktır. Doğrudan metinsel koordinatların beslenmesi ise modelin bu koordinatları 2D konumlara dönüştürememesi nedeniyle başarısız olmaktadır.\n\n### Yöntem\nBu boşluğu doldurmak için yazar, anlama kulesinin nesne düzeyinde koordinat ve altyazı planları oluşturduğu, üretim kulesinin ise bunu uyguladığı PreciseGen adlı bir Plan-and-Execute çerçevesi önermektedir. Üretim kulesinin metinsel koordinatları doğrudan yorumlayamaması sorununu aşmak için iki aşamalı kaba-taneliden-inceye (coarse-to-fine) tasarım sunulmaktadır. İlk olarak, Region-Aware Routing Attention, ortak dikkat (joint attention) sırasında her nesne altyazısını yalnızca planlanan kutu içerisindeki görsel belirteçlere (visual tokens) yönlendirerek token düzeyinde yerelleştirme (token-level localization) sağlar. İkinci olarak, görsel belirteçlerin alt örneklenmiş (downsampled) yamalar olması nedeniyle, sınır belirteçleri (boundary tokens) iç ve dış pikselleri karıştırır; bu nedenle Boundary-Aligned RoPE, bu sınır belirteçlerinin RoPE (Rotary Position Embedding) konum indislerini kutu kenarlarına kaydırarak alt-token hizalaması (sub-token alignment) için kesin sınır bilgisi enjekte eder. Özellikle bu tasarımlar ek eğitilebilir parametre veya modül gerektirmez. Ayrıca, nesne düzeyinde kutular ve altyazılar içeren 350K örnekli yüksek kaliteli PreciseGen360K veri seti oluşturulmuştur.\n\n### Sonuçlar\nKapsamlı deneyler, PreciseGen'in UMM'lerde ince taneli görsel sentezi önemli ölçüde güçlendirdiğini göstermektedir. Üretim tarafında, model COCO-MIG üzerinde yüzde 82.48 ile en yüksek mIoU (mean Intersection over Union) değerine ulaşmış ve T2I-CoReBench üzerinde karmaşık kompozisyonlarda başarı göstermiştir. Düzenleme (editing) görevlerinde ise SpatialEdit-Bench üzerinde baz modelin IoU değerini konum manipülasyonunda 0.176'dan 0.826'ya (+0.650) çıkararak düzenlenmemiş bölgeleri sadakatle korumuştur.\n\n### Sınırlamalar ve Notlar\nÖnerilen yöntem ek parametre gerektirmese de, performans büyük ölçüde anlama kulesinin ürettiği ilk planların (bounding boxes ve altyazılar) kalitesine bağlıdır. Planlama aşamasındaki hatalar doğrudan üretim kalitesini etkileyebilir. Kod ve veri seti proje sayfasında paylaşılmıştır.",
+   "why": "Bu çalışma, ek eğitilebilir parametre eklemeden Unified Multimodal Models mimarilerinde nesne konumlandırma ve düzenleme hassasiyetini artıran kaba-taneliden-inceye dikkat ve konumlandırma mekanizmaları sunması açısından bilgisayarla görü mühendisleri için oldukça ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "Unified Multimodal Models (UMMs)",
+     "tr": "Birleştirilmiş Çok Modelli Modeller",
+     "def": "Anlama ve üretim yeteneklerini tek bir mimaride birleştiren multimodal yapay zeka modelleridir."
+    },
+    {
+     "term": "Visual Grounding",
+     "tr": "Görsel Zeminleme",
+     "def": "Metinsel ifadelerin görsel uzaydaki belirli nesne veya bölgelerle ilişkilendirilmesi sürecidir."
+    },
+    {
+     "term": "Bounding Box",
+     "tr": "Sınırlayıcı Kutu",
+     "def": "Görsel içerisindeki nesnelerin konumunu ve boyutunu belirten piksel koordinat sınırlarıdır."
+    },
+    {
+     "term": "Rotary Position Embedding (RoPE)",
+     "tr": "Döner Konum Gmellemesi",
+     "def": "Transformer modellerinde belirteçlerin göreceli konum bilgilerini kodlamak için kullanılan bir yöntemdir."
+    }
+   ],
+   "tldr": "Mevcut Unified Multimodal Models (UMMs) nesne kompozisyonu ve mekansal manipülasyon gibi ince taneli (fine-grained) görsel sentezde yetersiz kalmaktadır. Bu sorunu çözmek için yazar, anlamakulelerinin planlama öncüllerini üretim kulesine aktaran Plan-and-Execute paradigmasına dayanan PreciseGen çerçevesini önerir. Yapılan deneyler, bu yöntemin ek eğitilebilir parametre gerektirmeden görsel sentez başarısını önemli ölçüde artırdığını göstermektedir.",
+   "abstract_tr": "Mevcut unified multimodal models (UMMs), çoklu nesne kompozisyonu ve hassas mekansal manipülasyon gibi ince taneli görsel üretim ve düzenlemede zorlanmaktadır. Bu sınırlama temel olarak içsel bir yetenek kopukluğundan kaynaklanmaktadır: anlama kulesi güçlü görsel zeminleme ve planlama sergilemesine rağmen, UMM'ler bu öncülleri kesin sentez için üretim kulesine aktaracak etkili bir mekanizmadan yoksundur. Bu boşluğu kapatmak için, anlama kulesinin görsel belirteç üretimini yönlendirmek için sınırlayıcı kutu koordinatlarının ve altyazıların açık bir nesne düzeyinde planını oluşturduğu bir Plan-and-Execute çerçevesi olan PreciseGen'i öneriyoruz. Üretim kulesi metinsel koordinatları doğrudan yorumlamakta zorlandığı için, bu planı sadakatle yürütmek üzere kabadan inceye iki tasarım sunuyoruz. İlk olarak, Region-Aware Routing Attention, ortak dikkat sırasında her nesne altyazısını yalnızca planlanan kutusu içindeki görsel belirteçlere yönlendirerek token düzeyli yerelleştirmeyi etkinleştirir. İkinci olarak, görsel belirteçler alt örneklenmiş yamalar olduğundan, sınır belirteçleri iç ve dış pikselleri karıştırarak token düzeyli yönlendirme altında kesin kutu kenarlarını belirsiz bırakır. Bu nedenle Boundary-Aligned RoPE, karşılık gelen nesne altyazısına katılırken bu sınır belirteçlerinin RoPE konum indislerini kutu kenarlarına kaydırarak alt-token hizalaması için kesin sınır bilgisi enjekte eder. Önemli olarak, her iki tasarım da ek eğitilebilir parametre veya modül gerektirmez. Ayrıca, üretimdeki bireysel nesneler ve düzenlemedeki hedef nesneler için sınırlayıcı kutular ve açıklamalar sağlayan yüksek kaliteli bir veri seti olan PreciseGen360K'yı inşa ediyoruz. Kapsamlı deneyler, PreciseGen'in UMM'lerde ince taneli görsel sentezi önemli ölçüde artırdığını ve son derece kontrol edilebilir ve etkileşimli üretim sistemlerinin önünü açtığını göstermektedir.",
+   "methods": [
+    "attention"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.47191",
+   "pdf": "https://arxiv.org/pdf/2612.47191",
+   "hf": "https://huggingface.co/papers/2612.47191",
+   "score": 1.8075
   },
   {
    "id": "2612.48633",
@@ -667,7 +770,7 @@
    "url": "https://arxiv.org/abs/2612.48633",
    "pdf": "https://arxiv.org/pdf/2612.48633",
    "hf": "https://huggingface.co/papers/2612.48633",
-   "score": 2.0426
+   "score": 1.7804
   },
   {
    "id": "2612.47867",
@@ -726,7 +829,7 @@
    "url": "https://arxiv.org/abs/2612.47867",
    "pdf": "https://arxiv.org/pdf/2612.47867",
    "hf": "https://huggingface.co/papers/2612.47867",
-   "score": 2.0394
+   "score": 1.7776
   },
   {
    "id": "2612.47935",
@@ -781,7 +884,7 @@
    "url": "https://arxiv.org/abs/2612.47935",
    "pdf": "https://arxiv.org/pdf/2612.47935",
    "hf": "https://huggingface.co/papers/2612.47935",
-   "score": 2.0015
+   "score": 1.7445
   },
   {
    "id": "2612.49296",
@@ -842,7 +945,7 @@
    "url": "https://arxiv.org/abs/2612.49296",
    "pdf": "https://arxiv.org/pdf/2612.49296",
    "hf": "https://huggingface.co/papers/2612.49296",
-   "score": 2.0002
+   "score": 1.7434
   },
   {
    "id": "2612.48314",
@@ -893,7 +996,7 @@
    "url": "https://arxiv.org/abs/2612.48314",
    "pdf": "https://arxiv.org/pdf/2612.48314",
    "hf": "https://huggingface.co/papers/2612.48314",
-   "score": 2.0002
+   "score": 1.7434
   },
   {
    "id": "2612.48085",
@@ -956,7 +1059,7 @@
    "url": "https://arxiv.org/abs/2612.48085",
    "pdf": "https://arxiv.org/pdf/2612.48085",
    "hf": "https://huggingface.co/papers/2612.48085",
-   "score": 1.9709
+   "score": 1.7179
   },
   {
    "id": "2612.47762",
@@ -1014,7 +1117,7 @@
    "url": "https://arxiv.org/abs/2612.47762",
    "pdf": "https://arxiv.org/pdf/2612.47762",
    "hf": "https://huggingface.co/papers/2612.47762",
-   "score": 1.9083
+   "score": 1.6633
   },
   {
    "id": "2612.48898",
@@ -1072,7 +1175,7 @@
    "url": "https://arxiv.org/abs/2612.48898",
    "pdf": "https://arxiv.org/pdf/2612.48898",
    "hf": "https://huggingface.co/papers/2612.48898",
-   "score": 1.9083
+   "score": 1.6633
   },
   {
    "id": "2612.48799",
@@ -1126,7 +1229,7 @@
    "url": "https://arxiv.org/abs/2612.48799",
    "pdf": "https://arxiv.org/pdf/2612.48799",
    "hf": "https://huggingface.co/papers/2612.48799",
-   "score": 1.9083
+   "score": 1.6633
   },
   {
    "id": "2612.43893",
@@ -1177,84 +1280,7 @@
    "url": "https://arxiv.org/abs/2612.43893",
    "pdf": "https://arxiv.org/pdf/2612.43893",
    "hf": "https://huggingface.co/papers/2612.43893",
-   "score": 1.9033
-  },
-  {
-   "id": "2612.46430",
-   "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
-   "authors": [
-    "Kuang Wang",
-    "Yunxin Li",
-    "Zhaokai Sun",
-    "Zhenyu Liu",
-    "Yitian Rong",
-    "Longteng Zhao",
-    "Taihua Chen",
-    "Xuanyu Zhang"
-   ],
-   "abstract": "Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To bridge this gap, we introduce VisualFD, a scalable framework for synthesizing audio-visual full-duplex dialogue from real-world videos. We curate videos suitable for sustained interaction from 1.7 million source videos and leverage 620K user personas to construct role-specific hierarchical visual contexts. Streaming Causal Vision-Speech Rollout then combines these contexts with synthesized speech timing to synchronize dialogue with the unfolding video, grounding each participant's decisions in what they have seen and heard so far. The resulting VisualFD-27k comprises 27.3K hours of full-duplex interaction across nearly 600K dialogues grounded in 300K real-world videos, with balanced coverage of Chinese and English. Beyond scale, VisualFD-27k captures how visual events reshape ongoing dialogue through interruptions and mid-utterance self-revisions. These behaviors occur in 80.8% of dialogues, with 95.5% of interruptions visually grounded. To evaluate this capability, we introduce VisualFD-Bench, a benchmark for visually grounded full-duplex interaction, and fine-tune MiniCPM-o 4.5 on VisualFD-27k. On our benchmark, the fine-tuned model better tracks evolving user intent (70% to 81%), alongside improved real-time self-revision capabilities, with gains in both success rate (8.16% to 15.31%) and revision quality (1.94 to 2.21). Beyond our benchmark, the model demonstrates strong cross-task generalization, improving accuracy across all four streaming video benchmarks (gains of 16.89% on OVO-Bench) and raising the overall score for speech-only full-duplex interaction on HumDial-FDBench by an average of 11.00 points across both languages.",
-   "published": "2026-12-28T19:00:00Z",
-   "upvotes": 27,
-   "github": "https://github.com/SLAI-AITP-Team/VisualFD-27K",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nMultimodal (çok modlu) asistanlar, eş zamanlı olarak görebilen, dinleyebilen ve konuşabilen tam çift yönlü ve omni etkileşimlere doğru evrilmektedir. Ancak, devam eden konuşma ile gelişen görsel sahneler arasındaki sürekli hizalamayı yakalayan büyük ölçekli açık kaynaklı veri setleri oldukça yetersizdir. Mevcut sentez yöntemleri, konuşma zamanlaması ile etkileşim kararları arasındaki zamansal bağımlılığı (temporal coupling) göz ardı etmekte veya önceden planlanmış senaryolara dayanmaktadır; bu da anlık görsel olayların konuşmayı nasıl değiştirdiğini modellemede eksik kalmaktadır.\n\n### Yöntem\nÖnerilen Visual-FD çerçevesi üç aşamadan oluşur: (1) Etkileşim Odaklı Video Kürasyonu (Interaction-Oriented Video Curation); kural tabanlı, sinyal duyarlı ve anlamsal filtreler kullanılarak 1.7 milyon kaynaktan uygun videolar seçilir. (2) Rol Odaklı Hiyerarşik Görsel Bağlamlar (Role-Specific Hierarchical Visual Contexts); PersonaHub'dan alınan 620 bin kullanıcı profili ile görsel açıklamalar kişiselleştirilir, son değişiklikler ince taneli, geçmiş olaylar ise özet olarak sunulur. (3) Akışsal Nedensel Görüntü-Konuşma Dağıtımı (Streaming Causal Vision-Speech Rollout); konuşma uzatılmış bir eylem olarak ele alınır, kelime düzeyinde zaman damgaları kullanılarak kullanıcının veya asistanın görsel bir olay anında tam olarak ne duyduğu ve gördüğü hesaplanır ve gerektiğinde yanıtlar anlık olarak güncellenir/kesintiye uğratılır.\n\n### Sonuçlar\nOluşturulan VisualFD-27k veri seti, Çince ve İngilizce dillerinde dengeli kapsama sahip, 300 bin gerçek dünya videosuna dayanan yaklaşık 600 bin diyalogdan oluşan 27.3 bin saatlik tam çift yönlü etkileşim içerir. Diyalogların yüzde 80.8'inde kesintiler ve konuşma içi anlık öz düzeltmeler (self-revisions) görülmektedir. MiniCPM-o 4.5 modeli VisualFD-27k ile fine-tune edildiğinde, VisualFD-Bench üzerinde kullanıcı niyetini takip etme başarısı yüzde 70'ten yüzde 81'e yükselmiş, kesinti başarı oranı yüzde 8.16'dan yüzde 15.31'e çıkmış ve öz düzeltme kalitesi 1.94'ten 2.21'e gelmiştir. Ayrıca OVO-Bench üzerinde yüzde 16.89 doğruluk kazancı sağlanmıştır.\n\n### Sınırlamalar ve Notlar\nÇalışma, sentetik olarak türetilen diyalogların kalitesine ve veri setindeki persona çeşitliliğine dayanmaktadır. Pratik çıkarım olarak, bu tür akışsal ve tam çift yönlü veri setleri, asistanların gerçek zamanlı ortamlarda insan benzeri kesinti yapma ve hat telafisi (self-revision) yeteneklerini dramatik ölçüde artırmaktadır.",
-   "why": "Gerçek zamanlı multimodal modellerin (multimodal models) akışsal video verileri üzerinde kesinti yönetimi ve anlık öz düzeltme (self-revision) yeteneklerini geliştirmek için kullanılan devasa ölçekli sentetik veri üretim boru hattını (pipeline) sunması bakımından çok ilginçtir.",
-   "terms": [
-    {
-     "term": "full-duplex",
-     "tr": "tam çift yönlü",
-     "def": "İki tarafın eş zamanlı olarak hem konuşabildiği hem de birbirini dinleyebildiği çift yönlü iletişim modu."
-    },
-    {
-     "term": "fine-tune",
-     "tr": "ince ayar",
-     "def": "Önceden eğitilmiş bir modelin, belirli bir veri seti veya görev üzerinde ağırlıklarının güncellenerek yeniden eğitilmesi süreci."
-    },
-    {
-     "term": "benchmark",
-     "tr": "kıyaslama testi",
-     "def": "Modellerin performansını standart görevler ve veri setleri üzerinden ölçmek ve karşılaştırmak için kullanılan değerlendirme aracı."
-    },
-    {
-     "term": "inference",
-     "tr": "çıkarım",
-     "def": "Eğitilmiş bir yapay zeka modelinin, yeni ve daha önce görülmemiş veriler üzerinde tahmin veya karar üretmesi."
-    }
-   ],
-   "tldr": "Bu makale, gerçek dünya videolarından ölçeklenebilir bir şekilde görsel tabanlı tam çift yönlü (full-duplex) diyaloglar sentezlemek için Visual-FD adlı yeni bir çerçeve sunmaktadır. Yazar, bu yöntemle üretilen 27.3 bin saatlik VisualFD-27k veri setini tanıtmış ve MiniCPM-o 4.5 modelini bu veri seti ile fine-tune ederek (ince ayar yaparak) hem kesinti yönetimi hem de gerçek zamanlı kendi kendini düzeltme (self-revision) yeteneklerinde önemli başarı artışları elde etmiştir.",
-   "abstract_tr": "Multimodal asistanlar tam çift yönlü ve omni etkileşime doğru evrilmektedir; yani eş zamanlı olarak görmekte, dinlemekte ve konuşmaktadırlar. Yine de, devam eden konuşma ile gelişen görsel sahneler arasındaki sürekli hizalamayı yakalayan büyük ölçekli açık veri setleri kıt kalmaya devam etmektedir. Bu boşluğu kapatmak için, gerçek dünya videolarından ses-görsel tam çift yönlü diyalog sentezlemek ölçeklenebilir bir çerçeve olan Visual-FD'yi tanıtıyoruz. 1.7 milyon kaynak video arasından sürdürülebilir etkileşime uygun videolar seçiyor ve role özgü hiyerarşik görsel bağlamlar oluşturmak için 620 bin kullanıcı personasından yararlanıyoruz. Akışsal Nedensel Görüntü-Konuşma Dağıtımı (Streaming Causal Vision-Speech Rollout), diyalogları katlanarak açılan video ile senkronize etmek için bu bağlamları sentezlenmiş konuşma zamanlamasıyla birleştirir ve her katılımcının kararlarını o ana kadar gördüklerine ve duyduklarına dayandırır. Elde edilen VisualFD-27k, Çince ve İngilizce dillerinde dengeli bir kapsama sahip, 300 bin gerçek dünya videosuna dayanan yaklaşık 600 bin diyalog boyunca 27.3 bin saatlik tam çift yönlü etkileşim içermektedir.",
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.46430",
-   "pdf": "https://arxiv.org/pdf/2612.46430",
-   "hf": "https://huggingface.co/papers/2612.46430",
-   "score": 1.8879
-  },
-  {
-   "id": "2612.49973",
-   "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
-   "authors": [
-    "Cai Xu",
-    "Zheyuan Yang",
-    "Yilun Zhao"
-   ],
-   "abstract": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
-   "published": "2026-12-30T19:00:00Z",
-   "upvotes": 7,
-   "github": "https://github.com/SlowGuess/Abforge",
-   "source": "hf",
-   "categories": [],
-   "methods": [
-    "rl"
-   ],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.49973",
-   "pdf": "https://arxiv.org/pdf/2612.49973",
-   "hf": "https://huggingface.co/papers/2612.49973",
-   "score": 1.8629
+   "score": 1.6589
   },
   {
    "id": "2612.48151",
@@ -1267,7 +1293,7 @@
    ],
    "abstract": "Multi-turn reasoning agents must coordinate information gathering and action execution to complete a task. Learning from their own interactions requires preserving episode-level feedback across long histories that mix policy actions with environment observations. We introduce Multi-Turn FlowBalance and Multi-Turn FlowRL for outcome-grounded self-improvement. Both methods score only policy actions against a frozen reference, construct targets from complete episodes of the same task, and carry those targets into training segments through fixed group offsets and action-token weights. FlowRL uses terminal outcomes alone; FlowBalance adds guidance held fixed during each update. On finite interaction trees with fixed dynamics and terminal scores, we prove an exact improvement identity for the ideal outcome-only target, bound outcome degradation quadratically in residual guidance misalignment, and quantify the effects of episode segmentation. Across eight ALFWorld and AppWorld model--environment settings, a flow method leads every comparison with matched training budgets. FlowRL improves task success over group relative policy optimization (GRPO) by up to 4.69 percentage points on ALFWorld and 5.91 points on AppWorld. FlowBalance also improves on GRPO in AppWorld settings where competing baselines collapse. Focused behavioral studies show fewer state revisits with action-score normalization, successful completion of workflows left unfinished by baselines, and lower interaction cost. Together, these results support learning complete reasoning and execution strategies from agents' own outcomes.",
    "published": "2026-12-29T19:00:00Z",
-   "upvotes": 9,
+   "upvotes": 10,
    "github": null,
    "source": "hf",
    "categories": [],
@@ -1311,7 +1337,120 @@
    "url": "https://arxiv.org/abs/2612.48151",
    "pdf": "https://arxiv.org/pdf/2612.48151",
    "hf": "https://huggingface.co/papers/2612.48151",
-   "score": 1.8629
+   "score": 1.6579
+  },
+  {
+   "id": "2612.46430",
+   "title": "VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout",
+   "authors": [
+    "Kuang Wang",
+    "Yunxin Li",
+    "Zhaokai Sun",
+    "Zhenyu Liu",
+    "Yitian Rong",
+    "Longteng Zhao",
+    "Taihua Chen",
+    "Xuanyu Zhang"
+   ],
+   "abstract": "Multimodal assistants are evolving toward full-duplex, omni interaction--seeing, listening, and speaking concurrently. Yet large-scale open datasets that capture the continuous alignment between ongoing speech and evolving visual scenes remain scarce. To bridge this gap, we introduce VisualFD, a scalable framework for synthesizing audio-visual full-duplex dialogue from real-world videos. We curate videos suitable for sustained interaction from 1.7 million source videos and leverage 620K user personas to construct role-specific hierarchical visual contexts. Streaming Causal Vision-Speech Rollout then combines these contexts with synthesized speech timing to synchronize dialogue with the unfolding video, grounding each participant's decisions in what they have seen and heard so far. The resulting VisualFD-27k comprises 27.3K hours of full-duplex interaction across nearly 600K dialogues grounded in 300K real-world videos, with balanced coverage of Chinese and English. Beyond scale, VisualFD-27k captures how visual events reshape ongoing dialogue through interruptions and mid-utterance self-revisions. These behaviors occur in 80.8% of dialogues, with 95.5% of interruptions visually grounded. To evaluate this capability, we introduce VisualFD-Bench, a benchmark for visually grounded full-duplex interaction, and fine-tune MiniCPM-o 4.5 on VisualFD-27k. On our benchmark, the fine-tuned model better tracks evolving user intent (70% to 81%), alongside improved real-time self-revision capabilities, with gains in both success rate (8.16% to 15.31%) and revision quality (1.94 to 2.21). Beyond our benchmark, the model demonstrates strong cross-task generalization, improving accuracy across all four streaming video benchmarks (gains of 16.89% on OVO-Bench) and raising the overall score for speech-only full-duplex interaction on HumDial-FDBench by an average of 11.00 points across both languages.",
+   "published": "2026-12-28T19:00:00Z",
+   "upvotes": 28,
+   "github": "https://github.com/SLAI-AITP-Team/VisualFD-27K",
+   "source": "hf",
+   "categories": [],
+   "detail": "### Problem\nMultimodal (çok modlu) asistanlar, eş zamanlı olarak görebilen, dinleyebilen ve konuşabilen tam çift yönlü ve omni etkileşimlere doğru evrilmektedir. Ancak, devam eden konuşma ile gelişen görsel sahneler arasındaki sürekli hizalamayı yakalayan büyük ölçekli açık kaynaklı veri setleri oldukça yetersizdir. Mevcut sentez yöntemleri, konuşma zamanlaması ile etkileşim kararları arasındaki zamansal bağımlılığı (temporal coupling) göz ardı etmekte veya önceden planlanmış senaryolara dayanmaktadır; bu da anlık görsel olayların konuşmayı nasıl değiştirdiğini modellemede eksik kalmaktadır.\n\n### Yöntem\nÖnerilen Visual-FD çerçevesi üç aşamadan oluşur: (1) Etkileşim Odaklı Video Kürasyonu (Interaction-Oriented Video Curation); kural tabanlı, sinyal duyarlı ve anlamsal filtreler kullanılarak 1.7 milyon kaynaktan uygun videolar seçilir. (2) Rol Odaklı Hiyerarşik Görsel Bağlamlar (Role-Specific Hierarchical Visual Contexts); PersonaHub'dan alınan 620 bin kullanıcı profili ile görsel açıklamalar kişiselleştirilir, son değişiklikler ince taneli, geçmiş olaylar ise özet olarak sunulur. (3) Akışsal Nedensel Görüntü-Konuşma Dağıtımı (Streaming Causal Vision-Speech Rollout); konuşma uzatılmış bir eylem olarak ele alınır, kelime düzeyinde zaman damgaları kullanılarak kullanıcının veya asistanın görsel bir olay anında tam olarak ne duyduğu ve gördüğü hesaplanır ve gerektiğinde yanıtlar anlık olarak güncellenir/kesintiye uğratılır.\n\n### Sonuçlar\nOluşturulan VisualFD-27k veri seti, Çince ve İngilizce dillerinde dengeli kapsama sahip, 300 bin gerçek dünya videosuna dayanan yaklaşık 600 bin diyalogdan oluşan 27.3 bin saatlik tam çift yönlü etkileşim içerir. Diyalogların yüzde 80.8'inde kesintiler ve konuşma içi anlık öz düzeltmeler (self-revisions) görülmektedir. MiniCPM-o 4.5 modeli VisualFD-27k ile fine-tune edildiğinde, VisualFD-Bench üzerinde kullanıcı niyetini takip etme başarısı yüzde 70'ten yüzde 81'e yükselmiş, kesinti başarı oranı yüzde 8.16'dan yüzde 15.31'e çıkmış ve öz düzeltme kalitesi 1.94'ten 2.21'e gelmiştir. Ayrıca OVO-Bench üzerinde yüzde 16.89 doğruluk kazancı sağlanmıştır.\n\n### Sınırlamalar ve Notlar\nÇalışma, sentetik olarak türetilen diyalogların kalitesine ve veri setindeki persona çeşitliliğine dayanmaktadır. Pratik çıkarım olarak, bu tür akışsal ve tam çift yönlü veri setleri, asistanların gerçek zamanlı ortamlarda insan benzeri kesinti yapma ve hat telafisi (self-revision) yeteneklerini dramatik ölçüde artırmaktadır.",
+   "why": "Gerçek zamanlı multimodal modellerin (multimodal models) akışsal video verileri üzerinde kesinti yönetimi ve anlık öz düzeltme (self-revision) yeteneklerini geliştirmek için kullanılan devasa ölçekli sentetik veri üretim boru hattını (pipeline) sunması bakımından çok ilginçtir.",
+   "terms": [
+    {
+     "term": "full-duplex",
+     "tr": "tam çift yönlü",
+     "def": "İki tarafın eş zamanlı olarak hem konuşabildiği hem de birbirini dinleyebildiği çift yönlü iletişim modu."
+    },
+    {
+     "term": "fine-tune",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin, belirli bir veri seti veya görev üzerinde ağırlıklarının güncellenerek yeniden eğitilmesi süreci."
+    },
+    {
+     "term": "benchmark",
+     "tr": "kıyaslama testi",
+     "def": "Modellerin performansını standart görevler ve veri setleri üzerinden ölçmek ve karşılaştırmak için kullanılan değerlendirme aracı."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir yapay zeka modelinin, yeni ve daha önce görülmemiş veriler üzerinde tahmin veya karar üretmesi."
+    }
+   ],
+   "tldr": "Bu makale, gerçek dünya videolarından ölçeklenebilir bir şekilde görsel tabanlı tam çift yönlü (full-duplex) diyaloglar sentezlemek için Visual-FD adlı yeni bir çerçeve sunmaktadır. Yazar, bu yöntemle üretilen 27.3 bin saatlik VisualFD-27k veri setini tanıtmış ve MiniCPM-o 4.5 modelini bu veri seti ile fine-tune ederek (ince ayar yaparak) hem kesinti yönetimi hem de gerçek zamanlı kendi kendini düzeltme (self-revision) yeteneklerinde önemli başarı artışları elde etmiştir.",
+   "abstract_tr": "Multimodal asistanlar tam çift yönlü ve omni etkileşime doğru evrilmektedir; yani eş zamanlı olarak görmekte, dinlemekte ve konuşmaktadırlar. Yine de, devam eden konuşma ile gelişen görsel sahneler arasındaki sürekli hizalamayı yakalayan büyük ölçekli açık veri setleri kıt kalmaya devam etmektedir. Bu boşluğu kapatmak için, gerçek dünya videolarından ses-görsel tam çift yönlü diyalog sentezlemek ölçeklenebilir bir çerçeve olan Visual-FD'yi tanıtıyoruz. 1.7 milyon kaynak video arasından sürdürülebilir etkileşime uygun videolar seçiyor ve role özgü hiyerarşik görsel bağlamlar oluşturmak için 620 bin kullanıcı personasından yararlanıyoruz. Akışsal Nedensel Görüntü-Konuşma Dağıtımı (Streaming Causal Vision-Speech Rollout), diyalogları katlanarak açılan video ile senkronize etmek için bu bağlamları sentezlenmiş konuşma zamanlamasıyla birleştirir ve her katılımcının kararlarını o ana kadar gördüklerine ve duyduklarına dayandırır. Elde edilen VisualFD-27k, Çince ve İngilizce dillerinde dengeli bir kapsama sahip, 300 bin gerçek dünya videosuna dayanan yaklaşık 600 bin diyalog boyunca 27.3 bin saatlik tam çift yönlü etkileşim içermektedir.",
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.46430",
+   "pdf": "https://arxiv.org/pdf/2612.46430",
+   "hf": "https://huggingface.co/papers/2612.46430",
+   "score": 1.6553
+  },
+  {
+   "id": "2612.44359",
+   "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+   "authors": [
+    "Xuanwang Zhang",
+    "Yuteng Han",
+    "Xinyu Liu",
+    "Junze Zhu",
+    "Kaiyuan Peng",
+    "Yumeng Zhang",
+    "Kunze Meng",
+    "Yanquan Chen"
+   ],
+   "abstract": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
+   "published": "2026-12-28T19:00:00Z",
+   "upvotes": 26,
+   "github": "https://github.com/NJUNLP/webProgramBench",
+   "source": "hf",
+   "categories": [],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.44359",
+   "pdf": "https://arxiv.org/pdf/2612.44359",
+   "hf": "https://huggingface.co/papers/2612.44359",
+   "score": 1.6353,
+   "tldr": "Mevcut yazılım geliştirme kıyaslama testleri (benchmarks), kodlama ajanlarının sıfırdan tam ve gerçekçi uygulamalar inşa etme yeteneğini ölçmekte yetersiz kalmaktadır; çünkü bu testler genellikle yüzeysel görsel benzerliğe veya kısıtlı fonksiyonel kontrollere dayanır. Bu eksikliği gidermek için sunulan webProgramBench, dil modellerinin (LLMs) kaynak koduna erişmeden, kara kutu (black-box) etkileşimi yoluyla canlı referans uygulamaları sıfırdan yeniden oluşturup oluşturamayacağını değerlendiren ilk yürütme tabanlı (execution-based) kıyaslama testidir. Deneyler, önde gelen yapay zeka modellerinin henüz tam anlamıyla üretim kalitesinde (production-scale) uygulama yeniden oluşturma seviyesine ulaşamadığını göstermektedir.",
+   "detail": "### Problem\nKodlama ajanları (coding agents) mevcut kod tabanlarında (repositories) hata ayıklama ve özellik ekleme konusunda önemli ilerlemeler kaydetmiş olsa da, sıfırdan tam ve gerçek dünya uygulamaları inşa etmek hala çözülememiş bir sorundur. Mevcut yazılım geliştirme kıyaslama testleri, bu yeteneğin yalnızca gereksinim odaklı üretim ve ekran görüntüsü tabanlı arayüz klonlama gibi kısmi yönlerini değerlendirmektedir. Bu değerlendirmeler görsel benzerliğe, seçilmiş fonksiyonel kontrollere veya model tabanlı yargılara odaklandığı için, değerlendirmeyi geçen ancak yüzeysel kalan kestirme çözümlere (shortcut solutions) kapı aralamaktadır. Ayrıca bu testler genellikle teknoloji yığınını (technology stack) ve çalışma zamanı ortamını (runtime environment) önceden belirleyerek ajanların mimari tasarlama ve ortam yapılandırma becerilerini ölçmenin dışına bırakmaktadır.\n\n### Yöntem\nBu sınırlamaları aşmak için geliştirilen webProgramBench, ajanların kaynak koduna erişmeden canlı bir referans uygulamayı aktif olarak keşfetmesini ve davranışını dağıtıma hazır (deployable) bir uygulamada yeniden oluşturmasını gerektirir. Her görev; canlı bir referans web sitesi, uç nokta (endpoint) ve veritabanı sözleşmeleri (contracts) ile kısa bir görev tanımı sunar. Görev performansı, arayüz, servis ve kalıcılık (persistence) davranışını ortaklaşa doğrulayan yeni bir çapraz katman protokolü (cross-layer protocol) ile değerlendirilir; bu sayede sadece önyüz (frontend) taklitlerinin başarılı olması engellenir. Kıyaslama testi; altı farklı domaini (alan) kapsayan, toplam 18.510.582 satır kod içeren 40 gerçek dünya uygulamasından oluşur. Tamamen otomatize edilmiş boru hatları (pipeline) aracılığıyla, 526.229 doğrulama (assertions) içeren 14.302 doğrulanmış yürütülebilir test üretilmiştir.\n\n### Sonuçlar\nBeş önde gelen açık ağırlıklı ve tescilli LLM üzerinde gerçekleştirilen kapsamlı deneyler, öncü dil modellerinin gerçek dünya uygulama yeniden oluşturma sürecinde hala çok uzakta olduğunu göstermektedir. Test edilen modellerin hiçbiri, herhangi bir uygulamada yakın düzeyde tam yeniden oluşturma için gereken %95 test geçiş oranına ulaşamamıştır. Sonuçlar, mevcut LLM'lerin davranışı hem sistem katmanları boyunca dikey olarak hem de duruma bağımlı iş akışları boyunca yatay olarak entegre etme bileşimsel yeteneğinden (compositional capability) yoksun olduğunu ortaya koymaktadır.\n\n### Sınırlamalar ve Notlar\nÇalışma, mevcut yapay zeka ajanlarının uzun vadeli (long-horizon) ve kapalı döngü (closed-loop) yazılım mühendisliğindeki sınırlarını net bir şekilde ortaya koymaktadır. Sunulan otomatik test üretimi ve çapraz katman doğrulama protokolü, uzman etiketlemesine ihtiyaç duymadan ölçeklenebilir bir değerlendirme çerçevesi sunsa de, modellerin sıfırdan sistem mimarisi tasarlama ve ortam yönetme konularındaki eksikliklerini gidermeleri için daha fazla gelişmeye ihtiyaçları vardır.",
+   "abstract_tr": "Kodlama ajanları son zamanlarda mevcut depolar içinde hata düzeltme ve özellik uygulama konusunda önemli bir ilerleme kaydetmiştir, ancak sıfırdan eksiksiz gerçek dünya uygulamaları oluşturmak hala açık bir meydan okuma olmaya devam etmektedir. Mevcut yazılım geliştirme kıyaslama testleri, bu yeteneğin yalnızca kısmi yönlerini gereksinim odaklı üretim ve ekran görüntüsü tabanlı arayüz klonlama yoluyla değerlendirmektedir. Değerlendirmeleri görsel benzerliğe, seçilen fonksiyonel kontrollere veya model tabanlı yargılara vurgu yapmakta ve değerlendirmeyi geçen kestirme çözümlere yer bırakmaktadır. Bu sınırlamaları ele almak için, LLM'lerin kaynak koduna erişmeden kara kutu etkileşimi yoluyla canlı gerçek dünya uygulamalarını sıfırdan yeniden oluşturup oluşturamayacağını değerlendiren ilk yürütme tabanlı kıyaslama testi olan webProgramBench'i sunuyoruz. webProgramBench, ajanların canlı bir referans uygulamayı aktif olarak keşfetmesini ve kaynak koduna erişmeden dağıtılabilir bir uygulamada davranışını yeniden oluşturmasını gerektirir. Görev performansını değerlendirmek için, yalnızca önyüz taklitlerinin geçmesini engelleyen; arayüz, servis ve kalıcılık davranışını ortaklaşa doğrulayan yeni bir çapraz katman protokolü tanıtıyoruz. Kıyaslama testi, referans uygulamaları toplam 18.510.582 satır kodu bulan altı alanı kapsayan 40 gerçek dünya uygulamasından oluşur. Bu değerlendirmeyi ölçeklendirmek için, tamamen otomatikleştirilmiş boru hatlarımız 526.229 iddia ile 14.302 doğrulanmış yürütülebilir test üretmektedir. Beş önde gelen LLM üzerindeki deneylerimiz, öncü LLM'lerin eksiksiz gerçek dünya uygulama yeniden oluşturmasından hala çok uzakta olduğunu göstermektedir. Beş modelden hiçbiri, herhangi bir uygulamada neredeyse eksiksiz yeniden oluşturma için gereken %95 test geçiş oranına ulaşamamaktadır. Birlikte bu sonuçlar, webProgramBench'i otonom, kapalı döngü yazılım mühendisliğinde LLM yeteneklerini ölçmek için titiz bir kıyaslama testi olarak kurmaktadır.",
+   "why": "Bu çalışma, bilgisayarla görü ve kodlama ajanlarının sıfırdan tam yığın (full-stack) web uygulamaları inşa etme ve bunları çapraz katman mimarisinde doğrulama yeteneklerini katı bir kara kutu etkileşimi üzerinden test ettiği için bilgisayar mühendisliği açısından son derece ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir sinir ağının veya dil modelinin, yeni ve görülmemiş veriler üzerinden öngörü veya karar üretmesi sürecidir."
+    },
+    {
+     "term": "latency",
+     "tr": "gecikme",
+     "def": "Bir sistemin bir isteği almasından o isteğe yanıt vermesine kadar geçen süre."
+    },
+    {
+     "term": "throughput",
+     "tr": "işlem hacmi",
+     "def": "Bir sistemin birim zamanda işleyebildiği veri veya iş miktarı."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Bir model mimarisinde temel özellik çıkarımını gerçekleştiren ana derin öğrenme alt ağı."
+    },
+    {
+     "term": "fine-tuning",
+     "tr": "ince ayar",
+     "def": "Önceden eğitilmiş bir modelin, belirli bir alt göreve adapte edilmesi için ek veri ile yeniden eğitilmesi süreci."
+    }
+   ]
   },
   {
    "id": "2612.47800",
@@ -1366,7 +1505,7 @@
    "url": "https://arxiv.org/abs/2612.47800",
    "pdf": "https://arxiv.org/pdf/2612.47800",
    "hf": "https://huggingface.co/papers/2612.47800",
-   "score": 1.8533
+   "score": 1.6154
   },
   {
    "id": "2612.47147",
@@ -1423,7 +1562,7 @@
    "url": "https://arxiv.org/abs/2612.47147",
    "pdf": "https://arxiv.org/pdf/2612.47147",
    "hf": "https://huggingface.co/papers/2612.47147",
-   "score": 1.8384
+   "score": 1.6024
   },
   {
    "id": "2612.45409",
@@ -1484,35 +1623,7 @@
    "url": "https://arxiv.org/abs/2612.45409",
    "pdf": "https://arxiv.org/pdf/2612.45409",
    "hf": "https://huggingface.co/papers/2612.45409",
-   "score": 1.8316
-  },
-  {
-   "id": "2612.44359",
-   "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
-   "authors": [
-    "Xuanwang Zhang",
-    "Yuteng Han",
-    "Xinyu Liu",
-    "Junze Zhu",
-    "Kaiyuan Peng",
-    "Yumeng Zhang",
-    "Kunze Meng",
-    "Yanquan Chen"
-   ],
-   "abstract": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
-   "published": "2026-12-28T19:00:00Z",
-   "upvotes": 22,
-   "github": "https://github.com/NJUNLP/webProgramBench",
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.44359",
-   "pdf": "https://arxiv.org/pdf/2612.44359",
-   "hf": "https://huggingface.co/papers/2612.44359",
-   "score": 1.8248
+   "score": 1.5964
   },
   {
    "id": "2612.48191",
@@ -1567,7 +1678,7 @@
    "url": "https://arxiv.org/abs/2612.48191",
    "pdf": "https://arxiv.org/pdf/2612.48191",
    "hf": "https://huggingface.co/papers/2612.48191",
-   "score": 1.7898
+   "score": 1.56
   },
   {
    "id": "2612.50249",
@@ -1592,7 +1703,33 @@
    "url": "https://arxiv.org/abs/2612.50249",
    "pdf": "https://arxiv.org/pdf/2612.50249",
    "hf": "https://huggingface.co/papers/2612.50249",
-   "score": 1.7556
+   "score": 1.5302,
+   "tldr": "Bu makale, tıbbi görüntü segmentasyonunda (medical image segmentation) geleneksel operatörlerin (classical operators) potansiyelini yeniden ortaya çıkarmak için LLM (Large Language Model) güdümlü yeni bir çerçeve olan ReClassic'i öneriyor. Önerilen yöntem, segmentasyonu bir algoritma arama problemi olarak ele alarak derin ağlara (deep networks) gerek kalmadan yüksek doğruluk, şeffaflık ve hafiflik (lightweight) sağlıyor. Sonuçlar, ReClassic'in az sayıda etiketli veriyle (few-shot) bile yedi farklı derin ağı yakaladığını veya geçtiğini gösteriyor.",
+   "detail": "### Problem\nTıbbi görüntü segmentasyonu, bilgisayar destekli teşhis ve müdahaleler için temel bir adımdır. On yıldır derin sinir ağları (deep neural networks) bu alana egemen olmuştur; ancak segmentasyon bilgisi milyonlarca parametre içinde örtük (implicit) olarak yer aldığından, her kararın izlenmesi ve düzeltilmesi zordur. Buna karşılık, geleneksel operatörler bu bilgiyi formüller olarak açıkça ifade eder ancak insan eliyle yapılan yavaş keşif süreci ve her modaliteye manuel uyarlama zorluğu nedeniyle terk edilmiştir.\n\n### Yöntem\nYazarlar, ReClassic adında LLM rehberliğinde çalışan ve geleneksel operatörlerden algoritmalar keşfeden bir çerçeve önerir. Yaklaşım üç ana adımdan oluşur: (1) Segmentasyonu Algoritma Araması Olarak Formüle Etme: Her algoritma kanıt çıkarır, bölgeler oluşturur ve sınırları klasik operatörlerle ayarlar. (2) LLM-Güdümlü İyileştirme (LLM-Guided Refinement - LGR): Hangi aşamanın başarısız olduğunu bulan ve katsayılar sayısal optimizasyonla (numerical optimization) fit edilirken LLM'in operatörleri ve formülleri revize etmesini sağlayan yinelemeli (iterative) bir süreç tasarlanmıştır. (3) Karmaşıklık Düzenlileştirmeli Seçim (Complexity-Regularized Selection - CRS): Doğruluğu, katsayılarının büyüklüğüyle ölçülen algoritma karmaşıklığına karşı dengeleyen ve doğruluk kazancı eklediği karmaşıklığı aşamayan formül terimlerini bastıran bir amaç fonksiyonu (objective) sunar. Çıkarım (inference) aşamasında ne yapay sinir ağına ne de LLM çağrısına ihtiyaç duyulur.\n\n### Sonuçlar\nReClassic; ultrason, mikroskopi ve laparoskopik görüntüler üzerinde yapılan değerlendirmelerde yedi derin ağı Dice skorunda eşitlemiş veya aşmıştır. Tek bir CPU iş parçacığında (CPU thread) görüntü başına 15 ila 32 ms arasında çalışarak en doğru ağdan 13.6 ila 22.7 kat daha hızlı olmuştur. Yalnızca 1 ila 5 etiketli görüntüyle, her veri setindeki yedi ağı da geride bırakmış ve ortalama Dice skorunda en yüksek sonucu elde etmiştir.\n\n### Sınırlamalar ve Notlar\nYöntem, geleneksel operatörlerin keşfindeki insan kaynaklı darboğazı LLM yardımıyla aşarken, çıkarım aşamasında tamamen bağımsız, şeffaf ve hafif çalışan algoritmalar üretmesi açısından klinik kullanım için büyük bir pratik avantaj sunmaktadır.",
+   "abstract_tr": "Derin sinir ağları bir on yıldır tıbbi görüntü segmentasyonuna hakimdir, ancak segmentasyon bilgileri milyonlarca parametrede örtüktür, bu da her kararın izlenmesini ve düzeltilmesini zorlaştırmaktadır. Geleneksel operatörler bu bilgiyi formüller olarak açıkça ifade eder, ancak her formülün elle tasarlanması gereğinden ötürü bir kenara bırakılmışlardı. Bu çalışmada, sadece ifade yetenekleriyle değil, aynı zamanda büyük dil modellerinin artık hafifletebileceği yavaş insan keşfi darboğazıyla da kısıtlandıklarını savunuyoruz. Bu amaçla, geleneksel operatörlerden algoritmalar keşfeden LLM güdümlü bir segmentasyon çerçevesi olan ReClassic'i öneriyoruz. Katkılarımız üç katlıdır. (1) Algoritma Araması Olarak Segmentasyon: Segmentasyonu, her algoritmanın klasik operatörlerle kanıt çıkardığı, bölgeler oluşturduğu ve sınırları ayarladığı bir algoritma araması olarak formüle ediyoruz. (2) LLM-Güdümlü İyileştirme: Bu üç aşamadan hangisinin başarısız olduğunu bulan ve katsayılar sayısal optimizasyonla fit edilirken LLM'i operatörlerini ve formüllerini revize etmesi için yönlendiren yinelemeli bir süreç tasarlıyoruz. (3) Karmaşıklık Düzenlileştirmeli Seçim: Doğruluğu, katsayılarının büyüklüğüyle ölçülen algoritma karmaşıklığına karşı dengeleyen ve doğruluk kazancı eklediği karmaşıklığı aşamayan formül terimlerini bastıran bir amaç sunuyoruz. Çıkarımda, ortaya çıkan algoritmalar ne sinir ağlarına ne de LLM çağrılarına ihtiyaç duyar. Dikkat çekici bir şekilde ReClassic, ultrason, mikroskopi ve laparoskopik görüntülerde Dice skorunda yedi derin ağı eşlemekte veya aşmakta, tek bir CPU iş parçacığında görüntü başına 15 ila 32 ms'de çalışmaktadır. Bir ila beş etiketli görüntüyle, her veri setindeki yedi ağı geride bırakmakta ve tüm yöntemler arasında en yüksek ortalama Dice skoruna ulaşmaktadır. Bu sonuçlar, LLM çağında geleneksel operatörlerin tıbbi görüntü segmentasyonu için doğru, şeffaf ve hafif bir çözüm olarak geri dönebileceğini göstermektedir.",
+   "why": "ReClassic, bilgisayarlı görü ve tıbbi görüntülemede ezber bozan bir yaklaşımla, ağır derin öğrenme modelleri yerine şeffaf ve hafif klasik operatörleri LLM yardımıyla otomatik olarak keşfederek CPU üzerinde gerçek zamanlı ve yüksek doğrulukta segmentasyon yapılmasını sağlar.",
+   "terms": [
+    {
+     "term": "medical image segmentation",
+     "tr": "tıbbi görüntü segmentasyonu",
+     "def": "Tıbbi görüntülerin içindeki anatomik yapıların, lezyonların veya cerrahi aletlerin pikseller veya bölgeler bazında ayrıntılı olarak ayrıştırılması işlemidir."
+    },
+    {
+     "term": "classical operators",
+     "tr": "geleneksel operatörler",
+     "def": "Eşikleme (thresholding) veya kenar tespiti (edge detection) gibi, öğrenmeye dayalı ağırlıklar yerine açık matematiksel formüllere dayanan klasik görüntü işleme araçlarıdır."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş veya optimize edilmiş bir modelin veya algoritmanın, yeni ve görülmemiş veriler üzerinde tahmin üretmesi aşamasıdır."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Bir derin öğrenme modelinde özellik çıkarımı (feature extraction) yapmak için kullanılan ana sinir ağı mimarisidir."
+    }
+   ]
   },
   {
    "id": "2612.44721",
@@ -1649,7 +1786,7 @@
    "url": "https://arxiv.org/abs/2612.44721",
    "pdf": "https://arxiv.org/pdf/2612.44721",
    "hf": "https://huggingface.co/papers/2612.44721",
-   "score": 1.7446
+   "score": 1.5206
   },
   {
    "id": "2612.45391",
@@ -1666,7 +1803,7 @@
    ],
    "abstract": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model. Thus, we propose Reelvolve, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience. Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration. We further introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5. Project page: https://reelvolve.github.io/",
    "published": "2026-12-27T19:00:00Z",
-   "upvotes": 79,
+   "upvotes": 80,
    "github": "https://github.com/merrick-lei/reelvolve",
    "source": "hf",
    "categories": [],
@@ -1703,7 +1840,7 @@
    "url": "https://arxiv.org/abs/2612.45391",
    "pdf": "https://arxiv.org/pdf/2612.45391",
    "hf": "https://huggingface.co/papers/2612.45391",
-   "score": 1.7324
+   "score": 1.5127
   },
   {
    "id": "2612.47186",
@@ -1730,7 +1867,28 @@
    "url": "https://arxiv.org/abs/2612.47186",
    "pdf": "https://arxiv.org/pdf/2612.47186",
    "hf": "https://huggingface.co/papers/2612.47186",
-   "score": 1.6877
+   "score": 1.471,
+   "tldr": "Bu makale, video dünya modellerinde (video world models) uzun vadeli sahnelerin tutarlılığını korumak için hibrit bir bellek mimarisi olan WorldBind'ı sunmaktadır. Önerilen yöntem, 3D yakınlık tabanlı hatalı birleşme/bölünmeleri önlemek için 2D yüzey eşleştirmesini surfel (yüzey elemanı) geometrisi ve geçmiş kilit kare (keyframe) dokularıyla birleştirir. Sonuç olarak, kapalı döngü sürüklenmesini (closed-loop drift) engeller ve mevcut explicit 3D (açık 3D) ile retrieval-based (erişim tabanlı) sistemleri geride bırakır.",
+   "detail": "### Problem\nUzun ufuklu (long-horizon) video dünya modelleri, kamera açısı değişikliklerinde sahnede kalıcılığı korumak zorundadır. Mevcut yaklaşımlar genellikle iki ana gruba ayrılır: explicit 3D bellek ve retrieval-based bellek. Explicit 3D bellekler, gürültülü 3D yakınlığa güvenerek yüzeyleri ilişkilendirir; bu durum hatalı bölünmelere (false splits), yanlış birleşmelere (false merges) ve yerinde üzerine yazmalara (in-place overwriting) yol açar. Görüntü üretimindeki monoküler derinlik hataları ve poz uyumsuzlukları, birleştirilmiş 3D durumu kirletir. Retrieval-based bellekler ise küresel 3D yüzey konsolidasyonundan yoksun olduğu için yeni açılarda tutarsızdır ve biriken sürüklenmiş yeniden ziyaret (revisit) gözlemleri sonraki üretimleri bozar.\n\n### Yöntem\nWorldBind, explicit 3D surfel geometrisini geçmiş kilit kare dokularıyla birleştiren surfel tabanlı hibrit bir bellek mimarisi kullanır. Metrik 3D hizalamaya güvenmek yerine, yaklaşım 2D uzayda yüzey eşleşmelerini takip eder. Kısa menzilli takip ve kilit kare geri dönüş eşleştirmesinden oluşan iki aşamalı bir 2D ilişkilendirme (two-stage 2D association) mekanizması uygular. Geometrik ışın tutarlılığı kapısı (ray-consistency gate), çoklu görünüm ışınları tutarlı olduğunda surfel 3D geometrisini günceller. Görünüm okuma aşamasında ise, görünen surfel'ler sorgu görüşü derinliğini rasterize eder ve optimize edilmiş kilit kare dokularını backward-warp (geriye bükme) yöntemiyle hedef kameraya hizalar.\n\n### Sonuçlar\nMakaledeki kontrollü bellek bozulmaları, çok döngülü yeniden ziyaretler ve uzun ufuklu dolaşım benchmark (kıyaslama) testlerinde WorldBind, alt piksel (sub-pixel) yeniden ziyaret kararlılığı gösterir. Kompakt bir bellek ayak izi (memory footprint) koruyarak mevcut explicit 3D ve retrieval-based sistemlerden üstün performans sergiler ve uzun vadeli üretimlerde biriken kapalı döngü sürüklenmesini bastırır.\n\n### Sınırlamalar ve Notlar\nSistem, 2D eşleştirme kalitesine ve akış derinliği tahminleyicilerine dayanmaktadır. Aşırı dokusuz alanlarda veya hızlı kamera hareketlerinde 2D eşleşmeler zorlaşabilir; ancak metodoloji, geometrik tutarlılık kapılarıyla bu tür hataların küresel 3D duruma yayılmasını engellemek üzere tasarlanmıştır.",
+   "abstract_tr": "Video dünya modellerinde bakış açısı değişiklikleri arasında kalıcı sahneler üretmek, üretilen gözlemleri güvenilir bir şekilde konsolide edebilen bir bellek gerektirir. Mevcut explicit 3D bellekler, yüzeyleri gürültülü 3D yakınlığa göre ilişkilendirir ve hatalı bölme/birleştirme ile yerinde üzerine yazma sorunlarından muzdariptir; retrieval-based bellekler ise yeni görünümler arasında tutarlı 3D yüzey hizalamasından yoksundur ve gelecekteki roll-out'ları (çalıştırma döngülerini) kirleten sürüklenmiş yeniden ziyaret gözlemleri biriktirir. Açık 3D surfel geometrisini geçmiş kilit kare dokularıyla birleştiren hibrit surfel tabanlı belleğe sahip bir video dünya modeli olan WorldBind'ı sunuyoruz. Metrik 3D hizalamaya güvenmek yerine, yaklaşımımız yüzey uyumluluklarını 2D uzayda takip eder, 3D surfel geometrisini yalnızca çoklu görünüm ışınları tutarlı olduğunda günceller ve görünümü, geometrik olarak hizalanmış koşullandırma görünümleri sentezlemek için surfel derinliği aracılığıyla geriye bükülen güvenilir erken kilit karelerine bağlar. Kontrollü bellek bozulmaları, çok döngülü yeniden ziyaretler ve uzun ufuklu dolaşım benchmark'ları boyunca WorldBind, kapalı döngü sürüklenmesini bastırır, kompakt bir bellek ayak izi korur ve mevcut explicit 3D ve retrieval-based sistemlerden daha iyi performans gösterir.",
+   "why": "Bu çalışma, video dünya modellerinde uzun süreli üretim kararlılığını bozan kümülatif sürüklenme (drift) sorununa, 2D optik akış ve 3D surfel geometrisini birleştiren hibrit bir bellek tasarımıyla çözüm getirdiği için computer vision mühendisleri açısından oldukça ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "surfel",
+     "tr": "yüzey elemanı",
+     "def": "Karmaşık 3D şekilleri temsil etmek için kullanılan, nokta bulutu ve çokgen mesh arasında yer alan disk benzeri yerel yüzey parçaları."
+    },
+    {
+     "term": "backward-warp",
+     "tr": "geriye bükme",
+     "def": "Hedef görünümdeki pikselleri kaynak görüntünün piksel koordinatlarına projekte ederek yeniden örnekleme işlemi."
+    },
+    {
+     "term": "rollout",
+     "tr": "çalıştırma döngüsü",
+     "def": "Modelin ardışık zaman adımlarında otoregresif olarak yeni kareler ürettiği simülasyon veya üretim süreci."
+    }
+   ]
   },
   {
    "id": "2612.32781",
@@ -1778,7 +1936,60 @@
    "url": "https://arxiv.org/abs/2612.32781",
    "pdf": "https://arxiv.org/pdf/2612.32781",
    "hf": "https://huggingface.co/papers/2612.32781",
-   "score": 1.6656
+   "score": 1.4518
+  },
+  {
+   "id": "2612.47860",
+   "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+   "authors": [
+    "Yan Jiang",
+    "Yanran Tang",
+    "Ruihong Qiu",
+    "Zi Huang"
+   ],
+   "abstract": "Recent advances in diffusion large language models (dLLMs) enable efficient block-based generation in single-domain settings, where blocks have fixed sizes and tokens within each block are denoised jointly. However, directly extending fixed-size block decoding to multi-domain scenarios is challenging because different domains naturally favour different block size strategies and no single size performs best across all domains. Recent adaptive block-size methods attempt to address this by adding heuristic rules that extend block boundaries to certain predefined tokens or newline characters. However, these methods rely on external rules and prompt-specific cues, thereby not enabling dLLMs to explicitly learn adaptive block-size selection ability for cross-domain generalisation. To address this, we propose HiBlock, a Hierarchical Block-size policy learning framework via Group Relative Policy Optimization (GRPO). HiBlock comprises a high-level policy that selects a block-size action and a low-level policy that generates the response under the selected block size, transforming block size from a predefined hyperparameter into a learnable action. During post-training, HiBlock explores diverse block-size actions across GRPO rollouts, while during inference, the learnt policy selects a block size for each input task before response generation. Experiments on 13 benchmarks show its effectiveness in dLLM cross-domain generalisation.",
+   "published": "2026-12-29T19:00:00Z",
+   "upvotes": 5,
+   "github": null,
+   "source": "hf",
+   "categories": [],
+   "methods": [
+    "diffusion",
+    "rl"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.47860",
+   "pdf": "https://arxiv.org/pdf/2612.47860",
+   "hf": "https://huggingface.co/papers/2612.47860",
+   "score": 1.4404,
+   "tldr": "Bu makale, diffusion large language models (dLLM) modellerinin çok alanlı (multi-domain) senaryolarda karşılaştığı sabit blok boyutu kısıtlamasını aşmak için HiBlock adlı hiyerarşik bir politika öğrenme çerçevesi önerir. Yöntem, Group Relative Policy Optimization (GRPO) kullanarak blok boyutunu hiperparametreden öğrenilebilir bir eyleme dönüştürür ve 13 benchmark üzerinde çapraz alan genellemesini (cross-domain generalisation) geliştirir.",
+   "detail": "### Problem\nDiffusion large language models (dLLM), blok tabanlı yarı otoresatrik (semi-autoregressive) üretimi kullanarak tek alanlı (single-domain) ayarlarda verimli bir şekilde çalışır. Ancak, sabit blok boyutlu kod çözme (fixed-size block decoding) doğrudan çok alanlı senaryolara uygulanamaz çünkü farklı alanlar (domains) farklı akıl yürütme yapılarına sahiptir ve hiçbir tekil blok boyutu tüm alanlarda en iyi performansı vermez. Mevcut dinamik blok yöntemleri ise harici kurallara veya prompt'a özel ipuçlarına (örn. yeni satır karakterleri) bağımlıdır ve dLLM'lerin açıkça uyarlamalı blok boyutu seçme yeteneği öğrenmesini sağlayamaz.\n\n### Yöntem\nÖnerilen HiBlock çerçevesi, blok boyutu seçimini ve yanıt üretimini aynı dLLM içinde hiyerarşik olarak birleştirir. Yüksek seviyeli politika (high-level policy), girdiye göre bir blok boyutu eylemi (block-size action) seçerken; düşük seviyeli politika (low-level policy), seçilen bu blok boyutu altında yanıtı üretir. Blok boyutu, önceden tanımlanmış bir hiperparametre olmaktan çıkarılıp öğrenilebilir bir eyleme dönüştürülür. Eğitim aşamasında, GRPO roll-out süreçleri boyunca farklı blok boyutu eylemleri keşfedilir ve grup-göreceli avantaj (group-relative advantage) hem seçilen eyleme hem de yanıtına uygulanarak ortak bir optimizasyon sağlanır.\n\n### Sonuçlar\n6 farklı dLLM omurgası (backbone) ve 13 benchmark üzerinde gerçekleştirilen deneyler, HiBlock yaklaşımının dLLM çapraz alan genellemesini ve performansını etkin bir şekilde artırdığını göstermiştir.\n\n### Sınırlamalar ve Notlar\nBlok boyutu seçiminin üretim uzunluğunu (L) tam bölmesi gerekmektedir (L mod c = 0). Yöntem, mevcut GRPO tabanlı dLLM eğitim süreçlerine kolayca entegre edilebilir ve harici kural bağımlılığını ortadan kaldırır.",
+   "abstract_tr": "Diffusion büyük dil modellerindeki (dLLM) son gelişmeler, blokların sabit boyutlara sahip olduğu ve her blok içindeki token'ların ortaklaşa gürültüden arındırıldığı (denoised jointly) tek alanlı ayarlarda verimli blok tabanlı üretim sağlar. Bununla birlikte, sabit boyutlu blok kod çözmeyi doğrudan çok alanlı senaryolara genişletmek zordur, çünkü farklı alanlar doğası gereği farklı blok boyutu stratejilerini tercih eder ve hiçbir tek boyut tüm alanlarda en iyi performansı vermez. Son uyarlamalı blok boyutu yöntemleri, blok sınırlarını belirli önceden tanımlanmış token'lara veya yeni satır karakterlerine kadar uzatan sezgisel kurallar (heuristic rules) ekleyerek bunu çözmeye çalışır. Ancak, bu yöntemler harici kurallara ve prompt'a özgü ipuçlarına güvenir, böylece dLLM'lerin çapraz alan genellemesi için uyarlamalı blok boyutu seçme yeteneğini açıkça öğrenmesini sağlamaz. Bunu ele almak için, Group Relative Policy Optimization (GRPO) aracılığıyla hiyerarşik bir blok boyutu politika öğrenme çerçevesi olan HiBlock'u öneriyoruz. HiBlock, bir blok boyutu eylemi seçen üst seviye bir politika ve seçilen blok boyutu altında yanıtı üreten alt seviye bir politikadan oluşur ve blok boyutunu önceden tanımlanmış bir hiperparametreden öğrenilebilir bir eyleme dönüştürür. Eğitim sonrasında HiBlock, GRPO roll-out'ları boyunca çeşitli blok boyutu eylemlerini araştırırken, çıkarım (inference) sırasında öğrenilen politika, yanıt üretiminden önce her girdi görevi için bir blok boyutu seçer. 13 benchmark üzerindeki deneyler, dLLM çapraz alan genellemesindeki etkinliğini göstermektedir.",
+   "why": "Bu makale, dLLM'lerde sabit blok boyutu kısıtlamasını pekiştirmeli öğrenme (reinforcement learning) ile dinamik ve öğrenilebilir bir hiyerarşik politikaya dönüştürerek bilgisayarla görü ve metin üretiminde verimlilik optimizasyonu sağladığı için bilgisayar mühendisleri açısından ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "dLLM",
+     "tr": "difüzyon büyük dil modeli",
+     "def": "Üretim sürecinde difüzyon süreçleri ve maskeleme mekanizmaları kullanan büyük dil modelleri sınıfı."
+    },
+    {
+     "term": "GRPO",
+     "tr": "grup göreceli politika optimizasyonu",
+     "def": "Grup içindeki örneklerin göreceli avantajlarını kullanarak modeli optimize eden bir pekiştirmeli öğrenme algoritması."
+    },
+    {
+     "term": "inference",
+     "tr": "çıkarım",
+     "def": "Eğitilmiş bir modelin yeni ve görünmeyen veriler üzerinde tahmin veya üretim yapması aşaması."
+    },
+    {
+     "term": "backbone",
+     "tr": "omurga ağ",
+     "def": "Bir modelin temel özellik çıkarımını veya ana hesaplamalarını yürüten ana sinir ağı mimarisi."
+    }
+   ]
   },
   {
    "id": "2612.47699",
@@ -1807,7 +2018,33 @@
    "url": "https://arxiv.org/abs/2612.47699",
    "pdf": "https://arxiv.org/pdf/2612.47699",
    "hf": "https://huggingface.co/papers/2612.47699",
-   "score": 1.6526
+   "score": 1.4404,
+   "tldr": "Bu makale, pretraining (ön eğitim) ve mid-training (ara eğitim) aşamaları için konuşma, işitsel-görsel ve embodied (bedenselleştirilmiş) verilerin oluşturulmasını ve yapılandırılmasını inceleyen kapsamlı bir derlemedir. Çalışma; örneklerin neleri sakladığını, modellerin ne öngördüğünü ve hedeflerin nasıl denetlendiğini karşılaştırarak 15 özet tabloda 287 kaynak girdisi sunar. Bu ayrımlar, evaluation split'lerin (değerlendirme bölümleri) seçilmesine ve eğitim verilerinin yorumlanmasına rehberlik eder.",
+   "detail": "### Problem\nMultimodal (çok modlu) yapay zeka sistemlerinin geliştirilmesinde, konuşma, işitsel-görsel (audio-visual) ve bedenselleştirilmiş verilerin temelleri kritik önem taşır. Ancak mevcut yaklaşımlarda bir transkript konuşmacıyı belirleyemeyebilir veya bir robot eylemi koordinat çerçevesi olmadan belirsiz kalabilir. Benzer şekilde, bir altyazı sesin kaynağını bulamadan sesi tanımlayabilir veya bir simülatör fiziksel bir robotun eylemi gerçekleştirebileceğini göstermeden uzaysal bir yanıtı kontrol edebilir. Bu durum, veri setleri arasındaki örtüşmelerin ve ortak araçların yanlış yorumlanmasına yol açmaktadır.\n\n### Yöntem\nÇalışma, konuşma, işitsel-görsel ve bedenselleştirilmiş verileri pretraining ve mid-training bağlamında karşılaştıran sistematik bir inceleme sunar. Yaklaşım, her veri örneğinin ne sakladığını, modelin ne tahmin ettiğini ve hedefin nasıl doğrulanabileceğini sorgular. Metodoloji, veri setleri arasında hangi kayıtların ve anatasyonların (açıklamaların) aktarıldığını izler; yeni etiketlerin test kayıtlarıyla olan örtüşmeyi kaldırmadığını ve ortak araçların paylaşılan ses anlamına gelmediğini vurgular.\n\n### Sonuçlar\nMakale, literatürdeki mevcut kaynakları haritalandıran 15 özet tablo aracılığıyla toplam 287 kaynak girdisi sunar. Her kaynak, göründüğü her kategoride ayrı ayrı sayılmıştır. Bu derleme, veri setleri arasındaki veri sızıntılarını, yeniden dağıtım koşullarının yorumlanmasını ve farklı kayıtlar ile trajectory'ler (yörüngeler) üzerindeki training exposure (eğitim maruziyeti) kıyaslamalarını somutlaştırır.\n\n### Sınırlamalar ve Notlar\nTam metne erişilemediği için sunulan bulgular yalnızca makalenin soyut metnine ve yapılandırılmış özetine dayanmaktadır. Elde edilen ayrımlar ve sınıflandırmalar, özellikle evaluation (değerlendirme) bölünmelerinin seçilmesi ve lisans/yeniden dağıtım terimlerinin yorumlanması aşamalarında pratik rehberlik sağlar.",
+   "abstract_tr": "Bir transkript ne söylendiğini kaydeder ancak konuşmacıyı tanımlayamayabilir. Bir robot eylemi, koordinat çerçevesi olmaksızın belirsiz olabilir. Bu derleme; konuşma, işitsel-görsel ve bedenselleştirilmiş verileri ön eğitim ve ara eğitim için karşılaştırarak her örneğin neyi sakladığını, modelin neyi öngördüğünü ve hedefin nasıl denetlenebileceğini sorgular. On beş özet tablo, bir kaynağın göründüğü her kategoride bir kez sayılmasıyla 287 kaynak girdisini listeler. Bir altyazı, kaynağının yerini belirlemeden bir sesi tanımlayabilir. Bir simülatör, fiziksel bir robotun eylemi gerçekleştirebileceğini göstermeden uzaysal bir yanıtı kaydedilmiş duruma göre kontrol edebilir. Karşılaştırma, hangi kayıtların ve açıklamaların veri setleri arasında geçiş yaptığını izler: yeni etiketler bir test kaydıyla olan örtüşmeyi ortadan kaldırmaz ve ortak araçlar paylaşılan ses anlamına gelmez. Bu ayrımlar; değerlendirme bölümlerinin seçimine, yeniden dağıtım koşullarının yorumlanmasına ve kayıtlar ile yörüngeler üzerindeki eğitim maruziyeti karşılaştırmalarına rehberlik eder.",
+   "why": "Geniş ölçekli multimodal modellerin veri tabanlarını inşa eden ve verilerin veri sızıntısı ile değerlendirme güvenilirliği üzerindeki etkilerini inceleyen mühendisler için kritik bir kaynak haritası sunar.",
+   "terms": [
+    {
+     "term": "pretraining",
+     "tr": "ön eğitim",
+     "def": "Bir modelin genel özellikleri öğrenmesi için büyük ve ham veri setleri üzerinde ilk kez eğitildiği aşama."
+    },
+    {
+     "term": "embodied data",
+     "tr": "bedenselleştirilmiş veri",
+     "def": "Fiziksel bir robotun veya ajanın dünyayla etkileşime girerken ürettiği sensör, eylem ve yörünge verileri."
+    },
+    {
+     "term": "trajectory",
+     "tr": "yörünge",
+     "def": "Bir robotun veya ajanın görev alanındaki hareketi boyunca izlediği durum ve eylem dizisi."
+    },
+    {
+     "term": "evaluation split",
+     "tr": "değerlendirme bölümü",
+     "def": "Modelin performansını test etmek ve doğrulamak için eğitim verilerinden ayrılan bağımsız veri alt kümesi."
+    }
+   ]
   },
   {
    "id": "2612.46632",
@@ -1867,7 +2104,7 @@
    "url": "https://arxiv.org/abs/2612.46632",
    "pdf": "https://arxiv.org/pdf/2612.46632",
    "hf": "https://huggingface.co/papers/2612.46632",
-   "score": 1.6162
+   "score": 1.4087
   },
   {
    "id": "2612.46057",
@@ -1895,7 +2132,33 @@
    "url": "https://arxiv.org/abs/2612.46057",
    "pdf": "https://arxiv.org/pdf/2612.46057",
    "hf": "https://huggingface.co/papers/2612.46057",
-   "score": 1.5577
+   "score": 1.3577,
+   "tldr": "Mevcut çok modlu (multimodal) modellerin ayrı kodlayıcılara (encoder) dayanması, bilgi kaybına ve tümevarımsal önyargılara yol açmaktadır. Önerilen NEO-Omni, ses, görsel ve metin girdilerini birleştirici ve kodlayıcısız bir omurga ağ (encoder-free backbone) üzerinde doğrudan işleyerek yerel bir omni-modal (tüm modları kapsayan) anlayış sunar. Deneysel sonuçlar, modelin benzer veya daha büyük ölçekli mevcut rakiplerini ses ve video anlama benchmark'larında (kıyaslama testlerinde) geride bıraktığını göstermektedir.",
+   "detail": "### Problem\nÇok modlu anlama modelleri geleneksel olarak ayrı ses ve görsel kodlayıcılar kullanır ve bunların çıkışlarını dil modelinin vektör uzayına (embedding space) projeksiyon katmanlarıyla aktarır. Bu modüler tasarım, modülleri genişletmeyi kolaylaştırsa da cross-modal (modlar arası) etkileşimler başlamadan önce modüle özgü bilgilerin kaybolmasına ve ön eğitimli kodlayıcılardan miras kalan tümevarımsal önyargılara neden olur. Farklı yapısal özelliklere sahip heterojen modüllerin (örneğin sesin ince taneli zamansal dinamikleri, videonun ise mekansal yapıları içermesi) tek bir çatı altında nasıl uyum içinde çalışacağı sorusu çözülmeyi bekleyen temel bir mimari zorluktur.\n\n### Yöntem\nNEO-Omni, ses, vizyon ve dili tek bir encoder-free backbone içinde birleştiren yerel bir omni-modal modeldir. Hafif modüle özgü gömme katmanları; ses, görsel ve metin girdilerini paylaşılan bir token uzayına (token space) eşler. Ses dalga formu 16 kHz'e yeniden örneklenir (resample) ve ConvGELU blokları ile 128 boyutlu log-mel filtre bankası özellikleri çıkarılır. Görsel girdiler ise evrişim katmanları ve 2D rotary position embedding (rotasyonel konum gömme - 2D RoPE) kullanılarak görsel token'lara dönüştürülür. Ses ve video akışlarını ortak bir zaman çizelgesinde hizalamak için her video karesi karşılık gelen ses segmentiyle iç içe yerleştirilir (interleave) ve Native RoPE genişletilerek 3 boyutlu konum indeksleri (t, h, w) atanır. Model; ön eğitim, ara eğitim (mid-training) ve supervised fine-tuning (denetimli ince ayar) aşamalarından oluşan yaklaşık 81 milyar ek eğitim token'ı içeren kademeli bir eğitim reçetesiyle eğitilmiştir.\n\n### Sonuçlar\nNEO-Omni, 2B ve 9B olmak üzere iki farklı ölçekte değerlendirilmiştir. NEO-Omni-9B, encoder-free yapıdaki Gemma 4 12B Unified modelini ses ve ses-video anlama görevlerini içeren 10 benchmark'ın tümünde ortalama 9.58 puan farkla geride bırakmıştır. Daha küçük olan NEO-Omni-2B bile bu testlerin 8'inde rakibini geçmiştir. Ayrıca NEO-Omni-9B, Qwen2.5-Omni-7B modelini tüm benchmark'larda mağlup etmiş ve benzer boyuttaki encoder tabanlı yoğun modellerle rekabet edebilir düzeyde performans sergilemiştir.\n\n### Sınırlamalar ve Notlar\nModel, 2B ve 9B ölçeklerinde başarılı sonuçlar verse de, ses algısını sıfırdan geliştirmek ve modlar arası akıl yürütmeyi (audio-visual reasoning) sağlamak için büyük ölçekli ek token'lar (yaklaşık 81B) ve kademeli bir optimizasyon süreci gerektirmektedir. Kodlayıcısız mimarilerin ölçeklenebilirliği ve farklı veri dağılımlarındaki gürültü direnci gelecekteki çalışmalar için önem arz etmektedir.",
+   "abstract_tr": "Omni-modal anlama, modüle özgü bilgilerin ve modlar arası ilişkilerin ortaklaşa modellenmesini gerektirir. Mevcut modeller tipik olarak ayrı modül kodlayıcılara dayanırken, yerel bir mimari içinde ince taneli zamansal ve semantik ilişkilerin nasıl yakalanacağı yeterince araştırılmamıştır. Bu çalışmada, ses, görsel ve metin token'ları arasından cross-modal etkileşimlerin birleştirici ve encoder-free bir omurga ağ içinde doğrudan ortaya çıkmasını sağlayan yerel bir omni-modal model olan NEO-Omni'yi sunuyoruz. Ayrıca ses ve video token'larını zamansal sırayla iç içe yerleştiriyor ve bunları ortak bir zaman çizelgesinde hizalamak için Native RoPE'yi genişletiyoruz. Yaklaşık 81 milyar ek eğitim token'ı ile NEO-Omni; konuşma-metin hizalamasından genel ses anlama ve ses-video akıl yürütmeye kadar ilerleyen kademeli bir eğitim reçetesi aracılığıyla sıfırdan işitsel algı geliştirir. NEO-Omni'yi 2B ve 9B olmak üzere iki ölçekte, çeşitli multimodal görevler üzerinde değerlendiriyoruz. NEO-Omni-9B, encoder-free yapıdaki Gemma 4 12B Unified modelini tüm 10 ses ve ses-video anlama benchmark'ında ortalama 9.58 puan farkla geride bırakmaktadır. Kompakt NEO-Omni-2B bile tüm 6 ses-video benchmark'ı dahil olmak üzere 10 benchmark'ın 8'inde onu geçmektedir. NEO-Omni-9B ayrıca benzer büyüklükteki encoder tabanlı (kodlayıcı tabanlı) yoğun modellerle rekabet edebilir düzeyde kalarak native omni-modal modellemenin potansiyelini vurgulamaktadır.",
+   "why": "Modüler encoder yapılarını ortadan kaldırarak ses, görsel ve metin verilerini tek bir encoder-free backbone üzerinde Native RoPE ile zamansal olarak hizalayan ilk yerel omni-modal mimarilerden birini sunması, bilgisayarlı görü ve çok modlu öğrenme mühendisleri için büyük önem taşır.",
+   "terms": [
+    {
+     "term": "encoder-free backbone",
+     "tr": "kodlayıcısız omurga ağ",
+     "def": "Ayrı ön eğitimli modül kodlayıcılar kullanmadan, tüm modalite girdilerini doğrudan tek bir ortak ağ içinde işleyen ana mimari yapı."
+    },
+    {
+     "term": "Native RoPE",
+     "tr": "yerel rotasyonel konum gömme",
+     "def": "Farklı modalitelerin (ses, video, metin) zamansal ve mekansal koordinatlarını ortak bir zaman çizelgesinde hizalamak için genişletilmiş konum kodlama mekanizması."
+    },
+    {
+     "term": "cross-modal interactions",
+     "tr": "modlar arası etkileşimler",
+     "def": "Farklı veri türlerinin (örneğin işitsel ve görsel sinyaller) birbirini tamamlayacak şekilde ortak bir uzayda ilişkilendirilmesi."
+    },
+    {
+     "term": "progressive training",
+     "tr": "kademeli eğitim",
+     "def": "Modelin algısal yeteneklerini adım adım geliştirmek amacıyla pre-training, mid-training ve fine-tuning aşamalarının sırayla uygulandığı eğitim stratejisi."
+    }
+   ]
   },
   {
    "id": "2612.46990",
@@ -1943,7 +2206,7 @@
    "url": "https://arxiv.org/abs/2612.46990",
    "pdf": "https://arxiv.org/pdf/2612.46990",
    "hf": "https://huggingface.co/papers/2612.46990",
-   "score": 1.5577
+   "score": 1.3577
   },
   {
    "id": "2612.47029",
@@ -1996,7 +2259,7 @@
    "url": "https://arxiv.org/abs/2612.47029",
    "pdf": "https://arxiv.org/pdf/2612.47029",
    "hf": "https://huggingface.co/papers/2612.47029",
-   "score": 1.5577
+   "score": 1.3577
   },
   {
    "id": "2612.46997",
@@ -2057,63 +2320,7 @@
    "url": "https://arxiv.org/abs/2612.46997",
    "pdf": "https://arxiv.org/pdf/2612.46997",
    "hf": "https://huggingface.co/papers/2612.46997",
-   "score": 1.5239
-  },
-  {
-   "id": "2612.51199",
-   "title": "FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins",
-   "authors": [
-    "Gyeongrak Choe",
-    "Yeonsoo Park",
-    "Jeonghwa Heo",
-    "Jonguk Cheon",
-    "H. Jin Kim",
-    "Youngseok Jang"
-   ],
-   "abstract": "Interactive digital twins must remain faithful to the captured world, even under physics and object rearrangement. Yet existing methods alter the observed geometry and appearance, leave objects incomplete, or produce physically unstable scenes. We present FIRST, a framework that reconstructs faithful, photorealistic, and simulation-ready indoor digital twins from a single RGB video. Our key idea is to preserve observed surfaces while completing unseen regions consistently with their surroundings. We reconstruct instance-level meshes and Gaussian splats, and build a Structure Graph encoding physical relations between objects. Generative priors complete the unseen geometry, which we refine under observation, contact, and support constraints to obtain complete, physically stable objects. We then jointly fit mesh-anchored Gaussians to real images and geometry-grounded synthesized views, extending the observed appearance consistently to unseen surfaces. On ScanNet++ and Seasoned Place, FIRST outperforms state-of-the-art baselines in instance matching recall and rendering quality while preserving reconstruction fidelity after physics simulation. Object rearrangement tests on Seasoned Place further validate the geometry and appearance of newly revealed surfaces.",
-   "published": "2026-12-31T18:59:55Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.51199",
-   "pdf": "https://arxiv.org/pdf/2612.51199",
-   "hf": "https://huggingface.co/papers/2612.51199",
-   "score": 1.5084
-  },
-  {
-   "id": "2612.51197",
-   "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
-   "authors": [
-    "Jiahua Dong",
-    "Shuai Tang",
-    "Yu-Xiong Wang"
-   ],
-   "abstract": "Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. This requires a memory of what has been generated, yet existing memories either hold no explicit scene or are accumulated from per-frame predictions of limited fidelity, and the errors that enter them early are rarely corrected. A 3D Gaussian scene, in contrast, provides an explicit, dense 3D prior and is differentiably renderable, so revising it can be learned directly from images. Building on this, we present WorldRW, a video world model that uses one consolidated 3D Gaussian scene as its memory and learns to read and write it throughout generation. A feed-forward scene updater writes each generated segment into the scene and revises the earlier content it overlaps. A generator trained in a closed loop reads the scene, taking the layout of the world from it and repairing its local errors instead of reproducing them. The same scene serves as a 3D output that can be explored during generation. Experiments on DL3DV and RealEstate10K show that WorldRW outperforms recent world models in both consistency and realism. The advantage holds on out-of-domain scenes from Mip-NeRF 360 and Tanks and Temples. A distilled four-step student keeps this consistency at 7 fps, and on real video, the updater alone outperforms existing online feed-forward 3D Gaussian reconstruction methods. Together, these results make a revisable 3D Gaussian scene a practical memory for consistent long-range world generation. The project page is available at https://worldrw.github.io/.",
-   "published": "2026-12-31T18:59:43Z",
-   "upvotes": 0,
-   "github": null,
-   "source": "arxiv",
-   "categories": [
-    "cs.CV"
-   ],
-   "methods": [
-    "nerf",
-    "distillation"
-   ],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2612.51197",
-   "pdf": "https://arxiv.org/pdf/2612.51197",
-   "hf": "https://huggingface.co/papers/2612.51197",
-   "score": 1.5084
+   "score": 1.3283
   },
   {
    "id": "2612.44245",
@@ -2126,7 +2333,7 @@
    ],
    "abstract": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients. Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns.",
    "published": "2026-12-27T19:00:00Z",
-   "upvotes": 98,
+   "upvotes": 100,
    "github": "https://github.com/Xxxxxsun/weight-space-programming",
    "source": "hf",
    "categories": [],
@@ -2161,7 +2368,120 @@
    "url": "https://arxiv.org/abs/2612.44245",
    "pdf": "https://arxiv.org/pdf/2612.44245",
    "hf": "https://huggingface.co/papers/2612.44245",
-   "score": 1.5082
+   "score": 1.3189
+  },
+  {
+   "id": "2612.51199",
+   "title": "FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins",
+   "authors": [
+    "Gyeongrak Choe",
+    "Yeonsoo Park",
+    "Jeonghwa Heo",
+    "Jonguk Cheon",
+    "H. Jin Kim",
+    "Youngseok Jang"
+   ],
+   "abstract": "Interactive digital twins must remain faithful to the captured world, even under physics and object rearrangement. Yet existing methods alter the observed geometry and appearance, leave objects incomplete, or produce physically unstable scenes. We present FIRST, a framework that reconstructs faithful, photorealistic, and simulation-ready indoor digital twins from a single RGB video. Our key idea is to preserve observed surfaces while completing unseen regions consistently with their surroundings. We reconstruct instance-level meshes and Gaussian splats, and build a Structure Graph encoding physical relations between objects. Generative priors complete the unseen geometry, which we refine under observation, contact, and support constraints to obtain complete, physically stable objects. We then jointly fit mesh-anchored Gaussians to real images and geometry-grounded synthesized views, extending the observed appearance consistently to unseen surfaces. On ScanNet++ and Seasoned Place, FIRST outperforms state-of-the-art baselines in instance matching recall and rendering quality while preserving reconstruction fidelity after physics simulation. Object rearrangement tests on Seasoned Place further validate the geometry and appearance of newly revealed surfaces.",
+   "published": "2026-12-31T18:59:55Z",
+   "upvotes": 0,
+   "github": null,
+   "source": "arxiv",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.51199",
+   "pdf": "https://arxiv.org/pdf/2612.51199",
+   "hf": "https://huggingface.co/papers/2612.51199",
+   "score": 1.3148,
+   "tldr": "Bu makale, tek bir RGB video girdisinden fiziksel olarak kararlı, fotogerçekçi ve eksiksiz kapalı alan dijital ikizleri (digital twins) üreten FIRST adlı yeni bir çatıyı tanıtmaktadır. Yöntem, gözlemlenen yüzeyleri korurken görünmeyen bölgeleri çevreyle uyumlu şekilde tamamlar ve nesneler arası fiziksel ilişkileri bir Structure Graph (yapı grafiği) ile kodlar. Deneyler, FIRST'in ScanNet++ ve Seasoned Place veri setlerinde mevcut son teknoloji (state-of-the-art) yaklaşımları başarım ve işleme kalitesi açısından geride bıraktığını göstermektedir.",
+   "detail": "### Problem\nEtkileşimli dijital ikizlerin, fiziksel simülasyonlar ve nesne yer değiştirmeleri altında bile yakalanan gerçeğe sadık kalması gerekir. Ancak mevcut yöntemler; gözlemlenen geometri ve görünümü değiştirir, nesneleri eksik bırakır veya fiziksel olarak kararsız sahneler üretir. Rekonstrüksiyon (yeniden oluşturma) tabanlı yaklaşımlar görünen kısmı korurken görünmeyen kısımları tamamlamakta zorlanır. Üretken (generative) tabanlı yöntemler ise eksiksiz nesneler üretse de bunları yakalanan görüntüye sadece poz ve ölçek düzeyinde hizalar, bu da görünen kısmın gözlemden sapmasına neden olur.\n\n### Yöntem\nFIRST, tek bir RGB videodan sadık, fotogerçekçi ve simülasyona hazır sahneler kuran iki aşamalı bir yaklaşımdır. İlk olarak SfM (Structure from Motion - Harekete Bağlı Yapı) ile kamera pozları tahmin edilir ve derinlik/normal denetimiyle bir yüzey mesh (üç boyutlu ağ) ile 3DGS (3D Gaussian Splatting - Üç Boyutlu Gaussian Saçılımı) oluşturulur. SAM 3 kullanılarak sahneler nesne örneklerine (instance) ayrılır ve bir VLM (Vision-Language Model - Görüntü-Dil Modeli) yardımıyla nesneler arası fiziksel ilişkileri kodlayan bir Structure Graph inşa edilir. Görünen kısımlar korunurken, görünmeyen kısımlar ön eğitilmiş 3D üretken öncelikler (generative priors) ile tamamlanır ve bu geometri gözlem, temas ve destek kısıtları altında optimize edilir. Son olarak, mesh'e bağlı Gaussian'lar gerçek görüntülere ve sentezlenmiş görünümlere ortaklaşa (jointly) fit edilerek (uyarlanarak) fotogerçekçi bir görünüm elde edilir.\n\n### Sonuçlar\nScanNet++ ve Seasoned Place veri setlerinde değerlendirilen FIRST; örnek eşleştirme geri çağrımı (instance matching recall) ve rendering (işleme) kalitesi metriklerinde mevcut en iyi baz yöntemleri (baselines) geride bırakmıştır. Yöntem, fizik simülasyonu sonrasında bile rekonstrüksiyon sadakatini korumaktadır. Seasoned Place üzerinde yapılan nesne yeniden düzenleme (object rearrangement) testleri, yeni ortaya çıkan yüzeylerin geometri ve görünüm kalitesini doğrulamaktadır.\n\n### Sınırlamalar ve Notlar\nÖnerilen çerçeve, karmaşık iç mekan videolarından tam teşekküllü dijital ikizler üretmede başarılı olsa da performans, girdi videosunun kalitesine, SAM 3 maskelerinin doğruluğuna ve VLM'in nesne ilişkilerini çıkarma başarısına bağlıdır. Pratik çıkarım olarak bu sistem; VR/XR, oyun ve embodied AI (somutlaştırılmış yapay zeka) uygulamaları için fiziksel olarak etkileşime girilebilir simülasyon ortamlarının otomatik olarak oluşturulmasında kullanılabilir.",
+   "abstract_tr": "Etkileşimli dijital ikizlerin, fizik ve nesne yer değiştirmesi altında bile yakalanan dünyaya sadık kalması gerekmektedir. Ancak mevcut yöntemler, gözlemlenen geometri ve görünümü değiştirmekte, nesneleri eksik bırakmakta veya fiziksel olarak kararsız sahneler üretmektedir. Bu çalışmada, tek bir RGB videodan sadık, fotogerçekçi ve simülasyona hazır iç mekan dijital ikizleri yeniden oluşturan bir çerçeve olan FIRST sunulmaktadır. Temel fikrimiz, gözlemlenen yüzeyleri korurken görünmeyen bölgeleri çevreleriyle tutarlı bir şekilde tamamlamaktır. Örnek düzeyinde mesh'ler ve Gaussian splat'ler yeniden oluşturulmakta ve nesneler arasındaki fiziksel ilişkileri kodlayan bir Structure Graph inşa edilmektedir. Üretken öncelikler görünmeyen geometriyi tamamlamakta; bu geometri, eksiksiz ve fiziksel olarak kararlı nesneler elde etmek için gözlem, temas ve destek kısıtları altında iyileştirilmektedir. Ardından, mesh'e bağlı Gaussian'lar gerçek görüntülere ve geometri tabanlı sentezlenmiş görünümlere ortaklaşa uyarlanarak, gözlemlenen görünüm görünmeyen yüzeylere tutarlı bir şekilde genişletilmektedir. ScanNet++ ve Seasoned Place üzerindeki deneyler, FIRST'in fizik simülasyonundan sonra rekonstrüksiyon sadakatini korurken, örnek eşleştirme geri çağrımı ve rendering kalitesinde mevcut en iyi baz yöntemleri geride bıraktığını göstermektedir.",
+   "why": "Bu makale, tek bir RGB videodan elde edilen nesneleri hem gözleme sadık kalarak hem de fiziksel simülasyona hazır eksiksiz 3D Varlıklar (assets) haline getirmesi nedeniyle computer vision mühendisleri için oldukça ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "digital twins",
+     "tr": "dijital ikiz",
+     "def": "Fiziksel bir nesnenin veya ortamın karar alma ve simülasyon amaçlı kullanılan dijital kopyası."
+    },
+    {
+     "term": "Gaussian splatting",
+     "tr": "üç boyutlu Gaussian saçılımı",
+     "def": "3 boyutlu sahneleri rasterleştirmek için Gaussian dağılımlarını kullanan, yüksek kaliteli ve hızlı bir sahne temsil ve rendering yöntemi."
+    },
+    {
+     "term": "generative priors",
+     "tr": "üretken öncelikler",
+     "def": "Eksik veya görünmeyen verileri, büyük veri setleriyle eğitilmiş üretken modellerin bilgisini kullanarak tahmin etme yaklaşımı."
+    },
+    {
+     "term": "Structure Graph",
+     "tr": "yapı grafiği",
+     "def": "Sahnedeki nesneleri düğüm, aralarındaki fiziksel ve mekansal ilişkileri ise kenar olarak temsil eden graf veri yapısı."
+    }
+   ]
+  },
+  {
+   "id": "2612.51197",
+   "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
+   "authors": [
+    "Jiahua Dong",
+    "Shuai Tang",
+    "Yu-Xiong Wang"
+   ],
+   "abstract": "Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. This requires a memory of what has been generated, yet existing memories either hold no explicit scene or are accumulated from per-frame predictions of limited fidelity, and the errors that enter them early are rarely corrected. A 3D Gaussian scene, in contrast, provides an explicit, dense 3D prior and is differentiably renderable, so revising it can be learned directly from images. Building on this, we present WorldRW, a video world model that uses one consolidated 3D Gaussian scene as its memory and learns to read and write it throughout generation. A feed-forward scene updater writes each generated segment into the scene and revises the earlier content it overlaps. A generator trained in a closed loop reads the scene, taking the layout of the world from it and repairing its local errors instead of reproducing them. The same scene serves as a 3D output that can be explored during generation. Experiments on DL3DV and RealEstate10K show that WorldRW outperforms recent world models in both consistency and realism. The advantage holds on out-of-domain scenes from Mip-NeRF 360 and Tanks and Temples. A distilled four-step student keeps this consistency at 7 fps, and on real video, the updater alone outperforms existing online feed-forward 3D Gaussian reconstruction methods. Together, these results make a revisable 3D Gaussian scene a practical memory for consistent long-range world generation. The project page is available at https://worldrw.github.io/.",
+   "published": "2026-12-31T18:59:43Z",
+   "upvotes": 0,
+   "github": null,
+   "source": "arxiv",
+   "categories": [
+    "cs.CV"
+   ],
+   "methods": [
+    "nerf",
+    "distillation"
+   ],
+   "tags": [
+    "cv"
+   ],
+   "url": "https://arxiv.org/abs/2612.51197",
+   "pdf": "https://arxiv.org/pdf/2612.51197",
+   "hf": "https://huggingface.co/papers/2612.51197",
+   "score": 1.3147,
+   "tldr": "Bu makale, tutarlı ve uzun menzilli video dünya üretimi (long-range world generation) için konsolide edilmiş tek bir 3D Gaussian sahnesini bellek olarak kullanan WorldRW adlı yeni bir video dünya modeli sunmaktadır. Yöntem, yeni üretilen segmentleri sahneye yazan ve üst üste binen eski içerikleri revize eden ileri beslemeli bir sahne güncelleyici (feed-forward scene updater) ile kapalı çevrimde eğitilmiş, hataları onaran bir üreteç kullanır. DL3DV ve RealEstate10K veri setlerindeki deneyler, WorldRW'nin tutarsızlıkları önlemede ve gerçekçilikte mevcut modellere üstünlük sağladığını göstermektedir.",
+   "detail": "### Problem\nVideo dünya modelleri tek bir görseli kamerayla kontrol edilen uzun bir keşif ortamına dönüştürebilir, ancak üretilen dünyanın genişletildikçe tutarlı kalması büyük bir zorluk olmaya devam etmektedir. Bu durum, şimdiye kadar ne üretildiğine dair bir bellek gerektirir; ancak mevcut bellekler ya açık (explicit) bir sahne barındırmaz ya da sınırlı doğruluktaki kare başına tahminlerden oluşur ve bunlara erken aşamada giren hatalar nadiren düzeltilir. Bağlam tabanlı bellekler geçmiş kareleri tutar veya sıkıştırır ancak açık bir sahne tutmadıkları için yeniden ziyaret edilen yerler farklı görünebilir. 3D bellekler ise üretilen kareleri 3D gösterime yazar ancak bu temsiller sınırlı doğrulukta olduğundan, örtülü yüzeyleri açığa çıkarabilir ve ilk başta uzaklardan görülen bölgeler hatalarla yazılır. Üreteç, bu hataları yapa yapa ilerler ve bellek ile üretim hataları birbirini tetikler.\n\n### Yöntem\nWorldRW, bellek olarak tek bir 3D Gaussian sahnesini (`3D Gaussian scene`) kullanan ve üretim boyunca bunu okuyup yazmayı öğrenen bir sistemdir. Sahne, monoküler derinlik (`monocular depth`) ile `I_{0}` görselinin tek açılı yeniden oluşturulmasıyla başlar. İleri beslemeli sahne güncelleyici, her yeni segmenti sahneye yazar ve üst üste binen eski içerikleri revize eder. Sistem, yeni görünümleri ve sahnenin o bölgedeki mevcut Gaussian'larını, işlenmiş görüntüleri (`rendering`) ve çakışma ipuçlarını (`conflict cue`) birleştirerek piksel hizalı 3D noktalara dönüştürür. Bir nokta transformatörü (`point transformer`) ile tüm güncelleme görünümlerinin token'ları ilişkilendirilir ve Gaussian başlığı (`Gaussian head`) ile kalıntı başlığı (`residual head`) yardımıyla yeni Gaussian'lar tahmin edilir veya öncekiler güncellenir. Kapalı çevrimde (`closed-loop`) eğitilen üreteç, sahneden dünyanın yerleşimini alır ve yerel hataları tekrarlamak yerine onarır.\n\n### Sonuçlar\nDL3DV ve RealEstate10K veri setleri üzerinde yapılan deneyler, WorldRW'nin en düşük FID (Fréchet Inception Distance) değerini, kamera bir yere geri döndüğünde en yüksek tutarlılığı ve dokuz son teknoloji dünya modeli arasında en düşük kamera hatasını elde ettiğini göstermektedir. Bu avantaj, Mip-NeRF 360 ve Tanks and Temples veri setlerinin alan dışı (`out-of-domain`) sahnelerinde de korunmaktadır. Damıtılmış (`distilled`) dört adımlı bir öğrenci modeli, bu tutarlılığı saniyede 7 kare (`fps`) hızla korurken, gerçek videolarda sadece güncelleyici bile mevcut çevrimiçi ileri beslemeli 3D Gaussian yeniden oluşturma yöntemlerinden daha iyi performans göstermektedir.\n\n### Sınırlamalar ve Notlar\nÇalışma, revize edilebilir bir 3D Gaussian sahnesinin tutarlı uzun menzilli dünya üretimi için pratik bir bellek olabileceğini kanıtlamaktadır. Güncelleme adımı, tüm modelin süresinin onda birinden daha kısa sürede tamamlanmakta ve damıtılmış model gerçek zamanlı çalışmaya yakın bir performans sunmaktadır.",
+   "abstract_tr": "Video dünya modelleri, tek bir görseli uzun ve kamera kontrollü bir keşfe dönüştürebilir, ancak üretilen dünyanın genişletildikçe tutarlı tutulması zor olmaya devam etmektedir. Bu durum, ne üretildiğine dair bir bellek gerektirir; ancak mevcut bellekler ya açık bir sahne barındırmaz ya da sınırlı doğruluktaki kare başına tahminlerden birikir ve bunlara erken giren hatalar nadiren düzeltilir. Buna karşılık bir 3D Gaussian sahnesi, açık, yoğun bir 3D önsel (`prior`) sağlar ve türevlenebilir şekilde işlenebilir (`differentiably renderable`), böylece bu sahnenin revize edilmesi doğrudan görsellerden öğrenilebilir. Buna dayanarak, bellek olarak konsolide edilmiş tek bir 3D Gaussian sahnesi kullanan ve üretim boyunca bunu okuyup yazmayı öğrenen bir video dünya modeli olan WorldRW'yi sunuyoruz. İleri beslemeli bir sahne güncelleyici, üretilen her segmenti sahneye yazar ve çakıştığı önceki içeriği revize eder. Kapalı çevrimde eğitilen bir üreteç, sahneyi okuyarak dünyanın yerleşimini buradan alır ve yerel hatalarını çoğaltmak yerine onarır. Aynı sahne, üretim sırasında keşfedilebilen bir 3D çıktı görevi görür. DL3DV ve RealEstate10K üzerindeki deneyler, WorldRW'nin hem tutarlılık hem de gerçekçilik açısından son dönem dünya modellerinden daha iyi performans gösterdiğini ortaya koymaktadır.",
+   "why": "Bu makale, uzun menzilli video üretiminde kümülatif drift ve bellek tutarsızlığı sorununu çözmek için çevrimiçi güncellenen 3D Gaussian bellek mimarisi ve kapalı çevrim eğitim stratejisi sunduğu için bir computer vision mühendisi açısından son derece ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "video world models",
+     "tr": "video dünya modelleri",
+     "def": "Bir görsel veya metin prompt'undan yola çıkarak kullanıcıların veya ajanların içinde gezinebileceği tutarlı ortamlar ve videolar üreten üretken modeller."
+    },
+    {
+     "term": "differentiably renderable",
+     "tr": "türevlenebilir işlenebilir",
+     "def": "3D sahnelerin 2D görüntülere dönüştürülme sürecinin türev alınabilir olması sayesinde, görüntü kaybının geriye yayılım (backpropagation) ile 3D parametreleri optimize etmesine olanak tanıması."
+    },
+    {
+     "term": "feed-forward scene updater",
+     "tr": "ileri beslemeli sahne güncelleyici",
+     "def": "Yeni üretilen görüntü segmentlerini mevcut 3D sahne belleğine yinelemeli olarak ekleyen ve çakışan eski içerikleri güncelleyen sinir ağı bileşeni."
+    },
+    {
+     "term": "closed-loop training",
+     "tr": "kapalı çevrim eğitim",
+     "def": "Modelin kendi ürettiği çıktıların ve kaymaların (drift) eğitime dahil edildiği, modelin kendi hatalarını telafi etmesini sağlayan eğitim stratejisi."
+    },
+    {
+     "term": "monocular depth",
+     "tr": "monoküler derinlik",
+     "def": "Tek bir 2D görüntüden nesnelerin ve sahnelerin kameraya olan uzaklık haritasını tahmin etme süreci."
+    }
+   ]
   },
   {
    "id": "2612.51179",
@@ -2191,7 +2511,33 @@
    "url": "https://arxiv.org/abs/2612.51179",
    "pdf": "https://arxiv.org/pdf/2612.51179",
    "hf": "https://huggingface.co/papers/2612.51179",
-   "score": 1.5076
+   "score": 1.314,
+   "tldr": "Uzun video üretiminde, tam tarihçe dikkatinin (full-attention) maliyeti ve sabit boyutlu sinirsel belleklerin (neural memories) bilgi kaybetmesi sorunu, Clio adlı yeni bir çerçeve ile çözülmektedir. Clio, segment sınırlarında video bağlamının kompakt temsillerini önbelleğe alarak (caching) ve ilgili anıları seçici olarak geri çağırarak (retrieval) uzun vadeli tutarlılığı korur. Sonuç olarak model, ölçeklenebilirlikten ödün vermeden zamansal ve semantik tutarlılığı artırır.",
+   "detail": "### Problem\nUzun video üretimi; görsel sadakat (visual fidelity), zamansal tutarlılık (temporal coherence) ve semantik tutarlılık (semantic consistency) sağlamak zorluğundan ötürü karmaşık bir süreçtir. Diffusion Transformer (difüzyon transformatörleri) güçlü üretim omurgaları sunar ancak tüm video tarihi üzerinde tam dikkat (full attention) hesaplamak, sekans uzunluğu arttıkça kuadratik (O(N²)) maliyet nedeniyle imkansız hale gelir. Sinirsel belleklere (neural memories) dayanan mevcut yaklaşımlar daha ölçeklenebilir bir alternatif sunsa da, erken segmentlerdeki bilgileri korumakta zorlanır ve uzun vadede tutarsızlıklara yol açar. Özetle, geleneksel yöntemler ya yüksek hesaplama maliyetiyle karşılaşır ya da sabit boyutlu belleklerin aşırı sıkıştırma yapması nedeniyle erken detayları unutur.\n\n### Yöntem\nClio, önceden eğitilmiş bir video Diffusion Transformer modelini Titans bellek modülü ve bellek önbellekleme (memory caching) mekanizması ile genişleten ölçeklenebilir bir çerçevedir. Model, videoyu zamansal segmentlere ayırır; kısa menzilli görsel detaylar için yerel öz-dikkat (local self-attention) mekanizmasını kullanırken, uzun menzilli tutarlılık için önbelleğe alınmış sinirsel bellekleri devreye sokar. Segment sınırlarında video bağlamının kompakt temsilleri önbelleğe alınır (caches). Yeni bir segment üretilirken, model ilgili önbelleklenmiş anıları seçici olarak geri çağırır (retrieves) ve bunları çevrimiçi bellek durumu (online memory state) ile entegre eder. Bu sayede tüm geçmiş token'lara (token) dikkat (attention) vermeden uzun menzilli bilgiler yeniden kullanılır.\n\n### Sonuçlar\nMakalenin sağlanan metin kısmında spesifik nicel benchmark (kıyaslama) skorları veya sayısal başarı oranları yer almamaktadır. Ancak önerilen yaklaşımın, geleneksel tam dikkat tabanlı modellerin kuadratik maliyet darboğazını ortadan kaldırdığı ve tek bir evrilen duruma (evolving state) bağlı kalmadan segment düzeyinde harici bellekler sayesinde daha hassas zamansal tutarlılık sağladığı teorik ve mimari olarak gösterilmiştir.\n\n### Sınırlamalar ve Notlar\nClio, bellek önbellekleme ve seçici yönlendirme (sparse routing) sayesinde dikkat ve yineleme (recurrence) uçları arasında doğal bir orta yol sunar. Sınırlamalar ve pratik çıkarımlar açısından, önbellek yönetiminin ve geri çağırma mekanizmalarının ek yükleri, çok uzun dakikalık videolarda bellek optimizasyonu gerektirebilir. Sistem, özellikle karakter kimliğinin ve sahne düzeninin korunması gereken metinden videoya (text-to-video) iş akışlarında kritik bir avantaj sağlar.",
+   "abstract_tr": "Uzun video üretimi, modellerin birçok sahne boyunca görsel sadakati, zamansal tutarlılığı ve semantik tutarlılığı korumasını gerektirir. Diffusion Transformer modelleri güçlü üretim omurgaları sağlar, ancak tüm video tarihi üzerindeki tam dikkat (full attention) maliyeti aşırı yüksek olduğu için bunları uzun sürekliliklere ölçeklendirmek zor olmaya devam etmektedir. Sinirsel bellekler (neural memories) tabanlı son yaklaşımlar daha ölçeklenebilir bir alternatif sunar, ancak yine de önceki video segmentlerinden ilgili bilgileri korumakta ve yeniden kullanmakta zorlanabilirler; bu da uzun ufuklarda tutarlılığın bozulmasına yol açar. Bu eksiklikten motive olarak, sinirsel bellekleri bir önbellekleme mekanizmasıyla (caching mechanism) geliştiren, uzun video üretimi için ölçeklenebilir bir çerçeve olan Clio'yu sunuyoruz. Clio, segment sınırlarında video bağlamının kompakt temsillerini önbelleğe alır ve segmentleri üretirken ilgili önbelleğe alınmış anıları geri çağırır. Bu geri çağrılan anıları çevrimiçi bellek durumuyla (online memory state) entegre ederek model, geçmişteki tüm token'lara dikkat (attend) etmeden uzun menzilli bilgileri yeniden kullanır. Kısa menzilli görsel detaylar için yerel öz-dikkati (local self-attention), uzun menzilli tutarlılık için önbelleğe alınmış sinirsel belleklerle birleştiren Clio, uzak sahneler arasında zamansal ve semantik tutarlılığı daha iyi korurken verimli uzun video üretimi sağlar.",
+   "why": "Clio, video üretiminde kuadratik dikkat maliyetini aşmak için segment tabanlı bellek önbellekleme (memory caching) ve seçici geri çağırma mekanizmalarını birleştiren yenilikçi bir mimari sunduğu için computer vision mühendisleri açısından ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "Diffusion Transformer",
+     "tr": "difüzyon transformatörü",
+     "def": "Görsel ve video verilerini üretmek için transformatör mimarisini difüzyon süreçleriyle birleştiren, modern üretim omurgası (backbone)."
+    },
+    {
+     "term": "Self-attention",
+     "tr": "öz-dikkat",
+     "def": "Bir sekanstaki farklı öğelerin birbirleriyle olan ilişkilerini ve ağırlıklarını hesaplayan temel mekanizma."
+    },
+    {
+     "term": "Memory Caching",
+     "tr": "bellek önbellekleme",
+     "def": "İleride kullanılmak üzere geçmiş segmentlere ait bellek durumlarının kompakt temsillerinin saklanması ve yönetilmesi süreci."
+    },
+    {
+     "term": "Temporal Coherence",
+     "tr": "zamansal tutarlılık",
+     "def": "Video kareleri arasında hareketin, nesnelerin ve sahnelerin mantıksal ve akıcı bir şekilde devam etmesi durumu."
+    }
+   ]
   },
   {
    "id": "2612.51173",
@@ -2222,7 +2568,38 @@
    "url": "https://arxiv.org/abs/2612.51173",
    "pdf": "https://arxiv.org/pdf/2612.51173",
    "hf": "https://huggingface.co/papers/2612.51173",
-   "score": 1.5073
+   "score": 1.3138,
+   "tldr": "Bu çalışmada, düşük dozlu pozitron emisyon tomografisi (low-count positron emission tomography - PET) görüntülerindeki kalite kaybını gidermek amacıyla ReSPet (Residual-scaled Diffusion Bridge) adı verilen yeni bir difüzyon köprüsü yöntemi önerilmiştir. Önerilen yaklaşım, örnekleme sürecine saf gürültü yerine doğrudan düşük sayımlı görüntüden başlar ve piksel bazlı rezidü (artık) ile gürültüyü ölçekler. Deney sonucunda ReSPet, tüm sayım seviyelerinde (1%-25%) en yüksek PSNR (tepe sinyal-gürültü oranı) ve SSIM (yapısal benzeşim indeksi) değerlerine ulaşmıştır.",
+   "detail": "### Problem\nDüşük dozlu pozitron emisyon tomografisi (low-count positron emission tomography - PET), radyasyon dozunu ve tarama süresini azaltmak için kullanılmaktadır ancak bu durum görüntü kalitesinde bozulmaya ve nicelleştirme hatalarına yol açmaktadır. Mevcut difüzyon tabanlı denoiser (gürültü giderici) modelleri genellikle örnekleme işlemine saf Gaussian noise (Gauss gürültüsü) ile başlamakta ve düşük sayımlı görüntüyü yalnızca conditioning (koşullandırma) girdisi olarak kullanmaktadır. Bu durum, özellikle aşırı düşük doz senaryolarında optimal yeniden oluşturma performansını sınırlamaktadır.\n\n### Yöntem\nÇalışmada önerilen ReSPet (Residual-scaled Diffusion Bridge), düşük sayımlı görüntü verildiğinde tam sayımlı (full-count) görüntünün koşullu dağılımını öğrenmektedir. Geleneksel difüzyon modellerinden farklı olarak örnekleme süreci saf gürültüden değil, doğrudan düşük sayımlı görüntünün kendisinden başlamaktadır. Enjekte edilen gürültü, düşük ve tam sayımlı görüntüler arasındaki piksel bazlı rezidü (pixel-wise residual) ile ölçeklenmektedir; bu rezidü, uzaysal olarak değişen bozulma için sezgisel bir vekil (heuristic proxy) olarak görev yapar. Ultra-low Dose PET (UDPET) yarışmasından 961 hastaya ait tüm vücut (whole-body) F-18 FDG PET taramaları kullanılmış ve 5 farklı sayım seviyesinde (tam sayımın %1-%25'i) hasta bazlı bölme (patient-level splitting) yapılarak 177 test hastası ayrılmıştır. Her sayım seviyesi için ayrı bir 2D koronal model eğitilmiştir.\n\n### Sonuçlar\nReSPet, U-Net, SwinIR, CycleGAN ve generalized Ornstein-Uhlenbeck bridge (genelleştirilmiş Ornstein-Uhlenbeck köprüsü - GOUB) gibi baseline (referans) yöntemlerle PSNR, SSIM ve normalized mean absolute error (normalize ortalama mutlak hata - NMAE) metrikleri kullanılarak karşılaştırılmıştır. ReSPet, her sayım seviyesinde en iyi PSNR, SSIM ve NMAE değerlerini elde etmiştir. %1 sayım seviyesinde, en güçlü referans yöntem olan SwinIR'e kıyasla PSNR 1.72 dB ve SSIM 0.019 daha yüksek çıkmış, NMAE ise yaklaşık %24 daha düşük gerçekleşmiştir. Sayım oranları arttıkça performans farkları daralmış; örneğin %25 seviyesinde U-Net ile olan PSNR farkı (0.02 dB) istatistiksel olarak anlamlı bulunmamıştır.\n\n### Sınırlamalar ve Notlar\nÇalışmada elde edilen iyileştirmeler özellikle çok düşük sayım seviyelerinde belirginleşmekte ve az sayıda sampling steps (örnekleme adımı) ile sağlanmaktadır. Bununla birlikte, nicel doğruluk ve lezyon tespit edilebilirliği (lesion detectability) bu çalışmada değerlendirilmemiştir; bu nedenle klinik kullanım öncesinde ileri düzey değerlendirmeler gereklidir.",
+   "abstract_tr": "Amaç: Düşük sayımlı pozitron emisyon tomografisi (PET), radyasyon dozunu veya tarama süresini azaltır ancak görüntü kalitesini ve nicelleştirmeyi düşürür. Birçok difüzyon tabanlı gürültü giderici, örneklemeye saf Gauss gürültüsünden başlar ve düşük sayımlı görüntüyü yalnızca koşullandırma girdisi olarak kullanır. ReSPet, tam sayımlı tüm vücut PET görüntülerini kurtarmak için geliştirilmiş, rezidü ölçekli bir difüzyon köprüsüdür: örnekleme doğrudan düşük sayımlı görüntünün kendisinden başlar ve enjekte edilen gürültü, düşük ve tam sayımlı görüntüler arasındaki piksel bazlı rezidü ile ölçeklenir; bu rezidü, uzaysal olarak değişen bozulma için sezgisel bir vekildir. Yaklaşım: ReSPet, düşük sayımlı görüntü verildiğinde tam sayımlı görüntünün koşullu dağılımını öğrenir ve örnekleme düşük sayımlı görüntüden başlar. Ultra-low Dose PET (UDPET) yarışmasından, iki toplam vücut tarayıcısında (Quadra ve uExplorer) elde edilen 961 hastaya ait tüm vücut F-18 FDG PET taramaları kullanıldı. Düşük sayımlı görüntüler (tam sayımın %1-%25'i arasında beş seviye) aynı alım verisinden üretildi. Hasta bazlı bölme ve 177 test hastası ile her sayım seviyesi için bir adet 2D koronal model eğitildi. ReSPet; U-Net, SwinIR, CycleGAN ve genelleştirilmiş Ornstein-Uhlenbeck köprüsü ile hasta bazlı tepe sinyal-gürültü oranı, yapısal benzeşim indeksi ve normalize ortalama mutlak hata kullanılarak karşılaştırıldı. Temel Sonuçlar: ReSPet, her sayım seviyesinde en iyi tepe sinyal-gürültü oranını, yapısal benzeşim indeksini ve normalize ortalama mutlak hatayı elde etti. %1 seviyesinde, tepe sinyal-gürültü oranı ve yapısal benzeşim indeksi en güçlü referans yöntemden (SwinIR) sırasıyla 1.72 dB ve 0.019 daha yüksekti ve normalize ortalama mutlak hata yaklaşık %24 daha düşüktü. Daha yüksek sayımlarda farklar azaldı; %25'te U-Net ile olan tepe sinyal-gürültü oranı farkı (0.02 dB) istatistiksel olarak anlamlı değildi. Önem: ReSPet, esas olarak çok düşük sayımlarda, az sayıda örnekleme adımıyla sadakati artırdı. Nicel doğruluk ve lezyon tespit edilebilirliği değerlendirilmedi ve klinik kullanım öncesinde ileri değerlendirme gerektirir.",
+   "why": "Bu çalışma, difüzyon modellerinde örnekleme başlangıcını saf gürültü yerine düşük kaliteli girdinin kendisine sabitleyen ve rezidü tabanlı gürültü ölçekleme kullanan yenilikçi köprü mimarisi nedeniyle bilgisayarla görü mühendisleri için ilgi çekicidir.",
+   "terms": [
+    {
+     "term": "Diffusion Bridge",
+     "tr": "difüzyon köprüsü",
+     "def": "İki belirli veri dağılımı (örneğin düşük ve yüksek kaliteli görüntüler) arasında geçiş yapan üretken modelleme yaklaşımıdır."
+    },
+    {
+     "term": "Conditioning",
+     "tr": "koşullandırma",
+     "def": "Üretken modellerin çıktı üretim sürecini belirli bir girdi veya etiket bilgisiyle yönlendirme mekanizmasıdır."
+    },
+    {
+     "term": "PSNR",
+     "tr": "tepe sinyal-gürültü oranı",
+     "def": "İki görüntü arasındaki piksel bazlı kalite ve bozulma miktarını ölçmek için kullanılan standart bir matematiksel metrik."
+    },
+    {
+     "term": "SSIM",
+     "tr": "yapısal benzeşim indeksi",
+     "def": "Görüntülerin yapısal, parlaklık ve kontrast benzerliğini insan görsel algısına yakın şekilde değerlendiren metrik."
+    },
+    {
+     "term": "NMAE",
+     "tr": "normalize ortalama mutlak hata",
+     "def": "Tahmin edilen ve gerçek değerler arasındaki mutlak farkların ortalamasının normalize edilerek hesaplandığı hata metriğidir."
+    }
+   ]
   },
   {
    "id": "2612.51139",
@@ -2252,7 +2629,7 @@
    "url": "https://arxiv.org/abs/2612.51139",
    "pdf": "https://arxiv.org/pdf/2612.51139",
    "hf": "https://huggingface.co/papers/2612.51139",
-   "score": 1.5057
+   "score": 1.3124
   },
   {
    "id": "2612.51122",
@@ -2281,7 +2658,7 @@
    "url": "https://arxiv.org/abs/2612.51122",
    "pdf": "https://arxiv.org/pdf/2612.51122",
    "hf": "https://huggingface.co/papers/2612.51122",
-   "score": 1.5039
+   "score": 1.3108
   },
   {
    "id": "2612.51081",
@@ -2306,7 +2683,7 @@
    "url": "https://arxiv.org/abs/2612.51081",
    "pdf": "https://arxiv.org/pdf/2612.51081",
    "hf": "https://huggingface.co/papers/2612.51081",
-   "score": 1.4999
+   "score": 1.3073
   },
   {
    "id": "2612.51075",
@@ -2334,7 +2711,7 @@
    "url": "https://arxiv.org/abs/2612.51075",
    "pdf": "https://arxiv.org/pdf/2612.51075",
    "hf": "https://huggingface.co/papers/2612.51075",
-   "score": 1.4992
+   "score": 1.3067
   },
   {
    "id": "2612.51073",
@@ -2365,7 +2742,7 @@
    "url": "https://arxiv.org/abs/2612.51073",
    "pdf": "https://arxiv.org/pdf/2612.51073",
    "hf": "https://huggingface.co/papers/2612.51073",
-   "score": 1.499
+   "score": 1.3065
   },
   {
    "id": "2612.51054",
@@ -2393,7 +2770,7 @@
    "url": "https://arxiv.org/abs/2612.51054",
    "pdf": "https://arxiv.org/pdf/2612.51054",
    "hf": "https://huggingface.co/papers/2612.51054",
-   "score": 1.4968
+   "score": 1.3046
   },
   {
    "id": "2612.51029",
@@ -2419,7 +2796,7 @@
    "url": "https://arxiv.org/abs/2612.51029",
    "pdf": "https://arxiv.org/pdf/2612.51029",
    "hf": "https://huggingface.co/papers/2612.51029",
-   "score": 1.4945
+   "score": 1.3027
   },
   {
    "id": "2612.51021",
@@ -2449,7 +2826,7 @@
    "url": "https://arxiv.org/abs/2612.51021",
    "pdf": "https://arxiv.org/pdf/2612.51021",
    "hf": "https://huggingface.co/papers/2612.51021",
-   "score": 1.4935
+   "score": 1.3017
   },
   {
    "id": "2612.51009",
@@ -2473,7 +2850,7 @@
    "url": "https://arxiv.org/abs/2612.51009",
    "pdf": "https://arxiv.org/pdf/2612.51009",
    "hf": "https://huggingface.co/papers/2612.51009",
-   "score": 1.492
+   "score": 1.3004
   },
   {
    "id": "2612.51007",
@@ -2504,7 +2881,7 @@
    "url": "https://arxiv.org/abs/2612.51007",
    "pdf": "https://arxiv.org/pdf/2612.51007",
    "hf": "https://huggingface.co/papers/2612.51007",
-   "score": 1.4915
+   "score": 1.3
   },
   {
    "id": "2612.51005",
@@ -2535,7 +2912,7 @@
    "url": "https://arxiv.org/abs/2612.51005",
    "pdf": "https://arxiv.org/pdf/2612.51005",
    "hf": "https://huggingface.co/papers/2612.51005",
-   "score": 1.4913
+   "score": 1.2998
   },
   {
    "id": "2612.50987",
@@ -2566,7 +2943,7 @@
    "url": "https://arxiv.org/abs/2612.50987",
    "pdf": "https://arxiv.org/pdf/2612.50987",
    "hf": "https://huggingface.co/papers/2612.50987",
-   "score": 1.4893
+   "score": 1.2981
   },
   {
    "id": "2612.50970",
@@ -2595,34 +2972,32 @@
    "url": "https://arxiv.org/abs/2612.50970",
    "pdf": "https://arxiv.org/pdf/2612.50970",
    "hf": "https://huggingface.co/papers/2612.50970",
-   "score": 1.4868
+   "score": 1.2959
   },
   {
-   "id": "2612.47860",
-   "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+   "id": "2609.37656",
+   "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
    "authors": [
-    "Yan Jiang",
-    "Yanran Tang",
+    "Bowen Yuan",
+    "Danny Wang",
     "Ruihong Qiu",
+    "Zijian Wang",
     "Zi Huang"
    ],
-   "abstract": "Recent advances in diffusion large language models (dLLMs) enable efficient block-based generation in single-domain settings, where blocks have fixed sizes and tokens within each block are denoised jointly. However, directly extending fixed-size block decoding to multi-domain scenarios is challenging because different domains naturally favour different block size strategies and no single size performs best across all domains. Recent adaptive block-size methods attempt to address this by adding heuristic rules that extend block boundaries to certain predefined tokens or newline characters. However, these methods rely on external rules and prompt-specific cues, thereby not enabling dLLMs to explicitly learn adaptive block-size selection ability for cross-domain generalisation. To address this, we propose HiBlock, a Hierarchical Block-size policy learning framework via Group Relative Policy Optimization (GRPO). HiBlock comprises a high-level policy that selects a block-size action and a low-level policy that generates the response under the selected block size, transforming block size from a predefined hyperparameter into a learnable action. During post-training, HiBlock explores diverse block-size actions across GRPO rollouts, while during inference, the learnt policy selects a block size for each input task before response generation. Experiments on 13 benchmarks show its effectiveness in dLLM cross-domain generalisation.",
+   "abstract": "Large vision-language models (LVLMs) exhibit strong reasoning capabilities, yet the visual and textual evidence supporting the generated responses remains difficult to identify. Faithful token attribution explains an LVLM's response by assigning scores that rank image and prompt tokens by how much the model relies on them, such that removing higher-ranked tokens causes the likelihood of the generated response to drop more rapidly. However, existing token-attribution methods have been developed mainly for text-based language models, and our empirical study reveals two challenges when complex multimodal sources are involved. First, the joint image-text attribution can underrepresent visual evidence relative to text, obscuring the image regions supporting the response. Second, visual evidence may influence the generated response through multiple intermediate reasoning paths, while existing methods trace only a limited subset of these paths, causing important visual contributions to be underestimated. Motivated by these insights, we introduce VTrace, a multimodal token-attribution framework that traces input contributions through intermediate reasoning and calibrates attribution scores across modalities. VTrace constructs pairwise attributions that highlight token-specific contributions and aggregates all forward attribution paths in closed form to account for both direct and indirect contributions. Cross-modal calibration then rescales image and text attribution scores using modality contributions estimated from response-likelihood changes, enabling a unified ranking of input tokens. Evaluations against seven baselines across six visual reasoning benchmarks demonstrate the superior attribution faithfulness. Project page: https://vtrace-attribution.github.io/.",
    "published": "2026-12-29T19:00:00Z",
    "upvotes": 3,
    "github": null,
    "source": "hf",
    "categories": [],
-   "methods": [
-    "diffusion",
-    "rl"
-   ],
+   "methods": [],
    "tags": [
     "cv"
    ],
-   "url": "https://arxiv.org/abs/2612.47860",
-   "pdf": "https://arxiv.org/pdf/2612.47860",
-   "hf": "https://huggingface.co/papers/2612.47860",
-   "score": 1.4857
+   "url": "https://arxiv.org/abs/2609.37656",
+   "pdf": "https://arxiv.org/pdf/2609.37656",
+   "hf": "https://huggingface.co/papers/2609.37656",
+   "score": 1.2949
   },
   {
    "id": "2612.50937",
@@ -2647,7 +3022,7 @@
    "url": "https://arxiv.org/abs/2612.50937",
    "pdf": "https://arxiv.org/pdf/2612.50937",
    "hf": "https://huggingface.co/papers/2612.50937",
-   "score": 1.4821
+   "score": 1.2918
   },
   {
    "id": "2612.46912",
@@ -2677,7 +3052,7 @@
    "url": "https://arxiv.org/abs/2612.46912",
    "pdf": "https://arxiv.org/pdf/2612.46912",
    "hf": "https://huggingface.co/papers/2612.46912",
-   "score": 1.4814
+   "score": 1.2912
   },
   {
    "id": "2612.50892",
@@ -2707,7 +3082,7 @@
    "url": "https://arxiv.org/abs/2612.50892",
    "pdf": "https://arxiv.org/pdf/2612.50892",
    "hf": "https://huggingface.co/papers/2612.50892",
-   "score": 1.4763
+   "score": 1.2867
   },
   {
    "id": "2612.50884",
@@ -2732,7 +3107,7 @@
    "url": "https://arxiv.org/abs/2612.50884",
    "pdf": "https://arxiv.org/pdf/2612.50884",
    "hf": "https://huggingface.co/papers/2612.50884",
-   "score": 1.4759
+   "score": 1.2864
   },
   {
    "id": "2612.50882",
@@ -2762,7 +3137,7 @@
    "url": "https://arxiv.org/abs/2612.50882",
    "pdf": "https://arxiv.org/pdf/2612.50882",
    "hf": "https://huggingface.co/papers/2612.50882",
-   "score": 1.4756
+   "score": 1.2861
   },
   {
    "id": "2612.50875",
@@ -2792,7 +3167,7 @@
    "url": "https://arxiv.org/abs/2612.50875",
    "pdf": "https://arxiv.org/pdf/2612.50875",
    "hf": "https://huggingface.co/papers/2612.50875",
-   "score": 1.4751
+   "score": 1.2857
   },
   {
    "id": "2612.50873",
@@ -2818,7 +3193,7 @@
    "url": "https://arxiv.org/abs/2612.50873",
    "pdf": "https://arxiv.org/pdf/2612.50873",
    "hf": "https://huggingface.co/papers/2612.50873",
-   "score": 1.4749
+   "score": 1.2856
   },
   {
    "id": "2612.50864",
@@ -2841,7 +3216,7 @@
    "url": "https://arxiv.org/abs/2612.50864",
    "pdf": "https://arxiv.org/pdf/2612.50864",
    "hf": "https://huggingface.co/papers/2612.50864",
-   "score": 1.4738
+   "score": 1.2846
   },
   {
    "id": "2612.50862",
@@ -2869,7 +3244,7 @@
    "url": "https://arxiv.org/abs/2612.50862",
    "pdf": "https://arxiv.org/pdf/2612.50862",
    "hf": "https://huggingface.co/papers/2612.50862",
-   "score": 1.4734
+   "score": 1.2842
   },
   {
    "id": "2612.50856",
@@ -2899,7 +3274,7 @@
    "url": "https://arxiv.org/abs/2612.50856",
    "pdf": "https://arxiv.org/pdf/2612.50856",
    "hf": "https://huggingface.co/papers/2612.50856",
-   "score": 1.4726
+   "score": 1.2835
   },
   {
    "id": "2612.50817",
@@ -2929,7 +3304,7 @@
    "url": "https://arxiv.org/abs/2612.50817",
    "pdf": "https://arxiv.org/pdf/2612.50817",
    "hf": "https://huggingface.co/papers/2612.50817",
-   "score": 1.4679
+   "score": 1.2795
   },
   {
    "id": "2612.50803",
@@ -2961,7 +3336,7 @@
    "url": "https://arxiv.org/abs/2612.50803",
    "pdf": "https://arxiv.org/pdf/2612.50803",
    "hf": "https://huggingface.co/papers/2612.50803",
-   "score": 1.4667
+   "score": 1.2784
   },
   {
    "id": "2612.50800",
@@ -2989,7 +3364,7 @@
    "url": "https://arxiv.org/abs/2612.50800",
    "pdf": "https://arxiv.org/pdf/2612.50800",
    "hf": "https://huggingface.co/papers/2612.50800",
-   "score": 1.4661
+   "score": 1.2778
   },
   {
    "id": "2612.50796",
@@ -3017,7 +3392,7 @@
    "url": "https://arxiv.org/abs/2612.50796",
    "pdf": "https://arxiv.org/pdf/2612.50796",
    "hf": "https://huggingface.co/papers/2612.50796",
-   "score": 1.4648
+   "score": 1.2767
   },
   {
    "id": "2612.50793",
@@ -3047,7 +3422,7 @@
    "url": "https://arxiv.org/abs/2612.50793",
    "pdf": "https://arxiv.org/pdf/2612.50793",
    "hf": "https://huggingface.co/papers/2612.50793",
-   "score": 1.4643
+   "score": 1.2763
   },
   {
    "id": "2612.50785",
@@ -3077,7 +3452,7 @@
    "url": "https://arxiv.org/abs/2612.50785",
    "pdf": "https://arxiv.org/pdf/2612.50785",
    "hf": "https://huggingface.co/papers/2612.50785",
-   "score": 1.4627
+   "score": 1.2749
   },
   {
    "id": "2612.50769",
@@ -3103,7 +3478,7 @@
    "url": "https://arxiv.org/abs/2612.50769",
    "pdf": "https://arxiv.org/pdf/2612.50769",
    "hf": "https://huggingface.co/papers/2612.50769",
-   "score": 1.4617
+   "score": 1.274
   },
   {
    "id": "2612.45443",
@@ -3162,7 +3537,7 @@
    "url": "https://arxiv.org/abs/2612.45443",
    "pdf": "https://arxiv.org/pdf/2612.45443",
    "hf": "https://huggingface.co/papers/2612.45443",
-   "score": 1.4566
+   "score": 1.2696
   },
   {
    "id": "2612.45939",
@@ -3188,7 +3563,7 @@
    "url": "https://arxiv.org/abs/2612.45939",
    "pdf": "https://arxiv.org/pdf/2612.45939",
    "hf": "https://huggingface.co/papers/2612.45939",
-   "score": 1.4543
+   "score": 1.2676
   },
   {
    "id": "2612.50699",
@@ -3215,7 +3590,7 @@
    "url": "https://arxiv.org/abs/2612.50699",
    "pdf": "https://arxiv.org/pdf/2612.50699",
    "hf": "https://huggingface.co/papers/2612.50699",
-   "score": 1.4536
+   "score": 1.267
   },
   {
    "id": "2612.50694",
@@ -3244,7 +3619,7 @@
    "url": "https://arxiv.org/abs/2612.50694",
    "pdf": "https://arxiv.org/pdf/2612.50694",
    "hf": "https://huggingface.co/papers/2612.50694",
-   "score": 1.4531
+   "score": 1.2666
   },
   {
    "id": "2612.50682",
@@ -3274,7 +3649,7 @@
    "url": "https://arxiv.org/abs/2612.50682",
    "pdf": "https://arxiv.org/pdf/2612.50682",
    "hf": "https://huggingface.co/papers/2612.50682",
-   "score": 1.4522
+   "score": 1.2658
   },
   {
    "id": "2612.45348",
@@ -3328,7 +3703,7 @@
    "url": "https://arxiv.org/abs/2612.45348",
    "pdf": "https://arxiv.org/pdf/2612.45348",
    "hf": "https://huggingface.co/papers/2612.45348",
-   "score": 1.4518
+   "score": 1.2654
   },
   {
    "id": "2612.47118",
@@ -3358,7 +3733,7 @@
    "url": "https://arxiv.org/abs/2612.47118",
    "pdf": "https://arxiv.org/pdf/2612.47118",
    "hf": "https://huggingface.co/papers/2612.47118",
-   "score": 1.4434
+   "score": 1.258
   },
   {
    "id": "2612.50583",
@@ -3390,7 +3765,7 @@
    "url": "https://arxiv.org/abs/2612.50583",
    "pdf": "https://arxiv.org/pdf/2612.50583",
    "hf": "https://huggingface.co/papers/2612.50583",
-   "score": 1.4391
+   "score": 1.2543
   },
   {
    "id": "2612.50580",
@@ -3422,7 +3797,7 @@
    "url": "https://arxiv.org/abs/2612.50580",
    "pdf": "https://arxiv.org/pdf/2612.50580",
    "hf": "https://huggingface.co/papers/2612.50580",
-   "score": 1.4388
+   "score": 1.2541
   },
   {
    "id": "2612.50554",
@@ -3452,7 +3827,7 @@
    "url": "https://arxiv.org/abs/2612.50554",
    "pdf": "https://arxiv.org/pdf/2612.50554",
    "hf": "https://huggingface.co/papers/2612.50554",
-   "score": 1.4353
+   "score": 1.251
   },
   {
    "id": "2612.50547",
@@ -3485,7 +3860,7 @@
    "url": "https://arxiv.org/abs/2612.50547",
    "pdf": "https://arxiv.org/pdf/2612.50547",
    "hf": "https://huggingface.co/papers/2612.50547",
-   "score": 1.4346
+   "score": 1.2504
   },
   {
    "id": "2612.50504",
@@ -3514,7 +3889,7 @@
    "url": "https://arxiv.org/abs/2612.50504",
    "pdf": "https://arxiv.org/pdf/2612.50504",
    "hf": "https://huggingface.co/papers/2612.50504",
-   "score": 1.4292
+   "score": 1.2457
   },
   {
    "id": "2612.50501",
@@ -3544,7 +3919,7 @@
    "url": "https://arxiv.org/abs/2612.50501",
    "pdf": "https://arxiv.org/pdf/2612.50501",
    "hf": "https://huggingface.co/papers/2612.50501",
-   "score": 1.4286
+   "score": 1.2452
   },
   {
    "id": "2612.50450",
@@ -3570,7 +3945,7 @@
    "url": "https://arxiv.org/abs/2612.50450",
    "pdf": "https://arxiv.org/pdf/2612.50450",
    "hf": "https://huggingface.co/papers/2612.50450",
-   "score": 1.4206
+   "score": 1.2382
   },
   {
    "id": "2612.50442",
@@ -3598,7 +3973,7 @@
    "url": "https://arxiv.org/abs/2612.50442",
    "pdf": "https://arxiv.org/pdf/2612.50442",
    "hf": "https://huggingface.co/papers/2612.50442",
-   "score": 1.4197
+   "score": 1.2374
   },
   {
    "id": "2612.50407",
@@ -3627,7 +4002,7 @@
    "url": "https://arxiv.org/abs/2612.50407",
    "pdf": "https://arxiv.org/pdf/2612.50407",
    "hf": "https://huggingface.co/papers/2612.50407",
-   "score": 1.4148
+   "score": 1.2332
   },
   {
    "id": "2612.50404",
@@ -3653,7 +4028,7 @@
    "url": "https://arxiv.org/abs/2612.50404",
    "pdf": "https://arxiv.org/pdf/2612.50404",
    "hf": "https://huggingface.co/papers/2612.50404",
-   "score": 1.4142
+   "score": 1.2327
   },
   {
    "id": "2612.50392",
@@ -3680,7 +4055,7 @@
    "url": "https://arxiv.org/abs/2612.50392",
    "pdf": "https://arxiv.org/pdf/2612.50392",
    "hf": "https://huggingface.co/papers/2612.50392",
-   "score": 1.4128
+   "score": 1.2314
   },
   {
    "id": "2612.46746",
@@ -3709,7 +4084,7 @@
    "url": "https://arxiv.org/abs/2612.46746",
    "pdf": "https://arxiv.org/pdf/2612.46746",
    "hf": "https://huggingface.co/papers/2612.46746",
-   "score": 1.4073
+   "score": 1.2266
   },
   {
    "id": "2612.50339",
@@ -3738,7 +4113,7 @@
    "url": "https://arxiv.org/abs/2612.50339",
    "pdf": "https://arxiv.org/pdf/2612.50339",
    "hf": "https://huggingface.co/papers/2612.50339",
-   "score": 1.4048
+   "score": 1.2244
   },
   {
    "id": "2612.50330",
@@ -3762,7 +4137,7 @@
    "url": "https://arxiv.org/abs/2612.50330",
    "pdf": "https://arxiv.org/pdf/2612.50330",
    "hf": "https://huggingface.co/papers/2612.50330",
-   "score": 1.403
+   "score": 1.2228
   },
   {
    "id": "2612.50326",
@@ -3791,7 +4166,7 @@
    "url": "https://arxiv.org/abs/2612.50326",
    "pdf": "https://arxiv.org/pdf/2612.50326",
    "hf": "https://huggingface.co/papers/2612.50326",
-   "score": 1.4025
+   "score": 1.2224
   },
   {
    "id": "2612.50315",
@@ -3823,7 +4198,7 @@
    "url": "https://arxiv.org/abs/2612.50315",
    "pdf": "https://arxiv.org/pdf/2612.50315",
    "hf": "https://huggingface.co/papers/2612.50315",
-   "score": 1.4017
+   "score": 1.2217
   },
   {
    "id": "2612.50313",
@@ -3855,7 +4230,7 @@
    "url": "https://arxiv.org/abs/2612.50313",
    "pdf": "https://arxiv.org/pdf/2612.50313",
    "hf": "https://huggingface.co/papers/2612.50313",
-   "score": 1.4014
+   "score": 1.2215
   },
   {
    "id": "2612.50290",
@@ -3887,7 +4262,7 @@
    "url": "https://arxiv.org/abs/2612.50290",
    "pdf": "https://arxiv.org/pdf/2612.50290",
    "hf": "https://huggingface.co/papers/2612.50290",
-   "score": 1.3981
+   "score": 1.2186
   },
   {
    "id": "2612.50277",
@@ -3913,7 +4288,7 @@
    "url": "https://arxiv.org/abs/2612.50277",
    "pdf": "https://arxiv.org/pdf/2612.50277",
    "hf": "https://huggingface.co/papers/2612.50277",
-   "score": 1.3947
+   "score": 1.2156
   },
   {
    "id": "2612.50274",
@@ -3945,7 +4320,7 @@
    "url": "https://arxiv.org/abs/2612.50274",
    "pdf": "https://arxiv.org/pdf/2612.50274",
    "hf": "https://huggingface.co/papers/2612.50274",
-   "score": 1.3942
+   "score": 1.2152
   },
   {
    "id": "2612.46094",
@@ -3969,7 +4344,7 @@
    "url": "https://arxiv.org/abs/2612.46094",
    "pdf": "https://arxiv.org/pdf/2612.46094",
    "hf": "https://huggingface.co/papers/2612.46094",
-   "score": 1.3939
+   "score": 1.215
   },
   {
    "id": "2612.50256",
@@ -3997,7 +4372,7 @@
    "url": "https://arxiv.org/abs/2612.50256",
    "pdf": "https://arxiv.org/pdf/2612.50256",
    "hf": "https://huggingface.co/papers/2612.50256",
-   "score": 1.3913
+   "score": 1.2127
   },
   {
    "id": "2612.50221",
@@ -4028,7 +4403,7 @@
    "url": "https://arxiv.org/abs/2612.50221",
    "pdf": "https://arxiv.org/pdf/2612.50221",
    "hf": "https://huggingface.co/papers/2612.50221",
-   "score": 1.3848
+   "score": 1.207
   },
   {
    "id": "2612.50210",
@@ -4063,7 +4438,7 @@
    "url": "https://arxiv.org/abs/2612.50210",
    "pdf": "https://arxiv.org/pdf/2612.50210",
    "hf": "https://huggingface.co/papers/2612.50210",
-   "score": 1.3833
+   "score": 1.2057
   },
   {
    "id": "2612.46308",
@@ -4096,7 +4471,7 @@
    "url": "https://arxiv.org/abs/2612.46308",
    "pdf": "https://arxiv.org/pdf/2612.46308",
    "hf": "https://huggingface.co/papers/2612.46308",
-   "score": 1.3793
+   "score": 1.2022
   },
   {
    "id": "2612.50188",
@@ -4125,7 +4500,7 @@
    "url": "https://arxiv.org/abs/2612.50188",
    "pdf": "https://arxiv.org/pdf/2612.50188",
    "hf": "https://huggingface.co/papers/2612.50188",
-   "score": 1.3781
+   "score": 1.2012
   },
   {
    "id": "2612.50153",
@@ -4153,7 +4528,7 @@
    "url": "https://arxiv.org/abs/2612.50153",
    "pdf": "https://arxiv.org/pdf/2612.50153",
    "hf": "https://huggingface.co/papers/2612.50153",
-   "score": 1.3722
+   "score": 1.196
   },
   {
    "id": "2612.50152",
@@ -4184,7 +4559,7 @@
    "url": "https://arxiv.org/abs/2612.50152",
    "pdf": "https://arxiv.org/pdf/2612.50152",
    "hf": "https://huggingface.co/papers/2612.50152",
-   "score": 1.3718
+   "score": 1.1957
   },
   {
    "id": "2612.45943",
@@ -4212,32 +4587,7 @@
    "url": "https://arxiv.org/abs/2612.45943",
    "pdf": "https://arxiv.org/pdf/2612.45943",
    "hf": "https://huggingface.co/papers/2612.45943",
-   "score": 1.3716
-  },
-  {
-   "id": "2609.37656",
-   "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
-   "authors": [
-    "Bowen Yuan",
-    "Danny Wang",
-    "Ruihong Qiu",
-    "Zijian Wang",
-    "Zi Huang"
-   ],
-   "abstract": "Large vision-language models (LVLMs) exhibit strong reasoning capabilities, yet the visual and textual evidence supporting the generated responses remains difficult to identify. Faithful token attribution explains an LVLM's response by assigning scores that rank image and prompt tokens by how much the model relies on them, such that removing higher-ranked tokens causes the likelihood of the generated response to drop more rapidly. However, existing token-attribution methods have been developed mainly for text-based language models, and our empirical study reveals two challenges when complex multimodal sources are involved. First, the joint image-text attribution can underrepresent visual evidence relative to text, obscuring the image regions supporting the response. Second, visual evidence may influence the generated response through multiple intermediate reasoning paths, while existing methods trace only a limited subset of these paths, causing important visual contributions to be underestimated. Motivated by these insights, we introduce VTrace, a multimodal token-attribution framework that traces input contributions through intermediate reasoning and calibrates attribution scores across modalities. VTrace constructs pairwise attributions that highlight token-specific contributions and aggregates all forward attribution paths in closed form to account for both direct and indirect contributions. Cross-modal calibration then rescales image and text attribution scores using modality contributions estimated from response-likelihood changes, enabling a unified ranking of input tokens. Evaluations against seven baselines across six visual reasoning benchmarks demonstrate the superior attribution faithfulness. Project page: https://vtrace-attribution.github.io/.",
-   "published": "2026-12-29T19:00:00Z",
-   "upvotes": 2,
-   "github": null,
-   "source": "hf",
-   "categories": [],
-   "methods": [],
-   "tags": [
-    "cv"
-   ],
-   "url": "https://arxiv.org/abs/2609.37656",
-   "pdf": "https://arxiv.org/pdf/2609.37656",
-   "hf": "https://huggingface.co/papers/2609.37656",
-   "score": 1.3672
+   "score": 1.1955
   },
   {
    "id": "2612.49053",
@@ -4263,7 +4613,7 @@
    "url": "https://arxiv.org/abs/2612.49053",
    "pdf": "https://arxiv.org/pdf/2612.49053",
    "hf": "https://huggingface.co/papers/2612.49053",
-   "score": 1.3672
+   "score": 1.1917
   },
   {
    "id": "2612.50117",
@@ -4288,7 +4638,7 @@
    "url": "https://arxiv.org/abs/2612.50117",
    "pdf": "https://arxiv.org/pdf/2612.50117",
    "hf": "https://huggingface.co/papers/2612.50117",
-   "score": 1.3651
+   "score": 1.1898
   },
   {
    "id": "2612.50114",
@@ -4314,7 +4664,7 @@
    "url": "https://arxiv.org/abs/2612.50114",
    "pdf": "https://arxiv.org/pdf/2612.50114",
    "hf": "https://huggingface.co/papers/2612.50114",
-   "score": 1.364
+   "score": 1.1889
   },
   {
    "id": "2612.50111",
@@ -4345,7 +4695,7 @@
    "url": "https://arxiv.org/abs/2612.50111",
    "pdf": "https://arxiv.org/pdf/2612.50111",
    "hf": "https://huggingface.co/papers/2612.50111",
-   "score": 1.3638
+   "score": 1.1887
   },
   {
    "id": "2612.50103",
@@ -4377,7 +4727,7 @@
    "url": "https://arxiv.org/abs/2612.50103",
    "pdf": "https://arxiv.org/pdf/2612.50103",
    "hf": "https://huggingface.co/papers/2612.50103",
-   "score": 1.3619
+   "score": 1.1871
   },
   {
    "id": "2612.50087",
@@ -4409,59 +4759,7 @@
    "url": "https://arxiv.org/abs/2612.50087",
    "pdf": "https://arxiv.org/pdf/2612.50087",
    "hf": "https://huggingface.co/papers/2612.50087",
-   "score": 1.359
-  },
-  {
-   "id": "2612.41291",
-   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-   "authors": [
-    "Yuanhang Xiao",
-    "Weijia Zhang",
-    "Qiyi Wang",
-    "Dongming Zhang",
-    "Zetao Lian",
-    "Ruiqi Chen",
-    "Yuhang Tian",
-    "Haozhe Wang"
-   ],
-   "abstract": "Coding agents now build playable 3D games over many turns of dialogue, where users add new requirements and revise or withdraw earlier ones. When a feature disappears, the agent may have followed a request to remove it or broken it while adding something else. Testing only the latest request can miss the loss. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. We track when each requirement takes effect, changes or expires. The rules still in force at each saved build determine what to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. We traced the failures in 18 of these 25 builds back through earlier versions: in 17, the defect persisted from the first checkpoint we tested through delivery. None of these replays confirmed a regression. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
-   "published": "2026-12-26T19:00:00Z",
-   "upvotes": 253,
-   "github": "https://github.com/suyoumo/3DGameAgentBench",
-   "source": "hf",
-   "categories": [],
-   "detail": "### Problem\nBüyük dil modellerindeki (LLM) gelişmeler, kodlama ajanlarının doğal dil açıklamalarını oynanabilir 3B (3D) uygulamalara ve oyunlara dönüştürmesini sağlamıştır. Ancak çok turlu diyaloglar boyunca kullanıcılar yeni gereksinimler eklemekte, öncekileri revize etmekte veya geri çekmektedir. Mevcut kıyaslamalar genellikle sabit gereksinimleri kullanmakta veya yalnızca nihai ürünü değerlendirmektedir. Bu yaklaşım, ajanların yeni bir isteği yerine getirirken daha önceki turlarda eklenen özellikleri bozup bozmadığını (regresyon) kaçırmaktadır. Diğer yandan, her eski testi aynen yeniden kullanmak da kullanıcının özellikle istediği bir değişikliği cezalandırabilir.\n\n### Yöntem\nÇalışmada, 5 ila 11 tur arasında değişen 65 tarayıcı tabanlı 3B oyunu içeren 3DGameAgentBench adlı bir kıyaslama çerçevesi önerilmiştir. Bu kıyaslama, toplam 529 kullanıcı isteğini ve 4.805 üst düzey gereksinimi izlemektedir. Kaydedilen her derleme (build) için istek geçmişi, hangi davranışların test edilmesi gerektiğini ve her testin ne bekleyeceğini belirlemektedir. Değerlendirme sürecinde ajanlar teslim edilen oyunlara göre sıralanmakta ve seçilen testler, hataların ilk ne zaman ortaya çıktığını ve istenen değişikliklerin kalıcılığını belirlemek üzere farklı sürümler (build'ler) üzerinde yeniden oynatılmaktadır (replay).\n\n### Sonuçlar\n25 farklı ajan konfigürasyonunun değerlendirildiği çalışmada, yürürlükteki eski gereksinimler için de testler eklendiğinde en iyi iki ajanın sıralamadaki yerlerinin değiştiği görülmüştür. Nihai turdaki tüm testleri geçen 1.525 derlemenin 53'ü incelenmiş; bunlardan 25'inin en az bir eski gereksinim testinde başarısız olduğu saptanmıştır. Ayrı bir kural değişikliği çalışmasında ise 19 kural değişiminden 72/76 çalışmanın kural yürürlüğe girdiğinde yeni kurala uyduğu, bu 72 çalışmanın teslimata kadarki tüm sonraki kontrollerde de kurala uyum sağlamaya devam ettiği gözlenmiştir.\n\n### Sınırlamalar ve Notlar\nÇalışma, tarayıcı tabanlı ve Three.js altyapısıyla geliştirilen 3B oyunlarla sınırlıdır. Canlı durum arayüzü gerektiren görevlerde, değerlendirici (evaluator) her kontrol noktasının (checkpoint) atılabilir bir kopyasını kendi tarafında uyarlamaktadır. Hazırlanan durumlar asla doğrudan başarı olarak sayılmamakta ve test edilen davranışın yerel tarayıcı girdisinden kaynaklanması gerekmektedir. Değerlendirici gürültüsünün sahte regresyonlar olarak görünmesini önlemek için, aynı arşivlenmiş kanıt üzerindeki bağımsız yargılar arasında mutabakat aranmıştır.",
-   "why": "Bu çalışma, kodlama ajanlarının uzun soluklu ve evrilen görevlerde regresyon yönetimini ve zaman içindeki kod tutarlılığını test etmek için sağlam bir 3B oyun kıyaslaması sunduğu için bilgisayar mühendislerinin ilgisini çekmektedir.",
-   "terms": [
-    {
-     "term": "coding agents",
-     "tr": "kodlama ajanları",
-     "def": "Doğal dil girdilerini anlayan ve yazılım kodu üreterek veya düzenleyerek görevleri tamamlayan yapay zeka sistemleri."
-    },
-    {
-     "term": "benchmark",
-     "tr": "kıyaslama",
-     "def": "Farklı modellerin veya algoritmaların performansını adil ve standart bir şekilde ölçmek için kullanılan veri seti ve değerlendirme protokolü."
-    },
-    {
-     "term": "regression",
-     "tr": "regresyon",
-     "def": "Yeni bir özellik eklenirken veya kod tabanı güncellenirken daha önce düzgün çalışan mevcut özelliklerin bozulması durumu."
-    },
-    {
-     "term": "checkpoint",
-     "tr": "kontrol noktası",
-     "def": "Eğitim veya geliştirme sürecinde belirli bir aşamadaki modelin veya çalışma alanının durumunu ve ağırlıklarını saklayan kayıt."
-    }
-   ],
-   "tldr": "Bu makale, kodlama ajanlarının doğal dil girdileriyle tarayıcı tabanlı 3B oyunlar üretmesini ve bu süreçte değişen gereksinimleri ne kadar iyi yönetebildiğini değerlendiren 3DGameAgentBench kıyaslamasını tanıtmaktadır. 65 oyun ve 529 kullanıcı isteği üzerinden yapılan testler, ajanların yalnızca son duruma odaklanmasının erken aşamadaki özellikleri bozabileceğini ve geçmiş gereksinimlerin de test edilmesi gerektiğini göstermiştir.",
-   "abstract_tr": "Kodlama ajanları artık doğal dil açıklamalarını oynanabilir 3B oyunlara dönüştürebilmektedir. Birçok diyalog turu boyunca kullanıcılar yeni gereksinimler eklemekte, öncekileri revize etmekte veya geri çekmektedir. En son isteği test etmek, bozulmuş bir özelliği kaçırabilir. Her önceki testi yeniden kullanmak ise kullanıcının talep ettiği bir değişikliği cezalandırabilir. Bu çalışmada, 65 tarayıcı tabanlı 3B oyunu 529 kullanıcı isteği boyunca takip eden bir kıyaslama olan 3DGameAgentBench sunulmaktadır. Kaydedilen her derleme için istek geçmişi, hangi davranışların test edileceğini ve her testin ne bekleyeceğini belirler. Ajanları teslim edilen oyunlara göre sıralıyor ve hataların ilk ne zaman ortaya çıktığını ve istenen değişikliklerin kalıcı olup olmadığını belirlemek üzere derlemeler arasında seçilen testleri yeniden oynatıyoruz. 25 ajan konfigürasyonu arasında, hâlâ yürürlükte olan önceki gereksinimler için testler eklediğimizde en iyi iki konfigürasyon yer değiştirdi. Hem önceki hem de son tur testleriyle 1.525 derlemeyi değerlendirdik. Son tur testlerinin tümünü geçen 53 derlemeden 25'i en az bir önceki testte başarısız oldu. 19 kural değişikliğine ilişkin ayrı bir çalışmada, 76 çalışmadan 72'si kural yürürlüğe girdiğinde yeni kuralı karşıladı. Bu 72 çalışmanın tümü, teslimata kadarki her sonraki kontrol sırasında da kuralı karşılamaya devam etti.",
-   "methods": [],
-   "tags": [],
-   "url": "https://arxiv.org/abs/2612.41291",
-   "pdf": "https://arxiv.org/pdf/2612.41291",
-   "hf": "https://huggingface.co/papers/2612.41291",
-   "score": 1.3578
+   "score": 1.1845
   }
  ]
 }
